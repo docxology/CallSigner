@@ -102,7 +102,7 @@ Let $h$ be the ASCII prefix containing the version, namespace, epoch, and surfac
 
 $$
 r=\operatorname{polymod}\bigl(F(h)\Vert B(V)\Vert 0^6\bigr)
-\oplus \mathtt{0x2bc830a3}.
+\oplus \mathrm{0x2bc830a3}.
 $$ {#eq:checksum-remainder}
 
 Here $0^6$ is six zero symbols. The checksum is the six five-bit groups of $r$, high to low, mapped through the Bech32 alphabet.
