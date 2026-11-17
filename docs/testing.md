@@ -4,6 +4,7 @@ Install the project and development dependencies, then run:
 
 ```sh
 python scripts/generate_vectors.py --check
+python scripts/generate_project_example.py --check
 python -m ruff check src tests scripts
 python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
 python scripts/render_manuscript.py --check
@@ -21,5 +22,7 @@ python scripts/benchmark_reference.py --entries 10000 --samples 1000 --output bu
 This optional unprofiled benchmark records actual source hashes, Python/platform details, workload size, warmup policy, and nearest-rank latency quantiles. It validates each lookup result while measuring. It is a finite local observation with no hard timing assertion, comparison baseline, or 100,000-entry SLA. Registry construction and validation are measured separately from in-memory lookup. Machine-readable output is an input to the methods discussion, not a production capacity certificate.
 
 The manuscript build binds its sources, template commit, runtime/tools, validation evidence, and PDF/HTML hashes in a receipt. See [the rendering workflow](manuscript-build.md). Generated outputs belong in ignored `build/`; do not check in cache trees, logs, private seeds, or machine-specific environments.
+
+The Harbor fixture has complete matching registry and graph pins. Its deterministic generator derives all 21 fixture envelopes independently of the package. Graph tests exercise kind constraints, missing and duplicate identities, dangling relations, project closure, digest pins, and CLI projection. The hosted matrix installs the wheel and resolves the Harbor project outside the checkout using the fixture's explicit as-of time.
 
 For GitVault-managed checkouts, use its intent-governed repository runner for edits and its bounded offline test classification for tests, builds, and rendering. Native Git integration uses repository leases. Ordinary commands here describe reproducible project entry points, not an exception to the host's execution policy.

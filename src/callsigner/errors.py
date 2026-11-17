@@ -19,3 +19,7 @@ class RegistryError(CallSignerError):
 
 class CollisionError(RegistryError):
     """A registry assigns an identity or value ambiguously."""
+
+
+class ProjectGraphError(CallSignerError):
+    """A project graph violates its shape, binding, or relationship contract."""

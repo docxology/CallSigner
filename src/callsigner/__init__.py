@@ -5,10 +5,17 @@ this module or :mod:`callsigner.codec` needs only the Python standard library.
 """
 
 from .codec import Code, decode, derive, derive_value, encode, verify
-from .errors import CallSignerError, ChecksumError, CodeFormatError, CollisionError, RegistryError
+from .errors import (
+    CallSignerError,
+    ChecksumError,
+    CodeFormatError,
+    CollisionError,
+    ProjectGraphError,
+    RegistryError,
+)
 
 __version__ = "0.1.0"
 __all__ = [
     "Code", "decode", "derive", "derive_value", "encode", "verify", "CallSignerError",
-    "ChecksumError", "CodeFormatError", "CollisionError", "RegistryError",
+    "ChecksumError", "CodeFormatError", "CollisionError", "RegistryError", "ProjectGraphError",
 ]

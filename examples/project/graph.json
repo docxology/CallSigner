@@ -1,0 +1,106 @@
+{
+  "format": "callsigner-project-graph",
+  "schema_version": "1.0.0",
+  "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+  "records": [
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000001",
+      "kind": "project",
+      "title": "Harbor Access Survey",
+      "relations": [
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000002"
+        },
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000003"
+        },
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000004"
+        },
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000005"
+        },
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000006"
+        },
+        {
+          "relation": "contains",
+          "target": "01a1e6cd-a800-7000-8000-000000000007"
+        }
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000002",
+      "kind": "task",
+      "title": "Inspect the landing",
+      "relations": [
+        {
+          "relation": "assigned-to",
+          "target": "01a1e6cd-a800-7000-8000-000000000006"
+        },
+        {
+          "relation": "uses",
+          "target": "01a1e6cd-a800-7000-8000-000000000004"
+        }
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000003",
+      "kind": "task",
+      "title": "Publish the access guide",
+      "relations": [
+        {
+          "relation": "assigned-to",
+          "target": "01a1e6cd-a800-7000-8000-000000000007"
+        },
+        {
+          "relation": "uses",
+          "target": "01a1e6cd-a800-7000-8000-000000000004"
+        },
+        {
+          "relation": "uses",
+          "target": "01a1e6cd-a800-7000-8000-000000000005"
+        }
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000004",
+      "kind": "document",
+      "title": "Field checklist",
+      "relations": [
+        {
+          "relation": "authored-by",
+          "target": "01a1e6cd-a800-7000-8000-000000000006"
+        }
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000005",
+      "kind": "document",
+      "title": "Access guide",
+      "relations": [
+        {
+          "relation": "authored-by",
+          "target": "01a1e6cd-a800-7000-8000-000000000007"
+        }
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000006",
+      "kind": "entity",
+      "title": "Field team",
+      "relations": []
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000007",
+      "kind": "entity",
+      "title": "Review desk",
+      "relations": []
+    }
+  ]
+}

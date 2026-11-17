@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title desc">
+  <title id="title">Ideal 128-bit collision upper bound by distinct framed input count</title>
+  <desc id="desc">Log-log plot of the union bound n times n minus one divided by two to the power 129 for independent uniform raw 128-bit outputs. At seven inputs the bound is 6.17 times ten to the minus 38. At ten thousand it is 1.47 times ten to the minus 31. At one hundred thousand it is 1.47 times ten to the minus 29. The curve is analytical and precedes rejection of reserved values.</desc>
+  <rect width="960" height="610" fill="#FFFFFF"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="24" y="46" font-size="33" font-weight="700" fill="#142633">Collision bound grows with the input count</text>
+    <text x="24" y="82" font-size="25" fill="#3C5361">Independent uniform raw 128-bit values · log scales</text>
+    <g fill="none" stroke="#DDE7ED" stroke-width="2">
+      <path d="M134.00 125 V455"/>
+      <path d="M245.56 125 V455"/>
+      <path d="M405.17 125 V455"/>
+      <path d="M564.78 125 V455"/>
+      <path d="M724.39 125 V455"/>
+      <path d="M884.00 125 V455"/>
+      <path d="M134 455.00 H884"/>
+      <path d="M134 345.00 H884"/>
+      <path d="M134 235.00 H884"/>
+      <path d="M134 125.00 H884"/>
+    </g>
+    <path d="M134 125 V455 H884" fill="none" stroke="#687E8B" stroke-width="2.5"/>
+    <g fill="#3C5361" font-size="23" text-anchor="end">
+      <text x="117" y="463.00">10⁻⁴⁰</text>
+      <text x="117" y="353.00">10⁻³⁶</text>
+      <text x="117" y="243.00">10⁻³²</text>
+      <text x="117" y="133.00">10⁻²⁸</text>
+    </g>
+    <g fill="#3C5361" font-size="21" text-anchor="middle">
+      <text x="134.00" y="490">2</text>
+      <text x="245.56" y="490">10</text>
+      <text x="405.17" y="490">100</text>
+      <text x="564.78" y="490">1,000</text>
+      <text x="724.39" y="490">10,000</text>
+      <text x="884.00" y="490">100,000</text>
+      <text x="509" y="524" font-size="23">Distinct framed inputs</text>
+      <text transform="translate(42 290) rotate(-90)" font-size="23">Probability upper bound</text>
+    </g>
+    <path d="M134.00 414.63 L162.11 401.50 L182.05 393.23 L197.51 387.13 L210.15 382.28 L220.84 378.26 L230.09 374.83 L238.26 371.83 L245.56 369.16 L252.17 366.77 L258.20 364.59 L263.75 362.59 L268.89 360.75 L273.67 359.04 L278.14 357.45 L282.34 355.95 L286.31 354.55 L293.61 351.96 L296.99 350.76 L300.22 349.63 L306.25 347.50 L309.08 346.50 L314.41 344.63 L316.93 343.74 L321.72 342.07 L326.19 340.50 L330.39 339.03 L334.35 337.64 L338.10 336.33 L341.66 335.09 L346.67 333.34 L351.34 331.71 L354.29 330.69 L358.50 329.22 L363.73 327.40 L367.41 326.12 L372.04 324.52 L375.31 323.38 L379.45 321.94 L384.30 320.26 L387.95 318.99 L392.26 317.50 L396.31 316.09 L400.88 314.51 L405.17 313.02 L409.21 311.63 L413.03 310.30 L417.23 308.85 L421.74 307.29 L425.46 306.00 L429.96 304.44 L434.20 302.98 L438.18 301.60 L442.36 300.16 L446.68 298.67 L450.75 297.26 L454.93 295.82 L458.87 294.45 L463.21 292.96 L467.29 291.55 L471.41 290.13 L475.54 288.70 L479.92 287.19 L484.04 285.76 L488.14 284.35 L492.41 282.88 L496.42 281.49 L500.74 280.00 L504.81 278.60 L508.97 277.16 L513.18 275.71 L517.29 274.29 L521.55 272.82 L525.69 271.39 L529.83 269.97 L533.95 268.55 L538.15 267.10 L542.30 265.67 L546.48 264.22 L550.69 262.78 L554.81 261.35 L559.00 259.91 L563.17 258.47 L567.37 257.02 L571.51 255.59 L575.66 254.16 L579.86 252.72 L584.03 251.28 L588.15 249.86 L592.33 248.42 L596.49 246.99 L600.66 245.55 L604.83 244.11 L609.02 242.67 L613.17 241.23 L617.32 239.80 L621.51 238.36 L625.67 236.93 L629.83 235.49 L633.99 234.06 L638.18 232.62 L642.33 231.19 L646.50 229.75 L650.66 228.31 L654.83 226.88 L659.00 225.44 L663.16 224.01 L667.34 222.57 L671.51 221.13 L675.66 219.70 L679.83 218.26 L684.00 216.82 L688.17 215.39 L692.33 213.95 L696.50 212.52 L700.67 211.08 L704.84 209.64 L709.00 208.21 L713.17 206.77 L717.33 205.34 L721.50 203.90 L724.39 202.91 L725.67 202.46 L729.83 201.03 L734.00 199.59 L738.17 198.16 L742.33 196.72 L746.50 195.29 L750.67 193.85 L754.83 192.41 L759.00 190.98 L763.17 189.54 L767.33 188.11 L771.50 186.67 L775.67 185.23 L779.83 183.80 L784.00 182.36 L788.17 180.93 L792.33 179.49 L796.50 178.06 L800.67 176.62 L804.83 175.18 L809.00 173.75 L813.17 172.31 L817.33 170.88 L821.50 169.44 L825.67 168.01 L829.83 166.57 L834.00 165.13 L838.17 163.70 L842.33 162.26 L846.50 160.83 L850.67 159.39 L854.83 157.95 L859.00 156.52 L863.17 155.08 L867.33 153.65 L871.50 152.21 L875.67 150.78 L879.83 149.34 L884.00 147.90" fill="none" stroke="#006D73" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FFFFFF" stroke="#006D73" stroke-width="4">
+      <circle cx="220.84" cy="378.26" r="7"/>
+      <circle cx="724.39" cy="202.91" r="7"/>
+      <circle cx="884.00" cy="147.90" r="7"/>
+    </g>
+    <g stroke="#2B6771" stroke-width="2" fill="none">
+      <path d="M220.84 387.26 V414 H248.84"/>
+      <path d="M724.39 211.91 V309 H698.39"/>
+      <path d="M884.00 156.90 V255 H839"/>
+    </g>
+    <g fill="#14414A" text-anchor="start">
+      <text x="254.84" y="404" font-size="22" font-weight="700">7 inputs</text>
+      <text x="254.84" y="432" font-size="22">6.17 × 10⁻³⁸</text>
+    </g>
+    <g fill="#14414A" text-anchor="end">
+      <text x="691.39" y="299" font-size="22" font-weight="700">10,000 inputs</text>
+      <text x="691.39" y="327" font-size="22">1.47 × 10⁻³¹</text>
+      <text x="827" y="245" font-size="22" font-weight="700">100,000 inputs</text>
+      <text x="827" y="273" font-size="22">1.47 × 10⁻²⁹</text>
+    </g>
+    <rect x="24" y="550" width="912" height="45" rx="9" fill="#EBF3F7"/>
+    <text x="43" y="579" font-size="22" fill="#142633">Union bound n(n − 1) / 2¹²⁹ applies before reserved-value rejection.</text>
+  </g>
+</svg>

@@ -1,8 +1,18 @@
 # CallSigner manuscript figure sources
 
-The four SVGs are editable, original vector diagrams. They describe the reference algorithm and local assurance policy. Each contains a title and description. The manuscript supplies the full caption and surrounding explanation.
+The SVGs are editable vector figures with titles and text alternatives. The manuscript uses local PNG editions so that the PDF and offline HTML consume the same images. The captions and surrounding prose give the detailed interpretation.
 
-The manuscript uses PNG editions so PDF and offline HTML consume the same images. Each image has a 1,920 px native width. From the repository root, regenerate the PNGs using librsvg:
+| Figure | Source and scope |
+| --- | --- |
+| Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
+| Byte layout | The framing and length fields of the HMAC input. |
+| Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
+| Registry transitions | The same-epoch update rules and higher-epoch boundary. |
+| Information budget | Exact UTF-8 lengths for namespace `harbor` and epoch `7`. Five separators, version, context, surface tag, and checksum contribute 22 bytes. The emoji payload length varies with the number of 3-byte anchor code points. |
+| Ideal collision bound | The analytical union bound `n(n-1) / 2**129` for independent uniform raw 128-bit values. The points use `n = 7, 10000, 100000`. Both axes are logarithmic. |
+| Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
+
+Regenerate the 1,920 px wide PNGs with librsvg from the repository root.
 
 ```sh
 for figure in docs/figures/*.svg; do
@@ -11,4 +21,4 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The supplied PNGs were produced with librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the rendered diagram and caption after editing either edition. The manuscript build consumes the checked-in PNGs and does not require the SVG rasterizer.
+The supplied PNGs were produced with librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.

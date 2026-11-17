@@ -1,6 +1,6 @@
 # CallSigner
 
-CallSigner M0 provides a Python reference codec and an immutable local registry for identity, callsign, and derived-code mappings. It renders the same 128-bit value as proquints, z-base-32, or an experimental fixed emoji alphabet.
+CallSigner M0 provides a Python reference codec and an immutable local registry for identity, callsign, and derived-code mappings. It renders the same 128-bit value as proquints, z-base-32, or a fixed experimental emoji alphabet. A project graph can link those identities to tasks, documents, and responsible entities.
 
 **Status:** M0 reference implementation. The [M0 protocol](docs/m0-protocol.md) defines implemented behavior and resolves contradictions in the [preserved original proposal](docs/specification-v1.0-draft.md). Encrypted vaults, signed distribution, lossy/learned compression, GUI, MCP, and authentication are later milestones.
 
@@ -26,6 +26,8 @@ callsigner derive 01890f3e-7c00-7000-8000-000000000001 --seed-file public-test.s
 
 ## Read the design
 
+- [Run the Harbor project walkthrough](examples/project/README.md)
+- [Project graph contract and Python API](docs/project-graph.md)
 - [Protocol and assurance boundaries](docs/m0-protocol.md)
 - [Design decisions and resolved questions](docs/design-decisions.md)
 - [Registry JSON Schema and semantic validation](docs/registry-format.md)
@@ -40,6 +42,7 @@ The codec imports only the standard library. Registry validation adds `jsonschem
 
 ```sh
 python scripts/generate_vectors.py --check
+python scripts/generate_project_example.py --check
 python -m pytest --cov --cov-branch --cov-report=term-missing
 python scripts/render_manuscript.py --check
 ```

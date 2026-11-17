@@ -11,10 +11,14 @@ import os
 from pathlib import Path
 import stat
 import sys
+from typing import TYPE_CHECKING
 
 from . import __version__
 from .codec import decode, derive, verify
 from .errors import CallSignerError
+
+if TYPE_CHECKING:
+    from .project import ProjectRecord
 
 MAX_REGISTRY_BYTES = 5 * 1024 * 1024
 
@@ -61,6 +65,45 @@ def _instant(value: str | None) -> datetime:
     return parsed
 
 
+def _project_record(record: ProjectRecord) -> dict[str, object]:
+    return {**record.to_dict(), "callsign": record.callsign}
+
+
+def _project(args: argparse.Namespace) -> None:
+    from .project import MAX_PROJECT_GRAPH_BYTES, ProjectGraph, project_graph_schema
+
+    if args.operation == "schema":
+        _json(project_graph_schema())
+        return
+    snapshot = _snapshot(args.registry, args.sha256)
+    snapshot.check_freshness(_instant(args.at))
+    payload = _read_regular(args.graph, MAX_PROJECT_GRAPH_BYTES + 1, "Project graph file")
+    graph = ProjectGraph.from_json(payload, registry=snapshot, expected_sha256=args.graph_sha256)
+    result = {
+        "namespace": snapshot.namespace,
+        "epoch": snapshot.epoch,
+        "registry_version": snapshot.version,
+        "registry_sha256": snapshot.sha256,
+        "graph_sha256": graph.sha256,
+        "freshness": "checked",
+        "assurance": "local-registry-and-project-membership",
+        "counterparty_authenticated": False,
+    }
+    if args.operation == "validate":
+        _json({
+            **result,
+            "valid": True,
+            "records": len(graph.records),
+            "relations": sum(len(record.relations) for record in graph.records),
+        })
+        return
+    record = graph.resolve(args.code)
+    view = {**result, "record": _project_record(record)}
+    if record.kind == "project":
+        view["members"] = [_project_record(member) for member in graph.members(record.canonical_id)]
+    _json(view)
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(prog="callsigner", description=__doc__)
     result.add_argument("--version", action="version", version=__version__)
@@ -94,6 +137,18 @@ def parser() -> argparse.ArgumentParser:
     command.add_argument("old", type=Path)
     command.add_argument("new", type=Path)
     command.add_argument("--check-update", action="store_true")
+    project = commands.add_parser("project", help="Inspect a pinned project graph")
+    graph = project.add_subparsers(dest="operation", required=True)
+    graph.add_parser("schema", help="Print the bundled project graph JSON Schema")
+    for name in ("validate", "resolve"):
+        command = graph.add_parser(name)
+        if name == "resolve":
+            command.add_argument("code")
+        command.add_argument("--registry", type=Path, required=True)
+        command.add_argument("--sha256", required=True, help="Trusted canonical registry SHA-256")
+        command.add_argument("--graph", type=Path, required=True)
+        command.add_argument("--graph-sha256", required=True, help="Trusted canonical graph SHA-256")
+        command.add_argument("--at", help="Explicit UTC freshness time; default is current UTC")
     return result
 
 
@@ -126,6 +181,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "schema":
             value = files("callsigner").joinpath("schemas/registry-v1.schema.json").read_text()
             _json(json.loads(value))
+        elif args.command == "project":
+            _project(args)
         elif args.operation in ("validate", "canonicalize"):
             snapshot = _snapshot(args.path, args.sha256)
             if args.operation == "canonicalize":

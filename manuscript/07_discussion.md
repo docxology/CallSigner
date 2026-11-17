@@ -16,6 +16,8 @@ CallSigner composes established primitives around a contract for displaying and 
 
 ## Deployment and research questions
 
+The Harbor case gives a concrete use for the distinction between rendering and lookup. A task code can lead to a document record and a responsible entity because the selected graph supplies typed links. Preserving the code while selecting different graph bytes can change those links. A deployment that needs historical interpretation therefore has to retain the graph pin alongside the registry pin. Evidence about the document body, assignments, or approvals needs its own authoring and custody policy.
+
 M0 replaces a broad set of linked aspirations with a small conformance boundary. It is useful precisely because a code value, its three encodings, the envelope checksum, and the registry binding can be examined independently. An implementation that agrees on one layer does not automatically agree on another. For example, a decoder can round-trip a base-32 payload while accepting nonzero padding aliases; a registry can satisfy its schema while containing duplicate semantic bindings; and a checksummed code can be syntactically perfect while naming no record in the selected snapshot.
 
 The explicit snapshot digest makes historical replay reproducible, but it deliberately leaves trust selection visible. Pinning a digest out of band can support a controlled deployment; it cannot by itself decide which publisher, update, or retirement policy should be trusted. A later signed-distribution milestone should therefore evaluate a complete root-of-trust and update workflow rather than reinterpret the current unsigned loader as a partial authentication system.

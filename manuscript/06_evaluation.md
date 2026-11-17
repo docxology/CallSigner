@@ -10,6 +10,7 @@ The evaluation tests agreement on specified bytes, canonical round trips, explic
 | Contract agreement | Independently generated fixture | Framed bytes, full HMAC, value and envelope |
 | Canonicality | Exhaustive proquint words, sampled round trips and mutation cases | Unique rendering or typed rejection |
 | Registry integrity | Strict parser, schema and transition cases | Binding, digest, expiry or refusal |
+| Project resolution | Harbor fixture and graph validation cases | Typed neighbors in the pinned registry and graph |
 | Package interoperability | Install wheel and invoke CLI outside the checkout | Version, schema and example validation |
 | Manuscript reproducibility | Revision-bound native render and visual inspection | Numbered objects, references and editions |
 
