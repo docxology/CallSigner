@@ -1,0 +1,68 @@
+# Building the M0 methods manuscript
+
+The paper describes the implemented M0 boundary and the evidence method. It is a software methods paper, not a human-factors study or a security certification. Source sections live in `manuscript/`; the historical draft remains unchanged in `docs/specification-v1.0-draft.md`.
+
+The manuscript has no dependency on the template at codec runtime. Rendering uses the supported combined PDF and HTML APIs from a separately selected, clean `docxology/template` scratch worktree. Do not modify or reset a canonical template checkout to obtain a rendering environment. Use a reviewed Git worktree and pin the exact template commit. The producer creates a bounded disposable project under that scratch worktree's explicitly Git-ignored `projects/working/` lane, copies the manuscript inputs independently, and uses the template's conventional project layout. It does not modify tracked template files or the canonical template checkout. Source rendering fails when either worktree is dirty, an expected commit differs, a required dependency is missing, a supplied report has the wrong source commit, or source changes during the build.
+
+## Source preflight
+
+This command uses only the Python standard library. It validates the fixed section roster, bibliography keys, nonempty metadata, format switches, and unresolved tokens without importing template code or requiring TeX:
+
+```sh
+python scripts/render_manuscript.py --check
+```
+
+`manuscript/config.yaml` intentionally uses JSON syntax, which is valid YAML, so the independent preflight can parse it without adding a YAML dependency to M0. The native renderer reads it through its usual YAML loader.
+
+## Rendering prerequisites
+
+Use Python 3.12 or newer with the pinned template's rendering dependencies installed. The template's existing environment can be used if its interpreter resides on the admitted vault device; the build records its actual interpreter and selected dependency versions. The required native tools are `pandoc`, `xelatex`, `pdfinfo`, `pdftotext`, and `pdftoppm`. The script preserves tool invocation names, including the `xelatex` symlink name that selects the LaTeX format, and separately records resolved executable paths. The script performs no dependency installation or network acquisition. TeX packages required by the pinned template and this manuscript preamble, including `fvextra`, `xurl`, and `microtype`, must already be present.
+
+Offline HTML also requires the exact `mathjax` 4.0.0 and `@mathjax/mathjax-newcm-font` 4.0.0 packages declared in the pinned template's package files. A new source worktree often lacks its ignored `node_modules/`. Pass `--assets-from` with an existing local template checkout to copy only those packages' required files into the scratch worktree's Git-ignored dependency directory. The source checkout is read only. Copies are independent ordinary files; symlinks, conflicting existing files, unsupported versions, and excessive closure size are refused. The template's own local-asset producer separately checks lock identities and the reviewed loader SRI. This is reuse of installed bytes, not package installation or an authenticity claim about every file on the host.
+
+For a conventional local build from the CallSigner root, replace both commit values with independently reviewed full SHA-1 object IDs:
+
+```sh
+/path/to/template-environment/bin/python scripts/render_manuscript.py \
+  --template /path/to/clean/template-worktree \
+  --template-commit TEMPLATE_COMMIT \
+  --assets-from /path/to/existing/template-checkout \
+  --source-commit CALLSIGNER_COMMIT \
+  --output build/manuscript \
+  --raster
+```
+
+The output directory must be new or empty. Paths are resolved before containment checks, so `..` or a symlink alias cannot select the manuscript source or the pinned template source as an output. Preserve a failed build for diagnosis and choose a fresh output directory for a retry. In-repository output must be Git-ignored. An explicitly selected output outside the source worktree is also supported, including a governed run's own outputs directory.
+
+In GitVault, run this as a bounded offline test/build gate with a truthful launch intent, `--classification test`, **`docxology/template` as the leased repository**, the selected template scratch worktree as the source/cwd, and a hard duration bound. That lease covers the scratch template's ignored runtime writes. The CallSigner source is consumed read only and checked by exact clean commit plus full tracked-file hashes before and after the build. Follow the vault's current source-mode recipe when its pinned launcher lacks the test classification. Select the run's own outputs directory with `--output`; a thin qualified wrapper may expand `GITVAULT_EXECUTION_OUTPUT` for this argument. Copying the reviewed final output into the canonical CallSigner `build/` belongs to a later short CallSigner publication lease. Do not wrap the full build in that low-level publication lease. The test runner owns network denial and process-tree cleanup; local-asset selection is not a substitute for that sandbox.
+
+The disposable project is local runtime state inside the ignored scratch template lane; it must never be staged in the public template Git index. Its `manuscript/` directory contains exact copies of the source sections and the generated execution-evidence appendix, so the template can bind one conventional input root. The native output is conventional `output/pdf`, `output/web`, and `output/reports`. Final editions and consumed manuscript copies are then independently transferred to the requested output directory. PDF and HTML are enabled; slides, online review, steganography, and transmission bookends are disabled for this artifact. The preflight requires actual Boolean `false` for both disabled workflow features. HTML selects local assets and is rejected if remote scripts, styles, images, or CSS resource URLs remain. Ordinary bibliography links may still point to primary sources.
+
+This producer is an ordinary standalone rendering client. If any `TEMPLATE_PUBLIC_REFERENCE_ROOT`, `TEMPLATE_PUBLIC_REFERENCE_COMMIT`, or `TEMPLATE_PUBLIC_REFERENCE_FINGERPRINT` variable nominates a separate native-public acceptance workflow, it refuses rather than pretending to supply that workflow's live custody owner. Its manuscript receipt is not a template native-public acceptance receipt.
+
+## Binding test and benchmark evidence
+
+Pass `--test-report build/m0-evidence.json` to append a bounded JSON report. The report must be a strict JSON object with an exact `source_commit` field matching the source used for rendering. Duplicate JSON keys, invalid UTF-8, non-finite numbers, and reports above 64 KiB are refused. Include only public fixture/test results and non-secret environment metadata.
+
+The producer records the supplied report's digest and includes its content as caller-supplied evidence. It does not run or certify the report's commands. No report means that the paper explicitly says measured execution evidence was not supplied; it does not invent test counts or benchmark results. A source commit alone does not establish that arbitrary reported metrics are correct, so the task's test receipts and review remain necessary.
+
+## Outputs and review
+
+The export tree contains `manuscript/` (consumed source copies and the evidence appendix), `output/pdf/callsigner-m0_combined.pdf`, `output/web/index.html` and its local assets/section pages, the template composition report under `output/reports/`, optional `raster/` page images, and `render-receipt.json`. Raw TeX and compilation logs remain in the preserved ignored scratch project for diagnosis; the script does not export them as final editions. Both successful and failed scratch projects are preserved for reviewed cleanup. The receipt binds:
+
+- all tracked CallSigner source hashes and its clean source commit;
+- the exact clean template commit and recorded origin identity;
+- the exact independent staged manuscript hashes and its retained staging directory;
+- the copied offline package closure identity and the pinned package-lock digest;
+- actual Python and native tool versions;
+- the supplied test-report digest, when present;
+- the SHA-256 and byte size of every exported regular file, including manuscript copies, the evidence appendix, composition reports, PDFs, complete local HTML assets, and optional rasters; the receipt itself is excluded to avoid a self-reference;
+- page count and PDF text bounds.
+
+The final artifact inventory rejects symlinks, escaping paths, and nonregular files anywhere in the export tree. Its coverage is the files exported at receipt creation time; files added by later reviewers are separate evidence and cannot borrow this producer's hashes.
+
+The script rejects policy-relevant LaTeX log findings, missing or truncated PDF output, empty PDF pages, out-of-page text, inconsistent page counts, and remote HTML render assets. These checks cannot establish complete layout quality. Inspect every raster for clipped text, overlap, tiny table/code text, missing glyphs, and section transitions. The producer receipt explicitly leaves visual review pending. Retain the final PDF/HTML, producer receipt, source-bound gate receipt, and visual review result together; screenshots alone are not a source-binding receipt.
+
+`SOURCE_DATE_EPOCH` is set from the CallSigner source commit. This reduces ambient time dependence; no cross-platform byte-identical PDF claim is made. PDF layout can depend on TeX, fonts, Pandoc, and template versions. The recorded build is an observation under those versions.
+
+Keep build output ignored and do not commit environments, raw logs, page rasters, or the scratch template project. Before retiring that worktree, account for its ignored asset copies and project directories through the vault's reviewed cleanup route. A private repository may retain a selected final PDF and compact receipt through an explicitly reviewed artifact path, but the default producer does not copy generated bytes into tracked source. No build publishes a release, deposits a manuscript, or changes repository visibility.

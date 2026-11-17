@@ -1,0 +1,13 @@
+# Scope and contribution
+
+Human-facing identifiers must cross media with different constraints. A short text token, a pronounceable form, and a visual symbol sequence can be useful views of the same underlying value, but their existence does not settle the authority to assign identities or the trustworthiness of the table that resolves them. CallSigner treats those questions separately.
+
+The original v1.0 proposal combines an encrypted personal vault, keyed code derivation, semantic registries, lossy abbreviation, and challenge-response ideas. M0 narrows that program to an inspectable reference artifact. The contribution is an exact boundary between bytes, strings, records, and caller decisions. The preserved proposal remains historical design input; the M0 protocol document is the normative implementation contract where the two disagree.
+
+The intended user is a developer evaluating identity-code interchange in a controlled local namespace. Normal execution reads explicit inputs, computes deterministic outputs, validates local registry data, and returns structured results through a Python API or command line. No online authority, radio allocation service, persistent network process, or account system is implied. A caller selects the seed, namespace, epoch, identity, and registry snapshot. The caller also supplies the policy that makes those choices authoritative.
+
+M0 makes five limited claims. First, valid renderings round-trip to the same 16 bytes. Second, derivation uses a fully specified byte message, so implementations can agree without sharing language-specific serialization behavior. Third, malformed or ambiguous representations are rejected rather than repaired silently. Fourth, registry resolution is bound to immutable content instead of a human version label alone. Fifth, test and manuscript evidence can be traced to the source and tool versions that produced it.
+
+M0 does not claim public verification of a secret-key computation, mathematical uniqueness of a truncated hash, resistance to replay of static identifiers, or protection of the seed in general-purpose Python memory. It does not claim that its experimental emoji choices are perceptually unambiguous. A compact reference implementation supports examination of those limits; it does not remove them.
+
+The project is deliberately independent of the rendering infrastructure. Codec and registry operations do not import `docxology/template`. The template is a separately pinned development dependency used to produce this paper from version-controlled sources. Its successful execution establishes that a derivative was built and checked under the recorded conditions, not that the protocol is secure in every deployment.
