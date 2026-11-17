@@ -49,6 +49,12 @@ The experimental visual alphabet has 16 fixed, single-code-point entries. In nib
 
 ## Checksum construction
 
-The checksum uses the Bech32m polynomial procedure and final constant `0x2bc830a3`, with a six-character output in the Bech32 alphabet [@bech32m]. Its human-readable context is the exact ASCII string `cs1:<namespace>:<epoch>:<surface>`. The 16 raw code bytes are converted to five-bit groups with zero padding before the polynomial is evaluated. The payload's display text is not used as a second independent source of bytes.
+The checksum uses the Bech32m polynomial procedure and final constant `0x2bc830a3`, with a six-character output in the Bech32 alphabet [@bech32m]. The exact ASCII context is:
+
+```text
+cs1:<namespace>:<epoch>:<surface>
+```
+
+The 16 raw code bytes are converted to five-bit groups with zero padding before the polynomial is evaluated. The payload's display text is not used as a second independent source of bytes.
 
 This is a custom CallSigner envelope, not a Bitcoin address or a generic Bech32 string. Error-detection statements proved for another format, alphabet, maximum length, or channel cannot simply be transferred to it. M0 tests defined mutations and context substitutions, reports those observations, and makes no universal correction guarantee. A checksum success is not an authentication verdict.

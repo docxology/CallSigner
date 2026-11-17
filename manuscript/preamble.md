@@ -1,3 +1,4 @@
+```latex
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{microtype}
@@ -8,3 +9,4 @@
 \usepackage{fvextra}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 \setlength{\emergencystretch}{3em}
+```
