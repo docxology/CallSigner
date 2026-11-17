@@ -29,9 +29,37 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     result = RENDER.check_sources(ROOT)
     assert result["sections"] == len(RENDER.SECTIONS)
     assert result["bibliography_entries"] >= 8
+    assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
-    }
+    } | set(result["numbering"]["assets"])
+
+
+@pytest.mark.parametrize(("addition", "diagnostic"), [
+    ("See [@def:missing-contract].", "unknown numbered manuscript reference"),
+    ("::: {.remark #def:witness}\nMismatch.\n:::", "invalid numbered formalism"),
+    ("$$x=1$$ {#eq:witness}\n\n$$x=2$$ {#eq:witness}", "duplicate numbered manuscript label"),
+    ("![Untracked image.](../output/figures/missing.png){#fig:witness}", "figure inventory differs"),
+])
+def test_numbered_inputs_fail_when_their_structure_is_invalid(tmp_path, addition, diagnostic) -> None:
+    section = f"# Numbering\n\n{addition}\n"
+    with pytest.raises(RENDER.BuildError, match=diagnostic):
+        RENDER.numbering_inventory({"01_numbering.md": section}, tmp_path)
+
+
+def test_literal_examples_are_not_counted_as_numbering(tmp_path) -> None:
+    section = '''# Numbering
+
+```markdown
+$$x=2$$ {#eq:literal}
+[@eq:absent]
+```
+
+The syntax `[@def:example]` is literal.
+'''
+    numbered, cited = RENDER.numbering_inventory({"01_numbering.md": section}, tmp_path)
+    assert not numbered["labels"]
+    assert not cited
 
 
 def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:

@@ -1,6 +1,6 @@
 # References
 
-The bibliography contains primary protocol specifications and original encoding descriptions. Access dates document the source review for this manuscript; they do not freeze future revisions of mutable web documents. The rendering receipt pins the software source used for this derivative.
+The bibliography includes original method papers, normative protocol specifications, and evaluation methodology. Versioned references name the consulted edition where available. The rendering receipt pins the manuscript and software revision for this derivative.
 
 ::: {#refs}
 :::

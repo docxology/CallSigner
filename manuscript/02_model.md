@@ -2,35 +2,70 @@
 
 ## Objects and authorities
 
-Let $K$ be a 32-byte namespace secret, $N$ a canonical ASCII namespace, $E$ an integer epoch, and $U$ a canonical UUIDv7 identity. The namespace matches `[a-z][a-z0-9-]{0,31}`. The epoch is in $1\leq E\leq 2^{32}-1$. A language-level Boolean is not accepted as an epoch even when the host language treats Boolean values as integers. The UUID text is lowercase, hyphenated, and carries the RFC variant and version-7 bits. Its binary representation is the 16 network-order octets specified for UUID interchange [@rfc9562]. A UUIDv7 timestamp may reveal approximate identity creation time when the canonical ID is disclosed; a deployment must account for that metadata exposure.
+::: {.definition #def:issuance-input title="Issuance inputs and allowed values"}
+An issuance input is $(K,N,E,U)$. The seed $K$ is exactly 32 raw bytes. The namespace $N$ matches the ASCII grammar in [@tbl:context-domains]. The epoch $E$ is a positive 32-bit integer. The identity $U$ is a canonical UUIDv7. An allowed code value $V$ is a 16-byte string other than the all-zero and all-one strings. The surface tag $s$ selects a reversible representation of $V$.
+:::
 
-The seed holder can derive a code for any accepted tuple. A registry maintainer can publish an association between a code value and an identity. A registry consumer can verify that an association is present in the exact snapshot it selected. These are distinct authorities. An unsigned registry snapshot, even if internally consistent and content-addressed, does not identify the person who authorized its contents.
+| Symbol | Domain | Boundary interpretation |
+| --- | --- | --- |
+| $K$ | Exactly 32 bytes | Secret supplied by the issuer or keyed verifier |
+| $N$ | ASCII `[a-z][a-z0-9-]{0,31}` | Public context label |
+| $E$ | Integer in $1,\ldots,2^{32}-1$ | Public epoch, excluding Boolean API values |
+| $U$ | Lowercase hyphenated RFC-variant UUIDv7 | Identifier with 16 network-order octets |
+| $V$ | 16 bytes with two reserved strings excluded | Opaque value used in a snapshot lookup |
+| $s$ | One of `v`, `b`, or `e` | Public representation selector |
+
+: Domains and roles in the CallSigner M0 reference. {#tbl:context-domains}
+
+RFC 9562 specifies the UUIDv7 bit layout and network-order representation [@rfc9562]. M0 checks those encoding conditions and canonical text. A disclosed UUIDv7 can expose its encoded millisecond timestamp. The implementation has no evidence that this timestamp represents actual creation time or that a given identity was enrolled by a specific issuer.
+
+The seed holder can derive a code for any accepted tuple. A registry maintainer can record an association between a code value and an identity. A registry consumer can test a binding in an explicitly selected snapshot. [@fig:assurance-paths] separates these paths by the inputs each consumes.
+
+![Assurance paths. Seed holders compare a recomputed value with a decoded code. Registry readers instead look up that value within an independently selected snapshot.](../output/figures/assurance-paths.png){#fig:assurance-paths width=95%}
+
+::: {.definition #def:assurance-verdict title="Scoped verification"}
+Let $\operatorname{Decode}(c)=(N_c,E_c,s_c,V_c)$ for an admitted envelope $c$, and let $V_K(N,E,U)$ be the allowed derived value. For valid trusted inputs, the keyed verdict is
+
+$$
+\operatorname{Verify}_K(U,c;N,E)=
+\begin{cases}
+\mathrm{true}, & (N_c,E_c,V_c)=(N,E,V_K(N,E,U)),\\
+\mathrm{false}, & \text{otherwise}.
+\end{cases}
+$$ {#eq:keyed-verdict}
+
+A decoding failure produces false. Invalid trusted inputs or a reserved derivation result raise an error before decoding. The surface identifies how to recover $V_c$ and is not an extra input to $V_K$.
+:::
+
+The equality in [@eq:keyed-verdict] uses a constant-time byte comparison for the derived value. HMAC security analyses depend on assumptions about the keyed primitive and on the adversary model [@bellare1996; @rfc2104]. An observed static envelope can be reused by anyone who receives it. M0 has no fresh challenge, transcript binding, or speaker enrollment check to associate the verdict with a live counterparty. The public membership operation in [@def:scoped-lookup] consumes no seed and proves only a lookup result in the snapshot defined in [@def:registry-snapshot].
 
 ## Resolving the draft's six open questions
 
+The reference resolves the initial ambiguities through the choices in [@tbl:design-choices]. Each choice has a wire rule, an executable check, or an explicit boundary for later work.
+
 | Question | M0 decision |
-|---|---|
-| Who can verify a derivation? | A party with $K$ can recompute it. A seedless consumer can check a selected registry's membership, which is a different claim. |
-| What is lossless? | Rendering of an existing 128-bit code value is reversible. The keyed derivation of an identity into that value is not reversible. |
-| What bytes are normative? | A fixed domain string, length-prefixed namespace, four-byte big-endian epoch, UUID octets, ordered alphabets, strict padding, and checksum context. |
-| What can a mnemonic recover? | A future seed mnemonic could recover the seed. Independent identities, labels, groups, and registry history need a separate backup design. |
-| What does readback prove? | Repetition can help detect a communication error. A static code alone proves neither freshness nor possession of a secret. |
-| Which examples are test vectors? | Only complete machine-readable fixtures with exact bytes and independently checked expected outputs. The proposal's abbreviated illustrations remain non-normative. |
+| --- | --- |
+| Who can verify a derivation? | A party with $K$ can recompute it. A seedless consumer can check membership in an explicit snapshot. |
+| What is lossless? | The surfaces recover all 128 bits of the code value. The derivation has no defined inverse operation for UUIDs. |
+| What bytes are normative? | A fixed domain string, a length-prefixed namespace, a four-byte epoch, UUID octets, ordered alphabets, strict padding, and a context-bound checksum. |
+| What can a mnemonic recover? | A future mnemonic could recover seed material. Independent identities, labels, groups, and registry history need a backup design. |
+| What does readback prove? | Repetition can help detect a transcription error. The static comparison contains no freshness challenge. |
+| Which examples are test vectors? | Complete machine-readable fixtures provide exact input and output bytes checked by an independent oracle. |
 
-## Boundaries of verification
+: Decisions that resolve the draft's six open questions. {#tbl:design-choices}
 
-HMAC is a shared-secret construction: both computing and checking its value require the key [@rfc2104]. CallSigner therefore names a keyed comparison separately from public registry resolution. A successful keyed comparison says that the supplied identity and context produce the supplied code under the supplied key. It does not attest how the identity was enrolled or whether a remote sender currently possesses that key.
+## Collision model and policy
 
-A checksum is public and recomputable by anyone. It is useful for rejecting accidental corruption and mismatched context, but an adversary can modify a value and compute a new checksum. A content digest similarly identifies a snapshot's bytes, not its provenance. A registry entry is meaningful only relative to the caller's prior choice of that snapshot.
-
-For a future authentication protocol, a verifier would need to define a fresh challenge, a response secret or private key, a transcript binding, a replay policy, and an enrollment model. M0 declines to approximate those requirements with a static readback loop. For a future encrypted vault, key derivation, encryption, metadata recovery, and backup integrity need their own tested format and threat analysis.
-
-## Collision policy
-
-Truncating a pseudorandom output to 128 bits permits collisions. For $n$ independently distributed values, the usual small-probability approximation is
+::: {.proposition #prop:collision-bound title="Collision bound in the ideal-output model"}
+Assume $n$ distinct framed messages give independent uniform 128-bit values before rejection of reserved strings. The chance that at least one pair collides satisfies
 
 $$
-P(\text{at least one collision})\approx\frac{n(n-1)}{2^{129}}.
-$$
+\Pr(\mathrm{collision})\leq \binom{n}{2}\,2^{-128}.
+$$ {#eq:collision-bound}
 
-This is a design calculation under a pseudorandom-output assumption, not a uniqueness proof or an observed rate. Registry construction rejects duplicate code values, canonical IDs, and callsigns. It does not silently select one record, alter the truncation width, or append an undocumented suffix. If a collision occurs, issuance must stop for explicit operator action, such as a reviewed epoch transition. The all-zero and all-one 128-bit values are reserved and rejected; they are not remapped automatically.
+When the right side is small it is also the first-order birthday approximation. This probability describes the stated ideal model.
+:::
+
+To obtain [@eq:collision-bound], count the $\binom{n}{2}$ unordered pairs and apply the union bound to their equality events, each of probability $2^{-128}$. The same ideal-output model used in [@prop:collision-bound] assigns probability $2^{-127}$ per output to hitting either of the two reserved values. Repeated evaluation of the same tuple under a fixed seed returns the same value, so it does not constitute a new independent draw.
+
+The derivation rejects either reserved result without rehashing or substituting a counter. Registry construction also rejects any duplicate code value, UUID, or callsign. These checks enforce uniqueness within each accepted snapshot even though the derivation has a finite output space. If issuance encounters a collision, publication requires an explicit policy decision, such as an epoch transition. [@prop:same-epoch-preservation] gives the preservation rule for ordinary additions.

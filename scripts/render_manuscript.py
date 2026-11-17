@@ -8,6 +8,7 @@ Native rendering is intended to run inside GitVault's bounded offline test runne
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 from html.parser import HTMLParser
@@ -24,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 from typing import Any
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
@@ -51,6 +53,14 @@ OFFLINE_PACKAGES = {"mathjax": "4.0.0", "@mathjax/mathjax-newcm-font": "4.0.0"}
 MAX_ASSET_BYTES = 8 * 1024 * 1024
 MAX_ASSET_TOTAL = 96 * 1024 * 1024
 MAX_ASSET_FILES = 20_000
+FORMALISM = {
+    "def": "Definition", "prop": "Proposition", "thm": "Theorem", "lem": "Lemma",
+    "cor": "Corollary", "rem": "Remark", "ax": "Axiom", "claim": "Claim", "ex": "Example",
+}
+NUMBERED = {"eq": "Equation", "fig": "Figure", "tbl": "Table", "sec": "Section", **FORMALISM}
+LABEL = re.compile(r"#((?:" + "|".join(NUMBERED) + r"):[a-z0-9]+(?:-[a-z0-9]+)*)(?=[\s}])")
+CITATION = re.compile(r"(?<![\w@])@([A-Za-z][\w:-]*)")
+FIGURE = re.compile(r"^!\[([^\]\n]+)\]\(\.\./output/figures/([a-z0-9]+(?:-[a-z0-9]+)*\.png)\)\s*\{")
 
 
 class BuildError(ValueError):
@@ -96,6 +106,88 @@ def load_json(path: Path, maximum: int) -> Any:
         raise BuildError(f"invalid JSON input: {path.name}") from exc
 
 
+def manuscript_lines(source: str):
+    """Yield authored prose and Pandoc block syntax outside literal examples."""
+    fence = None
+    source = re.sub(r"<!--.*?-->", "", source, flags=re.DOTALL)
+    for row in source.splitlines():
+        marker = re.match(r"^\s*(`{3,}|~{3,})", row)
+        if marker and fence is None:
+            fence = marker[1]
+            continue
+        if fence:
+            if marker and marker[1].startswith(fence) and not row.strip().strip(fence[0]):
+                fence = None
+            continue
+        yield row.strip()
+
+
+def numbering_inventory(sections: dict[str, str], manuscript: Path) -> tuple[dict, set[str]]:
+    """Bind numbered objects, citations and image bytes in document order."""
+    labels: dict[str, dict[str, Any]] = {}
+    references: dict[str, set[str]] = {}
+    citations: set[str] = set()
+    counters: Counter[str] = Counter()
+    headings: list[int] = []
+    assets: set[str] = set()
+    for section, source in sections.items():
+        references[section] = set()
+        for line in manuscript_lines(source):
+            prose = re.sub(r"`+[^`]*`+", "", line)
+            heading = re.match(r"^(#{1,6})\s", line)
+            if heading:
+                depth = len(heading[1])
+                headings = headings[:depth]
+                headings.extend([0] * (depth - len(headings)))
+                headings[-1] += 1
+            line_labels = LABEL.findall(prose)
+            for label in line_labels:
+                if label in labels:
+                    raise BuildError(f"duplicate numbered manuscript label: {label}")
+                kind, _ = label.split(":", 1)
+                if kind in FORMALISM and (
+                    not prose.startswith(":::")
+                    or not re.search(r"[{\s]\." + FORMALISM[kind].lower() + r"(?=[\s}])", prose)
+                    or re.search(r"[{\s]\.unnumbered(?=[\s}])", prose)
+                ):
+                    raise BuildError(f"invalid numbered formalism block: {label}")
+                if kind == "eq" and "$$" not in line:
+                    raise BuildError(f"numbered equation label must follow its display math: {label}")
+                if kind == "tbl" and not line.startswith((": ", "Table: ")):
+                    raise BuildError(f"numbered table label must follow its caption: {label}")
+                if kind == "sec" and not heading:
+                    raise BuildError(f"numbered section label must follow its heading: {label}")
+                counters[kind] += 1
+                number = ".".join(map(str, headings)) if kind == "sec" else str(counters[kind])
+                labels[label] = {"section": section, "number": number}
+                if kind == "fig":
+                    figure = FIGURE.match(line)
+                    if figure is None or not figure[1].strip():
+                        raise BuildError(f"figure needs a description and a local numbered PNG: {label}")
+                    asset = f"manuscript/figures/{figure[2]}"
+                    labels[label]["asset"] = asset
+                    assets.add(asset)
+            if "![" in prose and not (FIGURE.match(line) and any(label.startswith("fig:") for label in line_labels)):
+                raise BuildError(f"image needs a local PNG input and a numbered figure label: {section}")
+            for key in CITATION.findall(prose):
+                if key.split(":", 1)[0] in NUMBERED and ":" in key:
+                    references[section].add(key)
+                else:
+                    citations.add(key)
+
+    referenced = set().union(*references.values())
+    unknown = referenced.difference(labels)
+    if unknown:
+        raise BuildError("unknown numbered manuscript reference: " + ", ".join(sorted(unknown)))
+    figure_dir = manuscript / "figures"
+    ordinary_descendant(manuscript, figure_dir)
+    inventory = {f"manuscript/figures/{path.name}" for path in figure_dir.iterdir()} if figure_dir.is_dir() else set()
+    if assets != inventory or len(assets) > 32:
+        raise BuildError("figure inventory differs from the bounded set of named manuscript images")
+    return {"labels": labels, "references": {name: sorted(keys) for name, keys in references.items()},
+            "assets": sorted(assets)}, citations
+
+
 def check_sources(project: Path) -> dict[str, Any]:
     """Validate manuscript inputs without loading template or invoking tools."""
     manuscript = project / "manuscript"
@@ -135,7 +227,7 @@ def check_sources(project: Path) -> dict[str, Any]:
     entries = re.findall(r"@\w+\s*\{\s*([A-Za-z][\w:-]*)\s*,", bibliography)
     if not entries or len(set(entries)) != len(entries):
         raise BuildError("bibliography needs nonduplicate entry keys")
-    cited: set[str] = set()
+    sections: dict[str, str] = {}
     words = 0
     for name in SECTIONS:
         text = (manuscript / name).read_text(encoding="utf-8")
@@ -145,12 +237,23 @@ def check_sources(project: Path) -> dict[str, Any]:
             raise BuildError(f"unresolved manuscript token: {name}")
         if re.search(r"!\[[^\]]*\]\(\s*(?:https?:)?//", text, flags=re.IGNORECASE):
             raise BuildError(f"remote manuscript image is forbidden: {name}")
-        cited.update(re.findall(r"(?<![\w@])@([A-Za-z][\w:-]*)", text))
+        sections[name] = text
         words += len(text.split())
+    numbering, cited = numbering_inventory(sections, manuscript)
+    for asset in numbering["assets"]:
+        path = project / asset
+        ordinary_descendant(manuscript, path)
+        if not path.is_file() or path.stat().st_size > MAX_SOURCE_BYTES:
+            raise BuildError(f"missing or unsafe manuscript figure: {path.name}")
+        data = ordinary_bytes(path, MAX_SOURCE_BYTES)
+        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise BuildError(f"manuscript figure is not a PNG: {path.name}")
+        hashes[asset] = hashlib.sha256(data).hexdigest()
     unknown = cited.difference(entries)
     if unknown:
         raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
-    return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries), "words": words}
+    return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries),
+            "words": words, "numbering": numbering}
 
 
 def command(args: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -217,9 +320,9 @@ def tool_path(name: str) -> str:
 
 def tool_versions() -> dict[str, dict[str, str]]:
     result: dict[str, dict[str, str]] = {}
-    for name in ("pandoc", "xelatex", "pdfinfo", "pdftotext", "pdftoppm"):
+    for name in ("pandoc", "pandoc-crossref", "xelatex", "pdfinfo", "pdftotext", "pdftoppm"):
         path = tool_path(name)
-        flag = "--version" if name in ("pandoc", "xelatex") else "-v"
+        flag = "--version" if name in ("pandoc", "pandoc-crossref", "xelatex") else "-v"
         version = subprocess.run(
             [path, flag], stdin=subprocess.DEVNULL, capture_output=True, check=False, timeout=10, text=True
         )
@@ -267,6 +370,131 @@ class _ResourceParser(HTMLParser):
             resource = values.get("href")
         if resource and re.match(r"(?:https?:)?//", resource, flags=re.IGNORECASE):
             self.remote.append(tag)
+
+
+class _NumberedHTML(HTMLParser):
+    """Read actual targets, rendered numbers, local links and image sources."""
+
+    VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self, labels: dict[str, Any]) -> None:
+        super().__init__()
+        self.labels = labels
+        self.targets: dict[str, list[str]] = {}
+        self.links: list[tuple[str, str, list[str]]] = []
+        self.images: list[tuple[str, str]] = []
+        self.open: list[tuple[str, list[str] | None]] = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        identifier = values.get("id")
+        chunks = None
+        if identifier in self.labels:
+            if identifier in self.targets:
+                raise BuildError(f"duplicate rendered HTML target: {identifier}")
+            chunks = self.targets[identifier] = []
+        if tag == "a" and values.get("href"):
+            href = urlsplit(values["href"])
+            fragment = unquote(href.fragment)
+            if fragment in self.labels:
+                if href.scheme or href.netloc or href.query:
+                    raise BuildError(f"numbered HTML reference must stay in the edition: {fragment}")
+                if chunks is None:
+                    chunks = []
+                self.links.append((unquote(href.path), fragment, chunks))
+        if tag == "img" and values.get("src"):
+            self.images.append((values["src"], values.get("alt") or ""))
+        if tag not in self.VOID:
+            self.open.append((tag, chunks))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.open) - 1, -1, -1):
+            if self.open[index][0] == tag:
+                del self.open[index:]
+                break
+
+    def handle_data(self, data):
+        for _, chunks in self.open:
+            if chunks is not None:
+                chunks.append(data)
+
+
+def html_numbering(web: Path, numbering: dict[str, Any]) -> dict[str, str]:
+    labels = numbering["labels"]
+    expected = {label: data["number"] for label, data in labels.items()}
+    pages = {"index.html": set(labels)}
+    owners = {section: f"manuscript__{Path(section).stem}.html" for section in SECTIONS}
+    for section, page in owners.items():
+        pages[page] = {label for label, data in labels.items() if data["section"] == section}
+    required_links = set().union(*(set(keys) for keys in numbering["references"].values()))
+    for page, targets in pages.items():
+        parser = _NumberedHTML(labels)
+        parser.feed(ordinary_bytes(web / page, MAX_DIAGNOSTIC_BYTES).decode("utf-8"))
+        if set(parser.targets) != targets:
+            raise BuildError(f"numbered HTML target ownership differs in {page}")
+        for label, chunks in parser.targets.items():
+            kind = label.split(":", 1)[0]
+            number = re.escape(expected[label])
+            if kind == "eq":
+                pattern = rf"(?:\\tag\{{{number}\}}|\({number}\))"
+            elif kind == "sec":
+                pattern = rf"^{number}(?:\s|$)"
+            else:
+                pattern = rf"^{NUMBERED[kind]}\s+{number}(?![\d.]+\d)\b"
+            if not re.search(pattern, " ".join("".join(chunks).split())):
+                raise BuildError(f"numbered HTML target renders the wrong number: {label}")
+        linked: set[str] = set()
+        for path, label, chunks in parser.links:
+            owner = owners[labels[label]["section"]]
+            destination = page if not path else path.removeprefix("./")
+            if destination not in (page, owner) or label not in pages[destination]:
+                raise BuildError(f"numbered HTML link has the wrong destination: {label}")
+            kind = label.split(":", 1)[0]
+            actual = " ".join("".join(chunks).split())
+            if kind in FORMALISM:
+                number = f"{NUMBERED[kind]} {expected[label]}"
+            else:
+                number = expected[label]
+            if actual.strip("()") != number:
+                if kind == "sec" and actual.startswith(number + " "):
+                    continue  # The table of contents links the full section title.
+                raise BuildError(f"numbered HTML link renders the wrong number: {label}")
+            linked.add(label)
+        required = required_links if page == "index.html" else set(next(
+            keys for section, keys in numbering["references"].items() if owners[section] == page
+        ))
+        if not required.issubset(linked):
+            raise BuildError(f"numbered HTML references are missing from {page}: " + ", ".join(sorted(required - linked)))
+        expected_images = {
+            "../figures/" + Path(labels[label]["asset"]).name
+            for label in targets if "asset" in labels[label]
+        }
+        for src in expected_images:
+            if not any(actual == src and alt.strip() for actual, alt in parser.images):
+                raise BuildError(f"numbered HTML figure is missing its local image or alternative: {src}")
+    return expected
+
+
+def pdf_numbering(pdf: Path, numbering: dict[str, Any], tools: dict[str, dict[str, str]]) -> dict[str, str]:
+    """Check resolved TeX labels and formalism text from the compiled PDF."""
+    labels = numbering["labels"]
+    aux = ordinary_bytes(pdf.parent / "_combined_manuscript.aux", MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+    resolved = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([0-9.]+)\}", aux))
+    text = " ".join(command([tools["pdftotext"]["path"], str(pdf), "-"]).split())
+    tex = ordinary_bytes(pdf.parent / "_combined_manuscript.tex", MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+    checked = {}
+    for label, data in labels.items():
+        kind = label.split(":", 1)[0]
+        number = data["number"]
+        if kind in FORMALISM:
+            if not re.search(rf"\\(?:label|hypertarget)\{{{re.escape(label)}\}}", tex):
+                raise BuildError(f"numbered PDF formalism target is missing: {label}")
+            if not re.search(rf"\b{NUMBERED[kind]}\s+{number}\s*[.(]", text):
+                raise BuildError(f"numbered PDF formalism is not visible: {label}")
+        elif resolved.get(label) != number:
+            raise BuildError(f"compiled PDF label renders the wrong number: {label}")
+        checked[label] = number
+    return checked
 
 
 def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]) -> dict[str, Any]:
@@ -459,7 +687,7 @@ def prepare_assets(template: Path, assets_from: Path | None) -> dict[str, Any]:
 
 def export_derivatives(stage: Path, output: Path, pdf: Path) -> tuple[Path, Path]:
     """Copy final editions and their consumed manuscript, excluding raw logs."""
-    for folder in ("manuscript", "output/web", "output/reports"):
+    for folder in ("manuscript", "output/figures", "output/web", "output/reports"):
         source = stage / folder
         if not source.exists():
             continue
@@ -523,7 +751,13 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     manuscript = stage / "manuscript"
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_path, source_commit)
-    staged_hashes = {str(path.relative_to(stage)): sha256(path) for path in manuscript.iterdir() if path.is_file()}
+    staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
+    for name in preflight["numbering"]["assets"]:
+        staged_figure = stage / "output/figures" / Path(name).name
+        digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
+        if digest != staged_hashes[name]:
+            raise BuildError(f"figure input changed during staging: {name}")
+        staged_hashes[staged_figure.relative_to(stage).as_posix()] = digest
     sections = [manuscript / name for name in SECTIONS[:-1]]
     sections += [appendix, manuscript / SECTIONS[-1]]
     # Select the reviewed source package before any template import. Template
@@ -561,11 +795,20 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         kinds = sorted({finding.kind for finding in findings})
         raise BuildError("LaTeX quality gate failed: " + ", ".join(kinds))
     checks = validate_derivatives(pdf, html, tools)
+    numbering = preflight["numbering"]
+    if numbering["labels"]:
+        pdf_numbers = pdf_numbering(pdf, numbering, tools)
+        html_numbers = html_numbering(html.parent, numbering)
+        if pdf_numbers != html_numbers:
+            raise BuildError("PDF and HTML numbering differs")
+        checks["numbering"] = {"labels": pdf_numbers, "combined_html": True, "split_html": True}
     for name, digest in staged_hashes.items():
         if sha256(stage / name) != digest:
             raise BuildError("staged manuscript changed during rendering")
     pdf, html = export_derivatives(stage, output, pdf)
     validate_derivatives(pdf, html, tools)
+    if numbering["labels"] and html_numbering(html.parent, numbering) != pdf_numbers:
+        raise BuildError("exported HTML numbering differs from the verified PDF")
     if args.raster:
         raster = output / "raster"
         raster.mkdir()

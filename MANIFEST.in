@@ -4,5 +4,5 @@ recursive-include tests *.py
 recursive-include vectors *.json
 recursive-include examples *.json
 recursive-include scripts *.py
-recursive-include docs *.md
-recursive-include manuscript *.md *.yaml *.bib
+recursive-include docs *.md *.svg
+recursive-include manuscript *.md *.yaml *.bib *.png

@@ -2,26 +2,82 @@
 
 ## Structure and validation layers
 
-A registry snapshot is a UTF-8 JSON object with the format identifier `callsigner-registry`, schema version `1.0.0`, a namespace, a stable semantic version, an epoch, generation and expiry timestamps, and an entries array. Each entry binds one canonical UUIDv7, one uppercase ASCII callsign, and one 32-character lowercase hexadecimal code value. Optional tags are sorted. Additional properties are rejected at the document and entry boundaries.
+::: {.definition #def:registry-snapshot title="Validated snapshot and bindings"}
+A validated snapshot $S$ has namespace $N_S$, epoch $E_S$, stable version $v_S$, generation time $g_S$, expiry time $x_S$, and records $R_S$. Each record $r=(U,C,V,T)$ contains a canonical UUID, a callsign, a code value, and a sorted tuple of tags. The projections from $R_S$ to $U$, $C$, and $V$ are each injective. The timestamps are canonical whole-second UTC with $g_S<x_S$. The registry constructor stores records and lookup indexes with immutable values.
+:::
 
-The structural contract uses JSON Schema Draft 2020-12 [@jsonschema2020]. Schema validation and parser/runtime validation remain separate layers. A JSON Schema operates on an already parsed data model; it cannot recover duplicate object keys that a permissive parser discarded. It also does not, by itself, provide a convenient assertion that three separate fields are each unique across all entries. M0 therefore checks byte input, parsing behavior, structure, and cross-record invariants explicitly.
+The wire object has format identifier `callsigner-registry` and schema version `1.0.0`. Callsigns are constrained uppercase ASCII, and code values are exactly 32 lowercase hex digits for the allowed bytes in [@def:issuance-input]. Additional properties are rejected at the document and entry boundaries. [@tbl:registry-validation] maps each invariant to the stage that can enforce it.
 
-The loader admits at most 5 MiB of encoded input and at most 100,000 entries. These are two independent ceilings. They do not assert that a registry containing 100,000 records fits in 5 MiB. Input that exceeds either ceiling is rejected before it can be treated as a usable registry. Strict UTF-8, duplicate-key rejection, and rejection of non-finite numeric extensions avoid multiple interpretations of the same nominal JSON document.
+| Layer | Check at that boundary | Failure prevented |
+| --- | --- | --- |
+| Byte input | Bounded strict UTF-8 with no BOM | Alternate input encodings and nonconforming byte streams |
+| Parsing | Unique object keys, finite JSON values, bounded copied nesting | Ambiguity before structural validation |
+| Schema | Draft 2020-12 types, lengths, grammars, and closed shapes | Unknown fields and structurally invalid bindings |
+| Runtime | Exact epoch representation, timestamp ordering, independent uniqueness of UUIDs, callsigns, and values | Host-language ambiguities and conflicting records |
+| Normalization | Stable canonical bytes and optional digest pin | Drift in selected snapshot content |
 
-Runtime checks ensure that canonical IDs, code values, and callsigns are individually unique. They validate timestamps and their ordering, canonical identifiers and values, and all domain constraints needed by exact lookup. A registry constructor must fail on conflicting bindings rather than retain a first or last duplicate. Human labels are constrained to a documented ASCII grammar; that constraint is not a phonetic or cross-language collision audit.
+: Registry validation stages. Each stage acts on the result admitted by earlier checks. {#tbl:registry-validation}
+
+RFC 8259 recommends unique object member names and notes divergent receiver behavior when they are duplicated [@rfc8259]. M0 requires uniqueness before creating its object model. JSON Schema Draft 2020-12 can then enforce the structural vocabulary [@jsonschema2020]. Lookup uniqueness across specific record fields and temporal ordering are application invariants, so the runtime checks them explicitly. The program also validates the whole-second timestamps and the host-language representation of an epoch.
+
+The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. An entry count within the ceiling does not imply that the corresponding records fit the byte limit. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
 
 ## Canonical content identity
 
-Canonicalization sorts object keys, orders entries by their canonical identity, orders tags, emits a specified compact JSON form, and appends no newline. SHA-256 of those bytes is the snapshot identity. The canonicalization is an application contract over the accepted restricted data model; it is not a claim of general conformance to another JSON canonicalization standard.
+::: {.definition #def:canonical-snapshot title="Canonical bytes and snapshot identity"}
+For an admitted registry object $X$, let $A(X)$ normalize its entries by ascending canonical UUID, sort each tag list, and materialize missing tags as an empty list. Let $J$ serialize that normalized object to compact UTF-8 JSON with recursively sorted object keys, separators containing no extra whitespace, and no trailing newline. Define
 
-Semver communicates an intended compatibility transition. It does not identify immutable data: two different documents can carry the same version label. Consumers select the snapshot digest and check that the loaded snapshot has that digest. A later file at the same pathname or version cannot borrow the former snapshot's identity. The resolution operation uses that selected immutable object rather than re-reading a mutable path during a lookup.
+$$
+\begin{aligned}
+B(X)&=J(A(X)),\\
+H(X)&=\operatorname{SHA256}\bigl(B(X)\bigr).
+\end{aligned}
+$$ {#eq:snapshot-identity}
 
-The mapping from an envelope to a registry entry is exact in namespace, epoch, and code bytes. A valid checksum with no matching record is an unknown code, not evidence that the closest-looking identity is intended. A matching code in a different namespace or epoch is not a match in the selected context. The registry never contains a seed, and membership lookup does not imply that the runtime has verified the derivation of every stored value.
+The displayed snapshot identifier is lowercase hexadecimal $H(X)$.
+:::
+
+The profile in [@eq:snapshot-identity] is defined over the closed CallSigner data model. RFC 8785 describes a general JSON canonicalization scheme with additional rules for property sorting and number serialization [@rfc8785]. [@def:canonical-snapshot] specifies CallSigner's normalization of registry records and tags. Whitespace, object key order, entry order, and tag order can vary without changing canonical bytes when all accepted records and metadata are the same. A stable version labels a proposed update but cannot identify the bytes by itself. Selecting a digest through an independently trusted channel gives the consumer a content check for the snapshot it meant to load.
+
+::: {.definition #def:scoped-lookup title="Exact lookup in one snapshot"}
+Let $I_S(V)$ index the unique record having code value $V$ in the validated snapshot $S$. The operation applies when decoding succeeds and $(N_c,E_c)=(N_S,E_S)$. In that case it returns $I_S(V_c)$ if the value occurs in the index. A decode failure, context mismatch, or missing entry is an explicit lookup error.
+:::
+
+The tag $s_c$ affects decoding and its checksum, then drops out of membership. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid context and value select the same record. Successful lookup establishes a relation in $S$. It carries neither a keyed derivation check nor evidence about a speaker. The lookup reads no clock or mutable source. Callers may reuse the same snapshot object to reproduce a historical result.
 
 ## Time and transitions
 
-Pure resolution does not read the ambient clock. Given the same valid code and the same snapshot, it returns the same membership result. A separate freshness check accepts an explicit evaluation time and reports whether the snapshot is usable under that temporal policy. This makes deterministic replay possible while preserving the caller's responsibility to reject expired or not-yet-valid metadata at a live trust boundary.
+::: {.definition #def:registry-freshness title="Freshness at an explicit instant"}
+For an explicitly timezone-aware UTC instant $t$, the validity interval is left-closed and right-open.
 
-Within one namespace and epoch, a supported append-only transition preserves every existing binding; it may add new nonconflicting records. A rebind cannot be disguised as an ordinary append. A reviewed new epoch changes derivation context and invalidates old codes in the new epoch. Cross-epoch continuity and retirement policy require explicit records and application decisions; M0 does not silently resolve an old code through a new registry.
+$$
+\operatorname{Fresh}(S,t)\iff g_S\leq t<x_S.
+$$ {#eq:registry-validity}
 
-M0's content checks do not authenticate the update source or keep a persistent rollback floor. Future signed distribution should use a complete update framework with root trust, delegated authorities, thresholds, expiry, length and hash checks, and stateful rollback decisions. TUF describes those role and metadata relationships [@tuf]. Implementing a few similarly named manifest fields would not establish TUF's guarantees, so M0 makes no TUF-conformance claim.
+The CLI requires both the selected digest and a time satisfying [@eq:registry-validity] before expansion. The library exposes the time check separately from the lookup in [@def:scoped-lookup].
+:::
+
+::: {.definition #def:registry-transition title="Local update admissibility"}
+Compare two validated snapshots $S_0$ and $S_1$ from the same namespace. Equality of their canonical bytes is an admitted no-op. Otherwise, write $v_i$ for the stable version's numeric triple and let $M_i$ map an identity to its complete record. Use $\operatorname{graph}(M_i)$ for the set of identity-record pairs in that map. Admit the candidate exactly when
+
+$$
+\begin{aligned}
+v_1&>_{\mathrm{lex}}v_0,\qquad E_1\geq E_0,\qquad g_1\geq g_0,\\
+E_1=E_0&\implies \operatorname{graph}(M_0)\subseteq\operatorname{graph}(M_1).
+\end{aligned}
+$$ {#eq:registry-transition}
+
+The inclusion is non-strict. Metadata-only changes are allowed at the same epoch under the stated constraints. The candidate's expiry must satisfy its own snapshot interval. This predicate imposes no monotonicity on expiry. Use [@def:registry-freshness] to check the candidate at a particular time.
+:::
+
+[@fig:registry-transitions] illustrates the decisions in [@eq:registry-transition] and the separate no-op case.
+
+![Local registry update decision. Same-epoch updates retain all existing bindings. Higher epochs can replace the active record set under the same namespace and monotone version, epoch, and generation constraints.](../output/figures/registry-transitions.png){#fig:registry-transitions width=95%}
+
+::: {.proposition #prop:same-epoch-preservation title="Preservation of existing bindings"}
+Every record in an accepted snapshot remains the same in each later snapshot reached by a chain of admitted updates within one epoch.
+:::
+
+**Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the prior map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] rejects an envelope with the old epoch against the new snapshot.
+
+The transition relation depends on the predecessor supplied by the caller. A client that selects an old snapshot or the wrong predecessor may still obtain a locally consistent comparison. A future distribution design must authenticate metadata, select a trusted update path, and retain rollback state. The Update Framework specifies roles, delegation, thresholds, expiry, and length and hash controls for this broader problem [@tuf]. M0 supplies the local predicate and the selected content check used by consumers.

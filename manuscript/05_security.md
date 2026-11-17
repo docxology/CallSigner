@@ -1,20 +1,22 @@
 # Security method and operating assumptions
 
-The threat-modeling exercise distinguishes attacker-controlled data from authority held by the operator. Likely inputs include arbitrary envelopes, registry JSON, claimed version labels, and CLI arguments. Relevant assets are namespace seed secrecy, identity-binding integrity, a consumer's selected snapshot, and the availability of a local process handling bounded inputs. The local operator, interpreter, imported dependencies, and the repository build tools are trusted in the reference deployment. Compromise of that entire authority is outside the parser's defensive boundary.
+The unit of analysis is a boundary crossing. For each crossing, identify the input an adversary can alter, the authority that consumes it, and the asset at risk. The assets are seed confidentiality, identity-binding integrity, the consumer's selected snapshot, and availability of the local process. The operator, interpreter, imported dependencies, and build tools are within the trusted computing base for this deployment. The separation of inputs and decisions in [@tbl:security-boundaries] follows the fail-safe defaults and separation of privilege principles of [@saltzer1975].
 
 | Boundary | Plausible attack | M0 control and limit |
 |---|---|---|
-| Text to envelope | Noncanonical aliases, malformed separators, unsupported tags, or oversized text | Strict grammar, bounded inputs, canonical decode; no guessing |
-| Context to derivation | Ambiguous byte concatenation or an unintended namespace/epoch | Length framing, fixed widths, domain separation, explicit context |
-| Registry bytes to records | Duplicate JSON keys, non-finite values, duplicate identity bindings, or oversized input | Strict parser, schema, cross-record uniqueness and size/count ceilings |
-| Version label to selected data | Different data presented under the same semantic version | Exact snapshot digest selection; authenticity still belongs to the caller |
-| Historical data to live decision | Expired data accepted as current or a prior epoch substituted | Explicit freshness and transition checks; no persistent anti-rollback service |
-| Static code to human trust | Replayed code or fresh checksum interpreted as a live identity proof | Separate named results and documented non-authentication boundary |
-| Source to paper | Stale test counts, changed code, dirty renderer, or stale PDF reused | Clean source/pin preflight, hashes before and after, new output directory and receipt |
+| Text to envelope | Aliases or oversized input | Exact grammar, bounded input and canonical decode |
+| Context to derivation | Ambiguous concatenation or context substitution | Length framing, fixed widths and explicit context |
+| Registry bytes to records | Duplicate keys or conflicting bindings | Strict parsing, closed schema and semantic uniqueness |
+| Version to selected data | Different bytes under the same version | Caller selects a trusted canonical digest |
+| Historical data to current use | Expired or older snapshot selected | Explicit freshness and pairwise update checks |
+| Static code to trust | Repeated code treated as a live identity proof | Separate decode, derivation and membership results |
+| Source to paper | Stale evidence or changed source | Clean revision, input hashes and derivative inventory |
 
-These are threat scenarios and design controls, not a list of independently validated vulnerabilities. The separate repository threat model provides source-backed architecture evidence and severity calibration. Passing unit tests does not convert a scenario table into an independent security audit.
+: Boundary crossings, adversary-controlled inputs, and corresponding M0 controls. {#tbl:security-boundaries}
 
-The seed is supplied only where derivation or keyed comparison is requested. A library cannot guarantee erasure of all Python object copies, interpreter temporaries, process snapshots, swap, or a caller's logs. A CLI must avoid placing real seeds in command history or ordinary diagnostics and should prefer a controlled input channel or protected file. The reference must not log seed bytes in test failures or retained receipts. Committed vectors use explicitly public test keys and never operational secrets.
+Each row is a threat hypothesis paired with an implemented control. The separate repository threat model adds reachability evidence, residual assumptions, and severity calibration. Conformance tests inspect the behavior of individual controls.
+
+The caller supplies a seed for derivation and keyed comparison. Thirty-two bytes define the input shape. Key generation must supply unpredictability independently, as distinguished from output width in [@rfc4086]. The CLI reads bounded seed files and reports fixed errors. Committed fixtures use public test keys. In-memory copies, interpreter temporaries, process snapshots, and host logs remain part of the caller's operational secret handling.
 
 An attacker who can replace a registry and persuade a consumer to trust its new digest can choose the table the consumer uses. Hashing that table does not prevent the substitution. Likewise, an attacker who learns a valid static code can repeat it. The resulting risk is not addressed by a stronger checksum. Applications must not reuse a successful decode or membership result as an authorization capability unless they separately define and enforce that capability.
 

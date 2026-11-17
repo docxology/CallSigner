@@ -1,5 +1,21 @@
 # Discussion and remaining work
 
+## Relationship to prior work
+
+CallSigner composes established primitives around a contract for displaying and resolving a deterministic identifier. An application can choose a compact ASCII, pronounceable, or visual rendering while selecting the same snapshot and consuming the same decoded bytes. [@tbl:scholarly-boundaries] distinguishes the borrowed techniques from the boundaries M0 defines.
+
+| Prior work | Technique used | M0 boundary |
+|---|---|---|
+| HMAC [@bellare1996; @rfc2104] | Keyed hash with published test cases | Fixed message frame and 128-bit truncation |
+| Proquint and z-base-32 [@proquint; @zbase32] | Reversible textual representations | Exact alphabets and canonical payloads |
+| Bech32m [@bech32m] | Public polynomial checksum | Context-bound custom envelope |
+| JSON canonicalization [@rfc8785] | Deterministic bytes for hashing | Closed registry data and order rules |
+| Signed update design [@tuf] | Role and freshness model for comparison | Future distribution authority |
+
+: Technical precedents and where the CallSigner contract begins. {#tbl:scholarly-boundaries}
+
+## Deployment and research questions
+
 M0 replaces a broad set of linked aspirations with a small conformance boundary. It is useful precisely because a code value, its three encodings, the envelope checksum, and the registry binding can be examined independently. An implementation that agrees on one layer does not automatically agree on another. For example, a decoder can round-trip a base-32 payload while accepting nonzero padding aliases; a registry can satisfy its schema while containing duplicate semantic bindings; and a checksummed code can be syntactically perfect while naming no record in the selected snapshot.
 
 The explicit snapshot digest makes historical replay reproducible, but it deliberately leaves trust selection visible. Pinning a digest out of band can support a controlled deployment; it cannot by itself decide which publisher, update, or retirement policy should be trusted. A later signed-distribution milestone should therefore evaluate a complete root-of-trust and update workflow rather than reinterpret the current unsigned loader as a partial authentication system.
