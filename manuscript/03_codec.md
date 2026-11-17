@@ -17,7 +17,7 @@ The epoch occupies four unsigned big-endian bytes. The UUID occupies 16 network-
 
 ![Byte layout of the HMAC message. The five fields occupy 21, 1, namespace length, 4, and 16 bytes respectively.](../output/figures/message-bytes.png){#fig:message-bytes width=95%}
 
-::: {.lemma #lem:frame-injective title="Unambiguous framing"}
+::: {.theorem #thm:frame-injective title="Unambiguous framing"}
 The serialization in [@def:framed-message] is injective on valid $(N,E,U)$ tuples.
 :::
 
@@ -93,7 +93,7 @@ $$ {#eq:envelope-round-trip}
 Every string the decoder admits also equals the canonical encoding of its returned tuple.
 :::
 
-**Argument.** The inverse of each surface reconstructs the original bit stream through its fixed widths and unique alphabet indices. This yields [@eq:envelope-round-trip] because the encoder emits the canonical context and checksum, passes both input bounds, and meets every exact decoder check. In the other direction, the parser enforces unique context spelling, payload re-rendering equality, and equality to the deterministic checksum. Therefore every component of an admitted string equals the corresponding encoded component. [@lem:frame-injective] concerns a different map and does not assert that two derived identifiers cannot collide.
+**Argument.** The inverse of each surface reconstructs the original bit stream through its fixed widths and unique alphabet indices. This yields [@eq:envelope-round-trip] because the encoder emits the canonical context and checksum, passes both input bounds, and meets every exact decoder check. In the other direction, the parser enforces unique context spelling, payload re-rendering equality, and equality to the deterministic checksum. Therefore every component of an admitted string equals the corresponding encoded component. [@thm:frame-injective] concerns a different map and does not assert that two derived identifiers cannot collide.
 
 ## Checksum construction
 
