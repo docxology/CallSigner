@@ -112,7 +112,7 @@ def test_malformed_graph_inputs_refused_at_byte_boundary(bundle, payload):
         ProjectGraph.from_json(payload, registry=registry)
 
 
-@pytest.mark.parametrize("title", ["", "surrounding ", "two\nlines", "bad\u202eorder", "\ud800", "A" * 161])
+@pytest.mark.parametrize("title", ["", "SENTINEL-TITLE ", "two\nlines", "bad\u202eorder", "\ud800", "A" * 161])
 def test_noncanonical_or_unprintable_title_refused(bundle, title):
     manifest, registry, document = bundle
     row(document, manifest, "HARBOR")["title"] = title
