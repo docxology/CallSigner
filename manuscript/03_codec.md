@@ -5,7 +5,7 @@
 The derivation message has a byte-level definition:
 
 $$
-M=D\;\|\;\operatorname{u8}(|N|)\;\|\;\operatorname{ASCII}(N)
+M=D\;\|\;\operatorname{u8}(\lvert N\rvert)\;\|\;\operatorname{ASCII}(N)
 \;\|\;\operatorname{u32be}(E)\;\|\;\operatorname{UUIDbytes}(U),
 $$
 
