@@ -381,9 +381,17 @@ class _NumberedHTML(HTMLParser):
         super().__init__()
         self.labels = labels
         self.targets: dict[str, list[str]] = {}
+        self.captions: dict[str, list[str]] = {}
         self.links: list[tuple[str, str, list[str]]] = []
-        self.images: list[tuple[str, str]] = []
-        self.open: list[tuple[str, list[str] | None]] = []
+        self.images: dict[str, list[tuple[str, str]]] = {}
+        self.open: list[tuple[str, str | None, list[str] | None]] = []
+
+    def enclosing_target(self, element: str) -> str | None:
+        return next(
+            (identifier for tag, identifier, _ in reversed(self.open)
+             if tag == element and identifier in self.labels),
+            None,
+        )
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -393,6 +401,12 @@ class _NumberedHTML(HTMLParser):
             if identifier in self.targets:
                 raise BuildError(f"duplicate rendered HTML target: {identifier}")
             chunks = self.targets[identifier] = []
+        if tag in ("figcaption", "caption"):
+            owner = self.enclosing_target("figure" if tag == "figcaption" else "table")
+            if owner:
+                if owner in self.captions:
+                    raise BuildError(f"duplicate rendered HTML caption: {owner}")
+                chunks = self.captions[owner] = []
         if tag == "a" and values.get("href"):
             href = urlsplit(values["href"])
             fragment = unquote(href.fragment)
@@ -403,9 +417,11 @@ class _NumberedHTML(HTMLParser):
                     chunks = []
                 self.links.append((unquote(href.path), fragment, chunks))
         if tag == "img" and values.get("src"):
-            self.images.append((values["src"], values.get("alt") or ""))
+            owner = self.enclosing_target("figure")
+            if owner:
+                self.images.setdefault(owner, []).append((values["src"], values.get("alt") or ""))
         if tag not in self.VOID:
-            self.open.append((tag, chunks))
+            self.open.append((tag, identifier, chunks))
 
     def handle_endtag(self, tag):
         for index in range(len(self.open) - 1, -1, -1):
@@ -414,7 +430,7 @@ class _NumberedHTML(HTMLParser):
                 break
 
     def handle_data(self, data):
-        for _, chunks in self.open:
+        for _, _, chunks in self.open:
             if chunks is not None:
                 chunks.append(data)
 
@@ -441,6 +457,8 @@ def html_numbering(web: Path, numbering: dict[str, Any]) -> dict[str, str]:
                 pattern = rf"^{number}(?:\s|$)"
             else:
                 pattern = rf"^{NUMBERED[kind]}\s+{number}(?![\d.]+\d)\b"
+            if kind in ("fig", "tbl"):
+                chunks = parser.captions.get(label, [])
             if not re.search(pattern, " ".join("".join(chunks).split())):
                 raise BuildError(f"numbered HTML target renders the wrong number: {label}")
         linked: set[str] = set()
@@ -465,12 +483,11 @@ def html_numbering(web: Path, numbering: dict[str, Any]) -> dict[str, str]:
         ))
         if not required.issubset(linked):
             raise BuildError(f"numbered HTML references are missing from {page}: " + ", ".join(sorted(required - linked)))
-        expected_images = {
-            "../figures/" + Path(labels[label]["asset"]).name
-            for label in targets if "asset" in labels[label]
-        }
-        for src in expected_images:
-            if not any(actual == src and alt.strip() for actual, alt in parser.images):
+        for label in targets:
+            if "asset" not in labels[label]:
+                continue
+            src = "../figures/" + Path(labels[label]["asset"]).name
+            if not any(actual == src and alt.strip() for actual, alt in parser.images.get(label, [])):
                 raise BuildError(f"numbered HTML figure is missing its local image or alternative: {src}")
     return expected
 

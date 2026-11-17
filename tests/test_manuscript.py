@@ -62,6 +62,28 @@ The syntax `[@def:example]` is literal.
     assert not cited
 
 
+def test_numbered_figure_uses_caption_and_image_within_the_target(tmp_path) -> None:
+    section = RENDER.SECTIONS[0]
+    label = "fig:witness"
+    numbering = {
+        "labels": {label: {"section": section, "number": "1", "asset": "manuscript/figures/witness.png"}},
+        "references": {name: [label] if name == section else [] for name in RENDER.SECTIONS},
+    }
+    html = '''<a href="#fig:witness">1</a>
+<figure id="fig:witness">
+<a href="../figures/witness.png"><img src="../figures/witness.png" alt="Description">
+<span>Open full-size figure</span></a>
+<figcaption>Figure 1: Witness.</figcaption>
+</figure>'''
+    (tmp_path / "index.html").write_text(html)
+    for name in RENDER.SECTIONS:
+        (tmp_path / f"manuscript__{Path(name).stem}.html").write_text(html if name == section else "<p>Other section</p>")
+    assert RENDER.html_numbering(tmp_path, numbering) == {label: "1"}
+    (tmp_path / "index.html").write_text(html.replace("Figure 1:", "Figure 2:"))
+    with pytest.raises(RENDER.BuildError, match="target renders the wrong number"):
+        RENDER.html_numbering(tmp_path, numbering)
+
+
 def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:
     project = manuscript_copy(tmp_path)
     (project / "manuscript" / RENDER.SECTIONS[0]).unlink()
