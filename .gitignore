@@ -1,0 +1,35 @@
+# Local secrets and operational data
+.env
+.env.*
+!.env.example
+*.seed
+*.mnemonic
+*.key
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/.callsigner/
+/vaults/
+/secrets/
+/exports/
+/registry-cache/
+
+# Python and Rust development output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/target/
+/build/
+/dist/
+*.egg-info/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
