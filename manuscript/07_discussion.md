@@ -2,30 +2,37 @@
 
 ## Relationship to the literature
 
-CallSigner couples deterministic representation with selection of local data. [@tbl:scholarly-boundaries] names the external technique at each boundary and the corresponding local contract.
+The method combines a deterministic keyed value, a representation, and the reader's explicit choice of local data. [@tbl:scholarly-boundaries] identifies which external ideas support each component.
 
-| Source | Imported idea | CallSigner contract |
-|---|---|---|
-| HMAC [@bellare1996; @bellare2006; @rfc2104] | A keyed function over agreed bytes | Explicit context frame and 128-bit derivation value |
-| Proquints and z-base-32 [@proquint; @zbase32] | Human-facing reversible alphabets | Three exact representations of a scoped envelope |
-| Bech32m [@bech32m] | Public polynomial checksum | Canonical envelope and defined checksum input |
-| JSON canonicalization and hash naming [@rfc8785; @rfc6920] | Deterministic encoding and content references | Canonical bytes of a closed data model and independent digest selection |
-| Web Linking and PROV-DM [@rfc8288; @prov2013] | Typed relationships and attribution vocabulary | A local graph joined on UUIDs with scoped endpoint constraints |
-| Lattice fixed points [@tarski1955] | Closure under an increasing operator | A finite least roster for a requested set of members |
-| Quantitative information flow [@shannon1948; @smith2009] | Observation classes and measures of uncertainty | Explicit catalogue, prior, and report for portfolio comparisons |
-| End-to-end design [@saltzer1984] | Place application-level decisions where the policy and evidence are available | Decode, derive, select, resolve, then apply the caller's policy |
-| The Update Framework [@tuf] | Publisher roles, release metadata, and update verification | Explicit interface for a caller that obtains a pin and evaluation time through its own trusted channel |
+| Literature | Question it addresses | Role in CallSigner |
+| --- | --- | --- |
+| HMAC and PRF analysis [@rfc2104; @bellare1996; @bellare2006; @gazi2014] | What can a bounded observer distinguish or predict about a keyed function? | Frame and truncate the HMAC output. Keep the computational assumption explicit in [@prop:prf-issuance-bound]. |
+| Proquints, z-base-32, and Bech32m [@proquint; @zbase32; @bech32m] | How can exact bytes be carried and checked in public? | Use canonical payloads and the defined polymod input. Evaluate human transcription under a separate channel model. |
+| JSON canonicalization and hash naming [@rfc8785; @rfc6920] | How do independent readers refer to the same data? | Normalize a closed schema and compare independent digest pins. |
+| Web Linking, PROV-DM, and CiTO [@rfc8288; @prov2013; @shotton2010cito] | How does a reader distinguish relation type, attribution, and reason for a citation? | Join typed local records on UUIDs. The citation occurrence supplies its own anchors and purpose. |
+| Finite closure and quantitative information flow [@tarski1955; @shannon1948; @smith2009] | Which dependencies must remain and what can a reported result reveal? | Compute a least roster and analyze the report under an explicit catalogue, prior, and observation model. |
+| End-to-end design and trusted updates [@saltzer1984; @tuf] | Which application holds the authority, key, or previous state needed for a stronger claim? | Carry selected evidence to the caller's publisher, rollback, and authorization policy. |
 
-: Scholarly sources organized by the protocol decision they inform. The CallSigner column defines the scope evaluated by this manuscript. {#tbl:scholarly-boundaries}
+: Literature organized by the question each source helps answer. The implementation and the stated assumptions determine which claims the example can support. {#tbl:scholarly-boundaries}
 
-The API boundary implements an end-to-end distinction from [@saltzer1984]. A local component can check its bytes and report a lookup. The receiving application can decide whether that lookup is sufficient to open a document, route a task, or authenticate a request. The application must possess its own evidence at that boundary. For example, the graph's `authored-by` relation is an assertion in selected data. A document service that treats it as access-control information must explicitly choose and authorize the source of that assertion.
+An application that needs a proof of keyed evaluation for a verifier without the seed faces a different primitive choice. A verifiable random function supports proof verification under a public key [@rfc9381]. An oblivious PRF addresses a client's need to hide its input from the key holder during interactive evaluation [@rfc9497]. The reference CallSigner derivation runs locally with both the seed and frame available. A reader given only the envelope and snapshots checks an enrolled mapping. These are three different distributions of input knowledge and verification authority.
+
+## Persistent identity and document evidence
+
+The graph records that PUBLISH uses GUIDE and CHECKLIST. The citation occurrence identifies where GUIDE cites CHECKLIST and why. The exact published checklist bytes require a third piece of information about the source revision. [@def:editorial-citation] and [@def:pin-authority] specify the related identity and digest inputs.
+
+::: {.proposition #prop:document-revision-evidence title="A stable identity can span document revisions"}
+Suppose an application assigns two external file revisions to the same document UUID, while the issuance inputs and the selected registry and graph are fixed. Resolving the envelope has the same result for both revisions. A verifier that needs their exact file bytes must also select and check evidence identifying the revision.
+:::
+
+**Argument.** The derivation takes the frame in [@eq:derivation-frame], which contains the UUID and public scope. Neither the derivation nor the selected lookup consumes the external file. Both revisions therefore induce the same inputs to [@eq:keyed-verdict] and [@def:scoped-lookup]. An exact file digest obtained through the caller's chosen authority gives a reproducible byte check at that boundary. The application separately verifies a locator or a quotation against those bytes.
 
 ## Channel choice and interpretation
 
-The three encodings permit the caller to choose between ASCII length, pronounceable groups, and pictographic rendering. These are measurable representation properties. Human studies can control the encoded information and compare whole-code transcription time and error rates, including typography, language, noise, and assistive technology. The example and conformance suite establish implementation behavior for exact strings.
+The three encodings allow readers to choose ASCII length, pronounceable groups, or pictographic rendering. The implementation measures representation properties and tests exact decoding. A human usability study can hold the underlying information constant and compare transcription time and error rates under specified typography, language, noise, and assistive technology.
 
-Registry and graph pins let two consumers recover the same interpretation when they share the same selected data and meet the same admission conditions. A project change can keep its identity and code while updating the graph digest. An application that records resolutions can store the envelope, pair of pins, and evaluation time to make that view reproducible. The deployment policy specifies the operator's digest source.
+A handoff receipt can record the envelope, both pins, and the evaluation instant. It can also record exact export bytes or a trusted PNG digest when the display artifact matters. Reader claims remain bounded by those choices. Opening a source, granting access, or authenticating a speaker requires the evidence and policy for that action.
 
 ## Conclusion
 
-A CallSigner envelope identifies a scoped 128-bit value. A selected registry assigns the value a UUID. A selected project graph assigns the UUID a typed record and relationships. Canonical encodings, explicit inputs, and strict local validators support deterministic interchange across these steps. The independent fixture and pinned render expose the exact conditions under which each result can be reproduced.
+The byte-level codec carries a deterministic, scoped value. The selected registry and graph turn it into typed project context. Worked examples expose the scope of the lookup, the dependencies of a smaller handoff, the distinction between a document and its citation, and the byte identity of a rendered portfolio. These inspected boundaries determine what the reader can reproduce and what remains an application decision.

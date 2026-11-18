@@ -1,111 +1,139 @@
 # Information, representation, and side information
 
-The 128-bit width fixes an identifier space. A probability model determines how much uncertainty a particular source has in that space. The display channel, valid payload count, digest strength, and statistical error rate answer different questions. Shannon's entropy and the order-two entropy of Rényi let us state which question each bound answers [@shannon1948; @renyi1961].
+A CallSigner value occupies 128 bits. The uncertainty of its source, the chance of an equality among sampled values, the length of the displayed envelope, and the effort needed to predict a keyed output are separate measurements. Shannon entropy describes uncertainty, Rényi entropy of order two describes equality between independent draws, and min-entropy describes the best single guess [@shannon1948; @renyi1961; @smith2009].
 
-## Counting the valid renderings
+## Counting canonical envelopes
 
 ::: {.definition #def:information-context title="Context and source distribution"}
-Fix the displayed context $C=(N,E,s)$, comprising a namespace, an epoch, and a surface. Let $V$ be an admitted code value with any finite distribution $p_C$ conditional on $C$. Let $Y$ be the complete canonical envelope produced from $C$ and $V$. Let $M=2^{128}$ denote the entire raw word space, including the two reserved values.
+Let $C=(N,E,s)$ be the displayed namespace, epoch, and surface. Let $V$ be an admitted value with conditional distribution $p_c$ when $C=c$, and let $Y$ be its canonical envelope. Use $M=2^{128}$ for the size of the raw value space. The all-zero and all-one reserves leave $M-2$ admitted values for each context.
 :::
 
-Use [@def:information-context] when interpreting the sizes in [@tbl:representation-accounting] and the blocks in [@fig:information-budget]. The table counts reversible encodings before applying reserved-value rejection. Every surface loses exactly two members at that final constraint.
-
-| Surface | Count before rejection | Payload code points | Payload UTF-8 bytes |
+| Surface | Payloads before reserve rejection | Payload code points | Payload UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | Proquint | $(2^{16})^{8}$ | 47 | 47 |
 | z-base-32 | $32^{25}\cdot 8$ | 26 | 26 |
 | Emoji16 | $16^{32}$ | 32 | 96 to 128 |
 
-: Representation accounting for the same 16 bytes. The seven hyphens in proquint encode no value bits. Two fixed zero bits restrict the last z-base-32 symbol to eight of its 32 alphabet positions. The anchor takes three bytes in UTF-8 and the other 15 emoji take four. Both byte endpoints have admitted values. {#tbl:representation-accounting}
+: All three payload counts are $2^{128}$. Seven separators in a proquint payload carry no value bits. Two canonical zero pad bits restrict the last z-base-32 symbol to eight positions. The anchor uses three UTF-8 bytes and the other fifteen emoji use four. Both byte endpoints have admitted values. {#tbl:representation-accounting}
 
-![UTF-8 envelope widths for namespace harbor and epoch 7. All three rows include the fixed 22-byte overhead with checksum. Base-32 and proquint total 48 and 69 bytes. Emoji total 118 to 150 bytes. For fixed context, canonical rendering preserves the value and the checksum adds no conditional entropy.](../output/figures/information-budget.png){#fig:information-budget width=95%}
+![UTF-8 budgets for a canonical envelope in namespace harbor at epoch 7. The fixed 22 ASCII bytes include all separators and the checksum. The total is 48 bytes for z-base-32, 69 for proquint, and 118 to 150 for Emoji16. These are wire lengths for the same value space.](../output/figures/information-budget.png){#fig:information-budget width=95%}
 
-Write $n$ for the ASCII namespace length and $d$ for the number of decimal digits in the epoch. The fixed ASCII material uses three version characters, one surface tag, five separators, and six checksum characters. If $B_s(V)$ is the payload length in UTF-8 bytes, the envelope measurement is
+Write $n$ for namespace length and $d$ for the number of decimal digits in the epoch. The version, surface, separators, and checksum use $3+1+5+6$ ASCII bytes. With $B_s(V)$ the UTF-8 payload length,
 
 $$
 B(Y)=15+n+d+B_s(V).
 $$ {#eq:envelope-byte-budget}
 
-For the worked case with namespace harbor and epoch 7, [@eq:envelope-byte-budget] gives 22 bytes of context and checksum. Its three envelope widths are 69, 48, and 118 to 150 bytes respectively. The emoji count concerns code points and bytes. UI glyph widths and perceived units depend on display and reading conditions.
-
-## What the checksum and surface preserve
+In [@fig:information-budget], `harbor` and epoch `7` give $n=6$ and $d=1$. Equation [@eq:envelope-byte-budget] counts bytes rather than display advance or human reading time. Emoji presentation and transcription need separate empirical measures.
 
 ::: {.theorem #thm:conditional-information title="Information under canonical rendering"}
-For a distribution as in [@def:information-context], canonical rendering is a bijection between admitted $V$ and its image at each fixed $C$. Consequently,
+For every $c$ of positive probability in [@def:information-context], the canonical codec is a bijection from the admitted values to their envelopes at $c$. The resulting conditional quantities in bits are
 
 $$
 \begin{aligned}
-H(V\mid Y,C)&=0,\\
-I(V;Y\mid C)&=H(Y\mid C)=H(V\mid C)\leq \log_2(M-2).
+H(V\mid Y,C=c)&=0,\\
+I(V;Y\mid C=c)&=H(Y\mid C=c)=H(V\mid C=c)\\
+&\leq\log_2(M-2).
 \end{aligned}
 $$ {#eq:rendered-entropy}
 :::
 
-For [@eq:rendered-entropy], apply [@prop:surface-round-trip] to recover $V$ given $Y$ and $C$. In the other direction $Y$ is deterministic given $V$ and $C$. Both conditional terms in the entropy chain rule vanish in their respective directions. A biased or singleton source can fill the same number of display characters with less uncertainty. The upper bound holds because the valid alphabet has $M-2$ values and a uniform distribution maximizes entropy on a fixed finite support.
+The inverse in [@prop:surface-round-trip] recovers $V$ given an envelope. Deterministic rendering supplies the other direction. Entropy therefore agrees on both sides of the bijection and attains its upper bound only for the uniform law on all admitted values. An arbitrarily biased source and a uniform source can occupy the same wire width.
 
-Let $Q$ be the six-character checksum. The implementation writes a public deterministic function of $V$ and $C$. For that checksum,
+Let $Q$ be the six-symbol public checksum. Its uncertainty given the recovered value and context is
 
 $$
 H(Q\mid V,C)=0.
 $$ {#eq:checksum-conditional-entropy}
 
-The 30 checksum bits in [@eq:checksum-conditional-entropy] provide redundancy. A uniform independent six-symbol guess for one fixed body matches its accepted suffix with probability $2^{-30}$. A sender with the body and the public function can produce the accepted suffix directly. Error rates for transcription require a specified model for substitutions, insertions, deletions, and correlated errors, or measured outcomes for the target channel.
+Exactly one of the $32^6$ suffixes passes for a fixed valid body. Thus $2^{-30}$ is the acceptance probability for a uniform independent suffix guess on that body. A deliberate editor can compute the accepted suffix from the modified body. A real transcription model has to specify which bytes or symbols change and how those changes are correlated [@bech32m].
 
-## Collision and selection
+## Collision, reserve, and guessing experiments
 
 ::: {.proposition #prop:collision-order-two title="Collision in an independent source model"}
-For independent draws $V_1,V_2$ with the same law $p$, let $H_2(p)$ be its order-two Rényi entropy in bits and let $p_{\max}$ be the largest atom of $p$. Then
+For independent draws $V_1,V_2$ with law $p$, write $H_2(p)$ for order-two Rényi entropy in bits. Then
 
 $$
 \Pr(V_1=V_2)=\sum_v p(v)^2=2^{-H_2(p)}.
 $$ {#eq:collision-renyi}
 :::
 
-Each equality event in [@eq:collision-renyi] is a disjoint union over candidate values. The largest mass determines the probability of success for one best guess. Define the order-infinity entropy by $H_\infty(p)=-\log_2 p_{\max}$.
-
-::: {.corollary #cor:guessability title="Best guess and collision probability"}
-For one draw with law $p$, the best fixed guess succeeds with probability $2^{-H_\infty(p)}$. For two independent draws, the pair-equality probability satisfies
+::: {.corollary #cor:guessability title="Best guess and pair equality"}
+Write $p_{\max}=\max_v p(v)$ and $H_\infty(p)=-\log_2 p_{\max}$. The best fixed guess for one draw succeeds with probability $p_{\max}$. The pair-equality probability satisfies
 
 $$
 p_{\max}^{\,2}\leq 2^{-H_2(p)}\leq p_{\max}.
 $$ {#eq:guessability-and-collision}
 :::
 
-The left inequality in [@eq:guessability-and-collision] retains the largest squared term in [@eq:collision-renyi]. The right inequality replaces one factor in each $p(v)^2$ by $p_{\max}$ and uses $\sum_v p(v)=1$. With $p$ uniform on $k$ supported values both entropy orders are $\log_2 k$. For a skewed source the most frequent value and the pair-collision probability give separate quantities.
+For [@eq:guessability-and-collision], the lower bound retains the largest squared term and the upper bound uses $p(v)^2\leq p_{\max}p(v)$. A uniform source on $k$ values makes both entropy orders $\log_2 k$. Among $q$ independent draws of common law $p$, a union bound over pairs gives $\binom{q}{2} 2^{-H_2(p)}$.
 
-For $j$ independent draws with common law, [@prop:collision-order-two] and the union bound yield $\binom{j}{2} 2^{-H_2(p)}$. Before reserve rejection, an ideal uniform model has $H_2(p)=128$. For $1\leq j\leq M$, the independent uniform model gives the exact complement product.
+::: {.proposition #prop:prf-issuance-bound title="Issuance collisions under a PRF assumption"}
+Use one independently and uniformly sampled seed $K$. Let $F_K(m)$ be HMAC-SHA-256 before truncation, and let $\epsilon_F$ bound its distinguishing advantage against a random 256-bit function for the resources of this experiment. Evaluate at most $q$ distinct admissible frames, allowing a later choice to depend on earlier responses. Let $\mathcal B$ be the event that two raw 128-bit prefixes coincide or that any prefix is reserved. Then
 
 $$
-\Pr(\text{a collision})=1-\prod_{i=0}^{j-1}(1-i/M)
-\leq \binom{j}{2}/M.
+\Pr_{F_K}(\mathcal B)
+\;\leq\;
+\min\!\left(1,\epsilon_F+
+\frac{\binom{q}{2}+2q}{2^{128}}\right).
+$$ {#eq:prf-issuance-risk}
+:::
+
+In the ideal experiment each newly addressed frame obtains a fresh uniform 256-bit string. Truncating it preserves uniformity of the first 128 bits. The distinguisher truncates its oracle outputs and reports whether $\mathcal B$ occurred. The PRF advantage bounds the change in the event probability when HMAC replaces the ideal function. The ideal union bound adds $1/M$ per pair and $2/M$ per queried frame. The fixed field layout makes distinct valid tuples distinct queries [@thm:frame-injective]. Public HMAC specifications and security analyses motivate the primitive and the conditional model, with proofs sensitive to construction and key assumptions [@rfc2104; @bellare2006; @koblitzmenezes2013; @gazi2014].
+
+For exactly $q$ distinct inputs in the ideal raw model, $1\leq q\leq M$, equality among outputs has the exact probability
+
+$$
+\Pr(\text{a collision})=
+1-\prod_{i=0}^{q-1}(1-i/M)
+\leq \binom{q}{2}/M.
 $$ {#eq:collision-product}
 
-[@fig:ideal-collision-bound] plots the upper bound in [@eq:collision-product]. Its assumptions match the framed distinct inputs in [@prop:collision-bound]. One raw uniform draw hits a reserve with probability $2/M$. Conditioning independent draws on each avoiding both reserves replaces $M$ by $M-2$. Operational issuance refuses a reserve or duplicate and requires an explicit enrollment decision. Repeating the same input under the same key repeats its output, violating the independent-draw premise. HMAC's keyed pseudorandomness assumption concerns computational distinguishability and differs from a measurement of seed entropy or a guarantee about a concrete registry [@bellare1996].
+At $q=10^5$, the pair term is about $1.47\times10^{-29}$ and the reserve term about $5.88\times10^{-34}$. These quantify events in the ideal raw experiment. Conditioning independent ideal draws on all avoiding the reserves replaces $M$ by $M-2$ in the collision formula. Repeating a frame under one seed repeats its value by design. Operational issuance therefore checks the registry and refuses any reserve or duplicate before enrollment.
 
-![Analytic upper bound for an ideal 128-bit uniform source. The log axes show the union bound for distinct inputs under independent raw draws before reserve rejection. Marked sizes are evaluations of the analytic bound.](../output/figures/ideal-collision-bound.png){#fig:ideal-collision-bound width=95%}
+![Analytic union bound for pair collisions among independent uniform 128-bit outputs before reserve rejection. Logarithmic axes show the quadratic growth with population. Markers are evaluations of the bound. The separate reserve term and PRF distinguishing term are stated in the text.](../output/figures/ideal-collision-bound.png){#fig:ideal-collision-bound width=95%}
 
-## Lookup is decoding with a selected dictionary
+::: {.corollary #cor:fresh-guess-bound title="Prediction at an unseen frame"}
+Under the same PRF model, choose a frame absent from the oracle transcript. If the only additional observations are comparisons of up to $a$ candidate values with that frame's raw prefix, the probability of any hit is bounded by
 
-The result in [@thm:conditional-information] concerns recovery of $V$. Identity lookup consumes an additional input. Let $R$ be the explicitly selected, validated registry. Draw $U$ from its members and form $Y$ from the value that $R$ binds to $U$ in the matching context. The unique binding check makes the following conditional statement true on that support.
+$$
+\Pr(\text{hit})\leq
+\min\!\left(1,\epsilon_F+\frac{a}{2^{128}}\right).
+$$ {#eq:fresh-frame-guessing}
+:::
+
+The test for [@eq:fresh-frame-guessing] needs an oracle call for the target frame as well as those used for the transcript. In the random-function experiment the target prefix is uniform given prior responses, so $a$ distinct candidates cover at most $a$ possible values. A registry entry or previously observed envelope can reveal a known issued value. Reusing that value is the separate experiment in [@prop:static-replay]. The same code across different surfaces preserves its recoverable scope and value, making those renderings linkable.
+
+## Resolution with a selected dictionary
+
+For fixed seed and issuance scope $C_0=(N,E)$, the raw value is a deterministic function of $U$. Consider an identity source before reserve rejection. The information about that source carried by $V$, conditional on the seed and scope, satisfies
+
+$$
+I(U;V\mid K,C_0)
+=H(V\mid K,C_0)
+\leq\min\!\left(H(U\mid K,C_0),128\right).
+$$ {#eq:derivation-information}
+
+The equality follows from $H(V\mid U,K,C_0)=0$. A fixed key therefore preserves the uncertainty it maps injectively and can lose information through collisions. Computational unpredictability to a party without the key is measured by a different experiment.
+
+Now select a validated registry $R$ and draw $U$ from its member records. Form $Y$ using the value bound to $U$ in $R$ at a matching context and evaluate successful lookups on this support. The uniqueness checks give
 
 $$
 H(U\mid Y,C,R)=0.
 $$ {#eq:registry-side-information}
 
-In [@eq:registry-side-information], the registry supplies the inverse dictionary for members. The equation has a domain restriction. An unknown value yields no member. A fixed project graph $G$ can then supply its application record and finite typed neighborhood by the recovered UUID. The code supplies a lookup key and the selected data supplies the relationship content. The Harbor example illustrates the join and the exact conditions for a closed project view.
-
 ::: {.proposition #prop:fixed-width-selection title="Width of a fixed selected dictionary"}
-A shared dictionary with $j$ distinct identities can be encoded injectively by $b$ binary digits per identity exactly when
+A shared dictionary of $j$ identities admits an injective fixed-width binary index of length $b$ exactly when
 
 $$
 b\geq\lceil\log_2 j\rceil.
 $$ {#eq:dictionary-width}
 :::
 
-An injective map needs at least $j$ distinct words among $2^b$ possibilities. If there are enough words, indexing an agreed enumeration from zero constructs the map. [@eq:dictionary-width] gives three bits for the seven-record Harbor fixture. Such indices depend on the exact dictionary and ordering. CallSigner carries the full 128-bit value with explicit scope, so each validated surface remains decodable before a registry is selected.
+The lower bound counts the $2^b$ available words, and an agreed enumeration supplies a matching construction. The seven-record Harbor graph can use three-bit local indices if all parties share its exact ordered dictionary. CallSigner carries the 128-bit value in explicit scope, allowing a reader to recover it before selecting a dictionary.
 
-::: {.proposition #prop:resolution-dependence title="Determinism requires selected data"}
-If $R$ varies, the conditional statement [@eq:registry-side-information] remains valid on admitted member pairs. A consumer that omits $R$ may face uncertainty about $U$, since independently valid snapshots can assign the same code value in the same scope to different UUIDs. The same reasoning applies to a graph-derived record when $G$ varies.
+::: {.proposition #prop:resolution-dependence title="Resolution depends on selected data"}
+For the member pairs in [@eq:registry-side-information], a decoder supplied with $R$ recovers the record's UUID. Omitting $R$ can leave uncertainty: two independently validated registries in the same scope may bind the same value to different UUIDs. A resolved UUID can likewise have different application titles or relations in independently admitted graphs.
 :::
 
-[@prop:resolution-dependence] motivates retaining both digest pins with a result whose interpretation needs to be reproduced.
+A fixed graph $G$ contributes the relation content when it contains that UUID. An unknown value produces a registry miss. A registry member outside $G$ yields a distinct graph miss. A historical result therefore needs the selected registry digest, graph digest, and evaluation instant as well as the envelope.
