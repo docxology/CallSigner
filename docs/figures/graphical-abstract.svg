@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 390" width="1080" height="390"
+     role="img" aria-labelledby="title description">
+  <title id="title">From three representations to typed project context</title>
+  <desc id="description">Voice proquints, z-base-32 text and a fixed emoji alphabet decode to the same scoped
+    128-bit value. A pinned registry finds the UUID. A separately pinned graph resolves that UUID to a typed
+    record, related records and project members.</desc>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#394779"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #1f2844; }
+      .heading { font-size: 23px; font-weight: 700; }
+      .label { font-size: 21px; font-weight: 700; }
+      .detail { font-size: 18px; fill: #43516b; }
+      .small { font-size: 16px; fill: #43516b; }
+      .accent { fill: #7c3e26; }
+      .card { fill: #ffffff; stroke: #c6ccdf; stroke-width: 1.5; }
+      .pipe { fill: none; stroke: #394779; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1080" height="390" rx="18" fill="#f5f6fa"/>
+  <path d="M247 37V309M483 37V309M798 37V309" stroke="#d5daea" stroke-width="1"/>
+
+  <g>
+    <text x="25" y="48" class="heading">Representations</text>
+    <rect x="25" y="69" width="191" height="63" rx="10" class="card"/>
+    <rect x="25" y="147" width="191" height="63" rx="10" class="card"/>
+    <rect x="25" y="225" width="191" height="63" rx="10" class="card"/>
+    <text x="42" y="96" class="label">Voice</text>
+    <text x="42" y="119" class="detail">Eight proquints</text>
+    <text x="42" y="174" class="label">Base32</text>
+    <text x="42" y="197" class="detail">26 z-base-32 digits</text>
+    <text x="42" y="252" class="label">Emoji</text>
+    <text x="42" y="275" class="detail">32 fixed symbols</text>
+    <path d="M216 100H229V257H216 M216 178H229" class="pipe"/>
+    <path d="M229 178H260" class="pipe" marker-end="url(#arrow)"/>
+    <circle cx="229" cy="178" r="3.5" fill="#394779"/>
+  </g>
+
+  <g>
+    <text x="265" y="48" class="heading">Strict decode</text>
+    <rect x="265" y="69" width="199" height="219" rx="12" fill="#e7ebf8" stroke="#b3bcdf" stroke-width="1.5"/>
+    <text x="286" y="104" class="label">128-bit value</text>
+    <text x="286" y="130" class="detail">Scope from envelope</text>
+    <path d="M286 151H442" stroke="#b3bcdf"/>
+    <text x="286" y="184" class="detail">Validate alphabet,</text>
+    <text x="286" y="210" class="detail">canonical syntax,</text>
+    <text x="286" y="236" class="detail">and checksum.</text>
+    <path d="M464 178H492V111H503" class="pipe" marker-end="url(#arrow)"/>
+  </g>
+
+  <g>
+    <text x="512" y="48" class="heading">Selected snapshots</text>
+    <rect x="512" y="69" width="266" height="84" rx="10" class="card"/>
+    <rect x="512" y="204" width="266" height="84" rx="10" class="card"/>
+    <text x="530" y="103" class="label">Pinned registry</text>
+    <text x="530" y="131" class="detail">Scoped value → UUID</text>
+    <path d="M645 153V198" class="pipe" marker-end="url(#arrow)"/>
+    <text x="659" y="183" class="small">UUID</text>
+    <text x="530" y="238" class="label">Pinned project graph</text>
+    <text x="530" y="266" class="detail">UUID → record context</text>
+    <path d="M778 246H817" class="pipe" marker-end="url(#arrow)"/>
+  </g>
+
+  <g>
+    <text x="825" y="48" class="heading">Typed view</text>
+    <rect x="825" y="69" width="230" height="219" rx="12" fill="#fff5e8" stroke="#d9b79c" stroke-width="1.5"/>
+    <path d="M845 125V233 M845 125h16 M845 161h16 M845 197h16 M845 233h16" stroke="#995b40" stroke-width="1.8" fill="none"/>
+    <text x="872" y="133" class="label">Project</text>
+    <text x="872" y="169" class="label">Task</text>
+    <text x="872" y="205" class="label">Document</text>
+    <text x="872" y="241" class="label">Entity</text>
+    <text x="845" y="270" class="small">Typed links and members</text>
+  </g>
+
+  <path d="M25 315H1055" stroke="#c6ccdf"/>
+  <text x="25" y="345" class="detail">Verify both digests and registry freshness before lookup.</text>
+  <text x="25" y="371" class="detail accent">A static code carries no proof of a live counterparty.</text>
+</svg>

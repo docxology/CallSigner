@@ -200,7 +200,7 @@ def test_freshness_is_explicit_and_boundaries_are_half_open(document):
     for now in (start - timedelta(seconds=1), end, end + timedelta(seconds=1)):
         with pytest.raises(RegistryError):
             registry.check_freshness(now)
-    # Pure expansion remains the same historical mapping after freshness fails.
+    # Pure expansion gives the same mapping after freshness fails.
     assert registry.expand(code()).canonical_id == ID_A
 
 

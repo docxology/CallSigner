@@ -1,6 +1,6 @@
-# Building the M0 methods manuscript
+# Build the CallSigner manuscript
 
-The paper describes the M0 codec, information bounds, and registry method. Its Harbor case follows an executable project graph across tasks, documents, and entities. Source sections live in `manuscript/`. The historical draft remains in [the original specification](specification-v1.0-draft.md).
+The paper presents the codec, information bounds, registry, and graph method. Its Harbor case follows an executable project across tasks, documents, and entities. Source sections and bibliography live in `manuscript/`.
 
 The manuscript has no dependency on the template at codec runtime. Rendering uses the supported combined PDF and HTML APIs from a separately selected, clean `docxology/template` scratch worktree. Do not modify or reset a canonical template checkout to obtain a rendering environment. Use a reviewed Git worktree and pin the exact template commit. The producer creates a bounded disposable project under that scratch worktree's explicitly Git-ignored `projects/working/` lane, copies the manuscript inputs independently, and uses the template's conventional project layout. It does not modify tracked template files or the canonical template checkout. Source rendering fails when either worktree is dirty, an expected commit differs, a required dependency is missing, a supplied report has the wrong source commit, or source changes during the build.
 
@@ -12,17 +12,17 @@ This command uses only the Python standard library. It validates the fixed secti
 python scripts/render_manuscript.py --check
 ```
 
-`manuscript/config.yaml` intentionally uses JSON syntax, which is valid YAML, so the independent preflight can parse it without adding a YAML dependency to M0. The native renderer reads it through its usual YAML loader.
+`manuscript/config.yaml` intentionally uses JSON syntax, which is valid YAML, so the independent preflight can parse it with the Python standard library. The native renderer reads it through its usual YAML loader.
 
 ## Rendering prerequisites
 
-Use Python 3.12 or newer with the pinned template's rendering dependencies installed. The template's existing environment can be used if its interpreter resides on the admitted vault device. The build records its actual interpreter and selected dependency versions. The required native tools are `pandoc`, `pandoc-crossref`, `xelatex`, `pdfinfo`, `pdftotext`, and `pdftoppm`. Use a `pandoc-crossref` binary that matches the installed Pandoc API. The script preserves tool invocation names, including the `xelatex` symlink name that selects the LaTeX format, and separately records resolved executable paths. The script performs no dependency installation or network acquisition. TeX packages required by the pinned template and this manuscript preamble, including `fvextra`, `xurl`, and `microtype`, must already be present.
+Use Python 3.12 or newer with the pinned template's rendering dependencies installed. The template's existing environment can be used if its interpreter resides on the admitted vault device. The build records its actual interpreter and selected dependency versions. The required native tools are `pandoc`, `pandoc-crossref`, `xelatex`, `pdfinfo`, `pdftotext`, `pdftoppm`, and `pdfimages`. Use a `pandoc-crossref` binary that matches the installed Pandoc API. The script preserves tool invocation names, including the `xelatex` symlink name that selects the LaTeX format, and separately records resolved executable paths. The script performs no dependency installation or network acquisition. TeX packages required by the pinned template and this manuscript preamble, including `fvextra`, `xurl`, and `microtype`, must already be present.
 
 ## Numbering and figures
 
 Author definitions, propositions, and theorems as labelled fenced Divs, for example `::: {.definition #def:example title="Example contract"}`. Use `def:`, `prop:`, and `thm:` to match the pinned template's pre-render citation vocabulary. Its `formalism.lua` assigns consecutive numbers per kind and resolves `[@def:example]` references before bibliography processing. Use `$$ {#eq:example}` at the closing display delimiter and `: Descriptive caption. {#tbl:example}` after a table. Use a standalone Markdown image with a descriptive caption, a source like `../output/figures/example.png`, and attributes like `{#fig:example width=95%}`. Use lower-case ASCII labels with hyphens. References identify labels so inserting an item updates its number and every reference.
 
-The numbered figure inputs live in `manuscript/figures/`. Editable sources and PNG regeneration instructions live in [the figure source guide](figures/README.md). The producer verifies the declared input inventory and stages independent copies into the template's `output/figures/` layout. Keep `output/figures/` beside `output/web/` when serving or moving the HTML edition. Their relative links preserve the full-size figures and descriptions.
+Figure inputs live in `manuscript/figures/`. The native title page takes `figures/cover.png` and its alternative text from `paper.cover`. The numbered graphical abstract opens the frontmatter in `00_graphical_abstract.md`. Editable diagram sources and PNG regeneration instructions live in [the figure source guide](figures/README.md). The producer verifies the declared input inventory and stages independent copies into the template's `output/figures/` layout. Keep `output/figures/` beside `output/web/` when serving or moving the HTML edition. Their relative links preserve the full-size figures and descriptions.
 
 Preflight refuses duplicate labels, unresolved numbered references, and missing or extra figure files. Native verification checks the compiled LaTeX equation, figure, and table labels, formalism titles in the PDF text, and the displayed numbers and destinations in the combined and section HTML pages. The render receipt records the verified numbering map. Inspect the page rasters for figure legibility and browser-test the local images and navigation before delivery.
 
@@ -52,13 +52,13 @@ This producer is an ordinary standalone rendering client. If any `TEMPLATE_PUBLI
 
 ## Binding test and benchmark evidence
 
-Pass `--test-report build/m0-evidence.json` to append a bounded JSON report. The report must be a strict JSON object with an exact `source_commit` field matching the source used for rendering. Duplicate JSON keys, invalid UTF-8, non-finite numbers, and reports above 64 KiB are refused. Include only public fixture/test results and non-secret environment metadata.
+Pass `--test-report build/evidence.json` to append a bounded JSON report. The report must be a strict JSON object with an exact `source_commit` field matching the source used for rendering. Duplicate JSON keys, invalid UTF-8, non-finite numbers, and reports above 64 KiB are refused. Include only public fixture/test results and non-secret environment metadata.
 
 The producer records the supplied report's digest and includes its content as caller-supplied evidence. It does not run or certify the report's commands. No report means that the paper explicitly says measured execution evidence was not supplied; it does not invent test counts or benchmark results. A source commit alone does not establish that arbitrary reported metrics are correct, so the task's test receipts and review remain necessary.
 
 ## Outputs and review
 
-The export tree contains `manuscript/` (consumed source copies and the evidence appendix), `output/pdf/callsigner-m0_combined.pdf`, `output/web/index.html` and its local assets and section pages, `output/figures/`, the template composition report under `output/reports/`, optional `raster/` page images, and `render-receipt.json`. Raw TeX and compilation logs remain in the preserved ignored scratch project for diagnosis. Both successful and failed scratch projects are preserved for reviewed cleanup. The receipt binds:
+The export tree contains `manuscript/` (consumed source copies and the evidence appendix), `output/pdf/callsigner_combined.pdf`, `output/web/index.html` and its local assets and section pages, `output/figures/`, the template composition report under `output/reports/`, optional `raster/` page images, and `render-receipt.json`. Raw TeX and compilation logs remain in the preserved ignored scratch project for diagnosis. Both successful and failed scratch projects are preserved for reviewed cleanup. The receipt binds:
 
 - all tracked CallSigner source hashes and its clean source commit;
 - the exact clean template commit and recorded origin identity;

@@ -1,6 +1,6 @@
 # Project graphs
 
-A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry still contains only identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
+A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry contains identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
 
 Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains.
 
@@ -21,7 +21,7 @@ The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB 
 
 ## Select and resolve
 
-The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Use `--at` with a recorded UTC instant for historical reproduction. Without it, the CLI uses current UTC.
+The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Set `--at` to a fixed UTC instant for a reproducible freshness decision. Without it, the CLI uses current UTC.
 
 | Command | Result |
 | --- | --- |
@@ -29,7 +29,7 @@ The CLI uses two trusted pins and one explicit validity decision. It checks the 
 | `callsigner project validate` | Validated graph and registry pins, context, freshness and counts |
 | `callsigner project resolve CODE` | Record and typed relations, plus member records for a project |
 
-The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Retain both original snapshots and pins to reproduce historical lookup.
+The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Use the same snapshots, pins, and validity instant to reproduce the lookup.
 
 In Python, construct a validated immutable graph with `ProjectGraph.from_json(payload, registry=registry, expected_sha256=graph_digest)`. Use `resolve(code)` for the registry-to-graph join, `record(canonical_id)` for direct lookup, and `members(project_id)` for the project view. These methods are deterministic and do not read the clock. Call `registry.check_freshness(at)` where the application decides which as-of time it trusts.
 
