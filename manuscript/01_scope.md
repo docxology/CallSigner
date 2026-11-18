@@ -11,3 +11,5 @@ A resolution request contains an envelope $c$ and a selected registry $S$. A gra
 :::
 
 The contribution is compositional. Injective framing establishes one byte message per allowed context and UUID. Canonical surfaces establish one admitted envelope per scope, surface and value. Snapshot rules establish one binding per code value within a selected scope. The graph establishes one typed record per enrolled UUID and validates the scope of its relationship targets. [@def:resolution-request] makes selection a caller input for each of the last two steps. Knowledge about speaker, publisher, document content, or application permissions must come from the relevant authority.
+
+The portfolio export carries the ordered comparison in canonical JSON and a reproducible image. The worked supplements replay dependency closure, graph versus registry absence, and the scope of a query across two namespaces.

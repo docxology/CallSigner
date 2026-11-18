@@ -48,6 +48,7 @@ SECTIONS = (
     "05_security.md",
     "06_evaluation.md",
     "07_discussion.md",
+    "08_supplement.md",
     "99_references.md",
 )
 MAX_SOURCE_BYTES = 2 * 1024 * 1024

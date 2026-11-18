@@ -118,6 +118,8 @@ trusted snapshot selection.
 
 ## Snapshot comparison and updates
 
+Choose a snapshot independently for each column when [exporting a portfolio](portfolio-export.md). A partial registry can be selected for a local portfolio. Selection does not apply or authorize an update to another registry. The [command reference](cli.md) distinguishes validation, expansion, and diff.
+
 `diff_registries(old, new)` returns deterministic added, removed and changed
 bindings, sorted by canonical UUID, together with both version/epoch/digest
 identities. It rejects comparisons across different namespaces. The diff does

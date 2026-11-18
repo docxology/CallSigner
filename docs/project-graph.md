@@ -2,7 +2,7 @@
 
 A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry contains identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
 
-Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains. The [portfolio replay](../examples/portfolios/README.md) shows how to select dependency-closed views and compare graph-only and paired bundles.
+Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains. The [portfolio replay](../examples/portfolios/README.md) shows how to select dependency-closed views and compare graph-only and paired bundles. The [structured export](portfolio-export.md) applies those selections side by side and records the exact results and their PNG digest.
 
 ## Record and edge contract
 
@@ -17,9 +17,11 @@ The four top-level fields are `format` with value `callsigner-project-graph`, `s
 
 Kinds and relation names are lowercase. Record and target IDs use the canonical UUIDv7 grammar from the registry. IDs are unique in one graph, and each record ID must occur in the selected registry. Every target must occur in the graph with the required kind. Each nonproject record belongs to at least one project. Every dependency from a record must remain visible in each project that contains the source. This makes each project's member view closed under those links, including when projects share a document or entity.
 
-The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB of raw and canonical JSON independently. Titles are trimmed, printable display strings of 1 to 160 Unicode code points. Optional labels belong in titles, and identity comparisons use UUIDs. Graph admission rejects conflicting records, repeated edges, ambiguous JSON, and mismatched pins. The graph schema documents structure. Runtime checks also verify registry membership, relation endpoints, and project closure.
+The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB of raw and canonical JSON independently. Titles are trimmed, printable display strings of 1 to 160 Unicode code points. Optional labels belong in titles, and identity comparisons use UUIDs. Graph admission rejects conflicting records, repeated edges, ambiguous JSON, and mismatched pins. The bundled [graph schema](../src/callsigner/schemas/project-graph-v1.schema.json) documents structure. Runtime checks also verify registry membership, relation endpoints, and project closure.
 
 ## Select and resolve
+
+The [command reference](cli.md) and [Python API](python-api.md) describe the interfaces and failure modes.
 
 The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Set `--at` to a fixed UTC instant for a reproducible freshness decision. Without it, the CLI uses current UTC.
 
