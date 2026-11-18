@@ -2,6 +2,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{microtype}
+\usepackage[hmargin=0.58in,vmargin=0.62in]{geometry}
 \usepackage{xurl}
 \usepackage{longtable}
 \usepackage{booktabs}
@@ -9,5 +10,5 @@
 \usepackage{fvextra}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 \setlength{\emergencystretch}{3em}
-\AtBeginDocument{\definecolor{CallSignerLink}{HTML}{244D70}\hypersetup{colorlinks=true,allcolors=CallSignerLink}}
+\AtBeginDocument{\definecolor{CallSignerLink}{HTML}{A12427}\hypersetup{colorlinks=true,allcolors=CallSignerLink}}
 ```

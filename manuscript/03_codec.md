@@ -26,7 +26,7 @@ The epoch occupies four unsigned big-endian bytes. The UUID occupies 16 network-
 The serialization in [@def:framed-message] is injective on valid $(N,E,U)$ tuples.
 :::
 
-**Argument.** Equal serialized messages have equal namespace-length bytes at the fixed offset after $D$. Those lengths locate the namespace bytes and the two fixed-width fields that follow. Equality of the ASCII strings, unsigned big-endian epoch bytes, and UUID network bytes then implies equality of all three inputs. The equality argument uses the serialized input to the keyed function.
+**Argument.** Equal serialized messages have equal namespace-length bytes at the fixed offset after $D$. Those lengths locate the namespace bytes and the two fixed-width fields that follow. Equality of the ASCII strings, unsigned big-endian epoch bytes, and UUID network bytes then implies equality of all three inputs. The equality argument concerns the complete input to the keyed function. The output range is finite. The PRF and truncation analysis in [@prop:prf-issuance-bound] quantifies a different event, equality of outputs for distinct admitted frames.
 
 ::: {.definition #def:derived-value title="Truncated keyed value"}
 Take the first 16 bytes of the HMAC-SHA-256 digest in standard digest order [@fips1804]. A reserved result fails as described in [@def:issuance-input].
@@ -38,7 +38,7 @@ $$ {#eq:derived-value}
 
 The reference delegates HMAC to Python's standard library. Published HMAC-SHA-256 vectors exercise that primitive [@rfc4231]. The CallSigner fixtures exercise the framing and the truncation in [@eq:derived-value] as well. In the public codec fixture, $N$ is `cogsec`, $E=1$, the namespace-length byte is `06`, and the epoch bytes are `00000001`. The 48-byte message produces the allowed value `c3d5394f2d6df19fe8e893a880855f6d`. Its complete public seed, UUID, digest, and envelopes are stored in `vectors/codec-v1.json`.
 
-The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope.
+The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
 ## Envelope and parsing
 

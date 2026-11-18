@@ -6,10 +6,12 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Three patterned rows converge through an identity tile and a directed graph into three structured portfolio columns."
+      "alt": "Four stages trace a scoped UUIDv7 through HMAC and three encodings to a pinned graph. Harbor has one project, two tasks, two documents, and two entities. A separate citation links the documents."
     },
     "frontmatter": [
-      "00_graphical_abstract.md"
+      "00_graphical_abstract.md",
+      "00_graphical_case.md",
+      "00_graphical_verification.md"
     ]
   },
   "authors": [
@@ -50,8 +52,8 @@
   "rendering": {
     "fail_on_latex_warnings": true,
     "section_breaks": false,
-    "cover_height_fraction": 0.56,
-    "front_matter_figure_height_fraction": 0.62
+    "cover_height_fraction": 0.59,
+    "front_matter_figure_height_fraction": 0.72
   },
   "steganography": {
     "enabled": false
