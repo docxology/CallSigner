@@ -1,8 +1,8 @@
 # Project graphs
 
-A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry still contains only identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
+A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry contains identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
 
-Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains.
+Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains. The [portfolio replay](../examples/portfolios/README.md) shows how to select dependency-closed views and compare graph-only and paired bundles. The [structured export](portfolio-export.md) applies those selections side by side and records the exact results and their PNG digest.
 
 ## Record and edge contract
 
@@ -17,11 +17,13 @@ The four top-level fields are `format` with value `callsigner-project-graph`, `s
 
 Kinds and relation names are lowercase. Record and target IDs use the canonical UUIDv7 grammar from the registry. IDs are unique in one graph, and each record ID must occur in the selected registry. Every target must occur in the graph with the required kind. Each nonproject record belongs to at least one project. Every dependency from a record must remain visible in each project that contains the source. This makes each project's member view closed under those links, including when projects share a document or entity.
 
-The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB of raw and canonical JSON independently. Titles are trimmed, printable display strings of 1 to 160 Unicode code points. Optional labels belong in titles, and identity comparisons use UUIDs. Graph admission rejects conflicting records, repeated edges, ambiguous JSON, and mismatched pins. The graph schema documents structure. Runtime checks also verify registry membership, relation endpoints, and project closure.
+The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB of raw and canonical JSON independently. Titles are trimmed, printable display strings of 1 to 160 Unicode code points. Optional labels belong in titles, and identity comparisons use UUIDs. Graph admission rejects conflicting records, repeated edges, ambiguous JSON, and mismatched pins. The bundled [graph schema](../src/callsigner/schemas/project-graph-v1.schema.json) documents structure. Runtime checks also verify registry membership, relation endpoints, and project closure.
 
 ## Select and resolve
 
-The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Use `--at` with a recorded UTC instant for historical reproduction. Without it, the CLI uses current UTC.
+The [command reference](cli.md) and [Python API](python-api.md) describe the interfaces and failure modes.
+
+The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Set `--at` to a fixed UTC instant for a reproducible freshness decision. Without it, the CLI uses current UTC.
 
 | Command | Result |
 | --- | --- |
@@ -29,7 +31,7 @@ The CLI uses two trusted pins and one explicit validity decision. It checks the 
 | `callsigner project validate` | Validated graph and registry pins, context, freshness and counts |
 | `callsigner project resolve CODE` | Record and typed relations, plus member records for a project |
 
-The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Retain both original snapshots and pins to reproduce historical lookup.
+The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Use the same snapshots, pins, and validity instant to reproduce the lookup.
 
 In Python, construct a validated immutable graph with `ProjectGraph.from_json(payload, registry=registry, expected_sha256=graph_digest)`. Use `resolve(code)` for the registry-to-graph join, `record(canonical_id)` for direct lookup, and `members(project_id)` for the project view. These methods are deterministic and do not read the clock. Call `registry.check_freshness(at)` where the application decides which as-of time it trusts.
 

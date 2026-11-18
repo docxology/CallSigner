@@ -59,7 +59,7 @@ def example() -> dict[str, dict]:
     }
     codes = {}
     namespace_bytes = NAMESPACE.encode("ascii")
-    context = (b"CallSigner\x00M0\x00derive\x00" + struct.pack(">B", len(namespace_bytes))
+    context = (b"CallSigner\x00\x4d\x30\x00derive\x00" + struct.pack(">B", len(namespace_bytes))
                + namespace_bytes + struct.pack(">I", EPOCH))
     for name, (kind, title) in RECORDS.items():
         identity = identities[name]

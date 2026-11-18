@@ -1,4 +1,4 @@
-"""Deterministic M0 derivation and canonical, reversible surface rendering.
+"""Deterministic derivation and canonical, reversible surface rendering.
 
 The checksum detects input errors; it is not a MAC. A derived code is static
 and replayable. HMAC verification requires the namespace seed and does not
@@ -15,7 +15,8 @@ from uuid import RFC_4122, UUID
 
 from .errors import CallSignerError, ChecksumError, CodeFormatError
 
-DERIVATION_DOMAIN = b"CallSigner\x00M0\x00derive\x00"
+# Fixed domain separation for the version 1 derivation.
+DERIVATION_DOMAIN = b"CallSigner\x00\x4d\x30\x00derive\x00"
 CONSONANTS = "bdfghjklmnprstvz"
 VOWELS = "aiou"
 ZBASE32_ALPHABET = "ybndrfg8ejkmcpqxot1uwisza345h769"
@@ -236,7 +237,7 @@ def _unrender(payload: str, surface: str) -> bytes:
 
 
 def encode(value: bytes, *, namespace: str, epoch: int, surface: str) -> str:
-    """Render a value into one exact, checksummed M0 envelope."""
+    """Render a value into one exact, checksummed version 1 envelope."""
     parsed = Code(namespace, epoch, surface, value)
     payload = _render(parsed.value, parsed.surface)
     checksum = _checksum(value, namespace=namespace, epoch=epoch, surface=surface)

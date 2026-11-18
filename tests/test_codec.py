@@ -18,7 +18,7 @@ VALUE = bytes.fromhex("00112233445566778899aabbccddeeff")
 
 class PrimitiveKnownAnswers(unittest.TestCase):
     def test_rfc4231_hmac_sha256_test_case_one(self):
-        # RFC 4231 §4.2, HMAC-SHA-256. This covers the primitive actually used.
+        # RFC 4231 `4.2, HMAC-SHA-256. This covers the primitive actually used.
         self.assertEqual(
             codec._hmac_sha256(b"\x0b" * 20, b"Hi There").hex(),
             "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
@@ -213,7 +213,7 @@ class DerivationVerification(unittest.TestCase):
         digest = bytes(range(32))
         with patch("callsigner.codec._hmac_sha256", return_value=digest) as primitive:
             result = codec.derive_value(SEED, IDENTITY, namespace="mesh", epoch=0x01020304)
-        expected = (b"CallSigner\x00M0\x00derive\x00\x04mesh\x01\x02\x03\x04" + UUID(IDENTITY).bytes)
+        expected = (b"CallSigner\x00\x4d\x30\x00derive\x00\x04mesh\x01\x02\x03\x04" + UUID(IDENTITY).bytes)
         primitive.assert_called_once_with(SEED, expected)
         self.assertEqual(result, digest[:16])
 

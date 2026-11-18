@@ -1,25 +1,31 @@
-# Security method and operating assumptions
+# Trust, integrity, and operating assumptions
 
-The unit of analysis is a boundary crossing. For each crossing, identify the input an adversary can alter, the authority that consumes it, and the asset at risk. The assets are seed confidentiality, identity-binding integrity, the consumer's selected snapshot, and availability of the local process. The operator, interpreter, imported dependencies, and build tools are within the trusted computing base for this deployment. The separation of inputs and decisions in [@tbl:security-boundaries] follows the fail-safe defaults and separation of privilege principles of [@saltzer1975].
+CallSigner checks local inputs at the boundaries in [@tbl:security-boundaries]. Its trusted computing base comprises the interpreter, installed dependencies, and operating system. A caller controls seed handling, selection of digest pins, and interpretation of successful lookups. The separation of local evidence and application authority follows the security principles of [@saltzer1975] and the end-to-end placement argument of [@saltzer1984].
 
-| Boundary | Plausible attack | M0 control and limit |
+| Boundary | Input subject to change | Scoped control |
 |---|---|---|
-| Text to envelope | Aliases or oversized input | Exact grammar, bounded input and canonical decode |
-| Context to derivation | Ambiguous concatenation or context substitution | Length framing, fixed widths and explicit context |
-| Registry bytes to records | Duplicate keys or conflicting bindings | Strict parsing, closed schema and semantic uniqueness |
-| Version to selected data | Different bytes under the same version | Caller selects a trusted canonical digest |
-| Historical data to current use | Expired or older snapshot selected | Explicit freshness and pairwise update checks |
-| Static code to trust | Repeated code treated as a live identity proof | Separate decode, derivation and membership results |
-| Source to paper | Stale evidence or changed source | Clean revision, input hashes and derivative inventory |
+| Text to envelope | Spelling, length, context, checksum | Exact grammar, bounded parsing, canonical re-encoding |
+| Input to keyed derivation | Namespace, epoch, UUID | Injective framing and scoped verification |
+| Data to records | Registry and graph bytes | Strict parser, closed schema, unique keys, and checked edges |
+| Pin to selected data | Digest and candidate snapshot | Selection through the caller's trusted channel |
+| Time to admitted use | Evaluation time and timestamps | Validity interval and pairwise update checks |
+| Resolution to application action | Code and requested operation | Scope and membership evidence for application policy |
+| Source to manuscript | Build inputs and supplied report | Source hashes, tool identity, and derivative inventory |
 
-: Boundary crossings, adversary-controlled inputs, and corresponding M0 controls. {#tbl:security-boundaries}
+: Assurance boundaries. Each control supports a bounded decision with an explicit input. The caller supplies selection authority and application policy. {#tbl:security-boundaries}
 
-Each row is a threat hypothesis paired with an implemented control. The separate repository threat model adds reachability evidence, residual assumptions, and severity calibration. Conformance tests inspect the behavior of individual controls.
+## Keys and digest pins
 
-The caller supplies a seed for derivation and keyed comparison. Thirty-two bytes define the input shape. Key generation must supply unpredictability independently, as distinguished from output width in [@rfc4086]. The CLI reads bounded seed files and reports fixed errors. Committed fixtures use public test keys. In-memory copies, interpreter temporaries, process snapshots, and host logs remain part of the caller's operational secret handling.
+The 32-byte seed has a specified width. Its unpredictability depends on the generation procedure [@rfc4086]. Committed fixtures use public test seeds. Deployment protects seed files and process memory using its own operating controls. The code and public digest may be appropriate to share even when enrolled metadata is sensitive. A consumer with the registry can inspect the assigned callsigns and UUIDs, including UUIDv7 time fields.
 
-An attacker who can replace a registry and persuade a consumer to trust its new digest can choose the table the consumer uses. Hashing that table does not prevent the substitution. Likewise, an attacker who learns a valid static code can repeat it. The resulting risk is not addressed by a stronger checksum. Applications must not reuse a successful decode or membership result as an authorization capability unless they separately define and enforce that capability.
+::: {.definition #def:pin-authority title="Content evidence under a trusted pin"}
+For admitted canonical bytes $b$ and caller-selected digest $h$, the pin check establishes the equality $\operatorname{SHA256}(b)=h$. Using this equality to select an intended record set requires a trusted association between $h$ and that set.
+:::
 
-Reserved values and duplicate checks have narrow roles. They make special-value behavior explicit and prevent one accepted snapshot from containing ambiguous bindings. They do not protect every possible distributed issuance workflow. Multiple writers, stale snapshots, and race-free publication need coordination outside the single immutable snapshot object.
+Collision resistance and second-preimage resistance concern different experiments [@rogaway2004]. The fixed-reference interpretation of [@def:pin-authority] assumes a trusted intended input and pin. The caller that lets an unauthenticated source choose its own pin has only a consistency check for that candidate. Two pins are required in the project CLI because each file supplies different data. The graph's stored registry digest checks their consistency under [@def:bound-snapshot-pair].
 
-M0's pure lookup method minimizes ambient state, but purity does not imply privacy. A registry is an explicit mapping that its holder can inspect. Callsigns and UUIDv7 values may be identifying metadata. Future encrypted storage must address who can read the registry, which fields leak while locked, how backups are authenticated, and how seed rotation interacts with historical disclosure. Those questions are deferred, not answered by the local-only execution model.
+## Application interpretation
+
+A static accepted envelope can be repeated. [@tbl:design-choices] separates the resulting interpretation from decisions about a live party, authorization, or document custody. An application uses a fresh exchange with transcript and counterparty evidence when identity proof requires liveness. A user interface can display a successful resolution as a matched local record and display authorization separately if its own policy establishes that outcome.
+
+The per-snapshot uniqueness controls protect a local read. Distributed enrollment also depends on coordination of writers and selection of a trusted baseline before publishing a candidate. Registry freshness uses the caller's supplied time, and reproducibility under a selected graph uses both pins.

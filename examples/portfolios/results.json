@@ -1,0 +1,471 @@
+{
+  "as_of": "2026-11-17T12:00:00Z",
+  "epoch": 7,
+  "format": "callsigner-portfolio-replay-v1",
+  "kinds": {
+    "CHECKLIST": "document",
+    "FIELD": "entity",
+    "GUIDE": "document",
+    "HARBOR": "project",
+    "INSPECT": "task",
+    "PUBLISH": "task",
+    "REVIEW": "entity"
+  },
+  "namespace": "harbor",
+  "owner": "HARBOR",
+  "portfolios": {
+    "field": {
+      "bundles": {
+        "graph-only": {
+          "envelopes": {
+            "absent": 0,
+            "registry-only": 9,
+            "typed": 12
+          },
+          "graph": "field-graph-only-graph.json",
+          "graph_bytes": 1047,
+          "graph_sha256": "fe45758b7c0c79aa62f50eed9b254ac6977793abdc1059e0582dd738afdc4028",
+          "outcomes": {
+            "CHECKLIST": "typed",
+            "FIELD": "typed",
+            "GUIDE": "registry-only",
+            "HARBOR": "typed",
+            "INSPECT": "typed",
+            "PUBLISH": "registry-only",
+            "REVIEW": "registry-only"
+          },
+          "registry": "full-registry.json",
+          "registry_bytes": 1190,
+          "registry_entries": 7,
+          "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b"
+        },
+        "paired": {
+          "envelopes": {
+            "absent": 9,
+            "registry-only": 0,
+            "typed": 12
+          },
+          "graph": "field-paired-graph.json",
+          "graph_bytes": 1047,
+          "graph_sha256": "60fbb91dc0c9b4c6e74b786f11bdad736e8d84c5eec7b41b4c8daa17e5d9c734",
+          "outcomes": {
+            "CHECKLIST": "typed",
+            "FIELD": "typed",
+            "GUIDE": "absent",
+            "HARBOR": "typed",
+            "INSPECT": "typed",
+            "PUBLISH": "absent",
+            "REVIEW": "absent"
+          },
+          "registry": "field-paired-registry.json",
+          "registry_bytes": 761,
+          "registry_entries": 4,
+          "registry_sha256": "d8b57b92284a570f5422322ba7d29bfdee7fdc18e4d7704900b3a2d6b9786817"
+        }
+      },
+      "closure_added": [
+        "CHECKLIST",
+        "FIELD"
+      ],
+      "edges": [
+        [
+          "CHECKLIST",
+          "authored-by",
+          "FIELD"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "CHECKLIST"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "FIELD"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "INSPECT"
+        ],
+        [
+          "INSPECT",
+          "assigned-to",
+          "FIELD"
+        ],
+        [
+          "INSPECT",
+          "uses",
+          "CHECKLIST"
+        ]
+      ],
+      "requested": [
+        "INSPECT"
+      ],
+      "visible_records": [
+        "CHECKLIST",
+        "FIELD",
+        "HARBOR",
+        "INSPECT"
+      ]
+    },
+    "full": {
+      "bundles": {
+        "full": {
+          "envelopes": {
+            "absent": 0,
+            "registry-only": 0,
+            "typed": 21
+          },
+          "graph": "full-graph.json",
+          "graph_bytes": 1888,
+          "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+          "outcomes": {
+            "CHECKLIST": "typed",
+            "FIELD": "typed",
+            "GUIDE": "typed",
+            "HARBOR": "typed",
+            "INSPECT": "typed",
+            "PUBLISH": "typed",
+            "REVIEW": "typed"
+          },
+          "registry": "full-registry.json",
+          "registry_bytes": 1190,
+          "registry_entries": 7,
+          "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b"
+        }
+      },
+      "closure_added": [],
+      "edges": [
+        [
+          "CHECKLIST",
+          "authored-by",
+          "FIELD"
+        ],
+        [
+          "GUIDE",
+          "authored-by",
+          "REVIEW"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "CHECKLIST"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "FIELD"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "GUIDE"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "INSPECT"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "PUBLISH"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "REVIEW"
+        ],
+        [
+          "INSPECT",
+          "assigned-to",
+          "FIELD"
+        ],
+        [
+          "INSPECT",
+          "uses",
+          "CHECKLIST"
+        ],
+        [
+          "PUBLISH",
+          "assigned-to",
+          "REVIEW"
+        ],
+        [
+          "PUBLISH",
+          "uses",
+          "CHECKLIST"
+        ],
+        [
+          "PUBLISH",
+          "uses",
+          "GUIDE"
+        ]
+      ],
+      "requested": [
+        "CHECKLIST",
+        "FIELD",
+        "GUIDE",
+        "INSPECT",
+        "PUBLISH",
+        "REVIEW"
+      ],
+      "visible_records": [
+        "CHECKLIST",
+        "FIELD",
+        "GUIDE",
+        "HARBOR",
+        "INSPECT",
+        "PUBLISH",
+        "REVIEW"
+      ]
+    },
+    "review": {
+      "bundles": {
+        "graph-only": {
+          "envelopes": {
+            "absent": 0,
+            "registry-only": 3,
+            "typed": 18
+          },
+          "graph": "review-graph-only-graph.json",
+          "graph_bytes": 1559,
+          "graph_sha256": "b4903711650e59a23aa5bcc4ee16ee672193f2cbed2512796c95d451c64fdd32",
+          "outcomes": {
+            "CHECKLIST": "typed",
+            "FIELD": "typed",
+            "GUIDE": "typed",
+            "HARBOR": "typed",
+            "INSPECT": "registry-only",
+            "PUBLISH": "typed",
+            "REVIEW": "typed"
+          },
+          "registry": "full-registry.json",
+          "registry_bytes": 1190,
+          "registry_entries": 7,
+          "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b"
+        },
+        "paired": {
+          "envelopes": {
+            "absent": 3,
+            "registry-only": 0,
+            "typed": 18
+          },
+          "graph": "review-paired-graph.json",
+          "graph_bytes": 1559,
+          "graph_sha256": "de0ccf9d4db974e60eab9f024a065a4063ce6af6298fa6abb9bd5b68ee7733f2",
+          "outcomes": {
+            "CHECKLIST": "typed",
+            "FIELD": "typed",
+            "GUIDE": "typed",
+            "HARBOR": "typed",
+            "INSPECT": "absent",
+            "PUBLISH": "typed",
+            "REVIEW": "typed"
+          },
+          "registry": "review-paired-registry.json",
+          "registry_bytes": 1046,
+          "registry_entries": 6,
+          "registry_sha256": "05a984cf6c488f0cd18f7270606d04f5f8422aeacd8cf3211b4b777f48490887"
+        }
+      },
+      "closure_added": [
+        "CHECKLIST",
+        "FIELD",
+        "GUIDE",
+        "REVIEW"
+      ],
+      "edges": [
+        [
+          "CHECKLIST",
+          "authored-by",
+          "FIELD"
+        ],
+        [
+          "GUIDE",
+          "authored-by",
+          "REVIEW"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "CHECKLIST"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "FIELD"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "GUIDE"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "PUBLISH"
+        ],
+        [
+          "HARBOR",
+          "contains",
+          "REVIEW"
+        ],
+        [
+          "PUBLISH",
+          "assigned-to",
+          "REVIEW"
+        ],
+        [
+          "PUBLISH",
+          "uses",
+          "CHECKLIST"
+        ],
+        [
+          "PUBLISH",
+          "uses",
+          "GUIDE"
+        ]
+      ],
+      "requested": [
+        "PUBLISH"
+      ],
+      "visible_records": [
+        "CHECKLIST",
+        "FIELD",
+        "GUIDE",
+        "HARBOR",
+        "PUBLISH",
+        "REVIEW"
+      ]
+    }
+  },
+  "status_model": {
+    "field": {
+      "groups": [
+        {
+          "flags": [
+            "typed"
+          ],
+          "records": [
+            "CHECKLIST",
+            "FIELD",
+            "HARBOR",
+            "INSPECT"
+          ]
+        },
+        {
+          "flags": [
+            "miss"
+          ],
+          "records": [
+            "GUIDE",
+            "PUBLISH",
+            "REVIEW"
+          ]
+        }
+      ],
+      "mutual_information_bits": 0.985228,
+      "observed_views": [
+        "field"
+      ]
+    },
+    "field+review": {
+      "groups": [
+        {
+          "flags": [
+            "typed",
+            "typed"
+          ],
+          "records": [
+            "CHECKLIST",
+            "FIELD",
+            "HARBOR"
+          ]
+        },
+        {
+          "flags": [
+            "typed",
+            "miss"
+          ],
+          "records": [
+            "INSPECT"
+          ]
+        },
+        {
+          "flags": [
+            "miss",
+            "typed"
+          ],
+          "records": [
+            "GUIDE",
+            "PUBLISH",
+            "REVIEW"
+          ]
+        }
+      ],
+      "mutual_information_bits": 1.448816,
+      "observed_views": [
+        "field",
+        "review"
+      ]
+    },
+    "full": {
+      "groups": [
+        {
+          "flags": [
+            "typed"
+          ],
+          "records": [
+            "CHECKLIST",
+            "FIELD",
+            "GUIDE",
+            "HARBOR",
+            "INSPECT",
+            "PUBLISH",
+            "REVIEW"
+          ]
+        }
+      ],
+      "mutual_information_bits": 0.0,
+      "observed_views": [
+        "full"
+      ]
+    },
+    "review": {
+      "groups": [
+        {
+          "flags": [
+            "typed"
+          ],
+          "records": [
+            "CHECKLIST",
+            "FIELD",
+            "GUIDE",
+            "HARBOR",
+            "PUBLISH",
+            "REVIEW"
+          ]
+        },
+        {
+          "flags": [
+            "miss"
+          ],
+          "records": [
+            "INSPECT"
+          ]
+        }
+      ],
+      "mutual_information_bits": 0.591673,
+      "observed_views": [
+        "review"
+      ]
+    }
+  },
+  "surfaces": [
+    "v",
+    "b",
+    "e"
+  ]
+}
