@@ -110,4 +110,4 @@ The source archive includes the registry, graph, full envelopes, and executable 
 
 : Deterministic checks for the two-file project workflow. The time check uses the registry's half-open validity interval. {#tbl:project-checks}
 
-An operator can choose a new graph pin when the work plan changes under the same registry. A new registry snapshot requires a graph bound to that snapshot's digest and a fresh explicit selection of the pair. This change selects a different application view under [@def:bound-snapshot-pair], while code derivation continues to consume the issuance tuple in [@def:issuance-input].
+An operator can choose a new graph pin when the work plan changes under the same registry. A new registry snapshot requires a graph bound to that snapshot's digest and a fresh explicit selection of the pair. This change selects a different application view under [@def:bound-snapshot-pair], while code derivation continues to consume the issuance tuple in [@def:issuance-input]. [@def:callsign-portfolio] constructs two smaller handoffs from this fixture while preserving the dependencies of each retained member.
