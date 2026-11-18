@@ -77,10 +77,10 @@ Graph validation also requires unique UUID keys enrolled in $S$ and the endpoint
 Under [@def:bound-snapshot-pair], [@eq:project-resolution] returns a record when the envelope resolves to a UUID in the graph. The CLI reports an error when either lookup is undefined. A project result also includes its direct roster and the members' declared outgoing edges, whose targets are contained by [@prop:closed-project-roster].
 
 ::: {.proposition #prop:project-surface-invariance title="Surface-invariant project resolution"}
-For a fixed admitted $S$, $G$, and $t$, any two valid envelopes with the same namespace, epoch, and raw value select the same record in [@eq:project-resolution]. If that record is a project, they select the same typed member roster.
+For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespace, epoch, and raw value both fail resolution or select the same record in [@eq:project-resolution]. If that record is a project, they select the same typed member roster.
 :::
 
-By [@prop:surface-round-trip], the surface decoders recover the same raw value. Both inputs then use the same registry key and yield the same UUID. The graph has one record per UUID, and its containment edges select the same members under either input. The local result in [@prop:project-surface-invariance] depends on the pinned data and carries no claim about who supplied the static envelope.
+By [@prop:surface-round-trip], the surface decoders recover the same raw value. Both inputs use the same scoped key and therefore have the same lookup outcome. A successful registry lookup gives the same UUID, and a successful graph lookup gives its unique record. Containment edges then select the same members under either input. The local result in [@prop:project-surface-invariance] depends on the pinned data and carries no claim about who supplied the static envelope.
 
 In the fixture, a field coordinator can read the HARBOR proquints aloud, paste its z-base-32 code into a work note, or use the emoji surface for a local rendering experiment. The next two literals are the exact proquint and z-base-32 HARBOR inputs. The JSON fixture retains the emoji string as its exact UTF-8 sequence.
 
