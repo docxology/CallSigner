@@ -1,0 +1,325 @@
+"""Independent source preflight tests; native rendering is a separate build gate."""
+
+from __future__ import annotations
+
+import importlib.util
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("callsigner_manuscript_build", ROOT / "scripts/render_manuscript.py")
+assert SPEC is not None and SPEC.loader is not None
+RENDER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(RENDER)
+
+
+def manuscript_copy(tmp_path: Path) -> Path:
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "manuscript", project / "manuscript")
+    return project
+
+
+def test_committed_manuscript_preflight_is_complete() -> None:
+    result = RENDER.check_sources(ROOT)
+    assert result["sections"] == len(RENDER.SECTIONS)
+    assert result["bibliography_entries"] >= 8
+    assert result["numbering"]["labels"]
+    assert set(result["source_hashes"]) == {
+        "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
+    } | set(result["numbering"]["assets"])
+
+
+@pytest.mark.parametrize(("addition", "diagnostic"), [
+    ("See [@def:missing-contract].", "unknown numbered manuscript reference"),
+    ("::: {.remark #def:witness}\nMismatch.\n:::", "invalid numbered formalism"),
+    ("$$x=1$$ {#eq:witness}\n\n$$x=2$$ {#eq:witness}", "duplicate numbered manuscript label"),
+    ("![Untracked image.](../output/figures/missing.png){#fig:witness}", "figure inventory differs"),
+])
+def test_numbered_inputs_fail_when_their_structure_is_invalid(tmp_path, addition, diagnostic) -> None:
+    section = f"# Numbering\n\n{addition}\n"
+    with pytest.raises(RENDER.BuildError, match=diagnostic):
+        RENDER.numbering_inventory({"01_numbering.md": section}, tmp_path)
+
+
+def test_literal_examples_are_not_counted_as_numbering(tmp_path) -> None:
+    section = '''# Numbering
+
+```markdown
+$$x=2$$ {#eq:literal}
+[@eq:absent]
+```
+
+The syntax `[@def:example]` is literal.
+'''
+    numbered, cited = RENDER.numbering_inventory({"01_numbering.md": section}, tmp_path)
+    assert not numbered["labels"]
+    assert not cited
+
+
+def test_numbered_figure_uses_caption_and_image_within_the_target(tmp_path) -> None:
+    section = RENDER.SECTIONS[0]
+    label = "fig:witness"
+    numbering = {
+        "labels": {label: {"section": section, "number": "1", "asset": "manuscript/figures/witness.png"}},
+        "references": {name: [label] if name == section else [] for name in RENDER.SECTIONS},
+    }
+    html = '''<a href="#fig:witness">1</a>
+<figure id="fig:witness">
+<a href="../figures/witness.png"><img src="../figures/witness.png" alt="Description">
+<span>Open full-size figure</span></a>
+<figcaption>Figure 1: Witness.</figcaption>
+</figure>'''
+    (tmp_path / "index.html").write_text(html)
+    for name in RENDER.SECTIONS:
+        (tmp_path / f"manuscript__{Path(name).stem}.html").write_text(html if name == section else "<p>Other section</p>")
+    assert RENDER.html_numbering(tmp_path, numbering) == {label: "1"}
+    (tmp_path / "index.html").write_text(html.replace("Figure 1:", "Figure 2:"))
+    with pytest.raises(RENDER.BuildError, match="target renders the wrong number"):
+        RENDER.html_numbering(tmp_path, numbering)
+
+
+def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    (project / "manuscript" / RENDER.SECTIONS[0]).unlink()
+    with pytest.raises(RENDER.BuildError, match="missing or unsafe"):
+        RENDER.check_sources(project)
+
+
+@pytest.mark.parametrize("token", ["{{UNRESOLVED}}", "[[FIG:missing]]", "TODO"])
+def test_unresolved_content_is_a_hard_error(tmp_path: Path, token: str) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript" / RENDER.SECTIONS[0]
+    path.write_text(path.read_text() + "\n" + token + "\n")
+    with pytest.raises(RENDER.BuildError, match="unresolved"):
+        RENDER.check_sources(project)
+
+
+def test_missing_citation_is_not_silently_rendered(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript" / RENDER.SECTIONS[0]
+    path.write_text(path.read_text() + "\nSee [@invented-reference].\n")
+    with pytest.raises(RENDER.BuildError, match="unknown manuscript citation"):
+        RENDER.check_sources(project)
+
+
+def test_remote_figure_is_not_an_offline_build_input(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript" / RENDER.SECTIONS[0]
+    path.write_text(path.read_text() + "\n![figure](https://example.invalid/image.png)\n")
+    with pytest.raises(RENDER.BuildError, match="remote manuscript image"):
+        RENDER.check_sources(project)
+
+
+def test_format_truthiness_does_not_enable_unrequested_derivatives(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/config.yaml"
+    config = json.loads(path.read_text())
+    config["render"]["formats"]["slides"] = "false"
+    path.write_text(json.dumps(config))
+    with pytest.raises(RENDER.BuildError, match="formats"):
+        RENDER.check_sources(project)
+
+
+@pytest.mark.parametrize("feature", ["steganography", "transmission_bookends"])
+@pytest.mark.parametrize("value", [True, "false", 0])
+def test_unrequested_workflows_are_explicitly_disabled(tmp_path: Path, feature: str, value: object) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/config.yaml"
+    config = json.loads(path.read_text())
+    target = config["steganography"] if feature == "steganography" else config["publication"][feature]
+    target["enabled"] = value
+    path.write_text(json.dumps(config))
+    with pytest.raises(RENDER.BuildError, match="workflow features"):
+        RENDER.check_sources(project)
+
+
+def test_duplicate_bibliography_keys_are_refused(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/references.bib"
+    path.write_text(path.read_text() + "\n@misc{rfc2104, title={Duplicate}}\n")
+    with pytest.raises(RENDER.BuildError, match="nonduplicate"):
+        RENDER.check_sources(project)
+
+
+def test_source_symlink_is_not_followed(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript" / RENDER.SECTIONS[0]
+    original = tmp_path / "elsewhere.md"
+    path.rename(original)
+    path.symlink_to(original)
+    with pytest.raises(RENDER.BuildError, match="missing or unsafe"):
+        RENDER.check_sources(project)
+
+
+@pytest.mark.parametrize("payload", [b'{"source_commit":"' + b"a" * 40 + b'","tests":NaN}', b'{"source_commit":"' + b"a" * 40 + b'","tests":1e999}', b'{"source_commit":"a","source_commit":"b"}', b"\xff"])
+def test_invalid_evidence_is_not_imported(tmp_path: Path, payload: bytes) -> None:
+    path = tmp_path / "evidence.json"
+    path.write_bytes(payload)
+    with pytest.raises(RENDER.BuildError):
+        RENDER.validate_report(path)
+
+
+def test_stale_report_source_is_rejected(tmp_path: Path) -> None:
+    path = tmp_path / "evidence.json"
+    path.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"status": "passed"}}))
+    with pytest.raises(RENDER.BuildError, match="source_commit differs"):
+        RENDER.validate_report(path, "b" * 40)
+
+
+def test_oversized_report_is_rejected_before_parse(tmp_path: Path) -> None:
+    path = tmp_path / "evidence.json"
+    path.write_bytes(b" " * (RENDER.MAX_REPORT_BYTES + 1))
+    with pytest.raises(RENDER.BuildError, match="bounded ordinary"):
+        RENDER.validate_report(path)
+
+
+def test_absent_report_is_explicit_in_evidence_appendix(tmp_path: Path) -> None:
+    path = tmp_path / "appendix.md"
+    assert RENDER.evidence_appendix(path, None, "a" * 40) is None
+    assert "No measured execution report was supplied" in path.read_text()
+
+
+def test_report_import_is_bound_to_exact_bytes_and_source(tmp_path: Path) -> None:
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"passed": 17}}))
+    appendix = tmp_path / "appendix.md"
+    result = RENDER.evidence_appendix(appendix, report, "a" * 40)
+    assert result == {"sha256": RENDER.sha256(report), "source_commit": "a" * 40}
+    assert "caller-supplied" in appendix.read_text()
+
+
+def test_html_asset_check_distinguishes_assets_from_citations() -> None:
+    parser = RENDER._ResourceParser()
+    parser.feed('<a href="https://www.rfc-editor.org/">source</a><script src="assets/math.js"></script>')
+    assert parser.remote == []
+    parser.feed('<script src="https://example.invalid/math.js"></script>')
+    assert parser.remote == ["script"]
+
+
+def test_output_dotdot_alias_cannot_overlap_manuscript(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    with pytest.raises(RENDER.BuildError, match="manuscript source"):
+        RENDER.resolve_output(project, Path("build/../manuscript"))
+
+
+def test_output_symlink_alias_cannot_overlap_manuscript(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    alias = tmp_path / "alias"
+    alias.symlink_to(project / "manuscript", target_is_directory=True)
+    with pytest.raises(RENDER.BuildError, match="manuscript source"):
+        RENDER.resolve_output(project, alias)
+
+
+def test_output_parent_symlink_alias_cannot_overlap_manuscript(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    alias = tmp_path / "project-alias"
+    alias.symlink_to(project, target_is_directory=True)
+    with pytest.raises(RENDER.BuildError, match="manuscript source"):
+        RENDER.resolve_output(project, alias / "manuscript/new-build")
+
+
+def test_output_cannot_modify_template_even_through_an_alias(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    template = tmp_path / "template"
+    template.mkdir()
+    alias = tmp_path / "template-alias"
+    alias.symlink_to(template, target_is_directory=True)
+    with pytest.raises(RENDER.BuildError, match="template source"):
+        RENDER.resolve_output(project, alias / "ignored-output", template)
+
+
+def test_output_outside_source_or_in_ignored_build_has_one_canonical_path(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    assert RENDER.resolve_output(project, Path("build/../build/paper")) == (project / "build/paper").resolve()
+    assert RENDER.resolve_output(project, tmp_path / "export") == (tmp_path / "export").resolve()
+
+
+@pytest.mark.parametrize("key", RENDER.NATIVE_ORIGIN_KEYS)
+def test_native_public_context_is_not_faked_by_a_standalone_build(key: str) -> None:
+    with pytest.raises(RENDER.BuildError, match="actual template custody"):
+        RENDER.check_native_context({key: "nominated"})
+    RENDER.check_native_context({key: ""})
+
+
+def test_staged_copy_is_independent_and_preserves_both_inputs(tmp_path: Path) -> None:
+    source = tmp_path / "source.txt"
+    source.write_bytes(b"reviewed manuscript input\n")
+    target = tmp_path / "stage/manuscript/section.md"
+    digest = RENDER.independent_copy(source, target, 1024)
+    assert digest == RENDER.sha256(source) == RENDER.sha256(target)
+    assert source.stat().st_ino != target.stat().st_ino
+    assert target.stat().st_nlink == 1
+    assert RENDER.independent_copy(source, target, 1024) == digest
+    source.write_bytes(b"later changed source\n")
+    with pytest.raises(RENDER.BuildError, match="differs; preserved"):
+        RENDER.independent_copy(source, target, 1024)
+    assert target.read_bytes() == b"reviewed manuscript input\n"
+
+
+def test_copy_refuses_fifo_without_waiting_for_a_writer(tmp_path: Path) -> None:
+    if not hasattr(os, "mkfifo"):
+        pytest.skip("platform has no FIFO constructor")
+    source = tmp_path / "input.fifo"
+    os.mkfifo(source)
+    with pytest.raises(RENDER.BuildError, match="bounded ordinary file"):
+        RENDER.independent_copy(source, tmp_path / "target", 1024)
+    assert not (tmp_path / "target").exists()
+
+
+def test_staging_parent_alias_is_refused(tmp_path: Path) -> None:
+    root = tmp_path / "root"
+    root.mkdir()
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (root / "alias").symlink_to(elsewhere, target_is_directory=True)
+    with pytest.raises(RENDER.BuildError, match="symlink aliases"):
+        RENDER.ordinary_descendant(root, root / "alias/output.txt")
+
+
+def test_artifact_manifest_covers_the_complete_export_except_its_receipt(tmp_path: Path) -> None:
+    output = tmp_path / "export"
+    files = {
+        "manuscript/00_abstract.md": b"# Abstract\n",
+        "manuscript/08_execution_evidence.md": b"# Execution evidence\n",
+        "output/pdf/callsigner-m0_combined.pdf": b"public test PDF fixture",
+        "output/web/index.html": b"<title>CallSigner</title>",
+        "output/web/assets/runtime.js": b"/* public test asset */",
+        "output/reports/manuscript_composition.json": b"{}\n",
+        "raster/page-01.png": b"public test raster fixture",
+    }
+    for name, data in files.items():
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (output / "render-receipt.json").write_text("{}\n")
+    result = RENDER.exported_artifacts(output)
+    assert result == {
+        name: {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)} for name, data in files.items()
+    }
+
+
+def test_artifact_manifest_rejects_a_symlink_directory_escape(tmp_path: Path) -> None:
+    output = tmp_path / "export"
+    output.mkdir()
+    elsewhere = tmp_path / "outside"
+    elsewhere.mkdir()
+    (elsewhere / "private.txt").write_text("not part of the export")
+    (output / "linked").symlink_to(elsewhere, target_is_directory=True)
+    with pytest.raises(RENDER.BuildError, match="escapes the output tree"):
+        RENDER.exported_artifacts(output)
+
+
+def test_artifact_manifest_rejects_a_receipt_symlink_before_excluding_it(tmp_path: Path) -> None:
+    output = tmp_path / "export"
+    output.mkdir()
+    source = tmp_path / "outside-receipt.json"
+    source.write_text("{}")
+    (output / "render-receipt.json").symlink_to(source)
+    with pytest.raises(RENDER.BuildError, match="escapes the output tree"):
+        RENDER.exported_artifacts(output)

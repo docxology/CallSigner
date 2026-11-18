@@ -1,0 +1,67 @@
+{
+  "format": "callsigner-project-example",
+  "namespace": "harbor",
+  "epoch": 7,
+  "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+  "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+  "at": "2026-11-17T12:00:00Z",
+  "public_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "codes": {
+    "HARBOR": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000001",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:mohaf-tujoj-tuguk-ditoj-fipur-rivah-vagup-zidoz:0z9kp3",
+        "b": "cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2",
+        "e": "cs1:harbor:7:e:🍎🍋🐝🐬⚓⚓🌵🦉⚓🚀💡🌵🐢🌻🌵🦉🐬🌵🎲🎲🎲🌻🍎🐙🔑🐝💡🎈💡🐙🌵💡:h0vev9"
+      }
+    },
+    "INSPECT": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000002",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:kovoh-nilok-movor-gijif-hihor-kivuk-lazuf-rihor:pgu87n",
+        "b": "cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg",
+        "e": "cs1:harbor:7:e:🌵🎲🎈🐙🍋🦉🔑🌵🍎🎲🎈🎲🦊🦉🦉🐬🐙🦉🐬🎲🌵🌻🎲🌵🌻🦊💡🐬🎲🦉🐬🎲:e94gn8"
+      }
+    },
+    "PUBLISH": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000003",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:kahun-dahup-figit-bubil-pajar-livid-zonin-nuhof:yjn09m",
+        "b": "cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq",
+        "e": "cs1:harbor:7:e:🌵🐢🦊🍋🐢🐢🦊🎈🐬🐙⚓⚓🐝🚀🐢🌻🎈🐢🐙🎲🌻🌻🍋🐢💡🎈🦉🍋🍋⚓🐬🐬:ul6qg0"
+      }
+    },
+    "CHECKLIST": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000004",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:nupah-juvag-hubon-dinig-vifor-kiviz-hasod-jidat:0223zz",
+        "b": "cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e",
+        "e": "cs1:harbor:7:e:🍋🔑🍎🐙🦉💡🍎🦊🐙🚀🐬🍋🐢🌵🦉🦊🔑🐙🎈🎲🌵🌻🍋💡🐙🦊🐬🐢🦉🐙🐙⚓:h8r70k"
+      }
+    },
+    "GUIDE": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000005",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:hisuf-vadam-ribam-lilik-hunip-bagit-sagot-popiz:wuxu2j",
+        "b": "cs1:harbor:7:b:eh3qy1fwbb47cu14ydqhb5pkuh:u2hauf",
+        "e": "cs1:harbor:7:e:🐙🌻🦊🐬🔑🐝🐙🍎🎲🐙🐝🍎🌻🦉⚓🌵🐙🔑🦉🎈🐝🐝⚓⚓🚀🐝🔑⚓🎈🎈🍋💡:k30n8x"
+      }
+    },
+    "FIELD": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000006",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:malam-hogon-ruzod-giluk-lubin-josam-rudap-jorip:x43kgh",
+        "b": "cs1:harbor:7:b:o8rrt4p9hr49c9y3mcrma1145e:5rqh7v",
+        "e": "cs1:harbor:7:e:🍎🐢🚀🍎🐙🍎🔑🍋🎲💡🔑🐢🦊🦉💡🌵🌻🚀🐢🍋🦉🎲🐝🍎🎲🚀🐙🎈🦉🎈⚓🎈:7cce9r"
+      }
+    },
+    "REVIEW": {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000007",
+      "surfaces": {
+        "v": "cs1:harbor:7:v:tanir-pijar-sihog-gusag-zaroz-tojag-maluv-dupat:vl754p",
+        "b": "cs1:harbor:7:b:4jp4k16frc9o8hzx5fbad9o6tw:7f04r6",
+        "e": "cs1:harbor:7:e:⚓🐬🦉🎲🎈🦉🐙🎲🚀🦉🐬🦊🦊💡🐝🦊💡🐬🔑💡⚓🍋🐙🦊🍎🐢💡🔑🐢🔑🍎⚓:5jhmc4"
+      }
+    }
+  }
+}

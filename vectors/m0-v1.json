@@ -1,0 +1,107 @@
+{
+  "format": "callsigner-m0-vectors",
+  "version": 1,
+  "warning": "PUBLIC TEST SEEDS: never use these seeds for real identities.",
+  "cases": [
+    {
+      "name": "baseline",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical_id": "01890f3e-2a10-7cc0-98c4-dc0c0c07398f",
+      "namespace": "cogsec",
+      "epoch": 1,
+      "message_hex": "43616c6c5369676e6572004d30006465726976650006636f677365630000000101890f3e2a107cc098c4dc0c0c07398f",
+      "hmac_sha256_hex": "c3d5394f2d6df19fe8e893a880855f6d7c702cbdaae7c93fe6267e2b23fd7e6b",
+      "value_hex": "c3d5394f2d6df19fe8e893a880855f6d",
+      "payloads": {
+        "v": "sazij-gojaz-fujot-zakiz-vogom-navom-mafaj-jutot",
+        "b": "axku1u3ppza3948e1qwebbk9pw",
+        "e": "🚀🦊⚓🦉🦊🍋🐙💡🐬⚓🌵⚓💡🐢🍋💡🔑🍎🔑🍎🍋🦊🎈🍎🍎🐝🍎🦉🦉💡🌵⚓"
+      },
+      "codes": {
+        "v": "cs1:cogsec:1:v:sazij-gojaz-fujot-zakiz-vogom-navom-mafaj-jutot:xk0hdp",
+        "b": "cs1:cogsec:1:b:axku1u3ppza3948e1qwebbk9pw:5q7km6",
+        "e": "cs1:cogsec:1:e:🚀🦊⚓🦉🦊🍋🐙💡🐬⚓🌵⚓💡🐢🍋💡🔑🍎🔑🍎🍋🦊🎈🍎🍎🐝🍎🦉🦉💡🌵⚓:7mxcq4"
+      }
+    },
+    {
+      "name": "different-epoch",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical_id": "01890f3e-2a10-7cc0-98c4-dc0c0c07398f",
+      "namespace": "cogsec",
+      "epoch": 7,
+      "message_hex": "43616c6c5369676e6572004d30006465726976650006636f677365630000000701890f3e2a107cc098c4dc0c0c07398f",
+      "hmac_sha256_hex": "fbead7f8518da5552f885a80b573c91c5a70bce27899f4c6d67b4ed36c92d0a5",
+      "value_hex": "fbead7f8518da5552f885a80b573c91c",
+      "payloads": {
+        "v": "zozop-tizum-jakat-pijij-fuvam-jopab-rijug-sohis",
+        "b": "9xipx6ntts1ikmhemkymkh6jdo",
+        "e": "💡🎲🔑🎈⚓🌻💡🍎🦉🐢🍎⚓🎈🦉🦉🦉🐬💡🍎🍎🦉🎈🍎🐝🎲🦉🌻🦊🚀🍋🐢🚀"
+      },
+      "codes": {
+        "v": "cs1:cogsec:7:v:zozop-tizum-jakat-pijij-fuvam-jopab-rijug-sohis:5qq0e8",
+        "b": "cs1:cogsec:7:b:9xipx6ntts1ikmhemkymkh6jdo:xk3w0u",
+        "e": "cs1:cogsec:7:e:💡🎲🔑🎈⚓🌻💡🍎🦉🐢🍎⚓🎈🦉🦉🦉🐬💡🍎🍎🦉🎈🍎🐝🎲🦉🌻🦊🚀🍋🐢🚀:vdfq5n"
+      }
+    },
+    {
+      "name": "different-namespace",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical_id": "01890f3e-2a10-7cc0-98c4-dc0c0c07398f",
+      "namespace": "mesh",
+      "epoch": 1,
+      "message_hex": "43616c6c5369676e6572004d300064657269766500046d6573680000000101890f3e2a107cc098c4dc0c0c07398f",
+      "hmac_sha256_hex": "9d64d17ca0c43222eb08d1b45a8c6dd831bb39bf2d6a0df36b1ccbf25bdea8f5",
+      "value_hex": "9d64d17ca0c43222eb08d1b45a8c6dd8",
+      "payloads": {
+        "v": "nujoh-tajus-pagah-gamof-vosam-takuh-jopas-kulim",
+        "b": "ui1pn9fyao3nf4ae4g4fiddp5y",
+        "e": "🍋⚓🌵🐙⚓🐢🌻🚀🎈🐝🚀🐙🦊🐬🐬🐬🔑🎲🐝🍎⚓🐢🎲🐙🦉🎈🍎🚀🌵⚓⚓🍎"
+      },
+      "codes": {
+        "v": "cs1:mesh:1:v:nujoh-tajus-pagah-gamof-vosam-takuh-jopas-kulim:qenmgj",
+        "b": "cs1:mesh:1:b:ui1pn9fyao3nf4ae4g4fiddp5y:j0z67f",
+        "e": "cs1:mesh:1:e:🍋⚓🌵🐙⚓🐢🌻🚀🎈🐝🚀🐙🦊🐬🐬🐬🔑🎲🐝🍎⚓🐢🎲🐙🦉🎈🍎🚀🌵⚓⚓🍎:c5659x"
+      }
+    },
+    {
+      "name": "upper-bound-context",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "canonical_id": "ffffffff-ffff-7fff-bfff-ffffffffffff",
+      "namespace": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "epoch": 4294967295,
+      "message_hex": "43616c6c5369676e6572004d300064657269766500206161616161616161616161616161616161616161616161616161616161616161ffffffffffffffffffff7fffbfffffffffffffff",
+      "hmac_sha256_hex": "6d94ad95e230937234fc23b739219beea5534822ff487a3d2ac0b111352f1a2d",
+      "value_hex": "6d94ad95e230937234fc23b739219bee",
+      "payloads": {
+        "v": "kukih-pukij-vamub-natuf-gigus-favul-gohod-nozov",
+        "b": "pskk5fxngnjzrp8hrq5u1ec57a",
+        "e": "🌵⚓🍋🐙🎈⚓🍋🦉🔑🐬🦊🐝🍋🦊🌻🐬🦊🐙💡🚀🐬🦊🎲🌻🦊🍋🐬🐢🍋🎲🔑🔑"
+      },
+      "codes": {
+        "v": "cs1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:4294967295:v:kukih-pukij-vamub-natuf-gigus-favul-gohod-nozov:xnl274",
+        "b": "cs1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:4294967295:b:pskk5fxngnjzrp8hrq5u1ec57a:59wtgw",
+        "e": "cs1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:4294967295:e:🌵⚓🍋🐙🎈⚓🍋🦉🔑🐬🦊🐝🍋🦊🌻🐬🦊🐙💡🚀🐬🦊🎲🌻🦊🍋🐬🐢🍋🎲🔑🔑:77k9np"
+      }
+    },
+    {
+      "name": "different-seed-and-identity",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "canonical_id": "00000000-0000-7000-8000-000000000001",
+      "namespace": "a",
+      "epoch": 1,
+      "message_hex": "43616c6c5369676e6572004d30006465726976650001610000000100000000000070008000000000000001",
+      "hmac_sha256_hex": "38316dcf1041a06259b04abd7337b349c783634a3021d76fdc6873595475f301",
+      "value_hex": "38316dcf1041a06259b04abd7337b349",
+      "payloads": {
+        "v": "gobud-kulaz-dadad-padof-jokub-hoput-lasul-ratan",
+        "b": "8yas5uaoegogrspojk6zgp7ujr",
+        "e": "🦊🍎🦊🐢🌵⚓🚀💡🐢🐝🐙🐢🎈🐝🌵🐬🦉🍋🎲🐝🐙🎈🎲⚓🌻🦊🦊🌻🎲🦊🐙🍋"
+      },
+      "codes": {
+        "v": "cs1:a:1:v:gobud-kulaz-dadad-padof-jokub-hoput-lasul-ratan:trysxz",
+        "b": "cs1:a:1:b:8yas5uaoegogrspojk6zgp7ujr:e443se",
+        "e": "cs1:a:1:e:🦊🍎🦊🐢🌵⚓🚀💡🐢🐝🐙🐢🎈🐝🌵🐬🦉🍋🎲🐝🐙🎈🎲⚓🌻🦊🦊🌻🎲🦊🐙🍋:nwdltk"
+      }
+    }
+  ]
+}

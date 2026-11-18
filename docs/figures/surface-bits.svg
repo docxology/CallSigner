@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="402" viewBox="0 0 960 402" role="img" aria-labelledby="title desc">
+  <title id="title">Payload encodings retain the same 128 bits</title>
+  <desc id="desc">The proquint payload has eight 16-bit words of five symbols with seven joining hyphens. The z-base-32 payload has 26 five-bit symbols and two obligatory zero padding bits. The emoji16-v1 payload contains 32 four-bit code points. Payload calculations omit envelope metadata and checksum.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3C5361"/>
+    </marker>
+  </defs>
+  <rect width="960" height="402" fill="white"/>
+  <text x="27" y="45" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="600" fill="#142633">One value, three payload layouts</text>
+  <text x="27" y="83" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#3C5361">Each row accounts for the same 128 data bits.</text>
+  <rect x="26" y="108" width="908" height="79" rx="10" fill="#EAF1F8" stroke="#244E78" stroke-width="2"/>
+  <text x="44" y="140" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#244E78">v · proquint</text>
+  <text x="291" y="140" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">8 × [4 + 2 + 4 + 2 + 4 bits]</text>
+  <text x="291" y="169" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#3C5361">7 joining hyphens</text>
+  <text x="913" y="155" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">47 ASCII chars</text>
+  <rect x="26" y="203" width="908" height="79" rx="10" fill="#E4F4F3" stroke="#006D73" stroke-width="2"/>
+  <text x="44" y="235" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#006D73">b · z-base-32</text>
+  <text x="291" y="235" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">26 × 5 bits = 128 data + 2 pad</text>
+  <text x="291" y="264" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#3C5361">2 mandatory zero bits</text>
+  <text x="913" y="250" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">26 ASCII chars</text>
+  <rect x="26" y="298" width="908" height="79" rx="10" fill="#F2F5F6" stroke="#3C5361" stroke-width="2"/>
+  <text x="44" y="330" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#3C5361">e · emoji16-v1</text>
+  <text x="291" y="330" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">32 × 4 bits</text>
+  <text x="291" y="359" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#3C5361">High nibble before low</text>
+  <text x="913" y="345" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#142633">32 code points</text>
+</svg>

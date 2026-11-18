@@ -1,0 +1,23 @@
+{
+  "format": "callsigner-registry",
+  "schema_version": "1.0.0",
+  "namespace": "cogsec",
+  "version": "1.0.0",
+  "epoch": 7,
+  "generated": "2026-11-17T00:00:00Z",
+  "expires": "2027-11-17T00:00:00Z",
+  "entries": [
+    {
+      "canonical_id": "019a8c00-0000-7000-8000-000000000001",
+      "callsign": "COGSEC-1",
+      "code_value": "00112233445566778899aabbccddeeff",
+      "tags": ["core", "example"]
+    },
+    {
+      "canonical_id": "019a8c00-0000-7000-8000-000000000002",
+      "callsign": "COGSEC-2",
+      "code_value": "ffeeddccbbaa99887766554433221100",
+      "tags": ["example"]
+    }
+  ]
+}

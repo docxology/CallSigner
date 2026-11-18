@@ -33,3 +33,11 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# M0 validation, packaging, and manuscript outputs
+.coverage
+.coverage.*
+/htmlcov/
+/coverage.xml
+/coverage.json
+/.uv/

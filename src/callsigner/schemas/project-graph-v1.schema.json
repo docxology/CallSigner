@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/docxology/CallSigner/raw/main/src/callsigner/schemas/project-graph-v1.schema.json",
+  "title": "CallSigner project graph, schema 1.0.0",
+  "description": "Local associations for records in one CallSigner M0 registry. A separate runtime check enforces digest binding, membership, unique identities and relations, printable titles, endpoint types and project closure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schema_version", "registry_sha256", "records"],
+  "properties": {
+    "format": {"const": "callsigner-project-graph"},
+    "schema_version": {"const": "1.0.0"},
+    "registry_sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {"$ref": "#/$defs/record"}
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation", "target"],
+      "properties": {
+        "relation": {"enum": ["contains", "uses", "assigned-to", "authored-by"]},
+        "target": {"$ref": "#/$defs/identity"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_id", "kind", "title", "relations"],
+      "properties": {
+        "canonical_id": {"$ref": "#/$defs/identity"},
+        "kind": {"enum": ["project", "task", "document", "entity"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 160},
+        "relations": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {"$ref": "#/$defs/relation"}
+        }
+      }
+    }
+  }
+}
