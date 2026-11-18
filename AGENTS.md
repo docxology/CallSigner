@@ -1,6 +1,6 @@
 # CallSigner development
 
-Read `docs/m0-protocol.md` before changing the codec or schema. Preserve `docs/specification-v1.0-draft.md` byte-for-byte as historical input. Update design decisions, vectors, tests, and manuscript together when changing a public contract.
+Read `docs/protocol.md`, `docs/registry-format.md`, or `docs/project-graph.md` for the contract affected by a change. Keep the contract, vectors, tests, and manuscript aligned. Preserve version 1 derivation bytes and canonical registry and graph identities.
 
 The codec must remain deterministic, strict, bounded, offline, and independent of a registry or clock. Distinguish checksum validity, shared-secret derivation verification, local registry membership, signed distribution, and counterparty authentication. Do not add normalization, fallback guesses, imported dictionaries, silent remapping, real test secrets, or security claims unsupported by the implementation.
 

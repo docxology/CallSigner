@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 538" width="1080" height="538"
+     role="img" aria-labelledby="title desc">
+  <title id="title">From a callsign query to a portable portfolio export</title>
+  <desc id="desc">Three canonical representations decode to a scoped value. Each column selects a registry
+    and project graph by digest. A sample grid compares typed records, registry bindings, absent bindings and
+    scope mismatches. The canonical JSON records the same matrix, its selected digests and the PNG digest.</desc>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8Z" fill="#394779"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #20304b; }
+      .title { font-size: 30px; font-weight: 700; }
+      .head { font-size: 22px; font-weight: 700; }
+      .body { font-size: 18px; fill: #43516b; }
+      .small { font-size: 16px; fill: #43516b; }
+      .label { font-size: 16px; font-weight: 700; }
+      .typed-text { fill: #203f70; }
+      .binding-text { fill: #713a20; }
+      .absent-text { fill: #41506a; }
+      .scope-text { fill: #534467; }
+      .card { fill: white; stroke: #c6ccdf; stroke-width: 1.3; }
+      .wire { fill: none; stroke: #394779; stroke-width: 2.3; marker-end: url(#arrow); }
+      .typed { fill: #e1ebf8; }
+      .binding { fill: #ffeedf; }
+      .absent { fill: #e9ebf0; }
+      .scope { fill: #eeebf4; }
+    </style>
+  </defs>
+  <rect width="1080" height="538" rx="19" fill="#f5f6fa"/>
+  <text x="29" y="47" class="title">From a callsign query to a portable portfolio</text>
+  <text x="29" y="76" class="body">Reversible input, locally selected data, and a reproducible image of the results</text>
+
+  <rect x="29" y="102" width="275" height="118" rx="12" class="card"/>
+  <text x="47" y="135" class="head">Decode a query</text>
+  <text x="47" y="166" class="body">Voice · Base32 · Emoji</text>
+  <text x="47" y="192" class="body">One scoped 128-bit value</text>
+  <path class="wire" d="M310 161H337"/>
+
+  <rect x="345" y="102" width="333" height="118" rx="12" class="card"/>
+  <text x="364" y="135" class="head">Select a pair per column</text>
+  <text x="364" y="166" class="body">Registry lookup → UUID</text>
+  <text x="364" y="192" class="body">Graph lookup → typed data</text>
+  <path class="wire" d="M684 161H711"/>
+
+  <rect x="719" y="102" width="332" height="118" rx="12" class="card"/>
+  <text x="738" y="135" class="head">Compare outcomes</text>
+  <text x="738" y="166" class="body">One explicit as-of instant</text>
+  <text x="738" y="192" class="body">Digest checks + registry freshness</text>
+
+  <rect x="29" y="249" width="685" height="225" rx="11" class="card"/>
+  <text x="46" y="279" class="head">Example selected columns</text>
+  <g class="label" text-anchor="middle">
+    <text x="260" y="312">Full</text>
+    <text x="384" y="312">Field graph</text>
+    <text x="508" y="312">Field paired</text>
+    <text x="632" y="312">Yard</text>
+  </g>
+  <g class="label">
+    <text x="46" y="352">Harbor PUBLISH</text>
+    <text x="46" y="394">Harbor CHECKLIST</text>
+    <text x="46" y="436">Yard INSPECT</text>
+  </g>
+  <g>
+    <rect x="202" y="327" width="116" height="34" rx="6" class="typed"/>
+    <rect x="326" y="327" width="116" height="34" rx="6" class="binding"/>
+    <rect x="450" y="327" width="116" height="34" rx="6" class="absent"/>
+    <rect x="574" y="327" width="116" height="34" rx="6" class="scope"/>
+    <rect x="202" y="369" width="116" height="34" rx="6" class="typed"/>
+    <rect x="326" y="369" width="116" height="34" rx="6" class="typed"/>
+    <rect x="450" y="369" width="116" height="34" rx="6" class="typed"/>
+    <rect x="574" y="369" width="116" height="34" rx="6" class="scope"/>
+    <rect x="202" y="411" width="116" height="34" rx="6" class="scope"/>
+    <rect x="326" y="411" width="116" height="34" rx="6" class="scope"/>
+    <rect x="450" y="411" width="116" height="34" rx="6" class="scope"/>
+    <rect x="574" y="411" width="116" height="34" rx="6" class="typed"/>
+  </g>
+  <g class="label" text-anchor="middle">
+    <text x="260" y="350" class="typed-text">Typed</text>
+    <text x="384" y="350" class="binding-text">Binding</text>
+    <text x="508" y="350" class="absent-text">Absent</text>
+    <text x="632" y="350" class="scope-text">Out of scope</text>
+    <text x="260" y="392" class="typed-text">Typed</text>
+    <text x="384" y="392" class="typed-text">Typed</text>
+    <text x="508" y="392" class="typed-text">Typed</text>
+    <text x="632" y="392" class="scope-text">Out of scope</text>
+    <text x="260" y="434" class="scope-text">Out of scope</text>
+    <text x="384" y="434" class="scope-text">Out of scope</text>
+    <text x="508" y="434" class="scope-text">Out of scope</text>
+    <text x="632" y="434" class="typed-text">Typed</text>
+  </g>
+  <path class="wire" d="M719 361H744"/>
+
+  <rect x="751" y="249" width="300" height="225" rx="11" fill="#fdf1e6" stroke="#d8b69a" stroke-width="1.3"/>
+  <text x="770" y="279" class="head">Export two files</text>
+  <rect x="769" y="297" width="264" height="60" rx="8" class="card"/>
+  <text x="784" y="322" class="head">portfolio.json</text>
+  <text x="784" y="343" class="small">Pins, ordered results, PNG hash</text>
+  <rect x="769" y="372" width="264" height="60" rx="8" class="card"/>
+  <text x="784" y="398" class="head">portfolio.png</text>
+  <text x="784" y="419" class="small">Deterministic comparative image</text>
+  <text x="770" y="457" class="small">Check the PNG against that hash.</text>
+
+  <path d="M29 495H1051" stroke="#c6ccdf"/>
+  <text x="29" y="522" class="body">Digest selection identifies data and image bytes. Application policy controls delivery and trust.</text>
+</svg>

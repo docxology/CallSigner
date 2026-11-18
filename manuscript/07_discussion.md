@@ -1,35 +1,31 @@
-# Discussion and remaining work
+# Interpretation and deployment
 
-## Relationship to prior work
+## Relationship to the literature
 
-CallSigner composes established primitives around a contract for displaying and resolving a deterministic identifier. An application can choose a compact ASCII, pronounceable, or visual rendering while selecting the same snapshot and consuming the same decoded bytes. [@tbl:scholarly-boundaries] distinguishes the borrowed techniques from the boundaries M0 defines.
+CallSigner couples deterministic representation with selection of local data. [@tbl:scholarly-boundaries] names the external technique at each boundary and the corresponding local contract.
 
-| Prior work | Technique used | M0 boundary |
+| Source | Imported idea | CallSigner contract |
 |---|---|---|
-| HMAC [@bellare1996; @rfc2104] | Keyed hash with published test cases | Fixed message frame and 128-bit truncation |
-| Proquint and z-base-32 [@proquint; @zbase32] | Reversible textual representations | Exact alphabets and canonical payloads |
-| Bech32m [@bech32m] | Public polynomial checksum | Context-bound custom envelope |
-| JSON canonicalization [@rfc8785] | Deterministic bytes for hashing | Closed registry data and order rules |
-| Signed update design [@tuf] | Role and freshness model for comparison | Future distribution authority |
+| HMAC [@bellare1996; @bellare2006; @rfc2104] | A keyed function over agreed bytes | Explicit context frame and 128-bit derivation value |
+| Proquints and z-base-32 [@proquint; @zbase32] | Human-facing reversible alphabets | Three exact representations of a scoped envelope |
+| Bech32m [@bech32m] | Public polynomial checksum | Canonical envelope and defined checksum input |
+| JSON canonicalization and hash naming [@rfc8785; @rfc6920] | Deterministic encoding and content references | Canonical bytes of a closed data model and independent digest selection |
+| Web Linking and PROV-DM [@rfc8288; @prov2013] | Typed relationships and attribution vocabulary | A local graph joined on UUIDs with scoped endpoint constraints |
+| Lattice fixed points [@tarski1955] | Closure under an increasing operator | A finite least roster for a requested set of members |
+| Quantitative information flow [@shannon1948; @smith2009] | Observation classes and measures of uncertainty | Explicit catalogue, prior, and report for portfolio comparisons |
+| End-to-end design [@saltzer1984] | Place application-level decisions where the policy and evidence are available | Decode, derive, select, resolve, then apply the caller's policy |
+| The Update Framework [@tuf] | Publisher roles, release metadata, and update verification | Explicit interface for a caller that obtains a pin and evaluation time through its own trusted channel |
 
-: Technical precedents and where the CallSigner contract begins. {#tbl:scholarly-boundaries}
+: Scholarly sources organized by the protocol decision they inform. The CallSigner column defines the scope evaluated by this manuscript. {#tbl:scholarly-boundaries}
 
-## Deployment and research questions
+The API boundary implements an end-to-end distinction from [@saltzer1984]. A local component can check its bytes and report a lookup. The receiving application can decide whether that lookup is sufficient to open a document, route a task, or authenticate a request. The application must possess its own evidence at that boundary. For example, the graph's `authored-by` relation is an assertion in selected data. A document service that treats it as access-control information must explicitly choose and authorize the source of that assertion.
 
-The Harbor case gives a concrete use for the distinction between rendering and lookup. A task code can lead to a document record and a responsible entity because the selected graph supplies typed links. Preserving the code while selecting different graph bytes can change those links. A deployment that needs historical interpretation therefore has to retain the graph pin alongside the registry pin. Evidence about the document body, assignments, or approvals needs its own authoring and custody policy.
+## Channel choice and interpretation
 
-M0 replaces a broad set of linked aspirations with a small conformance boundary. It is useful precisely because a code value, its three encodings, the envelope checksum, and the registry binding can be examined independently. An implementation that agrees on one layer does not automatically agree on another. For example, a decoder can round-trip a base-32 payload while accepting nonzero padding aliases; a registry can satisfy its schema while containing duplicate semantic bindings; and a checksummed code can be syntactically perfect while naming no record in the selected snapshot.
+The three encodings permit the caller to choose between ASCII length, pronounceable groups, and pictographic rendering. These are measurable representation properties. Human studies can control the encoded information and compare whole-code transcription time and error rates, including typography, language, noise, and assistive technology. The example and conformance suite establish implementation behavior for exact strings.
 
-The explicit snapshot digest makes historical replay reproducible, but it deliberately leaves trust selection visible. Pinning a digest out of band can support a controlled deployment; it cannot by itself decide which publisher, update, or retirement policy should be trusted. A later signed-distribution milestone should therefore evaluate a complete root-of-trust and update workflow rather than reinterpret the current unsigned loader as a partial authentication system.
+Registry and graph pins let two consumers recover the same interpretation when they share the same selected data and meet the same admission conditions. A project change can keep its identity and code while updating the graph digest. An application that records resolutions can store the envelope, pair of pins, and evaluation time to make that view reproducible. The deployment policy specifies the operator's digest source.
 
-The 128-bit value is long enough to produce substantial human-facing payloads. Eight proquints are pronounceable units, not a promise of concise speech. The emoji payload uses four bits per symbol rather than the much larger entropy estimate suggested by an uncurated Unicode repertoire. Its small fixed alphabet makes the mapping implementable and reversible; it does not establish superior accessibility or transcription fidelity. Future human-factors work should compare formats at matched information content and include screen readers, font variation, low-vision use, multilingual speakers, and noisy channels.
+## Conclusion
 
-Lossy abbreviation is deferred because its acceptance criteria depend on a live population, a phonetic model, and a deployment's tolerance for error. A ranked fuzzy expansion result would have a different type and different caller obligations from exact resolution. Learned metadata compression is also deferred; it must not become an implicit identity authority. M0 provides no channel-adaptive policy that automatically decides when a human can safely use a shorter identifier.
-
-The next storage milestone needs an authenticated encryption format, explicit KDF parameters and resource limits, atomic persistence, backup/export rules, and recovery tests. A mnemonic describing a seed cannot recreate independent metadata that was never deterministically derived from it. The design should distinguish loss of the password, loss of the seed, loss of the registry, and loss of the whole device, since their recovery prerequisites differ.
-
-A later Rust implementation can use the fixtures as a cross-language oracle, but passing them will be only the first compatibility check. It should also exercise strict errors, resource limits, malformed encodings, registry transition rules, and canonical serialization. FFI boundaries and long-lived secret memory would add attack surfaces absent from this Python-only M0.
-
-# Conclusion
-
-CallSigner M0 defines deterministic keyed identity codes and exact registry resolution without merging their trust claims. Its reference contribution is a complete byte contract, reversible surfaces, a strict envelope, bounded registry validation, and a reproducible evidence workflow. The method leaves authentication, encrypted recovery, signed distribution, and human usability studies as explicit future work. This separation makes the present artifact reviewable while keeping later guarantees from being claimed before their controls and evidence exist.
+A CallSigner envelope identifies a scoped 128-bit value. A selected registry assigns the value a UUID. A selected project graph assigns the UUID a typed record and relationships. Canonical encodings, explicit inputs, and strict local validators support deterministic interchange across these steps. The independent fixture and pinned render expose the exact conditions under which each result can be reproduced.

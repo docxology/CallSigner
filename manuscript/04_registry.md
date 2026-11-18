@@ -3,7 +3,7 @@
 ## Structure and validation layers
 
 ::: {.definition #def:registry-snapshot title="Validated snapshot and bindings"}
-A validated snapshot $S$ has namespace $N_S$, epoch $E_S$, stable version $v_S$, generation time $g_S$, expiry time $x_S$, and records $R_S$. Each record $r=(U,C,V,T)$ contains a canonical UUID, a callsign, a code value, and a sorted tuple of tags. The projections from $R_S$ to $U$, $C$, and $V$ are each injective. The timestamps are canonical whole-second UTC with $g_S<x_S$. The registry constructor stores records and lookup indexes with immutable values.
+A validated snapshot $S$ has namespace $N_S$, epoch $E_S$, stable version $v_S$, generation time $g_S$, expiry time $x_S$, and records $R_S$. Each record $r=(U,L,V,T)$ contains a canonical UUID, a callsign label, a code value, and a sorted tuple of tags. The projections from $R_S$ to $U$, $L$, and $V$ are each injective. The timestamps are canonical whole-second UTC with $g_S<x_S$. The registry constructor stores records and lookup indexes with immutable values.
 :::
 
 The wire object has format identifier `callsigner-registry` and schema version `1.0.0`. Callsigns are constrained uppercase ASCII, and code values are exactly 32 lowercase hex digits for the allowed bytes in [@def:issuance-input]. Additional properties are rejected at the document and entry boundaries. [@tbl:registry-validation] maps each invariant to the stage that can enforce it.
@@ -12,15 +12,15 @@ The wire object has format identifier `callsigner-registry` and schema version `
 | --- | --- | --- |
 | Byte input | Bounded strict UTF-8 with no BOM | Alternate input encodings and nonconforming byte streams |
 | Parsing | Unique object keys, finite JSON values, bounded copied nesting | Ambiguity before structural validation |
-| Schema | Draft 2020-12 types, lengths, grammars, and closed shapes | Unknown fields and structurally invalid bindings |
+| Schema | JSON Schema 2020-12 types, lengths, grammars, and closed shapes | Unknown fields and structurally invalid bindings |
 | Runtime | Exact epoch representation, timestamp ordering, independent uniqueness of UUIDs, callsigns, and values | Host-language ambiguities and conflicting records |
 | Normalization | Stable canonical bytes and optional digest pin | Drift in selected snapshot content |
 
-: Registry validation stages. Each stage acts on the result admitted by earlier checks. {#tbl:registry-validation}
+: Registry validation stages. Each stage consumes validated input from the adjacent stage. {#tbl:registry-validation}
 
-RFC 8259 recommends unique object member names and notes divergent receiver behavior when they are duplicated [@rfc8259]. M0 requires uniqueness before creating its object model. JSON Schema Draft 2020-12 can then enforce the structural vocabulary [@jsonschema2020]. Lookup uniqueness across specific record fields and temporal ordering are application invariants, so the runtime checks them explicitly. The program also validates the whole-second timestamps and the host-language representation of an epoch.
+RFC 8259 recommends unique object member names and notes divergent receiver behavior when they are duplicated [@rfc8259]. The parser checks uniqueness during object construction. JSON Schema 2020-12 can then enforce the structural vocabulary [@jsonschema2020]. Lookup uniqueness across specific record fields and temporal ordering are application invariants, so the runtime checks them explicitly. The program also validates the whole-second timestamps and the host-language representation of an epoch.
 
-The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. An entry count within the ceiling does not imply that the corresponding records fit the byte limit. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
+The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. A snapshot must satisfy both the entry-count and byte limits. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
 
 ## Canonical content identity
 
@@ -37,13 +37,21 @@ $$ {#eq:snapshot-identity}
 The displayed snapshot identifier is lowercase hexadecimal $H(X)$.
 :::
 
-The profile in [@eq:snapshot-identity] is defined over the closed CallSigner data model. RFC 8785 describes a general JSON canonicalization scheme with additional rules for property sorting and number serialization [@rfc8785]. [@def:canonical-snapshot] specifies CallSigner's normalization of registry records and tags. Whitespace, object key order, entry order, and tag order can vary without changing canonical bytes when all accepted records and metadata are the same. A stable version labels a proposed update but cannot identify the bytes by itself. Selecting a digest through an independently trusted channel gives the consumer a content check for the snapshot it meant to load.
+The profile in [@eq:snapshot-identity] is defined over the closed CallSigner data model. RFC 8785 specifies a general JSON canonicalization scheme with its own property sorting and number serialization rules [@rfc8785]. CallSigner also sorts application records and tag lists. Its normalization gives an equivalence relation on admitted inputs.
+
+::: {.proposition #prop:canonical-equivalence title="Normalization preserves the selection pin"}
+For two admitted inputs $X,X'$ with the same normalized data $A(X)=A(X')$, their canonical bytes, pin, scope, freshness predicate, and lookup functions agree.
+:::
+
+**Argument.** The deterministic serializer in [@def:canonical-snapshot] produces equal bytes for equal normalized inputs, and SHA-256 processes those same bytes. The scope, timestamps, and lookup records are fields of the normalized data. Consequently whitespace, object-key order, entry order, and tag order are immaterial once syntax and schema admission succeeds. [@prop:canonical-equivalence] establishes this direction of the result from normalized data equality.
+
+The digest serves as a content reference in the sense discussed for hash names in RFC 6920 [@rfc6920]. The reader loads bytes, normalizes them, and compares the computed digest with a pin supplied through its selected channel. The channel gives the reference its authority. Different inputs with the same stable version can describe different canonical contents.
 
 ::: {.definition #def:scoped-lookup title="Exact lookup in one snapshot"}
 Let $I_S(V)$ index the unique record having code value $V$ in the validated snapshot $S$. The operation applies when decoding succeeds and $(N_c,E_c)=(N_S,E_S)$. In that case it returns $I_S(V_c)$ if the value occurs in the index. A decode failure, context mismatch, or missing entry is an explicit lookup error.
 :::
 
-The tag $s_c$ affects decoding and its checksum, then drops out of membership. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid context and value select the same record. Successful lookup establishes a relation in $S$. It carries neither a keyed derivation check nor evidence about a speaker. The lookup reads no clock or mutable source. Callers may reuse the same snapshot object to reproduce a historical result.
+The tag $s_c$ affects decoding and its checksum. The index consumes only the recovered value in the admitted scope. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid scope and value select one record. The lookup consumes an immutable snapshot and can be reproduced using the same inputs. [@tbl:design-choices] states the distinct inputs needed for keyed comparison and application decisions.
 
 ## Time and transitions
 
@@ -78,6 +86,6 @@ The inclusion is non-strict. Metadata-only changes are allowed at the same epoch
 Every record in an accepted snapshot remains the same in each later snapshot reached by a chain of admitted updates within one epoch.
 :::
 
-**Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the prior map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] rejects an envelope with the old epoch against the new snapshot.
+**Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the base map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] requires an envelope with the selected snapshot's epoch.
 
-The transition relation depends on the predecessor supplied by the caller. A client that selects an old snapshot or the wrong predecessor may still obtain a locally consistent comparison. A future distribution design must authenticate metadata, select a trusted update path, and retain rollback state. The Update Framework specifies roles, delegation, thresholds, expiry, and length and hash controls for this broader problem [@tuf]. M0 supplies the local predicate and the selected content check used by consumers.
+The stated transition relation is relative to the pair the caller supplies. The consumer chooses a trusted base when it uses that predicate to evaluate a candidate. The Update Framework's signed roles, version and expiry metadata, and length and hash checks illustrate the additional decisions made by a distribution authority [@tuf]. CallSigner consumes the selected pair for a local comparison and consumes the selected pin for a local content check.

@@ -1,6 +1,6 @@
 # Harbor Access Survey
 
-This fictional workload uses one project, two tasks, two documents, and two groups. Every record has a synthetic UUIDv7, an M0 registry binding, and all three CallSigner surfaces. The field checklist is shared by both tasks. The review desk can receive the project code and recover the roster, or receive the PUBLISH code and recover just its task with assignment and document links.
+This fictional workload uses one project, two tasks, two documents, and two groups. Every record has a synthetic UUIDv7, a registry binding, and all three CallSigner surfaces. The field checklist is shared by both tasks. The review desk can receive the project code and recover the roster, or receive the PUBLISH code and recover just its task with assignment and document links.
 
 | File | Use |
 |---|---|
