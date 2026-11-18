@@ -1,5 +1,5 @@
 {
-  "format": "callsigner-m0-vectors",
+  "format": "callsigner-codec-vectors",
   "version": 1,
   "warning": "PUBLIC TEST SEEDS: never use these seeds for real identities.",
   "cases": [

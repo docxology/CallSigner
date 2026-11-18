@@ -1,4 +1,4 @@
-"""CallSigner M0: deterministic identifier derivation and lossless surfaces.
+"""Deterministic CallSigner derivation and lossless surfaces.
 
 Registry validation is available from :mod:`callsigner.registry`. Importing
 this module or :mod:`callsigner.codec` needs only the Python standard library.

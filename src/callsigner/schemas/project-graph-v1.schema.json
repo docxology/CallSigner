@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/docxology/CallSigner/raw/main/src/callsigner/schemas/project-graph-v1.schema.json",
   "title": "CallSigner project graph, schema 1.0.0",
-  "description": "Local associations for records in one CallSigner M0 registry. A separate runtime check enforces digest binding, membership, unique identities and relations, printable titles, endpoint types and project closure.",
+  "description": "Local associations for records in one CallSigner registry. A separate runtime check enforces digest binding, membership, unique identities and relations, printable titles, endpoint types and project closure.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "schema_version", "registry_sha256", "records"],

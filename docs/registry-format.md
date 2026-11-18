@@ -1,6 +1,6 @@
-# M0 registry snapshots
+# Registry snapshots
 
-The M0 registry is a bounded, immutable **local mapping snapshot**. It maps one
+A registry is a bounded, immutable **local mapping snapshot**. It maps one
 128-bit code value to one canonical UUIDv7 and one callsign within a namespace
 and epoch. Rendering the same value as proquint, z-base-32 or `emoji16-v1` does
 not create three identities. Expansion first validates the full envelope and
@@ -15,12 +15,12 @@ downloads a registry or verifies a publisher signature.
 
 The eight required root fields are:
 
-| Field | M0 rule |
+| Field | Validation rule |
 | --- | --- |
 | `format` | Literal `callsigner-registry` |
 | `schema_version` | Literal `1.0.0` |
 | `namespace` | One to 32 ASCII characters, first a lowercase letter, then lowercase letters, digits or hyphens |
-| `version` | Stable SemVer core `X.Y.Z`, no leading zeros, at most 32 characters; prerelease/build suffixes are not supported in M0 |
+| `version` | Stable SemVer core `X.Y.Z`, no leading zeros, at most 32 characters; only the three numeric components are accepted |
 | `epoch` | Python integer, excluding `bool`, from 1 through 4,294,967,295 |
 | `generated` | Real UTC date/time, exact whole-second form `YYYY-MM-DDTHH:MM:SSZ` |
 | `expires` | Same timestamp format, strictly later than `generated` |
@@ -49,7 +49,7 @@ shallower. All malformed-input errors use `RegistryError` or its
 `CollisionError` subclass and do not reproduce arbitrary input values.
 
 The runtime applies the bundled schema with `Draft202012Validator` and an
-explicit `FormatChecker`. `registry_format_checker()` supplies M0's exact UTC
+explicit `FormatChecker`. `registry_format_checker()` supplies the exact UTC
 timestamp assertion through the standard library, so correctness does not depend
 on an optional RFC 3339 package being installed. A consumer using the schema
 independently must enable date/time and UUID format assertions: Draft 2020-12
@@ -59,7 +59,7 @@ These additional semantic checks are required:
 
 - `canonical_id`, `code_value` and `callsign` must each be unique across the
   entire snapshot. Checking whole-object `uniqueItems` cannot express this.
-- `generated` must precede `expires`; M0 does not accept leap-second text.
+- `generated` must precede `expires`. Timestamps accept seconds `00` through `59`.
 - The Python API requires `type(epoch) is int`; Draft 2020-12 also considers
   an integral number such as `7.0` an integer.
 - Canonical bytes must fit the same 5 MiB budget. JSON normalization can add
@@ -68,9 +68,7 @@ These additional semantic checks are required:
 
 Uniqueness uses hash indexes rather than a quadratic whole-entry comparison.
 The 100,000-entry count cap and 5 MiB byte cap are independent upper bounds;
-real UUID/callsign/value records generally reach the byte cap first. M0 does
-not claim that 100,000 full records fit a 5 MiB artifact or that the proposed
-100,000-entry latency goal has been met.
+the size of fully populated entries determines how many can fit under both caps.
 
 ## Canonical bytes and snapshot identity
 
@@ -78,7 +76,7 @@ Canonicalization sorts entries by `canonical_id` and tags lexically. Every
 canonical entry includes `tags`, using an empty array when omitted in input.
 Object keys are sorted. JSON uses UTF-8, `ensure_ascii=False`, compact comma and
 colon separators, no non-finite numbers, and **no final newline**. This defines
-the M0 Python-reference canonical form; it is not a claim of RFC 8785 support.
+the exact canonical form used for this schema version.
 
 `Registry.to_json()` returns those bytes and `.sha256` returns their lowercase
 SHA-256 digest. `expected_sha256` must be exactly 64 lowercase hexadecimal
@@ -105,25 +103,20 @@ values, so later caller mutation cannot change a snapshot or its digest.
 membership** and returns false for malformed, absent or context-mismatched
 inputs. It does not recompute the HMAC. Seed holders use the separate codec
 verification API to recompute a derivation. Neither operation proves that a
-current speaker possesses a secret: previously observed static codes can be
+current speaker possesses a secret because static codes can be copied and
 replayed. The checksum detects some transcription damage; it is not a MAC.
 
-## Freshness and historical use
+## Freshness and time-independent resolution
 
 `Registry.check_freshness(now)` is a separate policy check. It requires an
 explicit timezone-aware UTC `datetime` and accepts exactly
 `generated <= now < expires`. Before-generation and expired snapshots are
-rejected for current use. Historical expansion remains deterministic and
-available after this check fails; a caller must label historical results and
-decide whether current freshness is required. The CLI performs a freshness
-check before its current-use lookup.
+rejected by the freshness check. Pure expansion remains a deterministic
+function of the selected snapshot and envelope. The CLI checks freshness
+before resolving. The application owns any persistent rollback floor and
+trusted snapshot selection.
 
-M0 stores no trusted rollback floor. A stateless caller cannot distinguish a
-valid old snapshot from a replay just by examining its epoch. Persisted trust
-state, signed TUF roles, key rotation, expiry discipline and update acquisition
-belong to a later milestone.
-
-## Local evolution and audit
+## Snapshot comparison and updates
 
 `diff_registries(old, new)` returns deterministic added, removed and changed
 bindings, sorted by canonical UUID, together with both version/epoch/digest
@@ -136,7 +129,7 @@ and not decrease the epoch or generated timestamp. Within an epoch, existing
 identity/value/callsign/tag bindings are immutable: only new entries may be
 appended. Removing a binding, reassigning a value, renaming a callsign or
 changing tags requires an explicit higher epoch. That transition may rotate
-values or remove entries, but never mutates the retained old snapshot.
+values or remove entries, while both supplied snapshots remain immutable.
 
 This function checks one supplied old/new pair. It writes no state, selects no
 trusted predecessor, verifies no signatures, and grants no authority to publish
@@ -146,4 +139,3 @@ or install the proposed snapshot.
 
 - [JSON Schema validation, Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation)
 - [RFC 9562 UUIDs](https://www.rfc-editor.org/rfc/rfc9562.html)
-- [TUF security model](https://theupdateframework.io/docs/security/), a later-milestone trust/distribution requirement

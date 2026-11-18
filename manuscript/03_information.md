@@ -49,28 +49,40 @@ $$
 H(Q\mid V,C)=0.
 $$ {#eq:checksum-conditional-entropy}
 
-The 30 checksum bits in [@eq:checksum-conditional-entropy] provide redundancy. A uniform independent guess over six legal checksum symbols for one fixed body matches its single accepted suffix with probability $2^{-30}$. This describes that guessing experiment. A party who recomputes the checksum chooses the suffix directly. Error rates for real transcription require a model for substitutions, insertions, deletions, and correlated errors, or measured outcomes for that channel.
+The 30 checksum bits in [@eq:checksum-conditional-entropy] provide redundancy. A uniform independent six-symbol guess for one fixed body matches its accepted suffix with probability $2^{-30}$. A sender with the body and the public function can produce the accepted suffix directly. Error rates for transcription require a specified model for substitutions, insertions, deletions, and correlated errors, or measured outcomes for the target channel.
 
 ## Collision and selection
 
 ::: {.proposition #prop:collision-order-two title="Collision in an independent source model"}
-For independent draws $V_1,V_2$ with the same law $p$, let $H_2(p)$ be its order-two Rényi entropy in bits. Then
+For independent draws $V_1,V_2$ with the same law $p$, let $H_2(p)$ be its order-two Rényi entropy in bits and let $p_{\max}$ be the largest atom of $p$. Then
 
 $$
 \Pr(V_1=V_2)=\sum_v p(v)^2=2^{-H_2(p)}.
 $$ {#eq:collision-renyi}
 :::
 
-Each equality event in [@eq:collision-renyi] is a disjoint union over candidate values. For $j$ independent draws with the same law, summing this probability over pairs gives the union bound from [@prop:collision-order-two]. Before reserve rejection, an ideal uniform model has $H_2(p)=128$. For $1\leq j\leq M$, the independent uniform model also gives the exact complement product.
+Each equality event in [@eq:collision-renyi] is a disjoint union over candidate values. The largest mass determines the probability of success for one best guess. Define the order-infinity entropy by $H_\infty(p)=-\log_2 p_{\max}$.
+
+::: {.corollary #cor:guessability title="Best guess and collision probability"}
+For one draw with law $p$, the best fixed guess succeeds with probability $2^{-H_\infty(p)}$. For two independent draws, the pair-equality probability satisfies
+
+$$
+p_{\max}^{\,2}\leq 2^{-H_2(p)}\leq p_{\max}.
+$$ {#eq:guessability-and-collision}
+:::
+
+The left inequality in [@eq:guessability-and-collision] retains the largest squared term in [@eq:collision-renyi]. The right inequality replaces one factor in each $p(v)^2$ by $p_{\max}$ and uses $\sum_v p(v)=1$. With $p$ uniform on $k$ supported values both entropy orders are $\log_2 k$. For a skewed source the most frequent value and the pair-collision probability give separate quantities.
+
+For $j$ independent draws with common law, [@prop:collision-order-two] and the union bound yield $\binom{j}{2} 2^{-H_2(p)}$. Before reserve rejection, an ideal uniform model has $H_2(p)=128$. For $1\leq j\leq M$, the independent uniform model gives the exact complement product.
 
 $$
 \Pr(\text{a collision})=1-\prod_{i=0}^{j-1}(1-i/M)
 \leq \binom{j}{2}/M.
 $$ {#eq:collision-product}
 
-[@fig:ideal-collision-bound] plots the upper bound in [@eq:collision-product]. Its assumptions match the framed distinct inputs in [@prop:collision-bound]. One raw uniform draw hits a reserve with probability $2/M$. Conditioning independent draws on each avoiding both reserves replaces $M$ by $M-2$. Operational issuance instead refuses a reserve or duplicate and requires an explicit decision. Repeating the same input under the same key repeats its output, violating the independent-draw premise. HMAC's keyed pseudorandomness assumption concerns computational distinguishability and differs from a measurement of seed entropy or a guarantee about a concrete registry [@bellare1996].
+[@fig:ideal-collision-bound] plots the upper bound in [@eq:collision-product]. Its assumptions match the framed distinct inputs in [@prop:collision-bound]. One raw uniform draw hits a reserve with probability $2/M$. Conditioning independent draws on each avoiding both reserves replaces $M$ by $M-2$. Operational issuance refuses a reserve or duplicate and requires an explicit enrollment decision. Repeating the same input under the same key repeats its output, violating the independent-draw premise. HMAC's keyed pseudorandomness assumption concerns computational distinguishability and differs from a measurement of seed entropy or a guarantee about a concrete registry [@bellare1996].
 
-![Analytic upper bound for an ideal 128-bit uniform source. The log axes show the union bound for distinct inputs under independent raw draws before reserve rejection. Marked sizes illustrate the scale and are not observations.](../output/figures/ideal-collision-bound.png){#fig:ideal-collision-bound width=95%}
+![Analytic upper bound for an ideal 128-bit uniform source. The log axes show the union bound for distinct inputs under independent raw draws before reserve rejection. Marked sizes are evaluations of the analytic bound.](../output/figures/ideal-collision-bound.png){#fig:ideal-collision-bound width=95%}
 
 ## Lookup is decoding with a selected dictionary
 
@@ -82,4 +94,18 @@ $$ {#eq:registry-side-information}
 
 In [@eq:registry-side-information], the registry supplies the inverse dictionary for members. The equation has a domain restriction. An unknown value yields no member. A fixed project graph $G$ can then supply its application record and finite typed neighborhood by the recovered UUID. The code supplies a lookup key and the selected data supplies the relationship content. The Harbor example illustrates the join and the exact conditions for a closed project view.
 
-If a selected dictionary has $j$ identities and each must have a distinct fixed-width binary codeword, the pigeonhole bound is $b\geq\lceil\log_2 j\rceil$. The seven Harbor fixture members would need at least three bits in such a local enumerated code. That hypothetical code assumes the exact dictionary and its enumeration, and says nothing about its portability, stability under updates, or collision risk outside the fixture. M0 preserves the full word; widening or shrinking the namespace of valid meanings requires a separate protocol decision.
+::: {.proposition #prop:fixed-width-selection title="Width of a fixed selected dictionary"}
+A shared dictionary with $j$ distinct identities can be encoded injectively by $b$ binary digits per identity exactly when
+
+$$
+b\geq\lceil\log_2 j\rceil.
+$$ {#eq:dictionary-width}
+:::
+
+An injective map needs at least $j$ distinct words among $2^b$ possibilities. If there are enough words, indexing an agreed enumeration from zero constructs the map. [@eq:dictionary-width] gives three bits for the seven-record Harbor fixture. Such indices depend on the exact dictionary and ordering. CallSigner carries the full 128-bit value with explicit scope, so each validated surface remains decodable before a registry is selected.
+
+::: {.proposition #prop:resolution-dependence title="Determinism requires selected data"}
+If $R$ varies, the conditional statement [@eq:registry-side-information] remains valid on admitted member pairs. A consumer that omits $R$ may face uncertainty about $U$, since independently valid snapshots can assign the same code value in the same scope to different UUIDs. The same reasoning applies to a graph-derived record when $G$ varies.
+:::
+
+[@prop:resolution-dependence] motivates retaining both digest pins with a result whose interpretation needs to be reproduced.

@@ -1,25 +1,25 @@
-# M0 protocol, version 1
+# CallSigner protocol, version 1
 
-This is the implementation contract for CallSigner 0.1.0. It supersedes conflicting illustrative algorithms in the [unaltered initial draft](specification-v1.0-draft.md). The design is a reference identifier codec and local registry, not an encrypted vault or an authentication protocol.
+This contract defines deterministic identifier derivation, canonical envelopes, and the checks that support local resolution. The [registry](registry-format.md) and [project graph](project-graph.md) define the separate data used for lookup.
 
 ## Inputs and derivation
 
 - A seed is exactly 32 raw bytes. Test seeds are public fixtures; production seed generation, storage, rotation authorization, and erasure are caller responsibilities.
 - A namespace is 1–32 lowercase ASCII characters matching `[a-z][a-z0-9-]{0,31}`. It is a public context label, not an access-control boundary.
 - An epoch is an integer in `1..4294967295`; booleans and non-integer API values are rejected.
-- An identity is the canonical lowercase, hyphenated string representation of an RFC 9562 UUIDv7 with the RFC variant. M0 validates the encoding, not the provenance or physical creation time of a UUID.
+- An identity is the canonical lowercase, hyphenated string representation of an RFC 9562 UUIDv7 with the RFC variant. Validation establishes the encoding and version of the UUID. Its provenance and physical creation time are caller assertions.
 
 The exact message is the concatenation below. No textual UUID, decimal epoch, implicit Unicode conversion, separator guessing, or platform byte order is involved.
 
 | Field | Encoding |
 | --- | --- |
-| Domain | ASCII `CallSigner`, NUL, ASCII `M0`, NUL, ASCII `derive`, NUL |
+| Domain | The fixed 21-byte sequence `43 61 6c 6c 53 69 67 6e 65 72 00 4d 30 00 64 65 72 69 76 65 00` in hexadecimal |
 | Namespace length | One unsigned byte |
 | Namespace | Exact ASCII bytes |
 | Epoch | Four unsigned bytes, big endian |
 | Identity | Sixteen UUID bytes in network order |
 
-Compute HMAC-SHA-256 over this message using the seed, retaining its first 16 bytes. The all-zero and all-`ff` values are reserved and rejected, with no retry or implicit counter. HMAC itself is supplied by Python's standard library. The result is an opaque 128-bit identifier: its rendering is reversible, but the derivation is not reversible into the UUID.
+The domain bytes are fixed by version 1 and participate in every derived value. Compute HMAC-SHA-256 over this message using the seed, retaining its first 16 bytes. The all-zero and all-`ff` values are reserved and rejected, with no retry or implicit counter. HMAC itself is supplied by Python's standard library. The result is an opaque 128-bit identifier: its rendering is reversible, but the derivation is not reversible into the UUID.
 
 ## Envelope and surfaces
 
@@ -51,23 +51,22 @@ The [registry format](registry-format.md) maps a raw code value to one canonical
 | `verify(seed, id, code, namespace, epoch)` | The supplied seed derives this code for these exact inputs | The current speaker's identity or freshness of a message |
 | `Registry.expand(code)` | Membership in this explicit snapshot | That the snapshot is authentic or HMAC-derived |
 | SHA-256 snapshot pin | Equality to content identified by a trusted out-of-band digest | Who supplied that digest |
-| Readback, future | Transcription confirmation under a specified procedure | Replay resistance or authentication from repeating static data |
 
-The CLI requires a trusted snapshot digest for `expand` and checks freshness at an explicit `--at` instant or current UTC. Library expansion is pure and does not consult a clock; freshness is a separate operation with an explicit aware UTC argument. M0 performs no network access, signature verification, persistent rollback-floor management, or automatic update.
+The CLI requires a trusted snapshot digest for `expand` and checks freshness at an explicit `--at` instant or current UTC. Library expansion is pure and does not consult a clock; freshness is a separate operation with an explicit aware UTC argument. The caller supplies the registry and decides how to manage distribution authenticity, rollback state, and updates.
 
 ## Collision and update policy
 
 Registries reject duplicate UUIDs, callsigns, and raw code values, including duplicates rendered through different surfaces. Issuance must check the target registry before accepting a new binding. On a collision, refuse; selecting a new identity or rotating a seed/epoch requires an explicit owner decision. Nothing silently truncates a value, chooses a candidate, or reassigns an existing binding.
 
-Under a pseudorandom-function model and distinct derivation inputs, the birthday approximation is `n(n-1)/2^129`. This is a model-based estimate, not a uniqueness proof, empirical security result, or bound on replay. The test suite verifies refusal paths using constructed collisions, without waiting for a random cryptographic collision.
+For `n` distinct derivation inputs modeled as independent uniform 128-bit outputs, the probability of a duplicate raw value is at most `n(n-1)/2^129` by the union bound over input pairs. The probability statement applies before reserved-value rejection. The test suite exercises registry refusal using constructed duplicate values.
 
-An update check requires matching namespace, an increasing stable SemVer version, a nondecreasing epoch, and nondecreasing generation time. An identical snapshot is a no-op. Within one epoch, existing identity/code/callsign/tag bindings are append-only; rotation or reassignment needs a new epoch. The comparison is local policy over two supplied snapshots. It does not establish distribution authenticity or prevent an operator from selecting an old snapshot independently.
+An update check requires matching namespace, an increasing stable SemVer version, a nondecreasing epoch, and nondecreasing generation time. An identical snapshot is a no-op. Within one epoch, existing identity/code/callsign/tag bindings are append-only; rotation or reassignment needs a new epoch. The comparison is local policy over two supplied snapshots. The caller owns the trust decision for distribution and independent snapshot selection.
 
 ## Secrets, recovery, and privacy
 
 The CLI reads a seed from a file and never places it in an argument or emits it. Python cannot promise secure memory erasure, constant-time behavior of the complete program, or isolation from another process with the same OS account. Only equal-length cryptographic value comparisons use `hmac.compare_digest`.
 
-A mnemonic, if added later, can recover the seed only. Independently chosen UUIDs, callsigns, tags, trust anchors, and historical snapshots require separately protected backups. M0 does not create mnemonics or encrypt anything. Registry values and codes can be replayed and linked across surfaces; a registry exposes identities and UUIDv7 timestamps to its readers. There is no anonymity or transport confidentiality guarantee.
+Preserve independently chosen UUIDs, callsigns, tags, snapshots, and trust anchors alongside the seed when the application needs recovery. Codes can be replayed and correlated across surfaces. Registry readers can see identities and UUIDv7 timestamps. The application owns access, backup protection, and transport confidentiality.
 
 ## Primary sources
 
@@ -78,4 +77,3 @@ A mnemonic, if added later, can recover the seed only. Independently chosen UUID
 - [Wilkerson, Proquint, 2009](https://arxiv.org/abs/0901.4016)
 - [z-base-32 design](https://philzimmermann.com/docs/human-oriented-base-32-encoding.txt)
 - [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12/json-schema-validation)
-- [TUF security model, for later signed distribution](https://theupdateframework.io/docs/security/)

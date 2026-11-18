@@ -4,6 +4,7 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 
 | Figure | Source and scope |
 | --- | --- |
+| Graphical abstract | The flow from one seeded value through three envelopes to a digest-selected registry and its typed project context. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
@@ -12,7 +13,7 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 | Ideal collision bound | The analytical union bound `n(n-1) / 2**129` for independent uniform raw 128-bit values. The points use `n = 7, 10000, 100000`. Both axes are logarithmic. |
 | Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
 
-Regenerate the 1,920 px wide PNGs with librsvg from the repository root.
+Regenerate the diagram PNGs with librsvg from the repository root. The separately generated ImageGen cover is `manuscript/figures/cover.png` and is selected in the manuscript configuration.
 
 ```sh
 for figure in docs/figures/*.svg; do

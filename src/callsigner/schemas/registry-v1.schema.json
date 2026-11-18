@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/docxology/CallSigner/raw/main/src/callsigner/schemas/registry-v1.schema.json",
-  "title": "CallSigner M0 registry snapshot, schema 1.0.0",
+  "title": "CallSigner registry snapshot, schema 1.0.0",
   "description": "Structural validation only. Runtime validation also enforces uniqueness of identities, values and callsigns, integer representation, timestamp ordering, and resource bounds. This document does not establish registry authenticity.",
   "type": "object",
   "additionalProperties": false,
@@ -35,7 +35,7 @@
       "maxLength": 32,
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
       "not": {"pattern": "[^0-9.]"},
-      "description": "Stable SemVer core only. Prerelease and build suffixes are outside the M0 profile."
+      "description": "Stable SemVer core only. Only the three numeric components are accepted."
     },
     "timestamp": {
       "type": "string",

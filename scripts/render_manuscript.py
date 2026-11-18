@@ -29,7 +29,14 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
+PROJECT_NAME = "callsigner"
+GRAPHICAL_ABSTRACT = "00_graphical_abstract.md"
+GRAPHICAL_ABSTRACT_LABEL = "fig:graphical-abstract"
+GRAPHICAL_ABSTRACT_ASSET = "manuscript/figures/graphical-abstract.png"
+COVER_ASSET = "manuscript/figures/cover.png"
+COVER_WEB_PATH = "assets/paper-cover.png"
 SECTIONS = (
+    GRAPHICAL_ABSTRACT,
     "00_abstract.md",
     "01_scope.md",
     "02_model.md",
@@ -124,7 +131,9 @@ def manuscript_lines(source: str):
         yield row.strip()
 
 
-def numbering_inventory(sections: dict[str, str], manuscript: Path) -> tuple[dict, set[str]]:
+def numbering_inventory(
+    sections: dict[str, str], manuscript: Path, *, cover_asset: str | None = None
+) -> tuple[dict, set[str]]:
     """Bind numbered objects, citations and image bytes in document order."""
     labels: dict[str, dict[str, Any]] = {}
     references: dict[str, set[str]] = {}
@@ -184,10 +193,50 @@ def numbering_inventory(sections: dict[str, str], manuscript: Path) -> tuple[dic
     figure_dir = manuscript / "figures"
     ordinary_descendant(manuscript, figure_dir)
     inventory = {f"manuscript/figures/{path.name}" for path in figure_dir.iterdir()} if figure_dir.is_dir() else set()
-    if assets != inventory or len(assets) > 32:
+    admitted = assets | ({cover_asset} if cover_asset else set())
+    if cover_asset in assets or admitted != inventory or len(admitted) > 32:
         raise BuildError("figure inventory differs from the bounded set of named manuscript images")
     return {"labels": labels, "references": {name: sorted(keys) for name, keys in references.items()},
             "assets": sorted(assets)}, citations
+
+
+def cover_alternative(paper: dict[str, Any]) -> str:
+    """Admit the confined cover and one line of author-owned alternative text."""
+    if paper.get("frontmatter") != [GRAPHICAL_ABSTRACT]:
+        raise BuildError("paper.frontmatter must declare the graphical abstract as its only plate")
+    cover = paper.get("cover")
+    asset = COVER_ASSET.removeprefix("manuscript/")
+    if not isinstance(cover, dict) or cover.get("image") != asset:
+        raise BuildError(f"paper.cover.image must be the local {asset}")
+    alt = cover.get("alt")
+    if not isinstance(alt, str) or not 1 <= len(alt) <= 240 or alt != " ".join(alt.split()):
+        raise BuildError("paper.cover.alt must be one non-empty line of descriptive text")
+    return alt
+
+
+def check_graphical_abstract(source: str, numbering: dict[str, Any]) -> None:
+    """Use the same single-plate contract as the pinned template."""
+    lines = [line for line in source.splitlines() if line.strip()]
+    plate = numbering["labels"].get(GRAPHICAL_ABSTRACT_LABEL)
+    if (
+        len(lines) != 2
+        or lines[0] != "# Graphical abstract"
+        or source.splitlines()[:2] != ["# Graphical abstract", ""]
+        or not re.fullmatch(r"!\[[^\]\n]+\]\([^\s)]+\)\{#fig:graphical-abstract(?:[ \t][^}\n]*)?\}", lines[1])
+        or plate != {"section": GRAPHICAL_ABSTRACT, "number": "1", "asset": GRAPHICAL_ABSTRACT_ASSET}
+    ):
+        raise BuildError("graphical abstract must contain one heading and its local numbered figure and caption")
+
+
+def png_dimensions(data: bytes, name: str) -> tuple[int, int]:
+    """Read the image dimensions needed to check the native page placement."""
+    if len(data) < 33 or not data.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR"):
+        raise BuildError(f"manuscript image has an invalid PNG header: {name}")
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    if not width or not height:
+        raise BuildError(f"manuscript image has invalid PNG dimensions: {name}")
+    return width, height
 
 
 def check_sources(project: Path) -> dict[str, Any]:
@@ -206,6 +255,7 @@ def check_sources(project: Path) -> dict[str, Any]:
     paper = config.get("paper")
     if not isinstance(paper, dict) or not isinstance(paper.get("title"), str) or not paper["title"].strip():
         raise BuildError("manuscript config needs a nonempty paper.title")
+    cover_alt = cover_alternative(paper)
     expected_formats = {"pdf": True, "html": True, "slides": False, "docx": False, "epub": False}
     render = config.get("render")
     if not isinstance(render, dict) or not isinstance(render.get("formats"), dict):
@@ -241,21 +291,21 @@ def check_sources(project: Path) -> dict[str, Any]:
             raise BuildError(f"remote manuscript image is forbidden: {name}")
         sections[name] = text
         words += len(text.split())
-    numbering, cited = numbering_inventory(sections, manuscript)
-    for asset in numbering["assets"]:
+    numbering, cited = numbering_inventory(sections, manuscript, cover_asset=COVER_ASSET)
+    unknown = cited.difference(entries)
+    if unknown:
+        raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
+    check_graphical_abstract(sections[GRAPHICAL_ABSTRACT], numbering)
+    for asset in (*numbering["assets"], COVER_ASSET):
         path = project / asset
         ordinary_descendant(manuscript, path)
         if not path.is_file() or path.stat().st_size > MAX_SOURCE_BYTES:
             raise BuildError(f"missing or unsafe manuscript figure: {path.name}")
         data = ordinary_bytes(path, MAX_SOURCE_BYTES)
-        if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-            raise BuildError(f"manuscript figure is not a PNG: {path.name}")
+        png_dimensions(data, path.name)
         hashes[asset] = hashlib.sha256(data).hexdigest()
-    unknown = cited.difference(entries)
-    if unknown:
-        raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
     return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries),
-            "words": words, "numbering": numbering}
+            "words": words, "numbering": numbering, "cover_alt": cover_alt}
 
 
 def command(args: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -322,7 +372,7 @@ def tool_path(name: str) -> str:
 
 def tool_versions() -> dict[str, dict[str, str]]:
     result: dict[str, dict[str, str]] = {}
-    for name in ("pandoc", "pandoc-crossref", "xelatex", "pdfinfo", "pdftotext", "pdftoppm"):
+    for name in ("pandoc", "pandoc-crossref", "xelatex", "pdfinfo", "pdftotext", "pdftoppm", "pdfimages"):
         path = tool_path(name)
         flag = "--version" if name in ("pandoc", "pandoc-crossref", "xelatex") else "-v"
         version = subprocess.run(
@@ -364,6 +414,7 @@ class _ResourceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.remote: list[str] = []
+        self.cover_alternatives: list[str | None] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -372,6 +423,8 @@ class _ResourceParser(HTMLParser):
             resource = values.get("href")
         if resource and re.match(r"(?:https?:)?//", resource, flags=re.IGNORECASE):
             self.remote.append(tag)
+        if tag == "img" and resource == COVER_WEB_PATH:
+            self.cover_alternatives.append(values.get("alt"))
 
 
 class _NumberedHTML(HTMLParser):
@@ -555,6 +608,34 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
     return {"pages": len(pages), "words_checked": words, "out_of_page_words": 0, "remote_html_assets": 0}
 
 
+def validate_opening(
+    root: Path, pdf: Path, html: Path, preflight: dict[str, Any], tools: dict[str, dict[str, str]]
+) -> dict[str, Any]:
+    """Verify the cover and graphical abstract appear in their native opening."""
+    web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
+    parser = _ResourceParser()
+    parser.feed(ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8"))
+    if (
+        hashlib.sha256(web_cover).hexdigest() != preflight["source_hashes"][COVER_ASSET]
+        or parser.cover_alternatives != [preflight["cover_alt"]]
+    ):
+        raise BuildError("HTML cover must contain the source artwork and its exact alternative text")
+    listing = command([tools["pdfimages"]["path"], "-f", "1", "-l", "2", "-list", str(pdf)])
+    images = {
+        (int(page), int(width), int(height))
+        for page, width, height in re.findall(r"(?m)^\s*(\d+)\s+\d+\s+image\s+(\d+)\s+(\d+)\s", listing)
+    }
+    for page, name in enumerate((COVER_ASSET, GRAPHICAL_ABSTRACT_ASSET), 1):
+        path = root / name
+        dimensions = png_dimensions(ordinary_bytes(path, MAX_SOURCE_BYTES), path.name)
+        if (page, *dimensions) not in images:
+            raise BuildError(f"PDF opening page {page} is missing its planned image: {path.name}")
+    plate = command([tools["pdftotext"]["path"], "-f", "2", "-l", "2", str(pdf), "-"])
+    if "Graphical abstract" not in plate or not re.search(r"\bFigure\s+1\s*:", plate):
+        raise BuildError("graphical abstract heading and numbered caption must appear on PDF page 2")
+    return {"cover_pdf_page": 1, "graphical_abstract_pdf_page": 2, "html_cover_alternative": True}
+
+
 def atomic_json(path: Path, value: dict[str, Any]) -> None:
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".receipt-", delete=False) as handle:
         temporary = Path(handle.name)
@@ -640,9 +721,9 @@ def require_ignored(template: Path, path: Path) -> None:
 
 def prepare_project(project: Path, template: Path, source_hashes: dict[str, str]) -> Path:
     parent = template / "projects" / "working"
-    require_ignored(template, parent / "callsigner-m0-probe")
+    require_ignored(template, parent / f"{PROJECT_NAME}-stage")
     parent.mkdir(parents=True, exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix="callsigner-m0-", dir=parent))
+    stage = Path(tempfile.mkdtemp(prefix=f"{PROJECT_NAME}-", dir=parent))
     for name, digest in source_hashes.items():
         target = stage / name
         if independent_copy(project / name, target, MAX_SOURCE_BYTES) != digest:
@@ -804,8 +885,8 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     try:
         os.chdir(template)
         manager = rendering.RenderManager(config, manuscript_dir=manuscript, figures_dir=stage / "output/figures")
-        pdf = manager.render_combined_pdf(sections, manuscript, project_name="callsigner-m0")
-        html = manager.render_combined_web(sections, manuscript, project_name="callsigner-m0")
+        pdf = manager.render_combined_pdf(sections, manuscript, project_name=PROJECT_NAME)
+        html = manager.render_combined_web(sections, manuscript, project_name=PROJECT_NAME)
     finally:
         os.chdir(previous_cwd)
     from infrastructure.rendering.latex_log_quality import collect_latex_log_findings
@@ -814,6 +895,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         kinds = sorted({finding.kind for finding in findings})
         raise BuildError("LaTeX quality gate failed: " + ", ".join(kinds))
     checks = validate_derivatives(pdf, html, tools)
+    checks["opening"] = validate_opening(stage, pdf, html, preflight, tools)
     numbering = preflight["numbering"]
     if numbering["labels"]:
         pdf_numbers = pdf_numbering(pdf, numbering, tools)
@@ -826,6 +908,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
             raise BuildError("staged manuscript changed during rendering")
     pdf, html = export_derivatives(stage, output, pdf)
     validate_derivatives(pdf, html, tools)
+    validate_opening(output, pdf, html, preflight, tools)
     if numbering["labels"] and html_numbering(html.parent, numbering) != pdf_numbers:
         raise BuildError("exported HTML numbering differs from the verified PDF")
     if args.raster:

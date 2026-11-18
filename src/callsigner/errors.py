@@ -2,7 +2,7 @@
 
 
 class CallSignerError(ValueError):
-    """A CallSigner input violates the M0 contract."""
+    """A CallSigner input violates the protocol contract."""
 
 
 class CodeFormatError(CallSignerError):

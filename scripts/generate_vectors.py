@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent M0 oracle: stdout JSON by default; --check never writes files.
+"""Independent codec oracle: stdout JSON by default; --check never writes files.
 
 This script deliberately does not import the CallSigner package. It computes
 surface payloads with integer/bit-string operations rather than the package's
@@ -70,7 +70,7 @@ def generate() -> dict:
     cases = []
     for name, public_seed, canonical_id, namespace, epoch in inputs:
         namespace_bytes = namespace.encode("ascii")
-        message = (b"CallSigner\x00M0\x00derive\x00" + struct.pack(">B", len(namespace_bytes))
+        message = (b"CallSigner\x00\x4d\x30\x00derive\x00" + struct.pack(">B", len(namespace_bytes))
                    + namespace_bytes + struct.pack(">I", epoch) + UUID(canonical_id).bytes)
         digest = hmac.new(public_seed, message, hashlib.sha256).digest()
         value = digest[:16]
@@ -94,7 +94,7 @@ def generate() -> dict:
             "codes": codes,
         })
     return {
-        "format": "callsigner-m0-vectors",
+        "format": "callsigner-codec-vectors",
         "version": 1,
         "warning": "PUBLIC TEST SEEDS: never use these seeds for real identities.",
         "cases": cases,
@@ -107,16 +107,16 @@ def main() -> int:
     args = parser.parse_args()
     expected = (json.dumps(generate(), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if args.check:
-        target = Path(__file__).resolve().parents[1] / "vectors" / "m0-v1.json"
+        target = Path(__file__).resolve().parents[1] / "vectors" / "codec-v1.json"
         try:
             actual = target.read_bytes()
         except OSError:
-            print("The committed M0 vector fixture is missing or unreadable.", file=sys.stderr)
+            print("The committed codec vector fixture is missing or unreadable.", file=sys.stderr)
             return 1
         if actual != expected:
-            print("The committed M0 vector fixture differs from the independent oracle.", file=sys.stderr)
+            print("The committed codec vector fixture differs from the independent oracle.", file=sys.stderr)
             return 1
-        print("M0 deterministic vectors match the independent oracle.")
+        print("CallSigner deterministic codec vectors match the independent oracle.")
         return 0
     sys.stdout.buffer.write(expected)
     return 0

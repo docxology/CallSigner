@@ -1,21 +1,31 @@
 {
   "paper": {
-    "title": "CallSigner M0: Deterministic Identity Codes and Explicit Registry Trust",
-    "subtitle": "A Python Reference Method, Strict Wire Format, and Reproducible Validation Plan",
+    "title": "CallSigner: Deterministic Identity Codes and Explicit Registry Trust",
+    "subtitle": "A reference protocol for reversible representations and typed project resolution",
     "version": "0.1.0",
-    "date": "2026-11-17"
+    "date": "2026-11-18",
+    "cover": {
+      "image": "figures/cover.png",
+      "alt": "Three patterned bands converge into one square identity tile and branch into a small network."
+    },
+    "frontmatter": ["00_graphical_abstract.md"]
   },
   "authors": [{"name": "D. A. Friedman"}],
   "publication": {
     "release_status": "unreleased",
     "repository_url": "https://github.com/docxology/CallSigner",
-    "repository_label": "Private development repository",
+    "repository_label": "CallSigner repository",
     "year": "2026",
     "transmission_bookends": {"enabled": false}
   },
   "keywords": ["identity codes", "HMAC", "registry integrity", "canonical encoding", "reference implementation"],
   "metadata": {"language": "en", "tagged_pdf": false},
   "render": {"formats": {"pdf": true, "html": true, "slides": false, "docx": false, "epub": false}},
-  "rendering": {"fail_on_latex_warnings": true, "section_breaks": false},
+  "rendering": {
+    "fail_on_latex_warnings": true,
+    "section_breaks": false,
+    "cover_height_fraction": 0.56,
+    "front_matter_figure_height_fraction": 0.62
+  },
   "steganography": {"enabled": false}
 }
