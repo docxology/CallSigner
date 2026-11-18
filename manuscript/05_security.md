@@ -28,7 +28,7 @@ A consumer can compare scope and value across all three canonical surfaces using
 For a deterministic decision $A(c;\theta)$ on envelope $c$ with fixed inputs $\theta$, if $A(c;\theta)$ succeeds once, the same $c$ succeeds again with those inputs. The inputs can include a seed, claimed UUID, selected snapshots, and explicit evaluation time.
 :::
 
-This is a determinism argument on identical inputs. A freshness interval can change the decision as time advances, while copies within an admitted interval may all resolve successfully. No observation in [@prop:static-replay] distinguishes a first presentation from a replay. The prediction bound in [@cor:fresh-guess-bound] has a different target, namely a frame whose output remains unobserved.
+This is a determinism argument on identical inputs. A freshness interval can change the decision as time advances, while copies within an admitted interval may all resolve successfully. No observation in [@prop:static-replay] distinguishes a first presentation from a replay. The prediction bound in [@eq:fresh-frame-guessing] has a different target, namely a frame whose output remains unobserved.
 
 ## Snapshot identity, selection authority, and distribution
 
