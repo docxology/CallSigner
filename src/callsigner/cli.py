@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 from datetime import datetime, timezone
+from hashlib import sha256
 from importlib.resources import files
 import json
 import os
@@ -18,6 +19,7 @@ from .codec import decode, derive, verify
 from .errors import CallSignerError
 
 if TYPE_CHECKING:
+    from .portfolio import PortfolioExport
     from .project import ProjectRecord
 
 MAX_REGISTRY_BYTES = 5 * 1024 * 1024
@@ -104,6 +106,100 @@ def _project(args: argparse.Namespace) -> None:
     _json(view)
 
 
+def _portfolio_input(path: Path) -> dict:
+    from .portfolio import INPUT_FORMAT, MAX_COLUMNS, MAX_ROWS
+    from .registry import _duplicate_free_object
+
+    limit = 64 * 1024
+    raw = _read_regular(path, limit + 1, "Portfolio specification")
+    if len(raw) > limit:
+        raise CallSignerError("Portfolio specification exceeds the 64 KiB input limit")
+    try:
+        document = json.loads(raw.decode("utf-8"), object_pairs_hook=_duplicate_free_object)
+    except (ValueError, RecursionError) as exc:
+        raise CallSignerError("Portfolio specification must be duplicate-free UTF-8 JSON") from exc
+    if (
+        not isinstance(document, dict)
+        or set(document) != {"format", "title", "at", "columns", "rows"}
+        or document["format"] != INPUT_FORMAT
+        or not isinstance(document["title"], str)
+        or not isinstance(document["at"], str)
+    ):
+        raise CallSignerError("Portfolio specification does not match its versioned input shape")
+    for key, limit, fields in (
+        ("columns", MAX_COLUMNS, {"label", "registry", "registry_sha256", "graph", "graph_sha256"}),
+        ("rows", MAX_ROWS, {"label", "code"}),
+    ):
+        items = document[key]
+        if not isinstance(items, list) or not 1 <= len(items) <= limit:
+            raise CallSignerError(f"Portfolio specification requires 1–{limit} {key}")
+        if any(
+            not isinstance(item, dict) or set(item) != fields
+            or any(not isinstance(value, str) for value in item.values())
+            for item in items
+        ):
+            raise CallSignerError(f"Portfolio specification {key} have invalid fields")
+    return document
+
+
+def _write_portfolio(output: Path, artifact: PortfolioExport) -> None:
+    try:
+        output.mkdir(mode=0o700)
+    except OSError as exc:
+        raise CallSignerError("Portfolio output requires a new directory with an existing parent") from exc
+
+    png = output / "portfolio.png"
+    pending = output / ".portfolio.json.pending"
+    try:
+        with png.open("xb") as stream:
+            stream.write(artifact.png)
+            stream.flush()
+            os.fsync(stream.fileno())
+        with pending.open("xb") as stream:
+            stream.write(artifact.metadata)
+            stream.flush()
+            os.fsync(stream.fileno())
+        # Canonical metadata is the completion marker. A partial image alone is
+        # never a verifiable portfolio, including after abrupt interruption.
+        pending.replace(output / "portfolio.json")
+    except OSError as exc:
+        try:
+            pending.unlink(missing_ok=True)
+            png.unlink(missing_ok=True)
+            output.rmdir()
+        except OSError:
+            pass
+        raise CallSignerError("Cannot write complete portfolio output") from exc
+
+
+def _portfolio(args: argparse.Namespace) -> None:
+    from .portfolio import ExportColumn, ExportRow, build_export
+    from .project import MAX_PROJECT_GRAPH_BYTES, ProjectGraph
+
+    document = _portfolio_input(args.spec)
+    at = _instant(document["at"])
+    base = args.spec.parent
+    columns = []
+    for column in document["columns"]:
+        registry = _snapshot(base / column["registry"], column["registry_sha256"])
+        payload = _read_regular(base / column["graph"], MAX_PROJECT_GRAPH_BYTES + 1,
+                                "Project graph file")
+        graph = ProjectGraph.from_json(payload, registry=registry,
+                                       expected_sha256=column["graph_sha256"])
+        columns.append(ExportColumn(column["label"], registry, graph))
+    rows = [ExportRow(**row) for row in document["rows"]]
+    artifact = build_export(title=document["title"], at=at, columns=columns, rows=rows)
+    _write_portfolio(args.output_dir, artifact)
+    _json({
+        "png_sha256": artifact.png_sha256,
+        "metadata_sha256": sha256(artifact.metadata).hexdigest(),
+        "width": artifact.width,
+        "height": artifact.height,
+        "rows": len(rows),
+        "columns": len(columns),
+    })
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(prog="callsigner", description=__doc__)
     result.add_argument("--version", action="version", version=__version__)
@@ -149,6 +245,11 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--graph", type=Path, required=True)
         command.add_argument("--graph-sha256", required=True, help="Trusted canonical graph SHA-256")
         command.add_argument("--at", help="Explicit UTC freshness time; default is current UTC")
+    portfolio = commands.add_parser("portfolio", help="Render digest-selected portfolio lookups")
+    portfolio_commands = portfolio.add_subparsers(dest="operation", required=True)
+    export = portfolio_commands.add_parser("export", help="Write an ordered JSON and PNG pair")
+    export.add_argument("spec", type=Path, help="Versioned portfolio specification JSON")
+    export.add_argument("--output-dir", type=Path, required=True, help="New directory for the export")
     return result
 
 
@@ -183,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
             _json(json.loads(value))
         elif args.command == "project":
             _project(args)
+        elif args.command == "portfolio":
+            _portfolio(args)
         elif args.operation in ("validate", "canonicalize"):
             snapshot = _snapshot(args.path, args.sha256)
             if args.operation == "canonicalize":

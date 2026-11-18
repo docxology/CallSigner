@@ -1,0 +1,73 @@
+# Worked portfolio export supplement
+
+A portfolio export compares a small group of admitted snapshot pairs on the same list of queries. The output is a machine-readable matrix and a PNG that can travel with it. These examples show how roster closure, packaging, and scope selection produce different visible outcomes.
+
+## Read one cell and bind one image
+
+::: {.definition #def:portfolio-matrix-export title="Ordered portfolio export"}
+Let $q_i=(\ell_i,c_i)$ denote a row with a display label and an envelope, and let $B_j=(S_j,G_j)$ denote a column with an admitted registry and graph at the fixed evaluation instant $t$. Decode $c_i$ and check its scope against column $j$ before looking up its value. The cell $M_{ij}$ records the first applicable outcome in [@tbl:portfolio-export-status]. The supplied row labels and column labels remain in input order and serve as display text.
+:::
+
+| Check against column $j$ | Display outcome | Meaning |
+| --- | --- | --- |
+| Namespace or epoch differs | Out of scope | This column cannot interpret that envelope's context. |
+| Scope agrees and registry lookup misses | Absent | The selected registry lacks a binding for the value. |
+| Registry lookup succeeds and the graph lacks a record | Registry only | The selected registry supplies a UUID without a typed record in this graph. |
+| Registry and graph lookups succeed | Typed | This pair supplies a record for the same UUID. |
+
+: The export reports one stage per row and column. The format, digest, freshness, and graph-binding checks run before the matrix is emitted. A malformed envelope or inadmissible snapshot prevents the export. {#tbl:portfolio-export-status}
+
+The renderer maps the labels and categorical outcomes to indexed pixels and writes a specified PNG encoding. Let $P$ denote those exact file bytes. The output metadata records the dimensions, profile and digest
+
+$$
+h_{\mathrm{PNG}}=\operatorname{SHA256}(P).
+$$ {#eq:portfolio-png-digest}
+
+Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Matching a previously trusted SHA-256 digest checks the exact rendered bytes under collision resistance. The PNG encodes the displayed labels, scope, selected time and summaries. Two different selections can produce the same image if the visible inputs coincide. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
+
+## Field dependency closure
+
+**Request.** Give a Field recipient the `INSPECT` task in Harbor epoch 7 at the fixture evaluation instant. The task uses `CHECKLIST` and is assigned to `FIELD`. The checklist credits the same Field entity. Starting with $X_0=\{\text{INSPECT}\}$ in [@eq:portfolio-closure], the first expansion adds `CHECKLIST` and `FIELD`. The next inspection finds no further target. Including the `HARBOR` owner gives four records. The three owner links, two task links and one document link give six edges.
+
+**Export.** Select Full and Field paired as columns. Probe the owner, task, document and entity using their Base32 envelopes. Also probe `PUBLISH`, which the request did not reach. Full returns all five typed records. Field paired returns the first four and misses at the registry for `PUBLISH`, as shown in [@fig:supplement-closure]. The owner UUID appears in both columns. Its source graph supplies six direct members in Full and three in Field paired.
+
+![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment.](../output/figures/supplement-closure.png){#fig:supplement-closure width=96%}
+
+## Review packaging boundary
+
+**Request.** Give a Review recipient `PUBLISH` while retaining its required data. PUBLISH reaches `CHECKLIST`, `GUIDE` and `REVIEW`. The checklist reaches `FIELD` in the next expansion. The guide credits `REVIEW`, already retained. The six-record graph includes the owner and five direct members. Five owner links, three task links and two document links give ten edges.
+
+**Export.** Compare Full, Review graph-only and Review paired. Probe the voice envelopes for `INSPECT`, `PUBLISH` and `FIELD` in that order. [@fig:supplement-packaging] shows that PUBLISH and FIELD survive both Review packages. For INSPECT, Full returns a task, Review graph-only returns a binding without a typed record, and Review paired misses at the registry. The two Review columns contain the same graph records and relations. Their different registry pins account for the distinct miss stages in [@prop:portfolio-resolution].
+
+![Review packaging across Full, Review graph-only and Review paired. INSPECT produces a typed task, registry-only binding and absence respectively. PUBLISH and FIELD stay typed in all three columns. The graph-only column retains every Full registry binding while selecting the reduced Review graph.](../output/figures/supplement-packaging.png){#fig:supplement-packaging width=96%}
+
+## Joint handoff and a second scope
+
+**Request.** Compare two Harbor recipients with a small Equipment Yard snapshot. Yard epoch 1 contains project `YARD`, task `INSPECT`, and entity `CREW`. The project contains the other two records, and the task links to CREW by assignment. The Yard task has an independent UUID and envelope. The spelling INSPECT appears in both inventories.
+
+**Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the three Harbor probes, a typed result in either Harbor column covers all three callsigns. A typed result in both covers only CHECKLIST. All three Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes two in-scope misses from five scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
+
+![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all five cross-scope cells report out of scope. Harbor's two in-scope misses are shown as absent.](../output/figures/supplement-composition.png){#fig:supplement-composition width=96%}
+
+## Replay and verify the three files
+
+From a checkout with the package installed, replay the generated artifacts using the public examples. The first command checks their source pins, all 31 outcomes, image dimensions and byte digests.
+
+~~~sh
+python examples/supplement/replay.py --check
+mkdir -p build
+python examples/supplement/replay.py --emit build/supplement
+callsigner portfolio export build/supplement/packaging.input.json --output-dir build/review-repeat
+cmp build/supplement/packaging/portfolio.png build/review-repeat/portfolio.png
+cmp build/supplement/packaging/portfolio.json build/review-repeat/portfolio.json
+~~~
+
+Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. Matching PNG digests show what can be verified about the rendered bytes, while the JSON digest covers the full exported matrix and context. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
+
+| Example | Rows | Columns | PNG pixels | PNG SHA-256 prefix |
+| --- | ---: | ---: | ---: | --- |
+| Field closure | 5 | 2 | 832 × 562 | `ebb2f5e1c45c` |
+| Review packaging | 3 | 3 | 932 × 448 | `6304b5110b61` |
+| Harbor and Yard | 4 | 3 | 932 × 505 | `9c40d4440e2c` |
+
+: Digests cover the exact PNG byte sequences checked into the manuscript. Dimensions are parsed from the files and verified against the structured export. The published replay fixtures use the same evaluation instant, 2026-11-17T12:00:00Z. {#tbl:supplement-export-receipts}

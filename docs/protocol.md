@@ -43,6 +43,8 @@ This is a **custom envelope using the Bech32m checksum primitive**, not a Bech32
 
 ## Registry and verification authority
 
+The [command reference](cli.md) and [Python API](python-api.md) describe how to call the codec. [Portfolio export](portfolio-export.md) assembles observations from existing envelopes and selected snapshots. The export has its own format and leaves this envelope contract unchanged.
+
 The [registry format](registry-format.md) maps a raw code value to one canonical identity within one namespace and epoch. All three surfaces resolve to that same value. Registry snapshots are immutable objects with an exact canonical SHA-256 identity; a SemVer label alone is not a content identity or trust anchor.
 
 | Operation | What it establishes | What it cannot establish |

@@ -124,3 +124,21 @@ If the report instead reveals a UUID on success and a common marker on failure, 
 : Identity-on-success reports and one common failure marker under the uniform seven-UUID experiment. Best success averages over reports. The Review miss is a singleton because INSPECT is the only candidate outside that view. {#tbl:portfolio-identity-information}
 
 The calculations apply to the declared report alone. A recipient who has the full registry can resolve every original binding, including the three outside Field. Recipients comparing portfolios can join shared UUIDs and code values in their common scope. Snapshot delivery limits which rows that handoff directly provides. Authority over delivery, document access, and any further use belongs to the application, as in [@saltzer1975; @saltzer1984].
+
+## Export the selected columns
+
+A portfolio can travel as an ordered comparison. Fix a list of labeled query envelopes, a list of labeled snapshot pairs, and a UTC instant. Each column specifies its registry and graph pins. Decode each envelope canonically, verify the selected pair and registry freshness, and classify each cell as typed, registry-only, absent from the registry, or outside the column scope. Query labels supply display context. The scoped envelope and selected data determine each outcome.
+
+::: {.definition #def:portfolio-export title="Structured portfolio export"}
+Let $Q$ be the ordered queries, $C$ the ordered accepted snapshot pairs, $t$ the as-of instant, and $\rho$ the renderer profile. The export evaluates the ordered result matrix $M_t(Q,C)$ and emits canonical metadata $J$ and a PNG byte sequence $B_\rho$. The metadata records the selected digests, the resolved cells, and the dimensions, profile, and SHA-256 of the exact image. The image displays the comparison as a compact plate. The machine-readable records remain in $J$.
+:::
+
+$$
+J[\text{PNG hash}]=\operatorname{SHA256}(B_\rho).
+$$ {#eq:portfolio-image-digest}
+
+::: {.proposition #prop:portfolio-export-replay title="Byte equality of a fixed-profile replay"}
+Fix $t$, the presentation labels and order, the same canonical query envelopes, the same validated snapshot bytes per column, and the same renderer profile. Re-evaluating the export yields the same ordered cells and the same two output byte strings.
+:::
+
+Resolution in each admitted column is a deterministic partial join by [@eq:project-resolution]. The image profile fixes the glyphs, grid layout, palette, scanline encoding, and PNG chunk sequence. Stored DEFLATE blocks remove choices about compression level and block heuristics [@png2025; @rfc1951]. Canonical serialization fixes the metadata representation and records the deterministic image digest in [@eq:portfolio-image-digest]. These steps establish [@prop:portfolio-export-replay] for [@def:portfolio-export]. A receiver checking the image digest obtains equality to the bytes described by the selected metadata. Trust in the expected metadata or its digest comes from the application. Different reports can display the same summary cells, so the image digest should travel with the structured report.

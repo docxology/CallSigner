@@ -8,6 +8,7 @@ The [protocol](protocol.md) defines the codec. The [registry contract](registry-
 | Representation | Use one of three reversible alphabets and a metadata-bound public checksum. Require canonical spelling. | A surface choice or a complete envelope to decode. |
 | Lookup | Resolve the decoded value through one immutable registry. Treat freshness and update policy as separate checks. | A selected snapshot, trusted digest, and policy time. |
 | Work context | Join the resolved UUID to a typed graph with its own digest and a registry binding. | A selected graph and its trusted digest. |
+| Portfolio comparison | Record lookup stages across chosen snapshot pairs. Render selected rows and columns with a deterministic profile and record the PNG byte digest in structured metadata. | Ordered snapshot columns, envelope rows, and one explicit evaluation time. [Export contract](portfolio-export.md) |
 | Verification | Recompute the derivation for an explicit identity and context when the seed is available. | The claimed identity, envelope, seed, namespace, and epoch. |
 | Conformance | Record the entire derivation frame, full HMAC, truncated value, and all emitted envelopes. | Public [vectors](../vectors/codec-v1.json) and an [independent oracle](../scripts/generate_vectors.py). |
 
