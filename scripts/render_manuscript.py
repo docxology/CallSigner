@@ -80,6 +80,7 @@ NATIVE_ORIGIN_KEYS = (
     "TEMPLATE_PUBLIC_REFERENCE_FINGERPRINT",
 )
 OFFLINE_PACKAGES = {"mathjax": "4.0.0", "@mathjax/mathjax-newcm-font": "4.0.0"}
+OFFLINE_CHTML_DYNAMIC_PATH = f"assets/mathjax-{OFFLINE_PACKAGES['mathjax']}/newcm/chtml/dynamic"
 MAX_ASSET_BYTES = 8 * 1024 * 1024
 MAX_ASSET_TOTAL = 96 * 1024 * 1024
 MAX_ASSET_FILES = 20_000
@@ -700,6 +701,13 @@ def style_web_edition(web: Path) -> int:
         source = ordinary_bytes(path, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
         if source.count("</head>") != 1 or 'id="callsigner-presentation"' in source:
             raise BuildError(f"cannot locate the unique HTML presentation insertion point in {path.name}")
+        literal_prefix = f'dynamicPrefix: "{OFFLINE_CHTML_DYNAMIC_PATH}"'
+        if source.count(literal_prefix) != 1:
+            raise BuildError(f"cannot locate the unique offline MathJax dynamic font path in {path.name}")
+        # MathJax resolves relative component URLs from its loader directory.
+        # Resolve the bundled font path from the reading page before startup.
+        page_prefix = f'dynamicPrefix: new URL("{OFFLINE_CHTML_DYNAMIC_PATH}", document.baseURI).href'
+        source = source.replace(literal_prefix, page_prefix, 1)
         path.write_text(source.replace("</head>", WEB_PRESENTATION + "\n</head>", 1), encoding="utf-8")
     return len(pages)
 

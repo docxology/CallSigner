@@ -251,13 +251,20 @@ def test_html_asset_check_distinguishes_assets_from_citations() -> None:
 
 
 def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: Path) -> None:
-    original = '<html><head><title>CallSigner</title></head><body><a href="#fig:witness">1</a></body></html>'
+    dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    original = (
+        f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
+        '</head><body><a href="#fig:witness">1</a></body></html>'
+    )
     pages = [tmp_path / "index.html", tmp_path / "manuscript__00_graphical_abstract.html"]
     for page in pages:
         page.write_text(original)
     assert RENDER.style_web_edition(tmp_path) == 2
     for page in pages:
-        assert page.read_text().replace(RENDER.WEB_PRESENTATION + "\n", "") == original
+        styled = page.read_text()
+        assert f'dynamicPrefix: new URL("{dynamic}", document.baseURI).href' in styled
+        assert 'href="#fig:witness"' in styled
+        assert styled.count(RENDER.WEB_PRESENTATION) == 1
     with pytest.raises(RENDER.BuildError, match="unique HTML presentation insertion point"):
         RENDER.style_web_edition(tmp_path)
 
