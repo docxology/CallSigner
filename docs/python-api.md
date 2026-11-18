@@ -1,0 +1,60 @@
+# Python API
+
+CallSigner separates deterministic codec operations from snapshot validation, freshness, lookup, and export. The codec and public error types can be imported using only Python's standard library. Registry and graph modules use the installed `jsonschema` dependency and the bundled local schemas.
+
+## Codec
+
+Import these names from `callsigner` or `callsigner.codec`.
+
+| API | Result |
+| --- | --- |
+| `derive_value(seed, canonical_id, *, namespace, epoch)` | The 16 key-derived bytes. Reserved results fail without a retry. |
+| `derive(seed, canonical_id, *, namespace, epoch, surface="v")` | The checksummed envelope on the selected surface. |
+| `encode(value, *, namespace, epoch, surface)` | The canonical envelope for an already selected 16-byte value. |
+| `decode(code)` | A frozen `Code(namespace, epoch, surface, value)` after syntax, canonicality and checksum checks. |
+| `verify(seed, canonical_id, code, *, namespace, epoch)` | A Boolean check of the derived value and expected context. |
+
+The seed must be exactly 32 raw bytes and the value must be exactly 16 raw bytes. Decode rejects noncanonical spelling. Re-encode a decoded value with `encode(decoded.value, namespace=decoded.namespace, epoch=decoded.epoch, surface=...)` to select another canonical representation. `verify` raises for invalid trusted derivation parameters and returns false for malformed envelopes or a valid envelope with a different scope or value. These calls are pure functions of their arguments. The codec module also exposes `validate_namespace(value)`, `validate_epoch(value)`, and `validate_identity(value)` for strict input validation. The first two return the admitted value and the identity validator returns a `UUID`. [Wire and byte contract](protocol.md)
+
+## Registry
+
+Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `diff_registries`, and `validate_update` from `callsigner.registry`.
+
+| API | Inputs and result |
+| --- | --- |
+| `Registry.from_json(payload, *, expected_sha256=None)` | Validates bounded UTF-8 JSON bytes or text and returns a frozen snapshot. |
+| `Registry.from_dict(mapping, *, expected_sha256=None)` | Validates a mapping and isolates the snapshot from later caller mutations. |
+| `registry.to_json()` | Returns canonical UTF-8 bytes without a final newline. `registry.sha256` is the digest of these exact bytes. |
+| `registry.check_freshness(now)` | Requires a timezone-aware UTC `datetime` and the snapshot validity interval. Returns `None` or raises `RegistryError`. |
+| `registry.expand(code)` | Validates and resolves the exact envelope to a frozen `Identity`. Invalid envelopes, wrong scope and missing values raise `RegistryError`. |
+| `registry.verify_mapping(canonical_id, code)` | Checks local binding equality. Returns false for a malformed, out-of-scope, or missing value or an identity mismatch. |
+| `diff_registries(old, new)` | Reports changes and both snapshots' identities. Requires matching namespaces. |
+| `validate_update(old, new)` | Enforces update policy on this pair. Returns `None` or raises `RegistryError`. |
+| `registry_schema()`, `registry_format_checker()` | An independent copy of the bundled schema and the exact registry date/time check for independent inspection. Runtime validation additionally applies semantic checks. |
+
+`Registry.entries` is a UUID-ordered tuple. Each `Identity` exposes `canonical_id`, `callsign`, `code_value` in lowercase hexadecimal, and a sorted tuple of `tags`. Its `to_dict()` constructs a detached dictionary with a list of tags. Snapshots also expose `namespace`, `epoch`, `version`, `generated`, and `expires`. Membership checks take no clock by themselves. [Registry contract](registry-format.md)
+
+## Project graph
+
+Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_schema` from `callsigner.project`.
+
+| API | Inputs and result |
+| --- | --- |
+| `ProjectGraph.from_json(payload, *, registry, expected_sha256=None)` | Validates bounded UTF-8 graph bytes or text against a validated registry. An expected graph digest is optional at the API boundary. |
+| `graph.to_json()` | Returns canonical graph bytes without a final newline. `graph.sha256` identifies them and `graph.registry_sha256` identifies the bound registry. |
+| `graph.record(canonical_id)` | Returns the matching record or raises `ProjectGraphError`. |
+| `graph.resolve(code)` | Joins the registry binding to a typed record. A registry miss raises `RegistryError`, and a missing graph record raises `ProjectGraphError`. |
+| `graph.members(project_id)` | Returns the project's directly contained records in canonical UUID order. A missing or nonproject identifier raises `ProjectGraphError`. |
+| `project_graph_schema()` | Returns an independent copy of the bundled graph schema. |
+
+`graph.records` is a UUID-ordered tuple. The frozen record fields are `canonical_id`, `kind`, `title`, `callsign`, and `relations`. Each frozen relation has a `relation` type and `target` UUID. `ProjectRecord.to_dict()` emits graph fields, so the callsign from the registry is excluded. `ProjectRelation.to_dict()` returns a detached wire-format dictionary. Check freshness on the selected registry at the application's decision time before using library lookup. [Project graph contract](project-graph.md)
+
+## Portfolio export
+
+Use `ExportColumn`, `ExportRow`, and `build_export` from `callsigner.portfolio` to obtain the same structured JSON and PNG bytes that the command writes. The API takes validated snapshots and a caller-supplied UTC time, with row and column labels constrained by the display profile. It returns both serializations without selecting files or writing them. [Export arguments, statuses and output bytes](portfolio-export.md)
+
+## Errors and trust
+
+`CallSignerError` extends `ValueError`. `CodeFormatError` covers invalid format and context, and `ChecksumError` specializes it. `RegistryError` covers invalid records and operations on snapshots, and `CollisionError` specializes duplicate UUID, callsign, or value admission errors. `ProjectGraphError` covers invalid graph content, binding errors, and graph lookup misses. `build_export` raises `CallSignerError` or a subclass for rejected inputs. In a successful export, a scope, binding, or graph miss is a cell status.
+
+A selected data pin is a digest comparison. Obtain it independently of the bytes whose authority you need to establish. These calls establish local results without acquiring trust anchors, managing secrets, or authenticating a live counterparty. [Design and assurance](design-decisions.md)

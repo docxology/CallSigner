@@ -1,4 +1,4 @@
-"""Strict, immutable, local M0 registry snapshots.
+"""Strict, immutable local registry snapshots.
 
 Membership is a fact about these selected snapshot bytes. It is neither a
 seedless HMAC verification nor proof that the publisher or speaker is trusted.
@@ -109,13 +109,13 @@ def registry_format_checker() -> FormatChecker:
     """Return schema format assertions that do not need optional dependencies.
 
     A plain ``jsonschema.FormatChecker`` may omit its RFC 3339 assertion when
-    an optional dependency is absent. M0 uses its narrower whole-second UTC
-    grammar, implemented unconditionally with the standard library.
+    an optional dependency is absent. The CallSigner whole-second UTC grammar
+    is implemented unconditionally with the standard library.
     """
     checker = FormatChecker()
 
     @checker.checks("date-time")
-    def is_m0_timestamp(value: Any) -> bool:
+    def is_canonical_utc_timestamp(value: Any) -> bool:
         if not isinstance(value, str):
             return True  # The schema's type assertion rejects non-string data.
         try:

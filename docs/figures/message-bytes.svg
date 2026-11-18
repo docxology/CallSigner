@@ -30,7 +30,7 @@
   <text x="828.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">16 bytes</text>
   <text x="828.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">26+n … 41+n</text>
   <rect x="26" y="278" width="908" height="52" rx="10" fill="#F2F5F6" stroke="#9DB3BB" stroke-width="2"/>
-  <text x="44" y="312" text-anchor="start" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="23" font-weight="600" fill="#142633">CallSigner · NUL · M0 · NUL · derive · NUL</text>
+  <text x="44" y="312" text-anchor="start" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="23" font-weight="600" fill="#142633">CallSigner · NUL · hex 4d 30 · NUL · derive · NUL</text>
   <text x="27" y="370" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#142633">Epoch: unsigned, big-endian. UUID: RFC network byte order.</text>
   <text x="27" y="403" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#142633">Total message length: 42 + n bytes (43–74 bytes).</text>
 </svg>

@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class DeterministicVectors(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fixture = json.loads((ROOT / "vectors" / "m0-v1.json").read_text(encoding="utf-8"))
+        cls.fixture = json.loads((ROOT / "vectors" / "codec-v1.json").read_text(encoding="utf-8"))
 
     def test_fixture_has_public_complete_contexts(self):
-        self.assertEqual(self.fixture["format"], "callsigner-m0-vectors")
+        self.assertEqual(self.fixture["format"], "callsigner-codec-vectors")
         self.assertEqual(self.fixture["version"], 1)
         self.assertIn("PUBLIC TEST SEEDS", self.fixture["warning"])
         self.assertEqual(len(self.fixture["cases"]), 5)
@@ -39,7 +39,7 @@ class DeterministicVectors(unittest.TestCase):
                 epoch = case["epoch"]
                 identity = case["canonical_id"]
                 namespace_bytes = namespace.encode("ascii")
-                message = (b"CallSigner\x00M0\x00derive\x00" + len(namespace_bytes).to_bytes(1, "big")
+                message = (b"CallSigner\x00\x4d\x30\x00derive\x00" + len(namespace_bytes).to_bytes(1, "big")
                            + namespace_bytes + epoch.to_bytes(4, "big") + UUID(identity).bytes)
                 self.assertEqual(message.hex(), case["message_hex"])
                 digest = hmac.new(seed, message, hashlib.sha256).digest()
@@ -56,13 +56,13 @@ class DeterministicVectors(unittest.TestCase):
                         self.assertTrue(codec.verify(seed, identity, expected, namespace=namespace, epoch=epoch))
 
     def test_fixture_matches_separate_oracle_without_source_mutation(self):
-        before = (ROOT / "vectors" / "m0-v1.json").read_bytes()
+        before = (ROOT / "vectors" / "codec-v1.json").read_bytes()
         process = subprocess.run(
             [sys.executable, "-B", str(ROOT / "scripts" / "generate_vectors.py"), "--check"],
             cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=20,
         )
         self.assertEqual(process.returncode, 0, process.stderr)
-        self.assertEqual((ROOT / "vectors" / "m0-v1.json").read_bytes(), before)
+        self.assertEqual((ROOT / "vectors" / "codec-v1.json").read_bytes(), before)
 
 
 if __name__ == "__main__":

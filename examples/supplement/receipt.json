@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-17T12:00:00Z",
+  "cases": [
+    {
+      "case": "closure",
+      "columns": 2,
+      "height": 562,
+      "input_sha256": "d53500029b4f11ae922343c13231b9c4581326dc6bdba052473ee24e6224b5e9",
+      "png_sha256": "ebb2f5e1c45c6cfa1696a710d1bfa455ae7b925bbc50fae95262baf11a5a4a55",
+      "portfolio_sha256": "1e215752adc38ba0519feeffba407a489eb24544b554f0cda3349d66358ab73b",
+      "rows": 5,
+      "width": 832
+    },
+    {
+      "case": "packaging",
+      "columns": 3,
+      "height": 448,
+      "input_sha256": "fc2f9b450bd210f285f9bebeec78c684aef04cac336c67d876de7bc2cfa32a98",
+      "png_sha256": "6304b5110b61e73b619110ed32860f3f88f2308186ef879765313d9e422ea22e",
+      "portfolio_sha256": "038de7dd6caf8e058973ced8c900dd84c93371d676587914f7c6286c5ad7c612",
+      "rows": 3,
+      "width": 932
+    },
+    {
+      "case": "composition",
+      "columns": 3,
+      "height": 505,
+      "input_sha256": "ad9c7b4810b716333775ba13cc6e9822be4b697e5c9e23d3414e13314d69fe65",
+      "png_sha256": "9c40d4440e2c617a0292176585423e7f3af32b4ea8b02aab9b69ac45e4fa6cdf",
+      "portfolio_sha256": "7d6c1dd7e576267e133fe417ffb876359b7fe6c0436f87b9470461d11381923b",
+      "rows": 4,
+      "width": 932
+    }
+  ],
+  "format": "callsigner-supplement-replay-v1"
+}

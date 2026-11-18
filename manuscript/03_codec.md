@@ -3,7 +3,12 @@
 ## Derivation message
 
 ::: {.definition #def:framed-message title="Byte serialization"}
-Let $n$ be the length of $N$ in ASCII octets, and let $\Vert$ denote concatenation. The fixed domain $D$ is the 21-byte sequence written as `b'CallSigner\x00M0\x00derive\x00'`. The zero octets are literal bytes. The message is
+Let $n$ be the length of $N$ in ASCII octets, and let $\Vert$ denote concatenation. The fixed domain $D$ consists of exactly these 21 hexadecimal octets. The spaces delimit octets in the notation.
+
+~~~text
+43 61 6c 6c 53 69 67 6e 65 72 00 4d 30 00 64 65 72 69 76 65 00
+~~~
+ The message is
 
 $$
 M(N,E,U)=D\;\Vert\;\operatorname{u8}(n)\;\Vert\;\operatorname{ASCII}(N)
@@ -21,17 +26,17 @@ The epoch occupies four unsigned big-endian bytes. The UUID occupies 16 network-
 The serialization in [@def:framed-message] is injective on valid $(N,E,U)$ tuples.
 :::
 
-**Argument.** Equal serialized messages have equal namespace-length bytes at the fixed offset after $D$. Those lengths locate the namespace bytes and the two fixed-width fields that follow. Equality of the ASCII strings, unsigned big-endian epoch bytes, and UUID network bytes then implies equality of all three inputs. This argument applies to the message, prior to hashing.
+**Argument.** Equal serialized messages have equal namespace-length bytes at the fixed offset after $D$. Those lengths locate the namespace bytes and the two fixed-width fields that follow. Equality of the ASCII strings, unsigned big-endian epoch bytes, and UUID network bytes then implies equality of all three inputs. The equality argument uses the serialized input to the keyed function.
 
 ::: {.definition #def:derived-value title="Truncated keyed value"}
-Take the first 16 bytes of the HMAC-SHA-256 digest in standard digest order. A reserved result fails as described in [@def:issuance-input].
+Take the first 16 bytes of the HMAC-SHA-256 digest in standard digest order [@fips1804]. A reserved result fails as described in [@def:issuance-input].
 
 $$
 V_K(N,E,U)=\operatorname{HMAC}_{\mathrm{SHA256}}\bigl(K,M(N,E,U)\bigr)[0:16].
 $$ {#eq:derived-value}
 :::
 
-The reference delegates HMAC to Python's standard library. Published HMAC-SHA-256 vectors exercise that primitive [@rfc4231]. The CallSigner fixtures exercise the framing and the truncation in [@eq:derived-value] as well. In the public baseline fixture, $N$ is `cogsec`, $E=1$, the namespace-length byte is `06`, and the epoch bytes are `00000001`. The 48-byte message produces the allowed value `c3d5394f2d6df19fe8e893a880855f6d`. Its complete public seed, UUID, digest, and envelopes are stored in `vectors/m0-v1.json`.
+The reference delegates HMAC to Python's standard library. Published HMAC-SHA-256 vectors exercise that primitive [@rfc4231]. The CallSigner fixtures exercise the framing and the truncation in [@eq:derived-value] as well. In the public codec fixture, $N$ is `cogsec`, $E=1$, the namespace-length byte is `06`, and the epoch bytes are `00000001`. The 48-byte message produces the allowed value `c3d5394f2d6df19fe8e893a880855f6d`. Its complete public seed, UUID, digest, and envelopes are stored in `vectors/codec-v1.json`.
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope.
 
@@ -77,11 +82,11 @@ $$
 w=2^{12}c_0+2^{10}a_0+2^6c_1+2^4a_1+c_2.
 $$ {#eq:proquint-word}
 
-The nonoverlapping fields of [@eq:proquint-word] specify the direct inverse of Wilkerson's CVCVC construction [@proquint]. The original proposal motivates pronounceability. It does not supply measured CallSigner transcription rates.
+The nonoverlapping fields of [@eq:proquint-word] specify the direct inverse of Wilkerson's CVCVC construction [@proquint]. Wilkerson motivates pronounceability. Measured transcription rates depend on the channel, speakers, and test conditions.
 
-For z-base-32, append two zero bits at the low end, split into five-bit groups from most significant to least significant, and map each index through `ybndrfg8ejkmcpqxot1uwisza345h769`. M0 selects this human-oriented alphabet [@zbase32] and requires canonical pad bits, a concern shared by base encodings in RFC 4648 [@rfc4648]. A decoder accepts precisely 26 symbols, validates the last two bits, and removes the padding. There is no `=` padding or case folding.
+For z-base-32, append two zero bits at the low end, split into five-bit groups from most significant to least significant, and map each index through `ybndrfg8ejkmcpqxot1uwisza345h769`. CallSigner uses this human-oriented alphabet [@zbase32] and requires canonical pad bits, a concern shared by base encodings in RFC 4648 [@rfc4648]. A decoder accepts precisely 26 symbols, validates the last two bits, and removes the padding. There is no `=` padding or case folding.
 
-For emoji16-v1, the 16 alphabet positions are bee, turtle, dolphin, fox, octopus, owl, cactus, sunflower, red apple, lemon, balloon, die, rocket, anchor, key, and light bulb. Each input byte $b_i$ contributes indices $\lfloor b_i/16\rfloor$ and $b_i\bmod16$ in that order. The normative protocol and codec fix the exact code points. Unicode's emoji specification describes presentation and multi-code-point sequences [@unicodeemoji]. M0 accepts one exact scalar per position and excludes variation selectors, joining sequences, and lookalike substitutions. Glyph appearance and transcription usability depend on the display and reader.
+For emoji16-v1, the 16 alphabet positions are bee, turtle, dolphin, fox, octopus, owl, cactus, sunflower, red apple, lemon, balloon, die, rocket, anchor, key, and light bulb. Each input byte $b_i$ contributes indices $\lfloor b_i/16\rfloor$ and $b_i\bmod16$ in that order. The normative protocol and codec fix the exact code points. Unicode's emoji specification describes presentation and multi-code-point sequences [@unicodeemoji]. The parser admits one exact scalar per position. Variation selectors, joining sequences, and lookalike substitutions fail the canonicality check. Glyph appearance and transcription usability depend on the display and reader.
 
 ::: {.proposition #prop:surface-round-trip title="Canonical round trip"}
 For every admitted $N,E,s,V$, decoding the exact encoder output gives
@@ -93,7 +98,7 @@ $$ {#eq:envelope-round-trip}
 Every string the decoder admits also equals the canonical encoding of its returned tuple.
 :::
 
-**Argument.** The inverse of each surface reconstructs the original bit stream through its fixed widths and unique alphabet indices. This yields [@eq:envelope-round-trip] because the encoder emits the canonical context and checksum, passes both input bounds, and meets every exact decoder check. In the other direction, the parser enforces unique context spelling, payload re-rendering equality, and equality to the deterministic checksum. Therefore every component of an admitted string equals the corresponding encoded component. [@thm:frame-injective] concerns a different map and does not assert that two derived identifiers cannot collide.
+**Argument.** The inverse of each surface reconstructs the original bit stream through its fixed widths and unique alphabet indices. This yields [@eq:envelope-round-trip] because the encoder emits the canonical context and checksum, passes both input bounds, and meets every exact decoder check. In the other direction, the parser enforces unique context spelling, payload re-rendering equality, and equality to the deterministic checksum. Therefore every component of an admitted string equals the corresponding encoded component. [@thm:frame-injective] establishes uniqueness of framed inputs. Finite-output collision probabilities are modeled in [@prop:collision-bound].
 
 ## Checksum construction
 
@@ -114,4 +119,4 @@ The exact context string for [@eq:checksum-remainder] is
 cs1:<namespace>:<epoch>:<surface>
 ~~~
 
-`polymod` starts at 1 and applies the BIP 350 Bech32m generator recurrence, using the Bech32 alphabet `qpzry9x8gf2tvdw0s3jn54khce6mua7l` [@bech32m]. The equation processes $V$ recovered from the payload. It therefore binds the surface tag in the context without requiring the display glyphs as polynomial input. The argument in [@prop:surface-round-trip] uses canonical payload checks and checksum equality. The latter is public error control. Error-detection guarantees for Bitcoin addresses depend on that format and its supported lengths, and do not transfer automatically to this envelope.
+`polymod` starts at 1 and applies the BIP 350 Bech32m generator recurrence, using the Bech32 alphabet `qpzry9x8gf2tvdw0s3jn54khce6mua7l` [@bech32m]. The equation processes $V$ recovered from the payload. It therefore binds the surface tag in the context without requiring the display glyphs as polynomial input. The argument in [@prop:surface-round-trip] uses canonical payload checks and checksum equality. The checksum is public error control. Evaluating substitutions or other channel errors for this envelope requires its own error model and input bounds, since BIP 350 studies a particular address format and length regime.

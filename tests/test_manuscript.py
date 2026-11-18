@@ -32,7 +32,40 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
-    } | set(result["numbering"]["assets"])
+    } | set(result["numbering"]["assets"]) | {RENDER.COVER_ASSET}
+    assert RENDER.COVER_ASSET not in result["numbering"]["assets"]
+    assert result["numbering"]["labels"][RENDER.GRAPHICAL_ABSTRACT_LABEL]["number"] == "1"
+
+
+@pytest.mark.parametrize(("patch", "diagnostic"), [
+    ({"frontmatter": []}, "paper.frontmatter"),
+    ({"cover": {"image": "../cover.png", "alt": "An illustration."}}, "paper.cover.image"),
+    ({"cover": {"image": "figures/cover.png", "alt": "\t"}}, "paper.cover.alt"),
+])
+def test_opening_metadata_requires_the_local_cover_and_graphical_abstract(tmp_path, patch, diagnostic) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/config.yaml"
+    config = json.loads(path.read_text())
+    config["paper"].update(patch)
+    path.write_text(json.dumps(config))
+    with pytest.raises(RENDER.BuildError, match=diagnostic):
+        RENDER.check_sources(project)
+
+
+def test_graphical_abstract_refuses_body_content_on_the_opening_plate(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript" / RENDER.GRAPHICAL_ABSTRACT
+    path.write_text(path.read_text() + "\nAdditional text outside the caption.\n")
+    with pytest.raises(RENDER.BuildError, match="graphical abstract must contain"):
+        RENDER.check_sources(project)
+
+
+def test_cover_art_requires_a_bounded_png_input(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / RENDER.COVER_ASSET
+    path.write_bytes(b"\x89PNG\r\n\x1a\n")
+    with pytest.raises(RENDER.BuildError, match="invalid PNG header: cover"):
+        RENDER.check_sources(project)
 
 
 @pytest.mark.parametrize(("addition", "diagnostic"), [
@@ -287,7 +320,7 @@ def test_artifact_manifest_covers_the_complete_export_except_its_receipt(tmp_pat
     files = {
         "manuscript/00_abstract.md": b"# Abstract\n",
         "manuscript/08_execution_evidence.md": b"# Execution evidence\n",
-        "output/pdf/callsigner-m0_combined.pdf": b"public test PDF fixture",
+        "output/pdf/callsigner_combined.pdf": b"public test PDF fixture",
         "output/web/index.html": b"<title>CallSigner</title>",
         "output/web/assets/runtime.js": b"/* public test asset */",
         "output/reports/manuscript_composition.json": b"{}\n",

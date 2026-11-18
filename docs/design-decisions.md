@@ -1,22 +1,17 @@
-# M0 design decisions
+# Design and assurance
 
-The [M0 protocol](m0-protocol.md), implemented code, and executable vectors resolve the six initial questions. The [original proposal](specification-v1.0-draft.md) remains unchanged as historical input.
+The [protocol](protocol.md) defines the codec. The [registry contract](registry-format.md) and [graph contract](project-graph.md) define the selected data and joins. Each layer answers a distinct question.
 
-| Initial question | M0 decision | Later work |
+| Layer | Decision | Caller supplies |
 | --- | --- | --- |
-| Seedless HMAC verification | Recomputing HMAC requires the seed. Public registry membership is a separate API and CLI assurance label. | Public-key issuance proofs require a new explicit protocol. |
-| Losslessness and collisions | Render 128 derived bits reversibly; resolve identities only through an explicit registry. Reject reserved values and duplicate bindings. | Evaluate namespace allocation and issuance workflows. |
-| Wire format | Fix domain separation, length-prefixed ASCII namespace, uint32 epoch, UUIDv7 network bytes, exact alphabets, strict envelope, and metadata-bound checksum. | New alphabets or derivation layouts require explicit versioning. |
-| Recovery | A seed does not regenerate independent identity metadata. No recovery or encryption implementation is included. | Design a complete authenticated backup and recovery format before a vault. |
-| Readback | Repeating a static code checks transcription, not identity or message freshness. | Specify and review any nonce-based authentication separately. |
-| Test vectors | Commit complete public inputs, message bytes, full HMAC, 128-bit output, and all surfaces. Check with a standalone oracle and external primitive vectors. | Cross-language conformance against the same frozen vectors. |
+| Derivation | Length-prefix the namespace and encode the epoch and UUID in network order. Compute and truncate HMAC-SHA-256. Reject reserved values. | A 32-byte seed, canonical UUIDv7, namespace, and epoch. |
+| Representation | Use one of three reversible alphabets and a metadata-bound public checksum. Require canonical spelling. | A surface choice or a complete envelope to decode. |
+| Lookup | Resolve the decoded value through one immutable registry. Treat freshness and update policy as separate checks. | A selected snapshot, trusted digest, and policy time. |
+| Work context | Join the resolved UUID to a typed graph with its own digest and a registry binding. | A selected graph and its trusted digest. |
+| Portfolio comparison | Record lookup stages across chosen snapshot pairs. Render selected rows and columns with a deterministic profile and record the PNG byte digest in structured metadata. | Ordered snapshot columns, envelope rows, and one explicit evaluation time. [Export contract](portfolio-export.md) |
+| Verification | Recompute the derivation for an explicit identity and context when the seed is available. | The claimed identity, envelope, seed, namespace, and epoch. |
+| Conformance | Record the entire derivation frame, full HMAC, truncated value, and all emitted envelopes. | Public [vectors](../vectors/codec-v1.json) and an [independent oracle](../scripts/generate_vectors.py). |
 
-## Additional implementation choices
+The codec uses the standard library. Registry and graph validation use bundled schemas with semantic checks for typed links, uniqueness, resource bounds, and canonical bytes. The CLI reads its inputs locally and applies the selected clock policy. Rendering and package builds are separate developer workflows.
 
-The registry uses a closed Draft 2020-12 schema plus semantic validation for uniqueness, timestamp ordering, canonical identity rules, and update relationships. Raw and canonical inputs are bounded at 5 MiB, with an additional 100,000-entry ceiling. The entry ceiling is not a promise that 100,000 verbose JSON records fit the byte budget. M0 measures smaller representative workloads and does not claim the draft's 100,000-entry p99 latency target.
-
-Three strict encodings share one derived value. The 16-character emoji alphabet is deliberately small and fixed; it makes no claim to have the draft's 3,790-emoji capacity or a validated human-confusability model. Lossy, learned, Morse, phonetic, QR, and corpus-backed semantic modes are deferred. A deterministic reference should not silently substitute a guessed dictionary or unvalidated pronunciation heuristic into the trust path.
-
-Registry digest pinning establishes content equality under an externally supplied trust decision. SemVer and epoch checks describe local compatibility and update policy. They are not TUF roles, signatures, a root of trust, or a persistent monotonic counter. An older independently selected snapshot remains selectable in M0.
-
-The core uses the standard library; the registry uses `jsonschema` with a bundled schema and an explicit timestamp checker. The CLI is an offline adapter and reads secrets only from bounded files. Builds and manuscript rendering are developer workflows with OS process permissions, independent of the library's input boundary.
+A digest compares bytes with a pin selected by the caller. Static codes can be copied and replayed. Secret custody, package trust, distribution authenticity, and any live authentication belong to the surrounding application. Recovery needs the seed and the independently assigned identities, callsigns, tags, snapshots, and trust anchors.
