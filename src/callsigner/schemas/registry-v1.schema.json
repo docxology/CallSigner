@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/docxology/CallSigner/raw/main/src/callsigner/schemas/registry-v1.schema.json",
+  "title": "CallSigner M0 registry snapshot, schema 1.0.0",
+  "description": "Structural validation only. Runtime validation also enforces uniqueness of identities, values and callsigns, integer representation, timestamp ordering, and resource bounds. This document does not establish registry authenticity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schema_version", "namespace", "version", "epoch", "generated", "expires", "entries"],
+  "properties": {
+    "format": {"const": "callsigner-registry"},
+    "schema_version": {"const": "1.0.0"},
+    "namespace": {"$ref": "#/$defs/namespace"},
+    "version": {"$ref": "#/$defs/version"},
+    "epoch": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+    "generated": {"$ref": "#/$defs/timestamp"},
+    "expires": {"$ref": "#/$defs/timestamp"},
+    "entries": {
+      "type": "array",
+      "maxItems": 100000,
+      "description": "Key uniqueness is checked by the runtime in linear time; JSON Schema uniqueItems cannot express uniqueness of selected object properties.",
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "namespace": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-z][a-z0-9-]{0,31}$",
+      "not": {"pattern": "[^a-z0-9-]"}
+    },
+    "version": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 32,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "not": {"pattern": "[^0-9.]"},
+      "description": "Stable SemVer core only. Prerelease and build suffixes are outside the M0 profile."
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 20,
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "A real UTC date and time, whole seconds, no leap-second representation. Use a format assertion implementation; the runtime also parses the date."
+    },
+    "identity": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "callsign": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$",
+      "not": {"pattern": "[^A-Z0-9-]"}
+    },
+    "codeValue": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$",
+      "not": {"enum": ["00000000000000000000000000000000", "ffffffffffffffffffffffffffffffff"]}
+    },
+    "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+      "not": {"pattern": "[^a-z0-9-]"}
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_id", "callsign", "code_value"],
+      "properties": {
+        "canonical_id": {"$ref": "#/$defs/identity"},
+        "callsign": {"$ref": "#/$defs/callsign"},
+        "code_value": {"$ref": "#/$defs/codeValue"},
+        "tags": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/tag"}}
+      }
+    }
+  }
+}

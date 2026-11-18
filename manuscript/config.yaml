@@ -1,0 +1,21 @@
+{
+  "paper": {
+    "title": "CallSigner M0: Deterministic Identity Codes and Explicit Registry Trust",
+    "subtitle": "A Python Reference Method, Strict Wire Format, and Reproducible Validation Plan",
+    "version": "0.1.0",
+    "date": "2026-11-17"
+  },
+  "authors": [{"name": "D. A. Friedman"}],
+  "publication": {
+    "release_status": "unreleased",
+    "repository_url": "https://github.com/docxology/CallSigner",
+    "repository_label": "Private development repository",
+    "year": "2026",
+    "transmission_bookends": {"enabled": false}
+  },
+  "keywords": ["identity codes", "HMAC", "registry integrity", "canonical encoding", "reference implementation"],
+  "metadata": {"language": "en", "tagged_pdf": false},
+  "render": {"formats": {"pdf": true, "html": true, "slides": false, "docx": false, "epub": false}},
+  "rendering": {"fail_on_latex_warnings": true, "section_breaks": false},
+  "steganography": {"enabled": false}
+}

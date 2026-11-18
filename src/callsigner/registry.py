@@ -1,0 +1,376 @@
+"""Strict, immutable, local M0 registry snapshots.
+
+Membership is a fact about these selected snapshot bytes. It is neither a
+seedless HMAC verification nor proof that the publisher or speaker is trusted.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from functools import lru_cache
+import hashlib
+import hmac
+from importlib.resources import files
+import json
+import math
+import re
+from types import MappingProxyType
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import SchemaError, ValidationError
+
+from .codec import decode, validate_epoch, validate_identity, validate_namespace
+from .errors import CallSignerError, CollisionError, RegistryError
+
+
+MAX_REGISTRY_BYTES = 5 * 1024 * 1024
+MAX_ENTRIES = 100_000
+MAX_JSON_DEPTH = 16
+_DIGEST = re.compile(r"[0-9a-f]{64}")
+
+
+def _duplicate_free_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise RegistryError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _reject_constant(_value: str) -> Any:
+    raise RegistryError("non-finite JSON number")
+
+
+def _plain_json(value: Any, depth: int = 0) -> Any:
+    """Copy only JSON values; reject Python objects and unpaired surrogates."""
+    if depth > MAX_JSON_DEPTH:
+        raise RegistryError("registry JSON nesting limit exceeded")
+    if isinstance(value, Mapping):
+        result = {}
+        for key, item in value.items():
+            if type(key) is not str:
+                raise RegistryError("JSON object keys must be strings")
+            if key in result:
+                raise RegistryError("duplicate JSON object key")
+            key.encode("utf-8", errors="strict")
+            result[key] = _plain_json(item, depth + 1)
+        return result
+    if type(value) is list:
+        return [_plain_json(item, depth + 1) for item in value]
+    if type(value) is str:
+        value.encode("utf-8", errors="strict")
+        return value
+    if value is None or type(value) in (bool, int):
+        return value
+    if type(value) is float and math.isfinite(value):
+        return value
+    raise RegistryError("registry contains a value outside the JSON data model")
+
+
+def _canonical_bytes(value: dict[str, Any]) -> bytes:
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _timestamp(value: str) -> datetime:
+    try:
+        result = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError) as exc:
+        raise RegistryError("registry timestamp is not a real whole-second UTC timestamp") from exc
+    if result.isoformat(timespec="seconds").replace("+00:00", "Z") != value:
+        raise RegistryError("registry timestamp is not canonical")
+    return result
+
+
+@lru_cache(maxsize=1)
+def _validator() -> Draft202012Validator:
+    # Only this packaged schema is trusted. Its references are all local $defs;
+    # untrusted registry data cannot supply or select a resolver or schema.
+    schema = json.loads(
+        files("callsigner").joinpath("schemas", "registry-v1.schema.json").read_text(encoding="utf-8")
+    )
+    try:
+        Draft202012Validator.check_schema(schema)
+    except SchemaError as exc:
+        raise RegistryError("the packaged registry schema is invalid") from exc
+    return Draft202012Validator(schema, format_checker=registry_format_checker())
+
+
+def registry_format_checker() -> FormatChecker:
+    """Return schema format assertions that do not need optional dependencies.
+
+    A plain ``jsonschema.FormatChecker`` may omit its RFC 3339 assertion when
+    an optional dependency is absent. M0 uses its narrower whole-second UTC
+    grammar, implemented unconditionally with the standard library.
+    """
+    checker = FormatChecker()
+
+    @checker.checks("date-time")
+    def is_m0_timestamp(value: Any) -> bool:
+        if not isinstance(value, str):
+            return True  # The schema's type assertion rejects non-string data.
+        try:
+            _timestamp(value)
+            return True
+        except RegistryError:
+            return False
+
+    return checker
+
+
+def registry_schema() -> dict[str, Any]:
+    """Return an independent copy of the bundled schema for inspection."""
+    return json.loads(
+        files("callsigner").joinpath("schemas", "registry-v1.schema.json").read_text(encoding="utf-8")
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class Identity:
+    """One local registry binding, without an authentication assertion."""
+
+    canonical_id: str
+    callsign: str
+    code_value: str
+    tags: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "canonical_id": self.canonical_id,
+            "callsign": self.callsign,
+            "code_value": self.code_value,
+            "tags": list(self.tags),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class Registry:
+    """An immutable validated snapshot; construct with ``from_json/from_dict``."""
+
+    namespace: str
+    epoch: int
+    version: str
+    generated: str
+    expires: str
+    entries: tuple[Identity, ...]
+    sha256: str
+    _canonical: bytes = field(repr=False, compare=False)
+    _by_value: Mapping[str, Identity] = field(repr=False, compare=False)
+    _by_id: Mapping[str, Identity] = field(repr=False, compare=False)
+    _generated_at: datetime = field(repr=False, compare=False)
+    _expires_at: datetime = field(repr=False, compare=False)
+
+    @classmethod
+    def from_json(cls, payload: str | bytes, *, expected_sha256: str | None = None) -> Registry:
+        """Load bounded UTF-8 JSON, rejecting duplicate keys and non-JSON values.
+
+        ``expected_sha256`` pins the normalized canonical snapshot, rather than
+        input whitespace or object order. Obtain that digest through a trusted
+        channel; a digest supplied by the same attacker is not authentication.
+        """
+        try:
+            if type(payload) is str:
+                # Every valid code point needs at least one UTF-8 byte. Reject
+                # clearly oversized text before allocating its encoded copy.
+                if len(payload) > MAX_REGISTRY_BYTES:
+                    raise RegistryError("registry exceeds the 5 MiB input limit")
+                raw = payload.encode("utf-8", errors="strict")
+                text = payload
+            elif type(payload) is bytes:
+                raw = payload
+                if len(raw) > MAX_REGISTRY_BYTES:
+                    raise RegistryError("registry exceeds the 5 MiB input limit")
+                text = raw.decode("utf-8", errors="strict")
+            else:
+                raise RegistryError("registry input must be UTF-8 bytes or text")
+            if len(raw) > MAX_REGISTRY_BYTES:
+                raise RegistryError("registry exceeds the 5 MiB input limit")
+            if text.startswith("\ufeff"):
+                raise RegistryError("a UTF-8 BOM is not part of the registry format")
+            document = json.loads(
+                text,
+                object_pairs_hook=_duplicate_free_object,
+                parse_constant=_reject_constant,
+            )
+            return cls.from_dict(document, expected_sha256=expected_sha256)
+        except RegistryError:
+            raise
+        except (UnicodeError, ValueError, TypeError, RecursionError, OverflowError) as exc:
+            raise RegistryError("registry input is not valid bounded UTF-8 JSON") from exc
+
+    @classmethod
+    def from_dict(cls, mapping: Mapping[str, Any], *, expected_sha256: str | None = None) -> Registry:
+        """Validate and deep-isolate JSON values from a caller-owned mapping."""
+        if expected_sha256 is not None and (
+            type(expected_sha256) is not str or _DIGEST.fullmatch(expected_sha256) is None
+        ):
+            raise RegistryError("expected registry digest must be 64 lowercase hexadecimal characters")
+        try:
+            if not isinstance(mapping, Mapping):
+                raise RegistryError("registry root must be an object")
+            # A known oversized list cannot become valid through normalization;
+            # avoid traversing/copying its members before rejecting it. Keep the
+            # post-copy guard as well for arbitrary caller-provided mappings.
+            supplied_entries = mapping.get("entries")
+            if type(supplied_entries) is list and len(supplied_entries) > MAX_ENTRIES:
+                raise RegistryError("registry has more than 100000 entries")
+            data = _plain_json(mapping)
+            if type(data.get("entries")) is list and len(data["entries"]) > MAX_ENTRIES:
+                raise RegistryError("registry has more than 100000 entries")
+            if len(_canonical_bytes(data)) > MAX_REGISTRY_BYTES:
+                raise RegistryError("registry exceeds the 5 MiB canonical-data limit")
+            try:
+                _validator().validate(data)
+            except ValidationError as exc:
+                # Never interpolate arbitrary registry strings, object keys or
+                # values into diagnostics; they may be secret-bearing or hostile.
+                raise RegistryError("registry does not conform to registry-v1 schema") from exc
+            validate_namespace(data["namespace"])
+            validate_epoch(data["epoch"])
+            generated = _timestamp(data["generated"])
+            expires = _timestamp(data["expires"])
+            if generated >= expires:
+                raise RegistryError("registry generated time must precede expires time")
+            by_id: dict[str, Identity] = {}
+            by_value: dict[str, Identity] = {}
+            callsigns: set[str] = set()
+            for item in data["entries"]:
+                validate_identity(item["canonical_id"])
+                identity = Identity(
+                    canonical_id=item["canonical_id"],
+                    callsign=item["callsign"],
+                    code_value=item["code_value"],
+                    tags=tuple(sorted(item.get("tags", []))),
+                )
+                if identity.canonical_id in by_id:
+                    raise CollisionError("duplicate canonical identity in registry")
+                if identity.code_value in by_value:
+                    raise CollisionError("duplicate code value in registry")
+                if identity.callsign in callsigns:
+                    raise CollisionError("duplicate callsign in registry")
+                by_id[identity.canonical_id] = identity
+                by_value[identity.code_value] = identity
+                callsigns.add(identity.callsign)
+            entries = tuple(by_id[key] for key in sorted(by_id))
+            normalized = {
+                "format": "callsigner-registry",
+                "schema_version": "1.0.0",
+                "namespace": data["namespace"],
+                "version": data["version"],
+                "epoch": data["epoch"],
+                "generated": data["generated"],
+                "expires": data["expires"],
+                "entries": [entry.to_dict() for entry in entries],
+            }
+            canonical = _canonical_bytes(normalized)
+            if len(canonical) > MAX_REGISTRY_BYTES:
+                raise RegistryError("registry exceeds the 5 MiB canonical-data limit")
+            digest = hashlib.sha256(canonical).hexdigest()
+            if expected_sha256 is not None and not hmac.compare_digest(digest, expected_sha256):
+                raise RegistryError("registry canonical snapshot digest does not match the trusted pin")
+            return cls(
+                namespace=data["namespace"], epoch=data["epoch"], version=data["version"],
+                generated=data["generated"], expires=data["expires"], entries=entries,
+                sha256=digest, _canonical=canonical,
+                _by_value=MappingProxyType(by_value), _by_id=MappingProxyType(by_id),
+                _generated_at=generated, _expires_at=expires,
+            )
+        except RegistryError:
+            raise
+        except (CallSignerError, UnicodeError, ValueError, TypeError, RecursionError, OverflowError) as exc:
+            raise RegistryError("registry contains invalid canonical data") from exc
+
+    def to_json(self) -> bytes:
+        """Return immutable canonical UTF-8 bytes, without a final newline."""
+        return self._canonical
+
+    def expand(self, code: str) -> Identity:
+        """Resolve one exact code in this snapshot, without clock or I/O reads."""
+        try:
+            parsed = decode(code)
+        except (CallSignerError, TypeError, ValueError) as exc:
+            raise RegistryError("code is not a valid canonical CallSigner envelope") from exc
+        if parsed.namespace != self.namespace or parsed.epoch != self.epoch:
+            raise RegistryError("code namespace or epoch does not match this registry")
+        try:
+            return self._by_value[parsed.value.hex()]
+        except KeyError as exc:
+            raise RegistryError("code is not present in this registry snapshot") from exc
+
+    def verify_mapping(self, canonical_id: str, code: str) -> bool:
+        """Check public snapshot membership only, never HMAC or live identity."""
+        try:
+            validate_identity(canonical_id)
+            return self.expand(code).canonical_id == canonical_id
+        except (CallSignerError, TypeError, ValueError):
+            return False
+
+    def check_freshness(self, now: datetime) -> None:
+        """Require ``generated <= now < expires`` using an explicit UTC clock."""
+        if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+            raise RegistryError("freshness requires an explicitly timezone-aware UTC time")
+        if now.utcoffset().total_seconds() != 0:
+            raise RegistryError("freshness requires an explicitly timezone-aware UTC time")
+        if now < self._generated_at:
+            raise RegistryError("registry is not valid yet at the supplied time")
+        if now >= self._expires_at:
+            raise RegistryError("registry has expired at the supplied time")
+
+
+def diff_registries(old: Registry, new: Registry) -> dict[str, Any]:
+    """Describe a deterministic difference without authorizing an update."""
+    if not isinstance(old, Registry) or not isinstance(new, Registry):
+        raise RegistryError("registry comparison requires two validated snapshots")
+    if old.namespace != new.namespace:
+        raise RegistryError("registries from different namespaces are not comparable updates")
+    old_ids, new_ids = set(old._by_id), set(new._by_id)
+    common = sorted(old_ids & new_ids)
+    return {
+        "namespace": old.namespace,
+        "from": {"version": old.version, "epoch": old.epoch, "sha256": old.sha256},
+        "to": {"version": new.version, "epoch": new.epoch, "sha256": new.sha256},
+        "added": [new._by_id[key].to_dict() for key in sorted(new_ids - old_ids)],
+        "removed": [old._by_id[key].to_dict() for key in sorted(old_ids - new_ids)],
+        "changed": [
+            {"canonical_id": key, "before": old._by_id[key].to_dict(), "after": new._by_id[key].to_dict()}
+            for key in common if old._by_id[key] != new._by_id[key]
+        ],
+        "epoch_changed": old.epoch != new.epoch,
+    }
+
+
+def validate_update(old: Registry, new: Registry) -> None:
+    """Check a local evolution policy; no key, signature or state is persisted.
+
+    Identical canonical snapshots are a no-op. Other updates require increasing
+    stable SemVer, nondecreasing epoch and generated time. Within one epoch all
+    existing bindings, including labels/tags, are immutable; only additions are
+    permitted. A higher epoch permits explicit rotation or removal.
+    """
+    if not isinstance(old, Registry) or not isinstance(new, Registry):
+        raise RegistryError("update validation requires two validated snapshots")
+    if old.namespace != new.namespace:
+        raise RegistryError("registry update cannot change namespace")
+    if old.to_json() == new.to_json():
+        return
+    old_version = tuple(map(int, old.version.split(".")))
+    new_version = tuple(map(int, new.version.split(".")))
+    if new_version <= old_version:
+        raise RegistryError("registry update must increase the stable semantic version")
+    if new.epoch < old.epoch:
+        raise RegistryError("registry update cannot decrease epoch")
+    if new._generated_at < old._generated_at:
+        raise RegistryError("registry update cannot decrease generated time")
+    if new.epoch == old.epoch:
+        for canonical_id, identity in old._by_id.items():
+            if new._by_id.get(canonical_id) != identity:
+                raise RegistryError("same-epoch updates may only append immutable identity bindings")

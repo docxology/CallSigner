@@ -1,0 +1,152 @@
+"""Exercise actual process boundaries, exit status, and secret-safe diagnostics."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+from callsigner.codec import derive, derive_value
+from callsigner.registry import Registry
+
+ROOT = Path(__file__).resolve().parents[1]
+ID = "01890f3e-7c00-7000-8000-000000000001"
+SEED = bytes(range(32))
+
+
+def command(*args, cwd=None):
+    environment = dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONDONTWRITEBYTECODE="1")
+    return subprocess.run([sys.executable, "-m", "callsigner", *map(str, args)],
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                          cwd=cwd, env=environment, timeout=15)
+
+
+@pytest.fixture
+def seed_file(tmp_path):
+    path = tmp_path / "public-test.seed"
+    path.write_bytes(SEED)
+    return path
+
+
+@pytest.fixture
+def registry_file(tmp_path):
+    snapshot = Registry.from_dict({
+        "format": "callsigner-registry", "schema_version": "1.0.0", "namespace": "test",
+        "version": "1.0.0", "epoch": 1, "generated": "2026-01-01T00:00:00Z",
+        "expires": "2027-01-01T00:00:00Z", "entries": [{
+            "canonical_id": ID, "callsign": "TEST-001",
+            "code_value": derive_value(SEED, ID, namespace="test", epoch=1).hex(),
+        }],
+    })
+    path = tmp_path / "registry.json"
+    path.write_bytes(snapshot.to_json())
+    return path, snapshot
+
+
+def test_derive_decode_verify_in_real_process(seed_file):
+    result = command("derive", ID, "--seed-file", seed_file, "--namespace", "test", "--epoch", "1")
+    assert result.returncode == 0 and not result.stderr
+    code = json.loads(result.stdout)["code"]
+    assert code == derive(SEED, ID, namespace="test", epoch=1, surface="v")
+    parsed = command("decode", code)
+    assert parsed.returncode == 0
+    assert json.loads(parsed.stdout)["counterparty_authenticated"] is False
+    verified = command("verify", ID, code, "--seed-file", seed_file, "--namespace", "test", "--epoch", "1")
+    assert verified.returncode == 0
+    assert json.loads(verified.stdout)["verified"] is True
+    mismatch = command("verify", ID, code, "--seed-file", seed_file, "--namespace", "test", "--epoch", "2")
+    assert mismatch.returncode == 1
+    assert json.loads(mismatch.stdout)["verified"] is False
+
+
+@pytest.mark.parametrize("surface", ["v", "b", "e"])
+def test_expand_pinned_snapshot(registry_file, surface):
+    path, snapshot = registry_file
+    code = derive(SEED, ID, namespace="test", epoch=1, surface=surface)
+    result = command("expand", code, "--registry", path, "--sha256", snapshot.sha256,
+                     "--at", "2026-11-17T00:00:00Z")
+    assert result.returncode == 0, result.stderr
+    value = json.loads(result.stdout)
+    assert value["identity"]["canonical_id"] == ID
+    assert value["registry_sha256"] == snapshot.sha256
+    assert value["counterparty_authenticated"] is False
+    assert value["assurance"] == "local-registry-membership"
+
+
+def test_expand_rejects_wrong_pin_and_expired_snapshot(registry_file):
+    path, snapshot = registry_file
+    code = derive(SEED, ID, namespace="test", epoch=1, surface="b")
+    for pin, at in (("0" * 64, "2026-11-17T00:00:00Z"), (snapshot.sha256, "2027-01-01T00:00:00Z")):
+        result = command("expand", code, "--registry", path, "--sha256", pin, "--at", at)
+        assert result.returncode == 2
+        assert not result.stdout
+        assert json.loads(result.stderr)["error"]
+
+
+def test_registry_validate_canonicalize_schema_and_diff(registry_file):
+    path, snapshot = registry_file
+    result = command("registry", "validate", path)
+    assert result.returncode == 0
+    assert json.loads(result.stdout)["signature_verified"] is False
+    assert json.loads(result.stdout)["freshness"] == "not-checked"
+    checked = command("registry", "validate", path, "--at", "2026-11-17T00:00:00Z")
+    assert checked.returncode == 0
+    assert json.loads(checked.stdout)["freshness"] == "checked"
+    canonical = command("registry", "canonicalize", path)
+    assert canonical.returncode == 0
+    assert canonical.stdout.encode() == snapshot.to_json()
+    schema = command("schema")
+    assert schema.returncode == 0
+    assert json.loads(schema.stdout)["$schema"].endswith("2020-12/schema")
+    difference = command("registry", "diff", path, path, "--check-update")
+    assert difference.returncode == 0, difference.stderr
+    assert isinstance(json.loads(difference.stdout), dict)
+
+
+@pytest.mark.parametrize("size", [0, 31, 33, 100000])
+def test_bad_seed_length_never_discloses_content(tmp_path, size):
+    path = tmp_path / "secret.seed"
+    marker = b"DO-NOT-DISCLOSE-THIS-CONTENT"
+    path.write_bytes((marker * (size // len(marker) + 1))[:size])
+    result = command("derive", ID, "--seed-file", path, "--namespace", "test", "--epoch", "1")
+    assert result.returncode == 2
+    assert not result.stdout
+    assert marker.decode() not in result.stderr
+    assert "Traceback" not in result.stderr
+
+
+def test_missing_file_bad_time_and_argument_errors(tmp_path, seed_file, registry_file):
+    absent = command("derive", ID, "--seed-file", tmp_path / "absent", "--namespace", "test", "--epoch", "1")
+    assert absent.returncode == 2 and json.loads(absent.stderr)["message"] == "Cannot read seed file"
+    bad = command("decode", "not-a-code")
+    assert bad.returncode == 2 and not bad.stdout and "Traceback" not in bad.stderr
+    path, snapshot = registry_file
+    code = derive(SEED, ID, namespace="test", epoch=1, surface="v")
+    for at in ("2026-2-01T00:00:00Z", "2026-11-17", "2026-11-17T00:00:00+00:00", "2026-02-30T00:00:00Z"):
+        result = command("expand", code, "--registry", path, "--sha256", snapshot.sha256, "--at", at)
+        assert result.returncode == 2 and not result.stdout
+    assert command("derive", ID, "--seed-file", seed_file, "--namespace", "test", "--epoch", "1", "--surface", "unknown").returncode == 2
+    assert command("expand", code, "--registry", path).returncode == 2
+    assert command("--version").stdout.strip() == "0.1.0"
+
+
+def test_missing_and_oversized_registry_rejected(tmp_path):
+    missing = command("registry", "validate", tmp_path / "missing.json")
+    assert missing.returncode == 2
+    path = tmp_path / "large.json"
+    path.write_bytes(b" " * (5 * 1024 * 1024 + 1))
+    assert command("registry", "validate", path).returncode == 2
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="POSIX FIFO boundary")
+def test_special_input_files_are_rejected_without_waiting(tmp_path):
+    fifo = tmp_path / "input.pipe"
+    os.mkfifo(fifo)
+    seed = command("derive", ID, "--seed-file", fifo, "--namespace", "test", "--epoch", "1")
+    assert seed.returncode == 2 and "regular file" in seed.stderr
+    registry = command("registry", "validate", fifo)
+    assert registry.returncode == 2 and "regular file" in registry.stderr

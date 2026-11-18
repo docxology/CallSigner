@@ -1,0 +1,38 @@
+# Project graphs
+
+A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry still contains only identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
+
+Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains.
+
+## Record and edge contract
+
+The four top-level fields are `format` with value `callsigner-project-graph`, `schema_version` with value `1.0.0`, `registry_sha256`, and `records`. The registry pin is the canonical SHA-256 of the validated registry. Each record has exactly `canonical_id`, `kind`, `title`, and `relations`. Each relation has exactly `relation` and `target`.
+
+| Relation | Source | Target |
+| --- | --- | --- |
+| `contains` | Project | Task, document, or entity |
+| `uses` | Task | Document |
+| `assigned-to` | Task | Entity |
+| `authored-by` | Document | Entity |
+
+Kinds and relation names are lowercase. Record and target IDs use the canonical UUIDv7 grammar from the registry. IDs are unique in one graph, and each record ID must occur in the selected registry. Every target must occur in the graph with the required kind. Each nonproject record belongs to at least one project. Every dependency from a record must remain visible in each project that contains the source. This makes each project's member view closed under those links, including when projects share a document or entity.
+
+The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB of raw and canonical JSON independently. Titles are trimmed, printable display strings of 1 to 160 Unicode code points. Optional labels belong in titles, and identity comparisons use UUIDs. Graph admission rejects conflicting records, repeated edges, ambiguous JSON, and mismatched pins. The graph schema documents structure. Runtime checks also verify registry membership, relation endpoints, and project closure.
+
+## Select and resolve
+
+The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Use `--at` with a recorded UTC instant for historical reproduction. Without it, the CLI uses current UTC.
+
+| Command | Result |
+| --- | --- |
+| `callsigner project schema` | Bundled graph JSON Schema |
+| `callsigner project validate` | Validated graph and registry pins, context, freshness and counts |
+| `callsigner project resolve CODE` | Record and typed relations, plus member records for a project |
+
+The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Retain both original snapshots and pins to reproduce historical lookup.
+
+In Python, construct a validated immutable graph with `ProjectGraph.from_json(payload, registry=registry, expected_sha256=graph_digest)`. Use `resolve(code)` for the registry-to-graph join, `record(canonical_id)` for direct lookup, and `members(project_id)` for the project view. These methods are deterministic and do not read the clock. Call `registry.check_freshness(at)` where the application decides which as-of time it trusts.
+
+Canonical graph bytes sort object keys and records by canonical ID, and sort each relation list by relation and target. Compact UTF-8 JSON has no trailing newline. Canonicalization preserves titles. Registry callsigns may be shown in results and are read from the selected registry.
+
+Treat edges as claims authored in the graph. They identify a document record or an entity reference. They do not fetch or hash the document body, attest authorship, grant access, expose a task tracker, or authenticate a speaker.

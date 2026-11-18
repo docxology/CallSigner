@@ -1,0 +1,8 @@
+include README.md THIRD_PARTY_NOTICES.md AGENTS.md
+recursive-include src *.py *.json
+recursive-include tests *.py
+recursive-include vectors *.json
+recursive-include examples *.json *.md
+recursive-include scripts *.py
+recursive-include docs *.md *.svg
+recursive-include manuscript *.md *.yaml *.bib *.png

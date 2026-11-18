@@ -1,0 +1,67 @@
+{
+  "format": "callsigner-registry",
+  "schema_version": "1.0.0",
+  "namespace": "harbor",
+  "version": "1.0.0",
+  "epoch": 7,
+  "generated": "2026-11-17T00:00:00Z",
+  "expires": "2027-11-17T00:00:00Z",
+  "entries": [
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000001",
+      "callsign": "HARBOR",
+      "code_value": "8902dd65dcf6176526bbb784e0faf46f",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000002",
+      "callsign": "INSPECT",
+      "code_value": "6ba495e68bab3552452b67b673f2b52b",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000003",
+      "callsign": "PUBLISH",
+      "code_value": "6139113a24dd0c17a14b7791fa599d22",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000004",
+      "callsign": "CHECKLIST",
+      "code_value": "9e845f834c291653e4ab679f4321544d",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000005",
+      "callsign": "GUIDE",
+      "code_value": "4732e048b40875d64e5a00ddc0edaa9f",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000006",
+      "callsign": "FIELD",
+      "code_value": "81c848e9bfe135f67c195b08bc4a5ada",
+      "tags": [
+        "example"
+      ]
+    },
+    {
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000007",
+      "callsign": "REVIEW",
+      "code_value": "d25ba54bc5233f03f2efd94381fe1e8d",
+      "tags": [
+        "example"
+      ]
+    }
+  ]
+}
