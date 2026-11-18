@@ -3,7 +3,7 @@
 ## Objects and authorities
 
 ::: {.definition #def:issuance-input title="Issuance inputs and allowed values"}
-An issuance input is $(K,N,E,U)$. The seed $K$ is exactly 32 bytes. The namespace $N$ is an ASCII string matching [@tbl:context-domains]. The epoch $E$ is a positive 32-bit integer. The identity $U$ is a canonical UUIDv7. An allowed code value $V$ is a 16-byte string excluding the all-zero and all-one strings. The surface tag $s$ selects a reversible representation of $V$.
+An issuance input is $(K,N,E,U)$. The seed $K$ is exactly 32 bytes. The namespace $N$ is an ASCII string matching [@tbl:context-domains]. The epoch $E$ is a positive 32-bit integer. The identity $U$ is a canonical UUIDv7. An allowed code value $V$ is a 16-byte string excluding the all-zero and all-one 128-bit patterns. The surface tag $s$ selects a reversible representation of $V$.
 :::
 
 | Symbol | Domain | Role |
@@ -21,7 +21,7 @@ RFC 9562 specifies the UUIDv7 encoding and its network bit order [@rfc9562]. Cal
 
 [@fig:assurance-paths] distinguishes the seed holder from the snapshot reader. A seed holder can derive a value for an admitted tuple. A registry maintainer supplies the mapping from that value to an identity. The reader selects a snapshot and evaluates the mapping under its own application policy.
 
-![A seed holder recomputes the expected value from issuance inputs and compares it with a decoded code. A registry reader uses the decoded value to look up a binding in a separately selected snapshot. Both paths begin with exact decoding and answer different application questions.](../output/figures/assurance-paths.png){#fig:assurance-paths width=95%}
+![A seed holder recomputes the expected value from issuance inputs and compares it with a decoded code. A registry reader uses the decoded value to look up a binding in a separately selected snapshot. Both paths consume the same canonical decoding and answer different application questions.](../output/figures/assurance-paths.png){#fig:assurance-paths width=95%}
 
 ## Operation contracts
 

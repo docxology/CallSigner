@@ -10,7 +10,7 @@
     },
     "frontmatter": ["00_graphical_abstract.md"]
   },
-  "authors": [{"name": "D. A. Friedman"}],
+  "authors": [{"name": "D. A. Friedman", "orcid": "0000-0001-6232-9096"}],
   "publication": {
     "release_status": "unreleased",
     "repository_url": "https://github.com/docxology/CallSigner",

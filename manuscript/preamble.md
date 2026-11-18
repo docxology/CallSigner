@@ -9,4 +9,5 @@
 \usepackage{fvextra}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 \setlength{\emergencystretch}{3em}
+\AtBeginDocument{\definecolor{CallSignerLink}{HTML}{244D70}\hypersetup{colorlinks=true,allcolors=CallSignerLink}}
 ```
