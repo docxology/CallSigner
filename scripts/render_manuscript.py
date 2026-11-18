@@ -44,6 +44,7 @@ SECTIONS = (
     "03_information.md",
     "04_registry.md",
     "04_project_case.md",
+    "04_portfolios.md",
     "05_security.md",
     "06_evaluation.md",
     "07_discussion.md",

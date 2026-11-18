@@ -2,7 +2,7 @@
 
 A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry contains identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
 
-Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains.
+Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains. The [portfolio replay](../examples/portfolios/README.md) shows how to select dependency-closed views and compare graph-only and paired bundles.
 
 ## Record and edge contract
 

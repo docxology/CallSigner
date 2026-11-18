@@ -12,8 +12,10 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 | Information budget | Exact UTF-8 lengths for namespace `harbor` and epoch `7`. Five separators, version, context, surface tag, and checksum contribute 22 bytes. The emoji payload length varies with the number of 3-byte anchor code points. |
 | Ideal collision bound | The analytical union bound `n(n-1) / 2**129` for independent uniform raw 128-bit values. The points use `n = 7, 10000, 100000`. Both axes are logarithmic. |
 | Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
+| Portfolio outcomes | Five selected snapshot pairs and the stage reached by each of the seven Harbor callsigns, with binding, graph, edge, and envelope counts. |
+| Portfolio information | Exact outcome partitions and mutual information under a uniform seven-candidate model observing typed/miss flags only. |
 
-Regenerate the diagram PNGs with librsvg from the repository root. The separately generated ImageGen cover is `manuscript/figures/cover.png` and is selected in the manuscript configuration.
+Regenerate the two portfolio SVGs from the [frozen replay](../../examples/portfolios/results.json) with `python scripts/generate_portfolio_figures.py`. Regenerate diagram PNGs with librsvg from the repository root. The separately generated ImageGen cover is `manuscript/figures/cover.png` and is selected in the manuscript configuration.
 
 ```sh
 for figure in docs/figures/*.svg; do

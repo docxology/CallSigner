@@ -11,6 +11,8 @@ CallSigner couples deterministic representation with selection of local data. [@
 | Bech32m [@bech32m] | Public polynomial checksum | Canonical envelope and defined checksum input |
 | JSON canonicalization and hash naming [@rfc8785; @rfc6920] | Deterministic encoding and content references | Canonical bytes of a closed data model and independent digest selection |
 | Web Linking and PROV-DM [@rfc8288; @prov2013] | Typed relationships and attribution vocabulary | A local graph joined on UUIDs with scoped endpoint constraints |
+| Lattice fixed points [@tarski1955] | Closure under an increasing operator | A finite least roster for a requested set of members |
+| Quantitative information flow [@shannon1948; @smith2009] | Observation classes and measures of uncertainty | Explicit catalogue, prior, and report for portfolio comparisons |
 | End-to-end design [@saltzer1984] | Place application-level decisions where the policy and evidence are available | Decode, derive, select, resolve, then apply the caller's policy |
 | The Update Framework [@tuf] | Publisher roles, release metadata, and update verification | Explicit interface for a caller that obtains a pin and evaluation time through its own trusted channel |
 

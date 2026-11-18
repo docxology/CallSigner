@@ -2,7 +2,7 @@
 
 CallSigner derives a 128-bit value from a UUIDv7 and a secret seed in a named namespace and epoch. It renders the value as proquints, z-base-32, or a fixed experimental emoji alphabet. A selected registry maps any of the three forms to the same identity. An optional project graph supplies the record kind and typed relationships.
 
-[Graphical abstract](manuscript/figures/graphical-abstract.png) · [Run the Harbor project walkthrough](examples/project/README.md)
+[Graphical abstract](manuscript/figures/graphical-abstract.png) · [Harbor project walkthrough](examples/project/README.md) · [Callsign portfolios](examples/portfolios/README.md)
 
 ## Install and try
 
