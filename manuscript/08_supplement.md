@@ -5,7 +5,7 @@ A portfolio export compares a small group of admitted snapshot pairs on the same
 ## Read one cell and bind one image
 
 ::: {.definition #def:portfolio-matrix-export title="Ordered portfolio export"}
-Let $q_i=(\ell_i,c_i)$ denote a row with a display label and an envelope, and let $B_j=(S_j,G_j)$ denote a column with an admitted registry and graph at the fixed evaluation instant $t$. Decode $c_i$ and check its scope against column $j$ before looking up its value. The cell $M_{ij}$ records the first applicable outcome in [@tbl:portfolio-export-status]. The supplied row labels and column labels remain in input order and serve as display text.
+Let $q_i=(a_i,c_i)$ denote a row with a display label and an envelope, and let $B_j=(S_j,G_j)$ denote a column with an admitted registry and graph at the fixed evaluation instant $t$. Decode $c_i$ and check its scope against column $j$ before looking up its value. The cell $M_{ij}$ records the first applicable outcome in [@tbl:portfolio-export-status]. The supplied row labels and column labels remain in input order and serve as display text.
 :::
 
 | Check against column $j$ | Display outcome | Meaning |
