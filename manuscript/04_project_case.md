@@ -1,22 +1,26 @@
 # Worked example and typed project context
 
-## Link records through the registry
+## Read the Harbor handoff
 
-The Harbor Access Survey is a synthetic project with two tasks, two documents, and two groups. It illustrates how a team can share a selection code in several channels and recover one record with its project context. In [@tbl:project-catalog], callsigns identify rows in the discussion and display names explain their roles. All seven exact UUIDs and all 21 envelopes appear in the checked fixture. The UUID suffix column abbreviates the last six digits for print only.
+The Harbor Access Survey coordinates landing inspections and publishes an access guide. The project envelope opens the complete roster. A task envelope selects one work item and its declared outgoing links. A document envelope selects a document record, and an entity envelope selects a team or desk. The same identity can participate in several roles. INSPECT and PUBLISH both use the Field checklist, and the Field team is both INSPECT's assignee and the checklist's recorded author. Read the roster in [@tbl:project-catalog] or follow its directed edges in [@fig:project-workflow].
 
-| Kind | Callsign | Display title | UUID suffix |
-|---|---|---|---|
-| Project | HARBOR | Harbor Access Survey | 000001 |
-| Task | INSPECT | Inspect the landing | 000002 |
-| Task | PUBLISH | Publish the access guide | 000003 |
-| Document | CHECKLIST | Field checklist | 000004 |
-| Document | GUIDE | Access guide | 000005 |
-| Entity | FIELD | Field team | 000006 |
-| Entity | REVIEW | Review desk | 000007 |
+| Graph kind | Callsign | Display title | UUID suffix | Selected relation targets |
+|---|---|---|---|---|
+| Project | HARBOR | Harbor Access Survey | 000001 | Contains all six records below |
+| Task | INSPECT | Inspect the landing | 000002 | Uses CHECKLIST, assigned to FIELD |
+| Task | PUBLISH | Publish the access guide | 000003 | Uses CHECKLIST and GUIDE, assigned to REVIEW |
+| Document | CHECKLIST | Field checklist | 000004 | Authored by FIELD |
+| Document | GUIDE | Access guide | 000005 | Authored by REVIEW |
+| Entity | FIELD | Field team | 000006 | No outgoing relations |
+| Entity | REVIEW | Review desk | 000007 | No outgoing relations |
 
-: Seven records in namespace harbor and epoch 7. Callsigns and short UUID suffixes are display aids. The registry and graph join on the full canonical UUID. {#tbl:project-catalog}
+: Complete roster and outgoing links for the pinned Harbor registry and graph in namespace harbor and epoch 7. The suffixes abbreviate the full UUIDs for print. Records join on the canonical UUID, and the callsigns and titles provide display context. {#tbl:project-catalog}
 
-The registry maps a scoped 128-bit value to a UUID. The project graph maps the UUID to a kind, title, and directed relations. Its edge triples follow the source, relation, and target pattern of Web Linking [@rfc8288]. Its work-plan vocabulary resembles attribution and responsibility in PROV-DM [@prov2013]. The local Entity kind denotes a team or desk, and every relation asserts planned application context in the selected graph.
+The registry maps a scoped 128-bit value to a UUID. The graph then maps the UUID to a kind, title, and directed relations. The graph's triples follow the source, relation, and target structure of Web Linking [@rfc8288]. The role of `authored-by` resembles attribution in PROV-DM [@prov2013]. The local Entity kind denotes named organizational actors in this fixture. Each edge is a claim in the selected graph.
+
+![Harbor's seven-record handoff. The project contains both tasks, both documents, and both named entities. Follow PUBLISH to its document dependencies and the Review desk, then follow CHECKLIST to the Field team. The lower strip shows the registry-to-graph join used to recover any of those typed records.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
+
+## Type the edges and close the roster
 
 ::: {.definition #def:project-context title="Project membership and in-scope edges"}
 Let $G(u)$ denote the typed record keyed by UUID $u$ in graph $G$, and let $E_G$ be its set of directed relation triples. A project $p$ has a set of direct members given by its outgoing containment edges.
@@ -25,37 +29,33 @@ $$
 C_G(p)=\{u:(p,\mathrm{contains},u)\in E_G\}.
 $$ {#eq:project-members}
 
-Let $P_G(u)=\{p:u\in C_G(p)\}$ denote the set of projects that contain $u$. Each non-project record satisfies $P_G(u)\ne\varnothing$. Every non-containment edge $(u,r,w)$ satisfies
+Let $P_G(u)=\{p:u\in C_G(p)\}$ be the projects that contain $u$. Every non-project record satisfies $P_G(u)\ne\varnothing$. For every admitted non-containment edge $(u,r,w)$,
 
 $$
 P_G(u)\subseteq P_G(w).
 $$ {#eq:project-edge-scope}
 
-An admitted edge also obeys the source and target kinds in [@tbl:project-relations].
+Each edge also obeys the endpoint kinds in [@tbl:project-relations].
 :::
 
-| Relation | Admitted source | Admitted target |
-|---|---|---|
-| contains | Project | Task, Document, or Entity |
-| uses | Task | Document |
-| assigned-to | Task | Entity |
-| authored-by | Document | Entity |
+| Relation | Admitted source | Admitted target | Harbor edge |
+|---|---|---|---|
+| `contains` | Project | Task, Document, or Entity | HARBOR → PUBLISH |
+| `uses` | Task | Document | PUBLISH → CHECKLIST |
+| `assigned-to` | Task | Entity | PUBLISH → REVIEW |
+| `authored-by` | Document | Entity | CHECKLIST → FIELD |
 
-: Edge types in the local sidecar. The target must be a node in the graph, and each record's UUID must appear in the selected registry. {#tbl:project-relations}
-
-The diagram in [@fig:project-workflow] places the records of [@eq:project-members] in a project frame. INSPECT uses the CHECKLIST and is assigned to FIELD. PUBLISH uses both CHECKLIST and GUIDE and is assigned to REVIEW. CHECKLIST credits FIELD, and GUIDE credits REVIEW. Both tasks use the same document UUID. The selected graph supplies assertions about work plans. Document content and access permissions belong to the document service.
-
-![Harbor Access Survey project graph. The project contains the six records inside the frame. Both tasks use the field checklist. Each task points to its assignee, and each document points to its author. The lower strip shows how an envelope reaches a typed record through the registry UUID.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
+: The four admitted relations and one concrete edge per kind. The graph requires each target to be present, and the selected registry must enroll every graph UUID. {#tbl:project-relations}
 
 ::: {.proposition #prop:closed-project-roster title="Closure of a project's direct roster"}
-If $u$ belongs to $C_G(p)$ and $u$ has an outgoing relation to $w$, then $w$ belongs to $C_G(p)$.
+If $u\in C_G(p)$ and $u$ has an outgoing relation to $w$, then $w\in C_G(p)$.
 :::
 
-**Argument.** A member of a direct roster is a task, document, or entity, so its outgoing edges are non-containment edges by [@tbl:project-relations]. Applying [@eq:project-edge-scope] to $p\in P_G(u)$ yields $p\in P_G(w)$. [@prop:closed-project-roster] therefore guarantees that each direct member relationship in the view has a local target within that project. It also applies when a document is shared by two projects.
+**Argument.** A member of a direct roster is a task, document, or entity, so its outgoing edges are non-containment edges by [@tbl:project-relations]. Apply [@eq:project-edge-scope] to $p\in P_G(u)$ to conclude $p\in P_G(w)$. For Harbor this closes the chain from PUBLISH to CHECKLIST and its recorded author FIELD inside one roster. The rule also covers shared documents and entities across projects.
 
-## Resolve from any of the three surfaces
+## Resolve the project and its individual records
 
-For the read in [@eq:project-resolution], choose snapshot $S$ and graph $G$ by their separate canonical SHA-256 digests. Check the graph's registry digest against $S$ and evaluate the registry at a selected time $t$. Let $\operatorname{id}$ extract the full UUID from a registry binding and let $\operatorname{expand}_{S}$ perform the exact lookup in [@def:scoped-lookup].
+For [@eq:project-resolution], choose registry $S$ and graph $G$ by their separate canonical SHA-256 digests. Validate their binding and select the instant $t$ for registry freshness. Let $\operatorname{id}$ extract the UUID from a registry binding and $\operatorname{expand}_{S}$ perform the exact lookup in [@def:scoped-lookup].
 
 $$
 \operatorname{resolve}_{S,G,t}(c)
@@ -74,40 +74,87 @@ $$ {#eq:bound-snapshot-admission}
 Graph validation also requires unique UUID keys enrolled in $S$ and the endpoint and membership rules in [@def:project-context].
 :::
 
-Under [@def:bound-snapshot-pair], [@eq:project-resolution] returns a record when the envelope resolves to a UUID in the graph. The CLI reports an error when either lookup is undefined. A project result also includes its direct roster and the members' declared outgoing edges, whose targets are contained by [@prop:closed-project-roster].
+The composition is defined only when both lookups succeed. An undefined lookup produces an error in `project resolve`. A successful project lookup returns the project and its direct member records, with their outgoing edges. A successful task, document, or entity lookup returns the selected record and its own outgoing edges. A task's target UUIDs can be joined to the member records previously returned for its project.
 
 ::: {.proposition #prop:project-surface-invariance title="Surface-invariant project resolution"}
-For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespace, epoch, and raw value both fail resolution or select the same record in [@eq:project-resolution]. If that record is a project, they select the same typed member roster.
+For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespace, epoch, and raw value both fail resolution or select the same typed record. For a project record, they also select the same typed member roster.
 :::
 
-By [@prop:surface-round-trip], the surface decoders recover the same raw value. Both inputs use the same scoped key and therefore have the same lookup outcome. A successful registry lookup gives the same UUID, and a successful graph lookup gives its unique record. Containment edges then select the same members under either input. The local result in [@prop:project-surface-invariance] depends on the pinned data and carries no claim about who supplied the static envelope.
+By [@prop:surface-round-trip], both decoders recover the same raw value. The scoped registry key is the same, so the lookups have the same outcome. If both lookups succeed, the unique graph record and its containment edges determine the result.
 
-In the fixture, a field coordinator can read the HARBOR proquints aloud, paste its z-base-32 code into a work note, or use the emoji surface for a local rendering experiment. The next two literals are the exact proquint and z-base-32 HARBOR inputs. The JSON fixture retains the emoji string as its exact UTF-8 sequence.
+In the fixture, a field coordinator can read the HARBOR proquints aloud, paste its z-base-32 code into a work note, or use the emoji surface in a local rendering experiment. The literals below are the exact proquint and z-base-32 HARBOR inputs. The checked `codes.json` file also retains the exact UTF-8 emoji envelope.
 
 ~~~text
 cs1:harbor:7:v:mohaf-tujoj-tuguk-ditoj-fipur-rivah-vagup-zidoz:0z9kp3
 cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2
 ~~~
 
-Run the installed CLI with either input and the example pins from the fixture instructions. Set the clock argument to the supplied evaluation instant in codes.json. This yields HARBOR plus six typed members. Resolving the PUBLISH envelope yields a task with three outgoing edges. They name two documents and its assigned review desk. These checks use the registry and graph without needing the seed.
+The following lookup starts with a copied document envelope. It uses the checked public pins and the fixture instant. The result includes callsign CHECKLIST, kind `document`, title `Field checklist`, and canonical ID `01a1e6cd-a800-7000-8000-000000000004`. The sole outgoing edge is `authored-by` to FIELD's ID `01a1e6cd-a800-7000-8000-000000000006`.
+
+~~~sh
+callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
+  --registry examples/project/registry.json \
+  --sha256 7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b \
+  --graph examples/project/graph.json \
+  --graph-sha256 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756 \
+  --at 2026-11-17T12:00:00Z
+~~~
+
+## Resolve a cited source in an editorial workflow
+
+Suppose the Review desk adds a reference in Access guide §2 to Field checklist §1 as the source for a procedure. The graph identifies both documents and shows that PUBLISH uses both of them. The editor supplies the citation occurrence, including the two locators and the purpose. CiTO likewise separates a reference made in a citing work from the bibliographic resource it refers to, and provides a vocabulary for reasons to cite a source [@shotton2010cito].
+
+::: {.definition #def:editorial-citation title="Document identity and citation occurrence"}
+For an application that tracks references, let $O=(d,a,u,\ell,r)$ record a citing document UUID $d$, local citing anchor $a$, cited document UUID $u$, cited locator $\ell$, and purpose $r$. The source projection sends the occurrence to its target identity.
+
+$$
+\pi_{\mathrm{source}}(d,a,u,\ell,r)=u.
+$$ {#eq:citation-source-projection}
+
+An application can bind each locator to a document revision when it requires edition-specific references.
+:::
+
+For this exercise the editor expects both documents to appear as PUBLISH dependencies. Given project $p=\mathrm{HARBOR}$ and task $q=\mathrm{PUBLISH}$, set
+
+$$
+U_G(q)=\{u:(q,\mathrm{uses},u)\in E_G\}.
+$$ {#eq:task-document-dependencies}
+
+The walkthrough checks $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ after resolving the CHECKLIST envelope. By [@tbl:project-relations] and [@prop:closed-project-roster], the resolved IDs are document records within the project. Those are the application prerequisites for the draft reference, whose editor-owned fields are shown in [@tbl:harbor-citation-occurrence].
+
+| Field | Value for the example | Authority for the value |
+|---|---|---|
+| Citing record | GUIDE, UUID ending 000005 | Resolved Harbor document |
+| Citing anchor | Section 2 of Access guide | Editor's draft |
+| Cited record | CHECKLIST, UUID ending 000004 | Resolved Harbor document |
+| Source locator | Section 1 of Field checklist | Editor's citation record |
+| Purpose | Source for the procedure | Editor's citation record |
+| Related actor | FIELD, UUID ending 000006 | CHECKLIST's `authored-by` edge |
+
+: Editorial citation built from two admitted document identities and synthetic, application-owned location and purpose fields. The repository walkthrough resolves the documents and checks PUBLISH's dependencies. The application supplies the citation record. {#tbl:harbor-citation-occurrence}
+
+Applying [@eq:citation-source-projection] to separate instances of [@def:editorial-citation] can yield the same target UUID. Those instances can reuse the same Base32 CHECKLIST envelope in this scope. To verify a quotation or identify an exact edition, the editorial system must also obtain the source bytes and verify the relevant revision or digest. The registry and graph pins establish which identity and relation assertions the reader selected. A production bibliography can associate a DOI or other persistent identifier with a local document UUID while keeping citation occurrences in the writing system.
 
 ## Reproduce the example
 
-The fixture generator derives all seven values using the public 32-byte sequence with integers 0 through 31. It computes the three surfaces separately with the independent vector oracle and emits both selected digest pins. Check the three committed JSON files from the source checkout.
+The independent vector oracle derives all seven fixture values using a public 32-byte sequence with integers 0 through 31, then emits their three surfaces and the digest pair. Check the committed fixtures from a source checkout.
 
 ~~~sh
 python scripts/generate_project_example.py --check
 ~~~
 
-The source archive includes the registry, graph, full envelopes, and executable usage instructions under examples/project. [@tbl:project-checks] gives four reproducible checks and explains which input binding they exercise. The CLI's graph records describe work. A title change preserves the UUID and its code value.
+The source archive includes executable walkthrough instructions under `examples/project`. The walkthrough validates the pins and all 13 graph edges, resolves all seven records by exact published envelopes, compares HARBOR across all three surfaces, and checks the editor's application rule for the citation. The seed is needed to regenerate the original codes. The recipient's resolution uses public envelopes with the selected registry and graph.
 
 | Trial | Expected result |
 |---|---|
-| Resolve HARBOR on all three surfaces at the fixture instant | One project and the same six-member roster |
-| Resolve PUBLISH at the same instant | One task with two uses edges and one assigned-to edge |
-| Alter a graph title while retaining the original graph pin | Graph digest mismatch |
-| Evaluate the unchanged pair at the exact registry expiry | Registry freshness failure |
+| Resolve HARBOR on `v`, `b`, and `e` | Same project and six-member roster each time |
+| Resolve PUBLISH on `b` | Two document uses and one assignment to REVIEW |
+| Resolve CHECKLIST on `b` | One document record with an authorship claim pointing to FIELD |
+| Resolve FIELD on `b` | One entity record with an empty outgoing relation list |
+| Join the GUIDE and CHECKLIST results in the editor | One application citation to CHECKLIST with a distinct anchor and locator |
+| Alter a graph title and keep its original pin | Graph digest check fails |
+| Evaluate the unchanged pair at registry expiry | Registry freshness check fails |
 
-: Deterministic checks for the two-file project workflow. The time check uses the registry's half-open validity interval. {#tbl:project-checks}
+: Expected observations for the project and citation exercise. The first five use the public fixture instant. The time check exercises the exclusive upper bound of the registry's validity interval. {#tbl:project-checks}
 
-An operator can choose a new graph pin when the work plan changes under the same registry. A new registry snapshot requires a graph bound to that snapshot's digest and a fresh explicit selection of the pair. This change selects a different application view under [@def:bound-snapshot-pair], while code derivation continues to consume the issuance tuple in [@def:issuance-input]. [@def:callsign-portfolio] constructs two smaller handoffs from this fixture while preserving the dependencies of each retained member.
+An operator can choose a new graph pin when the work plan changes under the same registry. A new registry snapshot requires a graph bound to its digest and explicit selection of the pair. The issuance tuple in [@def:issuance-input] determines the code. [@def:callsign-portfolio] constructs smaller handoffs from this fixture while retaining the dependencies of each selected member.

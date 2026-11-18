@@ -1,106 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 538" width="1080" height="538"
-     role="img" aria-labelledby="title desc">
-  <title id="title">From a callsign query to a portable portfolio export</title>
-  <desc id="desc">Three canonical representations decode to a scoped value. Each column selects a registry
-    and project graph by digest. A sample grid compares typed records, registry bindings, absent bindings and
-    scope mismatches. The canonical JSON records the same matrix, its selected digests and the PNG digest.</desc>
-  <defs>
-    <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse">
-      <path d="M0 0L8 4 0 8Z" fill="#394779"/>
-    </marker>
-    <style>
-      text { font-family: "DejaVu Sans", sans-serif; fill: #20304b; }
-      .title { font-size: 30px; font-weight: 700; }
-      .head { font-size: 22px; font-weight: 700; }
-      .body { font-size: 18px; fill: #43516b; }
-      .small { font-size: 16px; fill: #43516b; }
-      .label { font-size: 16px; font-weight: 700; }
-      .typed-text { fill: #203f70; }
-      .binding-text { fill: #713a20; }
-      .absent-text { fill: #41506a; }
-      .scope-text { fill: #534467; }
-      .card { fill: white; stroke: #c6ccdf; stroke-width: 1.3; }
-      .wire { fill: none; stroke: #394779; stroke-width: 2.3; marker-end: url(#arrow); }
-      .typed { fill: #e1ebf8; }
-      .binding { fill: #ffeedf; }
-      .absent { fill: #e9ebf0; }
-      .scope { fill: #eeebf4; }
-    </style>
-  </defs>
-  <rect width="1080" height="538" rx="19" fill="#f5f6fa"/>
-  <text x="29" y="47" class="title">From a callsign query to a portable portfolio</text>
-  <text x="29" y="76" class="body">Reversible input, locally selected data, and a reproducible image of the results</text>
-
-  <rect x="29" y="102" width="275" height="118" rx="12" class="card"/>
-  <text x="47" y="135" class="head">Decode a query</text>
-  <text x="47" y="166" class="body">Voice · Base32 · Emoji</text>
-  <text x="47" y="192" class="body">One scoped 128-bit value</text>
-  <path class="wire" d="M310 161H337"/>
-
-  <rect x="345" y="102" width="333" height="118" rx="12" class="card"/>
-  <text x="364" y="135" class="head">Select a pair per column</text>
-  <text x="364" y="166" class="body">Registry lookup → UUID</text>
-  <text x="364" y="192" class="body">Graph lookup → typed data</text>
-  <path class="wire" d="M684 161H711"/>
-
-  <rect x="719" y="102" width="332" height="118" rx="12" class="card"/>
-  <text x="738" y="135" class="head">Compare outcomes</text>
-  <text x="738" y="166" class="body">One explicit as-of instant</text>
-  <text x="738" y="192" class="body">Digest checks + registry freshness</text>
-
-  <rect x="29" y="249" width="685" height="225" rx="11" class="card"/>
-  <text x="46" y="279" class="head">Example selected columns</text>
-  <g class="label" text-anchor="middle">
-    <text x="260" y="312">Full</text>
-    <text x="384" y="312">Field graph</text>
-    <text x="508" y="312">Field paired</text>
-    <text x="632" y="312">Yard</text>
-  </g>
-  <g class="label">
-    <text x="46" y="352">Harbor PUBLISH</text>
-    <text x="46" y="394">Harbor CHECKLIST</text>
-    <text x="46" y="436">Yard INSPECT</text>
-  </g>
-  <g>
-    <rect x="202" y="327" width="116" height="34" rx="6" class="typed"/>
-    <rect x="326" y="327" width="116" height="34" rx="6" class="binding"/>
-    <rect x="450" y="327" width="116" height="34" rx="6" class="absent"/>
-    <rect x="574" y="327" width="116" height="34" rx="6" class="scope"/>
-    <rect x="202" y="369" width="116" height="34" rx="6" class="typed"/>
-    <rect x="326" y="369" width="116" height="34" rx="6" class="typed"/>
-    <rect x="450" y="369" width="116" height="34" rx="6" class="typed"/>
-    <rect x="574" y="369" width="116" height="34" rx="6" class="scope"/>
-    <rect x="202" y="411" width="116" height="34" rx="6" class="scope"/>
-    <rect x="326" y="411" width="116" height="34" rx="6" class="scope"/>
-    <rect x="450" y="411" width="116" height="34" rx="6" class="scope"/>
-    <rect x="574" y="411" width="116" height="34" rx="6" class="typed"/>
-  </g>
-  <g class="label" text-anchor="middle">
-    <text x="260" y="350" class="typed-text">Typed</text>
-    <text x="384" y="350" class="binding-text">Binding</text>
-    <text x="508" y="350" class="absent-text">Absent</text>
-    <text x="632" y="350" class="scope-text">Out of scope</text>
-    <text x="260" y="392" class="typed-text">Typed</text>
-    <text x="384" y="392" class="typed-text">Typed</text>
-    <text x="508" y="392" class="typed-text">Typed</text>
-    <text x="632" y="392" class="scope-text">Out of scope</text>
-    <text x="260" y="434" class="scope-text">Out of scope</text>
-    <text x="384" y="434" class="scope-text">Out of scope</text>
-    <text x="508" y="434" class="scope-text">Out of scope</text>
-    <text x="632" y="434" class="typed-text">Typed</text>
-  </g>
-  <path class="wire" d="M719 361H744"/>
-
-  <rect x="751" y="249" width="300" height="225" rx="11" fill="#fdf1e6" stroke="#d8b69a" stroke-width="1.3"/>
-  <text x="770" y="279" class="head">Export two files</text>
-  <rect x="769" y="297" width="264" height="60" rx="8" class="card"/>
-  <text x="784" y="322" class="head">portfolio.json</text>
-  <text x="784" y="343" class="small">Pins, ordered results, PNG hash</text>
-  <rect x="769" y="372" width="264" height="60" rx="8" class="card"/>
-  <text x="784" y="398" class="head">portfolio.png</text>
-  <text x="784" y="419" class="small">Deterministic comparative image</text>
-  <text x="770" y="457" class="small">Check the PNG against that hash.</text>
-
-  <path d="M29 495H1051" stroke="#c6ccdf"/>
-  <text x="29" y="522" class="body">Digest selection identifies data and image bytes. Application policy controls delivery and trust.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 814" width="1120" height="814" role="img" aria-labelledby="title description">
+<title id="title">One scoped value, two evidence paths</title>
+<desc id="description">Issue, carry and decode form the common path. A decoded namespace, epoch and value can be checked by keyed equality or resolved through a selected registry and graph. The two results answer different questions.</desc>
+<defs>
+  <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
+  </linearGradient>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+    <path d="M0 0 L7 3.5 L0 7 Z" fill="#3f5d7a"/>
+  </marker>
+</defs>
+<rect width="1120" height="814" rx="0" fill="#ffffff"/>
+<text x="36" y="66" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="37">One scoped value, two evidence paths</text><text x="36" y="107" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">Scope is the pair (namespace, epoch). Both paths use exact canonical decoding.</text><path d="M36 127 L1084 127" fill="none" stroke="#c8d5df" stroke-width="3"/><rect x="36" y="159" width="325" height="153" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/><text x="55" y="200" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">1. Issue</text><text x="55" y="240" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">32-byte seed and frame</text><text x="55" y="271" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">HMAC-SHA-256 → first 16 B</text><rect x="398" y="159" width="325" height="153" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/><text x="417" y="200" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">2. Carry</text><text x="417" y="240" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Voice · Base32 · emoji</text><text x="417" y="271" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Public checksum, six symbols</text><rect x="760" y="159" width="324" height="153" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/><text x="779" y="200" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">3. Decode</text><text x="779" y="240" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Canonical scope and V</text><text x="779" y="271" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Surface recovered separately</text><path d="M364 234 L395 234" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><path d="M726 234 L757 234" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><path d="M918 315 L918 358" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><rect x="36" y="365" width="1048" height="57" rx="12" fill="#14354d" stroke="#14354d" stroke-width="2"/><text x="55" y="403" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="26">Decoded input to both paths   (namespace, epoch, 128-bit value)</text><path d="M284 426 L284 462" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><path d="M812 426 L812 462" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><rect x="36" y="470" width="505" height="170" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/><text x="55" y="511" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Keyed equality</text><text x="55" y="551" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Seed + UUIDv7 + trusted scope</text><text x="55" y="582" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Recompute V and compare exact bytes</text><text x="55" y="613" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Result: derivation matches or fails</text><rect x="579" y="470" width="505" height="170" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/><text x="598" y="511" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Selected lookup</text><text x="598" y="551" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Pinned registry → UUIDv7</text><text x="598" y="582" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Bound and pinned graph → typed record</text><text x="598" y="613" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Result: member and declared relations</text><text x="36" y="689" fill="#8f2237" font-family="DejaVu Sans, sans-serif" font-weight="650" font-size="23">Callers establish publisher authority and authenticate the current exchange.</text><rect x="36" y="716" width="1048" height="76" rx="11" fill="#f5f8fa" stroke="#d1dce5" stroke-width="2"/><text x="55" y="747" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="19">INSPECT ENVELOPE</text><text x="55" y="777" fill="#142c45" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="22">cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2</text>
 </svg>

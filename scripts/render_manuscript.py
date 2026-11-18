@@ -32,11 +32,30 @@ import xml.etree.ElementTree as ET
 PROJECT_NAME = "callsigner"
 GRAPHICAL_ABSTRACT = "00_graphical_abstract.md"
 GRAPHICAL_ABSTRACT_LABEL = "fig:graphical-abstract"
-GRAPHICAL_ABSTRACT_ASSET = "manuscript/figures/graphical-abstract.png"
+FRONTMATTER = (
+    (GRAPHICAL_ABSTRACT, GRAPHICAL_ABSTRACT_LABEL),
+    ("00_graphical_case.md", "fig:graphical-case"),
+    ("00_graphical_verification.md", "fig:graphical-verification"),
+)
 COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
+WEB_OPENING_IDS = (
+    "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
+)
+WEB_PRESENTATION = '''<style id="callsigner-presentation">
+body {
+  width: min(100%, 56rem);
+  max-width: 56rem;
+  padding-inline: clamp(.625rem, 2vw, 1rem);
+}
+a:not(.skip-link), #TOC a, .figure-full-size-label { color: #a12427; }
+a:not(.skip-link):visited, #TOC a:visited { color: #821c26; }
+@media (prefers-color-scheme: dark) {
+  .theorem-box a:not(.skip-link), .theorem-box a:not(.skip-link):visited { color: #ff9e97; }
+}
+</style>'''
 SECTIONS = (
-    GRAPHICAL_ABSTRACT,
+    *(name for name, _ in FRONTMATTER),
     "00_abstract.md",
     "01_scope.md",
     "02_model.md",
@@ -204,8 +223,6 @@ def numbering_inventory(
 
 def cover_alternative(paper: dict[str, Any]) -> str:
     """Admit the confined cover and one line of author-owned alternative text."""
-    if paper.get("frontmatter") != [GRAPHICAL_ABSTRACT]:
-        raise BuildError("paper.frontmatter must declare the graphical abstract as its only plate")
     cover = paper.get("cover")
     asset = COVER_ASSET.removeprefix("manuscript/")
     if not isinstance(cover, dict) or cover.get("image") != asset:
@@ -216,18 +233,33 @@ def cover_alternative(paper: dict[str, Any]) -> str:
     return alt
 
 
-def check_graphical_abstract(source: str, numbering: dict[str, Any]) -> None:
-    """Use the same single-plate contract as the pinned template."""
-    lines = [line for line in source.splitlines() if line.strip()]
-    plate = numbering["labels"].get(GRAPHICAL_ABSTRACT_LABEL)
-    if (
-        len(lines) != 2
-        or lines[0] != "# Graphical abstract"
-        or source.splitlines()[:2] != ["# Graphical abstract", ""]
-        or not re.fullmatch(r"!\[[^\]\n]+\]\([^\s)]+\)\{#fig:graphical-abstract(?:[ \t][^}\n]*)?\}", lines[1])
-        or plate != {"section": GRAPHICAL_ABSTRACT, "number": "1", "asset": GRAPHICAL_ABSTRACT_ASSET}
-    ):
-        raise BuildError("graphical abstract must contain one heading and its local numbered figure and caption")
+def check_frontmatter(
+    paper: dict[str, Any], sections: dict[str, str], numbering: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Admit the same ordered single-figure plates as the pinned native template."""
+    if paper.get("frontmatter") != [name for name, _ in FRONTMATTER]:
+        raise BuildError("paper.frontmatter must declare the graphical abstract, case and verification plates in order")
+    plates = []
+    for number, (section, label) in enumerate(FRONTMATTER, 1):
+        lines = sections[section].rstrip().splitlines()
+        image = label.removeprefix("fig:") + ".png"
+        asset = f"manuscript/figures/{image}"
+        expected = {"section": section, "number": str(number), "asset": asset}
+        if (
+            len(lines) != 3
+            or not lines[0][2:].strip()
+            or (section == GRAPHICAL_ABSTRACT and lines[0] != "# Graphical abstract")
+            or lines[1].strip()
+            or not re.fullmatch(
+                rf"!\[[^\]\n]+\]\(\.\./output/figures/{re.escape(image)}\)"
+                rf"\{{#{re.escape(label)}(?:[ \t][^}}\n]*)?\}}", lines[2]
+            )
+            or numbering["labels"].get(label) != expected
+        ):
+            kind = label.removeprefix("fig:").replace("-", " ")
+            raise BuildError(f"{kind} must contain one heading and its local numbered figure and caption")
+        plates.append({**expected, "label": label, "heading": lines[0][2:]})
+    return plates
 
 
 def png_dimensions(data: bytes, name: str) -> tuple[int, int]:
@@ -297,7 +329,7 @@ def check_sources(project: Path) -> dict[str, Any]:
     unknown = cited.difference(entries)
     if unknown:
         raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
-    check_graphical_abstract(sections[GRAPHICAL_ABSTRACT], numbering)
+    frontmatter = check_frontmatter(paper, sections, numbering)
     for asset in (*numbering["assets"], COVER_ASSET):
         path = project / asset
         ordinary_descendant(manuscript, path)
@@ -307,7 +339,7 @@ def check_sources(project: Path) -> dict[str, Any]:
         png_dimensions(data, path.name)
         hashes[asset] = hashlib.sha256(data).hexdigest()
     return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries),
-            "words": words, "numbering": numbering, "cover_alt": cover_alt}
+            "words": words, "numbering": numbering, "cover_alt": cover_alt, "frontmatter": frontmatter}
 
 
 def command(args: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -417,9 +449,13 @@ class _ResourceParser(HTMLParser):
         super().__init__()
         self.remote: list[str] = []
         self.cover_alternatives: list[str | None] = []
+        self.opening_ids: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        identifier = values.get("id")
+        if identifier is not None and identifier in WEB_OPENING_IDS:
+            self.opening_ids.append(identifier)
         resource = values.get("src") if tag in ("script", "img", "iframe", "source") else None
         if tag == "link" and "stylesheet" in (values.get("rel") or "").lower().split():
             resource = values.get("href")
@@ -613,7 +649,7 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
 def validate_opening(
     root: Path, pdf: Path, html: Path, preflight: dict[str, Any], tools: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    """Verify the cover and graphical abstract appear in their native opening."""
+    """Verify the native cover, three full plates and following contents."""
     web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
     parser = _ResourceParser()
     parser.feed(ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8"))
@@ -622,20 +658,50 @@ def validate_opening(
         or parser.cover_alternatives != [preflight["cover_alt"]]
     ):
         raise BuildError("HTML cover must contain the source artwork and its exact alternative text")
-    listing = command([tools["pdfimages"]["path"], "-f", "1", "-l", "2", "-list", str(pdf)])
+    if parser.opening_ids != list(WEB_OPENING_IDS):
+        raise BuildError("HTML cover, graphical plates and contents must appear in their declared order")
+    plates = preflight["frontmatter"]
+    final_plate_page = 1 + len(plates)
+    listing = command([tools["pdfimages"]["path"], "-f", "1", "-l", str(final_plate_page), "-list", str(pdf)])
     images = {
         (int(page), int(width), int(height))
         for page, width, height in re.findall(r"(?m)^\s*(\d+)\s+\d+\s+image\s+(\d+)\s+(\d+)\s", listing)
     }
-    for page, name in enumerate((COVER_ASSET, GRAPHICAL_ABSTRACT_ASSET), 1):
+    for page, name in enumerate((COVER_ASSET, *(plate["asset"] for plate in plates)), 1):
         path = root / name
         dimensions = png_dimensions(ordinary_bytes(path, MAX_SOURCE_BYTES), path.name)
         if (page, *dimensions) not in images:
             raise BuildError(f"PDF opening page {page} is missing its planned image: {path.name}")
-    plate = command([tools["pdftotext"]["path"], "-f", "2", "-l", "2", str(pdf), "-"])
-    if "Graphical abstract" not in plate or not re.search(r"\bFigure\s+1\s*:", plate):
-        raise BuildError("graphical abstract heading and numbered caption must appear on PDF page 2")
-    return {"cover_pdf_page": 1, "graphical_abstract_pdf_page": 2, "html_cover_alternative": True}
+    numbers = {}
+    for page, plate in enumerate(plates, 2):
+        raw = command([tools["pdftotext"]["path"], "-f", str(page), "-l", str(page), str(pdf), "-"])
+        text = " ".join(raw.split())
+        if plate["heading"] not in text or not re.search(rf"\bFigure\s+{plate['number']}\s*:", text):
+            raise BuildError(f"{plate['label']} heading and numbered caption must appear on PDF page {page}")
+        numbers[plate["label"]] = page
+    toc_page = str(final_plate_page + 1)
+    toc = command([tools["pdftotext"]["path"], "-f", toc_page, "-l", toc_page, str(pdf), "-"])
+    if not toc.lstrip().startswith("Contents\n"):
+        raise BuildError(f"PDF table of contents must open on page {toc_page}")
+    return {
+        "cover_pdf_page": 1,
+        "graphical_abstract_pdf_page": numbers[GRAPHICAL_ABSTRACT_LABEL],
+        "frontmatter_pdf_pages": numbers,
+        "table_of_contents_pdf_page": int(toc_page),
+        "html_cover_alternative": True,
+        "html_opening_order": parser.opening_ids,
+    }
+
+
+def style_web_edition(web: Path) -> int:
+    """Apply project presentation after native rendering and before export hashing."""
+    pages = sorted(web.glob("*.html"))
+    for path in pages:
+        source = ordinary_bytes(path, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+        if source.count("</head>") != 1 or 'id="callsigner-presentation"' in source:
+            raise BuildError(f"cannot locate the unique HTML presentation insertion point in {path.name}")
+        path.write_text(source.replace("</head>", WEB_PRESENTATION + "\n</head>", 1), encoding="utf-8")
+    return len(pages)
 
 
 def atomic_json(path: Path, value: dict[str, Any]) -> None:
@@ -891,12 +957,14 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         html = manager.render_combined_web(sections, manuscript, project_name=PROJECT_NAME)
     finally:
         os.chdir(previous_cwd)
+    styled_pages = style_web_edition(html.parent)
     from infrastructure.rendering.latex_log_quality import collect_latex_log_findings
     findings = collect_latex_log_findings(list((stage / "output/pdf").glob("*.log")))
     if findings:
         kinds = sorted({finding.kind for finding in findings})
         raise BuildError("LaTeX quality gate failed: " + ", ".join(kinds))
     checks = validate_derivatives(pdf, html, tools)
+    checks["web_presentation_pages"] = styled_pages
     checks["opening"] = validate_opening(stage, pdf, html, preflight, tools)
     numbering = preflight["numbering"]
     if numbering["labels"]:
