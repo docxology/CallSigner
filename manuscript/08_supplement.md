@@ -1,6 +1,10 @@
 # Worked portfolio export supplement
 
-A portfolio export compares a small group of admitted snapshot pairs on the same list of queries. The output is a machine-readable matrix and a PNG that can travel with it. These examples show how roster closure, packaging, and scope selection produce different visible outcomes.
+Read each export as a handoff test. A row asks what a recipient learns from one copied envelope. A column chooses which registry and graph files that recipient has. The first test gives the landing inspection to Field. The second gives publication to Review and shows what happens to an inspection envelope in two Review packages. The third combines those handoffs with a separate Equipment Yard project that also has a task called INSPECT. The output pairs the machine-readable results with a PNG summary.
+
+The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts and pairs each JSON and PNG receipt for orientation. Outcome labels sit below the columns, so the counts can be read in grayscale.
+
+![Audit summary derived from the three checked structured exports. Field closure has nine typed cells and one absent cell. Review packaging has seven typed, one registry-only, and one absent. Harbor and Yard has five typed, two absent, and five out of scope. Each row shows the matrix shape and shortened identifiers for distinct JSON and PNG files. Full SHA-256 values are in the receipt.](../output/figures/supplement-audit.png){#fig:supplement-audit width=96%}
 
 ## Read one cell and bind one image
 
@@ -23,19 +27,19 @@ $$
 h_{\mathrm{PNG}}=\operatorname{SHA256}(P).
 $$ {#eq:portfolio-png-digest}
 
-Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Matching a previously trusted SHA-256 digest checks the exact rendered bytes under collision resistance. The PNG encodes the displayed labels, scope, selected time and summaries. Two different selections can produce the same image if the visible inputs coincide. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
+Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the complete SHA-256 digest against the caller's independently selected value. For a fixed intended artifact, substitution of different bytes invokes the second-preimage assumption described in [@def:pin-authority]. The PNG encodes the displayed labels, scope, selected time and summaries. The constructive example in [@prop:portfolio-image-noninvertibility] yields identical image bytes from two distinct selected graphs and JSON files. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
 
 ## Field dependency closure
 
-**Request.** Give a Field recipient the `INSPECT` task in Harbor epoch 7 at the fixture evaluation instant. The task uses `CHECKLIST` and is assigned to `FIELD`. The checklist credits the same Field entity. Starting with $X_0=\{\text{INSPECT}\}$ in [@eq:portfolio-closure], the first expansion adds `CHECKLIST` and `FIELD`. The next inspection finds no further target. Including the `HARBOR` owner gives four records. The three owner links, two task links and one document link give six edges.
+**Request.** Give a Field recipient the `INSPECT` task in Harbor epoch 7 at the fixture evaluation instant. The task uses `CHECKLIST` and is assigned to `FIELD`. The checklist credits the same Field entity. Starting with $X_0=\{\text{INSPECT}\}$ in [@eq:portfolio-closure], the first expansion adds `CHECKLIST` and `FIELD`. The next inspection finds no further target. Including the `HARBOR` project gives four records. The three containment links, two task links and one document link give six edges.
 
-**Export.** Select Full and Field paired as columns. Probe the owner, task, document and entity using their Base32 envelopes. Also probe `PUBLISH`, which the request did not reach. Full returns all five typed records. Field paired returns the first four and misses at the registry for `PUBLISH`, as shown in [@fig:supplement-closure]. The owner UUID appears in both columns. Its source graph supplies six direct members in Full and three in Field paired.
+**Export.** Select Full and Field paired as columns. Probe the project, task, document and entity using their Base32 envelopes. Use PUBLISH as the check for a record outside this handoff. Full returns all five typed records. Field paired returns the first four and misses at the registry for PUBLISH, as shown in [@fig:supplement-closure]. Both columns select the same HARBOR project UUID. Full returns six direct members and Field paired returns three.
 
 ![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment.](../output/figures/supplement-closure.png){#fig:supplement-closure width=96%}
 
 ## Review packaging boundary
 
-**Request.** Give a Review recipient `PUBLISH` while retaining its required data. PUBLISH reaches `CHECKLIST`, `GUIDE` and `REVIEW`. The checklist reaches `FIELD` in the next expansion. The guide credits `REVIEW`, already retained. The six-record graph includes the owner and five direct members. Five owner links, three task links and two document links give ten edges.
+**Request.** Give Review the task of publishing GUIDE. PUBLISH uses GUIDE and its cited source, CHECKLIST, and is assigned to REVIEW. GUIDE credits REVIEW. CHECKLIST credits FIELD, which enters the roster in the next expansion. The six-record graph has HARBOR and five direct members. Five containment links, three task links and two document links give ten edges.
 
 **Export.** Compare Full, Review graph-only and Review paired. Probe the voice envelopes for `INSPECT`, `PUBLISH` and `FIELD` in that order. [@fig:supplement-packaging] shows that PUBLISH and FIELD survive both Review packages. For INSPECT, Full returns a task, Review graph-only returns a binding without a typed record, and Review paired misses at the registry. The two Review columns contain the same graph records and relations. Their different registry pins account for the distinct miss stages in [@prop:portfolio-resolution].
 
@@ -43,7 +47,7 @@ Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Matching a previ
 
 ## Joint handoff and a second scope
 
-**Request.** Compare two Harbor recipients with a small Equipment Yard snapshot. Yard epoch 1 contains project `YARD`, task `INSPECT`, and entity `CREW`. The project contains the other two records, and the task links to CREW by assignment. The Yard task has an independent UUID and envelope. The spelling INSPECT appears in both inventories.
+**Request.** Compare the Field and Review handoffs in `harbor/7` with a separate Equipment Yard project in namespace `yard` at epoch `1`. Its `YARD` project contains an `INSPECT` task and the `CREW` entity assigned to it. Yard's inspection task has its own UUID and envelope. The same display callsign appears in the two project inventories.
 
 **Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the three Harbor probes, a typed result in either Harbor column covers all three callsigns. A typed result in both covers only CHECKLIST. All three Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes two in-scope misses from five scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
 
@@ -62,7 +66,7 @@ cmp build/supplement/packaging/portfolio.png build/review-repeat/portfolio.png
 cmp build/supplement/packaging/portfolio.json build/review-repeat/portfolio.json
 ~~~
 
-Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. Matching PNG digests show what can be verified about the rendered bytes, while the JSON digest covers the full exported matrix and context. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
+Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. The PNG digest covers the displayed artifact. The JSON digest independently covers the complete exported rows, relations, context, and image digest. [@def:portfolio-evidence-verdict] separates byte agreement from an exact replay on supplied inputs. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
 
 | Example | Rows | Columns | PNG pixels | PNG SHA-256 prefix |
 | --- | ---: | ---: | ---: | --- |

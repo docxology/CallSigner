@@ -40,6 +40,87 @@ For example, this specification selects one lookup against the full Harbor view 
 }
 ~~~
 
+## Export and audit a publication portfolio
+
+Compare three Harbor selections on the complete project roster. Start with the public fixture and its published pins. Run from an installed checkout or source archive.
+
+~~~sh
+mkdir -p build
+python examples/portfolios/replay.py --emit build/harbor-publication-inputs
+python - <<'PY'
+import json
+from pathlib import Path
+
+fixture = json.loads(Path("examples/project/codes.json").read_bytes())
+approved = json.loads(Path("examples/portfolios/results.json").read_bytes())
+assert fixture["at"] == approved["as_of"]
+names = ("HARBOR", "INSPECT", "PUBLISH", "CHECKLIST", "GUIDE", "FIELD", "REVIEW")
+choices = (("FULL", "full", "full"), ("FIELD", "field", "paired"), ("REVIEW", "review", "paired"))
+columns = []
+for label, view, packaging in choices:
+    bundle = approved["portfolios"][view]["bundles"][packaging]
+    columns.append({
+        "label": label,
+        **{key: bundle[key] for key in ("registry", "registry_sha256", "graph", "graph_sha256")},
+    })
+spec = {
+    "format": "callsigner-portfolio-export-input-v1",
+    "title": "HARBOR PUBLICATION EVIDENCE",
+    "at": approved["as_of"],
+    "columns": columns,
+    "rows": [{"label": name, "code": fixture["codes"][name]["surfaces"]["b"]} for name in names],
+}
+path = Path("build/harbor-publication-inputs/publication.input.json")
+with path.open("x", encoding="utf-8") as stream:
+    json.dump(spec, stream, ensure_ascii=False, sort_keys=True, indent=2)
+    stream.write("\n")
+PY
+callsigner portfolio export build/harbor-publication-inputs/publication.input.json \
+  --output-dir build/harbor-publication > build/harbor-publication-receipt.json
+~~~
+
+Both output directories must be new. The published fixture selects Harbor namespace epoch 7 at `2026-11-17T12:00:00Z`. Snapshot paths resolve from the specification's directory. Full resolves all seven rows. Field resolves HARBOR, INSPECT, CHECKLIST, and FIELD. Review resolves HARBOR, PUBLISH, CHECKLIST, GUIDE, FIELD, and REVIEW. CHECKLIST appears in all three because both tasks use it. Review also retains FIELD because the checklist credits Field. [How selection closes over dependencies](../examples/portfolios/README.md)
+
+Read the structured artifact for relation checks. The following script checks the output pair against the local CLI receipt, then follows the publication task and both document credits by UUID in the Review column.
+
+~~~sh
+python - <<'PY'
+import json
+from hashlib import sha256
+from pathlib import Path
+
+root = Path("build/harbor-publication")
+receipt = json.loads(Path("build/harbor-publication-receipt.json").read_bytes())
+metadata = (root / "portfolio.json").read_bytes()
+png = (root / "portfolio.png").read_bytes()
+report = json.loads(metadata)
+assert sha256(metadata).hexdigest() == receipt["metadata_sha256"]
+assert sha256(png).hexdigest() == receipt["png_sha256"] == report["png"]["sha256"]
+assert (len(report["rows"]), len(report["columns"])) == (receipt["rows"], receipt["columns"]) == (7, 3)
+
+review = [column["label"] for column in report["columns"]].index("REVIEW")
+records = {row["label"]: row["cells"][review] for row in report["rows"]}
+expected = {
+    "HARBOR": "project", "PUBLISH": "task", "GUIDE": "document",
+    "CHECKLIST": "document", "REVIEW": "entity", "FIELD": "entity",
+}
+for name, kind in expected.items():
+    assert records[name]["status"] == "typed" and records[name]["kind"] == kind
+
+def targets(name, relation):
+    return {edge["target"] for edge in records[name]["relations"] if edge["relation"] == relation}
+
+assert targets("HARBOR", "contains") == {records[name]["canonical_id"] for name in expected if name != "HARBOR"}
+assert targets("PUBLISH", "uses") == {records[name]["canonical_id"] for name in ("GUIDE", "CHECKLIST")}
+assert targets("PUBLISH", "assigned-to") == {records["REVIEW"]["canonical_id"]}
+assert targets("GUIDE", "authored-by") == {records["REVIEW"]["canonical_id"]}
+assert targets("CHECKLIST", "authored-by") == {records["FIELD"]["canonical_id"]}
+print("Review verifies both publication dependencies and their recorded credits.")
+PY
+~~~
+
+An editor may record an occurrence such as Access guide section 2 citing Field checklist section 1. Associate it with the citing revision, anchor, resolved source UUID, checked source revision, and locator in the editorial system. The two `uses` edges support the claim that the publication task depends on both document records. Verify the cited passage against the document revisions. Preserve editorial evidence alongside the portfolio when the handoff requires it. Run `python examples/project/citation_evidence.py --check` to verify the packaged Harbor quotation, locator, document hashes, and recorded relations under the Full selection. [Citation walkthrough](../examples/project/README.md#follow-the-project-and-a-citation) · [Citation evidence](../examples/project/citation-evidence.json)
+
 ## Cell semantics
 
 Read each cell independently. The resolver tests scope, local binding, and typed context in this order.
@@ -64,9 +145,20 @@ Absent, out-of-scope and registry-only cells are valid export results. A malform
 
 The CLI creates a new directory with owner-only permissions and publishes the JSON last as a completion marker. Verify the pair using that marker and both expected hashes before treating an interrupted export as complete. On success, stdout returns `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. The first digest hashes the exact JSON bytes. The second hashes the exact PNG bytes.
 
-Verify the **file bytes** with `hashlib.sha256(path.read_bytes()).hexdigest()`. Compare the two file digests with trusted expected values when available, then compare `portfolio.json`'s `png.sha256` with the PNG digest. A viewer or image editor can re-encode the same-looking pixels with a different file digest. Use the original artifact bytes for verification. Different metadata can give identical visible grid content. The PNG digest identifies the visual output, and the separate metadata digest identifies the selected digests, envelopes, and full typed records. Keep the files together for structured fields, provenance, and accessible alternatives to reading the grid.
+## Verify a handoff
 
-The digest binds one representation of selected results. The surrounding application assigns authority to the source pins and decides who can receive the exported records. PNG and JSON may reveal public callsigns, selected identities, relationship metadata, status patterns, and locally selected scope. A shared status can remain informative across views even when it omits a UUID.
+Keep the input specification and both outputs with their expected file digests. Keep the selected snapshots or arrange access to identical canonical content for replay. Select the canonical snapshot pins and evaluation time through a trusted application channel. Obtain expected output hashes through an independently trusted channel when checking a received handoff. A receipt copied alongside the files can support a self-consistency check. Authority for a receipt depends on how the recipient obtained it.
+
+| Check | What to compare |
+| --- | --- |
+| Received files | Hash the original PNG and JSON bytes. Compare each result with the corresponding expected digest. Also compare the PNG hash with `png.sha256` in the JSON. |
+| Selection | Match the ordered labels and envelopes, canonical registry and graph pins per column, and UTC instant against the approved specification. If an exact specification receipt is published, compare the original specification bytes too. |
+| Replay | Run the same specification against the admitted snapshots in a fresh output directory. Compare both resulting artifacts byte for byte. |
+| Application evidence | Inspect UUIDs, kinds, and relations in the JSON. Obtain authorization, document or citation evidence, and identity attestations through the application that controls them. |
+
+PNG viewers and editors may re-encode an image without changing its visible contents. Hash the original file. The rendered grid presents selected names, kinds and lookup stages. The JSON additionally retains the original envelopes, pins, UUIDs, titles and relations. Verify both representations even when two images look identical.
+
+The delivery decision covers both files and any separate specification or snapshots. Among other details, a graph-only column can disclose a callsign and UUID as `registry-only`. A paired projection can omit that binding from its registry. A shared absence or scope pattern may also reveal a selection choice. Confirm that the recipient can receive the selected data and any source pins or locators included in the handoff. [Portfolio packaging](../examples/portfolios/README.md)
 
 ## Python entry point
 
