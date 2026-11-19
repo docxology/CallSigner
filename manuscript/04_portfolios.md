@@ -1,6 +1,8 @@
 # Callsign portfolios
 
-A project envelope can keep the same bytes while operators provision different work views. A field handoff can include the inspection task, checklist, and field team. A review handoff can include the publication task and its dependency chain. Each recipient selects the appropriate files and pins before lookup.
+The Harbor coordinator prepares two handoffs from the Full roster in [@tbl:project-catalog]. For Field, the immediate job is inspecting the landing. The handoff needs INSPECT, the CHECKLIST procedure, and the FIELD team record. For Review, the immediate job is publishing GUIDE. The handoff needs PUBLISH, both document records, and the REVIEW and FIELD entities referenced by their relationships.
+
+Both recipients can use the same `HARBOR` project envelope in `harbor/7`. Each recipient opens the selected roster by providing the relevant files and pins. Field and Review are the handoff names. FIELD and REVIEW are callsigns for entity records inside the roster.
 
 ## Construct a complete handoff from requested members
 
@@ -57,7 +59,7 @@ The registry entries for shared identities retain their original values, callsig
 
 ## Field and review handoffs
 
-The Field recipient requests INSPECT. Following its uses and assigned-to edges retains CHECKLIST and FIELD. CHECKLIST credits FIELD, so the roster already contains that dependency. The Review recipient requests PUBLISH. PUBLISH uses CHECKLIST and GUIDE and is assigned to REVIEW. CHECKLIST also credits FIELD, so the Review closure includes FIELD even though PUBLISH has no direct edge to it. Both portfolios retain HARBOR as the focal project.
+Start the Field request with INSPECT. Its task links add CHECKLIST and FIELD. CHECKLIST credits the same team, so every one of those links has a target in the resulting handoff. Start Review with PUBLISH. That task uses both CHECKLIST and GUIDE and points to REVIEW for assignment. The GUIDE authorship link also points to REVIEW. Following CHECKLIST's authorship link adds FIELD to Review. Both portfolios retain HARBOR as the focal project and preserve those outgoing relations.
 
 [@fig:portfolio-views] compares the Full baseline with both packaged variants of Field and Review. The rosters intersect at CHECKLIST and FIELD. Including HARBOR, the two reduced graphs share three UUIDs and three directed edges. The union of their rosters is the full six-member roster, as in [@eq:portfolio-union].
 

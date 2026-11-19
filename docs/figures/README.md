@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | The journey from a framed input to a typed project record. The Harbor roster gives the exact number of project, task, document, and entity records. The citation occurs in the application. |
-| Graphical abstract | The common issuance and decoding path, then the seed-holder and selected-reader paths with their different inputs and claims. |
-| Harbor at a glance | The checked seven-record Harbor graph and an illustrative citation occurrence with explicit source and target document anchors. |
-| Verification and portable evidence | Five verification questions at the codec, registry, and application boundaries, followed by the exact PNG digest in the JSON sidecar. |
+| Cover | The fictional Harbor Access Survey, from landing inspection by the Field team to publication of an access guide by the Review desk. |
+| Graphical abstract | The exact published INSPECT envelope followed through decoding, registry binding, and a typed task lookup. The issuer inset shows keyed derivation. |
+| Harbor at a glance | The seven Harbor records with assignments, document dependencies, authorship, and a citation from the Access guide to the Field checklist. |
+| Verification and portable evidence | The evidence needed for five verification questions, then three pinned INSPECT outcomes and their structured PNG export. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |

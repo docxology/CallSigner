@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -40,6 +41,14 @@ def test_committed_manuscript_preflight_is_complete() -> None:
         ("fig:graphical-case", "2"),
         ("fig:graphical-verification", "3"),
     ]
+
+
+def test_graphical_abstract_displays_the_published_inspection_envelope() -> None:
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_text(encoding="utf-8"))
+    figure = ET.parse(ROOT / "docs/figures/graphical-abstract.svg")
+    label = figure.find(".//{http://www.w3.org/2000/svg}text[@id='inspect-envelope']")
+    assert label is not None
+    assert label.text == fixture["codes"]["INSPECT"]["surfaces"]["b"]
 
 
 @pytest.mark.parametrize(("patch", "diagnostic"), [
