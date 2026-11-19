@@ -1,3 +1,3 @@
 # The Harbor project at a glance
 
-![HARBOR contains the six member records. Arrows show task use and document authorship. Each task card names its assigned team, and PUBLISH also uses CHECKLIST. The rose strip shows a worked application citation from section 2 of GUIDE to section 1 of CHECKLIST. The editor supplies its anchors and purpose after resolving both document identities.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}
+![The fictional survey connects work in the field to an access guide for readers. HARBOR contains two tasks, two documents, and two team entities. Read each task card for its assigned team, then follow the arrows for document use and authorship. The citation strip traces the guide's tide-stage instruction to the Field checklist.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}

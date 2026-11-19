@@ -1,6 +1,22 @@
 # Harbor Access Survey
 
-The fixture models one fictional project with two tasks, two documents, and two named entities. Both tasks use the same Field checklist. The Field team authored it and is assigned the inspection. The Review desk authored the Access guide and is assigned publication.
+The Harbor Access Survey is a fictional project that coordinates a landing inspection and publishes an access guide. The coordinator needs to find the work, the documents it uses, and the teams responsible. The seven records below are the roster used by the executable examples.
+
+| Kind | Callsign | Role in this project |
+| --- | --- | --- |
+| Project | `HARBOR` | Harbor Access Survey, which contains the six records below. |
+| Task | `INSPECT` | Inspect the landing. The Field team uses the Field checklist. |
+| Task | `PUBLISH` | Publish the access guide. The Review desk uses the Access guide and the Field checklist. |
+| Document | `CHECKLIST` | The Field checklist supplies the landing procedure. Its recorded author is the Field team. |
+| Document | `GUIDE` | The Access guide presents the procedure to readers. Its recorded author is the Review desk. |
+| Entity | `FIELD` | The Field team assigned to inspection. |
+| Entity | `REVIEW` | The Review desk assigned to publication. |
+
+Section 2 of the fictional Access guide quotes a sentence from section 1 of the Field checklist and links to that section. The `uses` links show why both document records appear in the publication task. The citation example checks the exact words, section, and document versions as separate editorial evidence. [Verify the cited passage](#verify-the-cited-passage)
+
+`HARBOR` names the project record. Every Harbor record in this fixture has its own code within namespace `harbor` and epoch `7`. The Field and Review portfolio views use that same scope and select records starting from the inspection and publication tasks, respectively. The callsigns `FIELD` and `REVIEW` name the teams in the graph. The separate Equipment Yard example uses namespace `yard` and epoch `1`, where its own task also has the callsign `INSPECT`. [Harbor portfolios](../portfolios/README.md) · [Yard and Harbor export](../supplement/README.md)
+
+## Fixture files
 
 | File | Contents |
 |---|---|
@@ -8,6 +24,25 @@ The fixture models one fictional project with two tasks, two documents, and two 
 | [Project graph](graph.json) | Adds four record kinds and 13 declared edges through those UUIDs |
 | [Codes and pins](codes.json) | Supplies the exact canonical digests, evaluation time, public test seed, and 21 envelopes |
 | [Citation evidence](citation-evidence.json) | Binds a guide citation to two identified document revisions, their sections, and the selected publication task |
+
+## Resolve the Field checklist
+
+From the checkout root, look up the public CHECKLIST envelope using the fixture's registry and graph pins and evaluation time.
+
+~~~sh
+callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
+  --registry examples/project/registry.json \
+  --sha256 7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b \
+  --graph examples/project/graph.json \
+  --graph-sha256 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756 \
+  --at 2026-11-17T12:00:00Z
+~~~
+
+The result identifies CHECKLIST as a document titled Field checklist, with canonical UUID ending in `000004`. Its `authored-by` edge targets the Field team UUID ending in `000006`. The citation check follows that document into the publication workflow and verifies the exact quotation and revisions.
+
+~~~sh
+python examples/project/citation_evidence.py --check
+~~~
 
 ## Follow the project and a citation
 
