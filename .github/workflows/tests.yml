@@ -25,6 +25,7 @@ jobs:
       - run: python -m pip install '.[dev]'
       - run: python scripts/generate_vectors.py --check
       - run: python scripts/generate_project_example.py --check
+      - run: python examples/project/citation_evidence.py --check
       - run: python examples/portfolios/replay.py --check
       - run: python scripts/generate_portfolio_figures.py --check
       - run: python examples/supplement/replay.py --check
@@ -44,4 +45,5 @@ jobs:
             --graph "$GITHUB_WORKSPACE/examples/project/graph.json" \
             --graph-sha256 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756 \
             --at 2026-11-17T12:00:00Z > /dev/null
+          python "$GITHUB_WORKSPACE/examples/project/citation_evidence.py" --check
           python "$GITHUB_WORKSPACE/examples/supplement/replay.py" --check

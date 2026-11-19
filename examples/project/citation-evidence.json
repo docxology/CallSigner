@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "citation_link_targets_source_section": true,
+    "publication_dependencies_present": true,
+    "quotation_at_selected_sections_matches": true,
+    "recorded_entities_match": true
+  },
+  "citation": {
+    "citing": {
+      "callsign": "GUIDE",
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000005",
+      "heading": "2. Landing access",
+      "kind": "document",
+      "path": "documents/access-guide.md",
+      "recorded_author": {
+        "callsign": "REVIEW",
+        "canonical_id": "01a1e6cd-a800-7000-8000-000000000007",
+        "kind": "entity"
+      },
+      "sha256": "80cefb2b55aede0f5ec89631de3c5d72392090c21123dc10a5aca1f79533bf8b"
+    },
+    "purpose": "source for the procedure",
+    "quotation": "Record the tide stage before inspecting the landing.",
+    "source": {
+      "callsign": "CHECKLIST",
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000004",
+      "envelope": "cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e",
+      "heading": "1. Landing procedure",
+      "kind": "document",
+      "path": "documents/field-checklist.md",
+      "recorded_author": {
+        "callsign": "FIELD",
+        "canonical_id": "01a1e6cd-a800-7000-8000-000000000006",
+        "kind": "entity"
+      },
+      "sha256": "907c30fbe967f274b6960838de23ac72e6ca346048c7848e61d5dde7aaeb701d"
+    }
+  },
+  "format": "callsigner-harbor-citation-evidence",
+  "project": {
+    "callsign": "HARBOR",
+    "canonical_id": "01a1e6cd-a800-7000-8000-000000000001",
+    "kind": "project"
+  },
+  "publication_task": {
+    "assigned_to": {
+      "callsign": "REVIEW",
+      "canonical_id": "01a1e6cd-a800-7000-8000-000000000007",
+      "kind": "entity"
+    },
+    "callsign": "PUBLISH",
+    "canonical_id": "01a1e6cd-a800-7000-8000-000000000003",
+    "kind": "task",
+    "uses": [
+      "01a1e6cd-a800-7000-8000-000000000004",
+      "01a1e6cd-a800-7000-8000-000000000005"
+    ]
+  },
+  "selection": {
+    "at": "2026-11-17T12:00:00Z",
+    "epoch": 7,
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b"
+  }
+}

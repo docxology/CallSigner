@@ -55,7 +55,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <rect x="585" y="220" width="149" height="38" rx="7" fill="#e1ebf8"/>
 <text x="660" y="246" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
 <rect x="740" y="220" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="815" y="246" class="status" text-anchor="middle" style="fill:#783d21">Binding</text>
+<text x="815" y="246" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
 <rect x="895" y="220" width="149" height="38" rx="7" fill="#e9ebf0"/>
 <text x="970" y="246" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
 <rect x="27" y="264" width="232" height="38" rx="7" fill="#ffffff"/>
@@ -64,7 +64,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <rect x="275" y="264" width="149" height="38" rx="7" fill="#e1ebf8"/>
 <text x="350" y="290" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
 <rect x="430" y="264" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="290" class="status" text-anchor="middle" style="fill:#783d21">Binding</text>
+<text x="505" y="290" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
 <rect x="585" y="264" width="149" height="38" rx="7" fill="#e9ebf0"/>
 <text x="660" y="290" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
 <rect x="740" y="264" width="149" height="38" rx="7" fill="#e1ebf8"/>
@@ -90,7 +90,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <rect x="275" y="352" width="149" height="38" rx="7" fill="#e1ebf8"/>
 <text x="350" y="378" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
 <rect x="430" y="352" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="378" class="status" text-anchor="middle" style="fill:#783d21">Binding</text>
+<text x="505" y="378" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
 <rect x="585" y="352" width="149" height="38" rx="7" fill="#e9ebf0"/>
 <text x="660" y="378" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
 <rect x="740" y="352" width="149" height="38" rx="7" fill="#e1ebf8"/>
@@ -116,7 +116,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <rect x="275" y="440" width="149" height="38" rx="7" fill="#e1ebf8"/>
 <text x="350" y="466" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
 <rect x="430" y="440" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="466" class="status" text-anchor="middle" style="fill:#783d21">Binding</text>
+<text x="505" y="466" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
 <rect x="585" y="440" width="149" height="38" rx="7" fill="#e9ebf0"/>
 <text x="660" y="466" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
 <rect x="740" y="440" width="149" height="38" rx="7" fill="#e1ebf8"/>
@@ -148,6 +148,6 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <text x="660" y="614" class="count" text-anchor="middle">12 / 21</text>
 <text x="815" y="614" class="count" text-anchor="middle">18 / 21</text>
 <text x="970" y="614" class="count" text-anchor="middle">18 / 21</text>
-<text x="30" y="643" class="detail">Typed: registry and graph hit. Binding: registry hit only. Absent: registry miss.</text>
+<text x="30" y="643" class="detail">Typed: registry and graph hit. Binding only: registry hit. Absent: registry miss.</text>
 <text x="30" y="665" class="detail">The three surfaces agree for each cell. Edge totals include HARBOR containment.</text>
 </svg>

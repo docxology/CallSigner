@@ -2,6 +2,10 @@
 
 A portfolio export compares a small group of admitted snapshot pairs on the same list of queries. The output is a machine-readable matrix and a PNG that can travel with it. These examples show how roster closure, packaging, and scope selection produce different visible outcomes.
 
+The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts and pairs each JSON and PNG receipt for orientation. Outcome labels sit below the columns, so the counts can be read in grayscale.
+
+![Audit summary derived from the three checked structured exports. Field closure has nine typed cells and one absent cell. Review packaging has seven typed, one registry-only, and one absent. Harbor and Yard has five typed, two absent, and five out of scope. Each row shows the matrix shape and shortened identifiers for distinct JSON and PNG files. Full SHA-256 values are in the receipt.](../output/figures/supplement-audit.png){#fig:supplement-audit width=96%}
+
 ## Read one cell and bind one image
 
 ::: {.definition #def:portfolio-matrix-export title="Ordered portfolio export"}
@@ -23,7 +27,7 @@ $$
 h_{\mathrm{PNG}}=\operatorname{SHA256}(P).
 $$ {#eq:portfolio-png-digest}
 
-Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Matching a previously trusted SHA-256 digest checks the exact rendered bytes under collision resistance. The PNG encodes the displayed labels, scope, selected time and summaries. Two different selections can produce the same image if the visible inputs coincide. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
+Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the complete SHA-256 digest against the caller's independently selected value. For a fixed intended artifact, substitution of different bytes invokes the second-preimage assumption described in [@def:pin-authority]. The PNG encodes the displayed labels, scope, selected time and summaries. The constructive example in [@prop:portfolio-image-noninvertibility] yields identical image bytes from two distinct selected graphs and JSON files. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
 
 ## Field dependency closure
 
@@ -62,7 +66,7 @@ cmp build/supplement/packaging/portfolio.png build/review-repeat/portfolio.png
 cmp build/supplement/packaging/portfolio.json build/review-repeat/portfolio.json
 ~~~
 
-Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. Matching PNG digests show what can be verified about the rendered bytes, while the JSON digest covers the full exported matrix and context. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
+Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. The PNG digest covers the displayed artifact. The JSON digest independently covers the complete exported rows, relations, context, and image digest. [@def:portfolio-evidence-verdict] separates byte agreement from an exact replay on supplied inputs. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
 
 | Example | Rows | Columns | PNG pixels | PNG SHA-256 prefix |
 | --- | ---: | ---: | ---: | --- |

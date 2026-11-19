@@ -7,6 +7,7 @@ The fixture models one fictional project with two tasks, two documents, and two 
 | [Registry](registry.json) | Maps scoped code values in namespace harbor and epoch 7 to canonical UUIDs |
 | [Project graph](graph.json) | Adds four record kinds and 13 declared edges through those UUIDs |
 | [Codes and pins](codes.json) | Supplies the exact canonical digests, evaluation time, public test seed, and 21 envelopes |
+| [Citation evidence](citation-evidence.json) | Binds a guide citation to two identified document revisions, their sections, and the selected publication task |
 
 ## Follow the project and a citation
 
@@ -109,7 +110,19 @@ Harbor Access Survey: 7 records, 13 edges
 Access guide section 2 cites Field checklist section 1 (source for the procedure)
 ~~~
 
-The first line describes the selected graph. The second combines its resolved document identities with an illustrative editor-owned citation occurrence. The `uses` edges establish that both records belong to the publication task's dependency set. Locator verification requires the corresponding document revisions. Authorship and assignment in the CLI are claims in the selected graph. The receiving application makes decisions about access, document custody, and counterparty authentication.
+The first line describes the selected graph. The second combines resolved document identities with an editor-owned citation occurrence. The `uses` edges establish that both records belong to the publication task's dependency set. Authorship and assignment are claims in the selected graph. The receiving application makes decisions about access, document custody, and counterparty authentication.
+
+## Verify the cited passage
+
+Read [Access guide, section 2](documents/access-guide.md#2-landing-access) and [Field checklist, section 1](documents/field-checklist.md#1-landing-procedure). The guide quotes the checklist sentence and links to its source section. The published [evidence file](citation-evidence.json) records each exact UTF-8 document's SHA-256, its resolved UUID and heading, the quotation and its purpose, and the selected graph and registry pins.
+
+~~~sh
+python examples/project/citation_evidence.py --check
+~~~
+
+The check works from the checkout or the unpacked source distribution with CallSigner installed. It reconstructs the evidence from the pinned selection, the graph links and the two documents, then compares the resulting JSON bytes with the published evidence file. Editing a document revision makes the digest comparison fail. Moving or changing the quoted line also fails its section check even if the corresponding graph records still resolve.
+
+This demonstration binds revisions and locations within the shipped fixture. In an application, independently trusted expected bytes or digests determine which source revision to accept. The fixture evidence is an editorial record kept alongside the four-kind graph.
 
 ## Reproduce the public fixture
 
