@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | The journey from a framed input to a typed project record. The Harbor roster gives the exact number of project, task, document, and entity records. The citation occurs in the application. |
-| Graphical abstract | The common issuance and decoding path, then the seed-holder and selected-reader paths with their different inputs and claims. |
-| Harbor at a glance | The checked seven-record Harbor graph and an illustrative citation occurrence with explicit source and target document anchors. |
-| Verification and portable evidence | Five verification questions at the codec, registry, and application boundaries, followed by the exact PNG digest in the JSON sidecar. |
+| Cover | The fictional Harbor Access Survey, from landing inspection by the Field team to publication of an access guide by the Review desk. |
+| Graphical abstract | The exact published INSPECT envelope followed through decoding, registry binding, and a typed task lookup. The issuer inset shows keyed derivation. |
+| Harbor at a glance | The seven Harbor records with assignments, document dependencies, authorship, and a citation from the Access guide to the Field checklist. |
+| Verification and portable evidence | The evidence needed for five verification questions, then three pinned INSPECT outcomes and their structured PNG export. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
@@ -16,11 +16,13 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 | Ideal collision bound | The analytical union bound `n(n-1) / 2**129` for independent uniform raw 128-bit values. The points use `n = 7, 10000, 100000`. Both axes are logarithmic. |
 | Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
 | Portfolio outcomes | Five selected snapshot pairs and the stage reached by each of the seven Harbor callsigns, with binding, graph, edge, and envelope counts. |
-| Portfolio information | Exact outcome partitions and mutual information under a uniform seven-candidate model observing typed/miss flags only. |
+| Portfolio information | Exact flag partitions, mutual information, and average best one-guess success under a uniform seven-candidate model. |
+| Supplement audit | The 31 outcomes tabulated from the three released JSON matrices, with paired full-receipt digest prefixes. |
+| Harbor citation audit | An installed fixture binds a PUBLISH dependency check, two exact text revisions, and a quoted sentence at the selected anchors. |
 
 The worked supplement has a separate generated PNG for each structured portfolio export. Run `python examples/supplement/replay.py --check` to verify the image bytes and corresponding metadata. Regenerate the supplement figures with `python examples/supplement/replay.py --emit NEW_DIRECTORY` and use each case directory’s `portfolio.png` for its manuscript figure. Preserve the corresponding JSON and rerun `--check` to compare the complete worked pair. [Supplement replay](../../examples/supplement/README.md) · [Package export profile](../portfolio-export.md)
 
-Regenerate the two portfolio SVGs from the [frozen replay](../../examples/portfolios/results.json) with `python scripts/generate_portfolio_figures.py`. Regenerate diagram PNGs with librsvg from the repository root. The cover has the editable source `cover.svg`. Its PNG is selected in the manuscript configuration. The next three plates occupy PDF pages 2 through 4 in the same order as the manuscript frontmatter.
+Regenerate the four evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. The cover has the editable source `cover.svg`. Its PNG is selected in the manuscript configuration. The next three plates occupy PDF pages 2 through 4 in the same order as the manuscript frontmatter.
 
 ```sh
 for figure in docs/figures/*.svg; do

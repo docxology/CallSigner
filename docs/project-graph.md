@@ -1,8 +1,10 @@
 # Project graphs
 
-A project graph adds typed work records and links to a validated CallSigner registry. Keep the graph as a separate JSON document. The registry contains identities, callsigns, code values, and tags. A graph can select a subset of those identities and associate each with one application record.
+Start with the fictional Harbor Access Survey. It contains an inspection task and a publication task. Both use the Field checklist. Publication also uses the Access guide. The Field team is assigned the inspection and is the checklist's recorded author. The Review desk is assigned publication and is the guide's recorded author. Each team is an Entity record. The guide's citation to the checklist has separate editorial evidence. [Harbor project and citation](../examples/project/README.md)
 
-Run the [Harbor walkthrough](../examples/project/README.md) to resolve a project envelope and inspect the task, document, and entity records it contains. The [portfolio replay](../examples/portfolios/README.md) shows how to select dependency-closed views and compare graph-only and paired bundles. The [structured export](portfolio-export.md) applies those selections side by side and records the exact results and their PNG digest.
+A project graph adds kinds, titles, and named links to identities in a validated CallSigner registry. The registry holds identities, callsigns, code values, and tags. The graph is a separate JSON document keyed by those UUIDs. It may cover a subset of the registry. In Harbor, the project callsign is `HARBOR`, and all seven records use codes in namespace `harbor` and epoch `7`.
+
+The [Harbor walkthrough](../examples/project/README.md#follow-the-project-and-a-citation) resolves the project and each record. The [portfolio replay](../examples/portfolios/README.md) narrows the same project to task-specific Field and Review views while retaining the dependencies needed to interpret each task. The [structured export](portfolio-export.md) compares views side by side and records both the structured results and their PNG digest.
 
 ## Record and edge contract
 
