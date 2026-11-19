@@ -2,7 +2,9 @@
 
 ## Read the Harbor handoff
 
-The Harbor Access Survey coordinates landing inspections and publishes an access guide. The project envelope opens the complete roster. A task envelope selects one work item and its declared outgoing links. A document envelope selects a document record, and an entity envelope selects a team or desk. The same identity can participate in several roles. INSPECT and PUBLISH both use the Field checklist, and the Field team is both INSPECT's assignee and the checklist's recorded author. Read the roster in [@tbl:project-catalog] or follow its directed edges in [@fig:project-workflow].
+The Harbor Access Survey is a fictional project with one inspection job and one publication job. The Field team carries out INSPECT at the landing and works from CHECKLIST, a document it authored. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it authored. CHECKLIST supplies the field procedure. GUIDE communicates it to readers and cites the checklist so they can locate its source.
+
+`HARBOR` is the callsign for the project record. Under the Full selection its envelope resolves to that record and all six members. An INSPECT envelope selects the task and its links to CHECKLIST and FIELD. A CHECKLIST envelope selects a document record, and a FIELD envelope selects the team entity. These four envelopes all carry namespace `harbor` and epoch `7`, written `harbor/7` here. Field and Review describe smaller handoffs of records in that same scope [@def:callsign-portfolio]. Read the full roster in [@tbl:project-catalog] or follow the directed links in [@fig:project-workflow].
 
 | Graph kind | Callsign | Display title | UUID suffix | Selected relation targets |
 |---|---|---|---|---|
@@ -102,7 +104,7 @@ callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
 
 ## Resolve a cited source in an editorial workflow
 
-Suppose the Review desk adds a reference in Access guide §2 to Field checklist §1 as the source for a procedure. The graph identifies both documents and shows that PUBLISH uses both of them. The editor supplies the citation occurrence, including the two locators and the purpose. CiTO likewise separates a reference made in a citing work from the bibliographic resource it refers to, and provides a vocabulary for reasons to cite a source [@shotton2010cito].
+The fictional Review editor prepares GUIDE for readers who will consult it for access procedures. Section 2 of GUIDE quotes a concrete instruction from CHECKLIST section 1. The procedure tells Field to record the tide stage before inspecting the landing. The quotation and citation let a reader trace that instruction to its source. The graph identifies the two documents and records that PUBLISH uses both. The editor supplies the citation occurrence, including the location in each document and the reason for the citation. CiTO likewise distinguishes the reference made in a citing work from its bibliographic resource and provides a vocabulary for reasons to cite a source [@shotton2010cito].
 
 ::: {.definition #def:editorial-citation title="Document identity and citation occurrence"}
 For an application that tracks references, let $O=(d,a,u,\ell,r)$ record a citing document UUID $d$, local citing anchor $a$, cited document UUID $u$, cited locator $\ell$, and purpose $r$. The source projection sends the occurrence to its target identity.
@@ -135,6 +137,18 @@ The walkthrough checks $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ after resolvi
 
 Applying [@eq:citation-source-projection] to separate instances of [@def:editorial-citation] can yield the same target UUID. Those instances can reuse the same Base32 CHECKLIST envelope in this scope. To verify a quotation or identify an exact edition, the editorial system must also obtain the source bytes and verify the relevant revision or digest. The registry and graph pins establish which identity and relation assertions the reader selected. A production bibliography can associate a DOI or other persistent identifier with a local document UUID while keeping citation occurrences in the writing system.
 
+## Verify the cited revision
+
+The editorial exercise ships two small UTF-8 documents and an application-side citation evidence sidecar. It pins the registry and graph separately from the document bytes. First resolve the graph records and PUBLISH's inputs. Then match the source bytes, locate the stipulated sections, and compare the quoted sentence under the cited section with the quoting paragraph. [@fig:citation-audit] shows the three checks on the same worked occurrence.
+
+![The Harbor citation audit first selects the registry and graph and checks that PUBLISH uses GUIDE and CHECKLIST. It then compares the complete SHA-256 digests of the two exact document files. Finally it checks that GUIDE section 2 quotes a sentence from CHECKLIST section 1. Each outcome is evidence of its own stated input and scope.](../output/figures/citation-audit.png){#fig:citation-audit width=96%}
+
+The checker reports successful fixture replay. Independently selected pins and application authority determine what that observation supports in deployment. In this example, the citation is stored with the exact locators, purpose, and quotation. The graph records authorship and task inputs as separate relations.
+
+~~~sh
+python examples/project/citation_evidence.py --check
+~~~
+
 ## Reproduce the example
 
 The independent vector oracle derives all seven fixture values using a public 32-byte sequence with integers 0 through 31, then emits their three surfaces and the digest pair. Check the committed fixtures from a source checkout.
@@ -151,7 +165,7 @@ The source archive includes executable walkthrough instructions under `examples/
 | Resolve PUBLISH on `b` | Two document uses and one assignment to REVIEW |
 | Resolve CHECKLIST on `b` | One document record with an authorship claim pointing to FIELD |
 | Resolve FIELD on `b` | One entity record with an empty outgoing relation list |
-| Join the GUIDE and CHECKLIST results in the editor | One application citation to CHECKLIST with a distinct anchor and locator |
+| Verify the published GUIDE to CHECKLIST evidence | Pinned graph uses, two exact document revisions, and a matching quote at the selected locations |
 | Alter a graph title and keep its original pin | Graph digest check fails |
 | Evaluate the unchanged pair at registry expiry | Registry freshness check fails |
 

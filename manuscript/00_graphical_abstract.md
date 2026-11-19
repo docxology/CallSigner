@@ -1,3 +1,3 @@
 # Graphical abstract
 
-![Issuance frames the namespace, epoch, and UUIDv7 and keeps the first 16 bytes of HMAC-SHA-256. Voice, Base32, and emoji carry the same scoped value. A seed holder can check derivation equality. A reader can recover a UUID through a selected registry and a typed record through the graph bound to that registry. The Harbor INSPECT token at the foot of the plate is the published Base32 fixture.](../output/figures/graphical-abstract.png){#fig:graphical-abstract width=96%}
+![A coordinator copies the published INSPECT envelope for the fictional Harbor landing survey. Decoding recovers its scope and value. The pinned registry binds that key to a UUID, and the bound graph identifies the task, its checklist, and its assigned team. The issuer panel shows how HMAC derives the value before any of these reader steps.](../output/figures/graphical-abstract.png){#fig:graphical-abstract width=96%}

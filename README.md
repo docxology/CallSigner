@@ -1,8 +1,14 @@
 # CallSigner
 
-CallSigner derives a 128-bit value from a UUIDv7 and a secret seed in a named namespace and epoch. It renders the value as proquints, z-base-32, or a fixed experimental emoji alphabet. A selected registry resolves any of the three forms to the same identity. A selected project graph adds typed records and relationships. A portfolio export compares chosen envelopes across several snapshot pairs and emits structured JSON alongside a hashable PNG.
+CallSigner gives projects, tasks, documents, and teams compact codes that resolve against a selected registry and project graph. A portfolio export compares the same codes across views and writes structured JSON and a hashable PNG.
 
-[Graphical abstract](manuscript/figures/graphical-abstract.png) · [Harbor project](examples/project/README.md) · [Callsign portfolios](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md)
+## Start with the Harbor Access Survey
+
+Harbor is the fictional example used throughout the package. The Field team inspects the landing using the Field checklist. The Review desk prepares and publishes the Access guide, which quotes and links to a procedure in that checklist. Each task, document, and team has its own record under the project.
+
+`HARBOR` is the project's callsign. `harbor`, epoch `7`, is the scope of the codes for all seven records in the example. Field and Review are names for two portfolio views of the same project. The Field view starts with inspection, and the Review view starts with publication. Both include the checklist and the Field team because publication also uses the checklist. The supplement introduces a separate Equipment Yard project to show what happens when a code belongs to another scope.
+
+[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png)
 
 ## Install and try
 
@@ -17,7 +23,7 @@ callsigner decode cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2
 callsigner registry validate examples/registry-v1.json
 ~~~
 
-The Harbor walkthrough resolves a project envelope and one task with its document and assignment links. The portfolio replay distinguishes a typed result, a registry binding without a graph record, and a registry miss. The worked exports produce a separate JSON and PNG pair for each small case. Their published fixture pins and fixed UTC times make the results reproducible.
+The decode command above parses the HARBOR project envelope. The Harbor walkthrough looks up a document, checks its citation, and resolves all seven project records and their declared links. The portfolio replay distinguishes a typed result, a registry binding without a graph record, and a registry miss. The worked exports produce a separate JSON and PNG pair for each small case. Their published fixture pins and fixed UTC times make the results reproducible. Follow the [publication portfolio audit](docs/portfolio-export.md#export-and-audit-a-publication-portfolio) to compare a complete project roster, trace task dependencies and document credits, and verify both output files.
 
 ## Interfaces and contracts
 
@@ -30,4 +36,4 @@ The Harbor walkthrough resolves a project envelope and one task with its documen
 | Reference | Console command and Python package | [Command reference](docs/cli.md) · [Python API](docs/python-api.md) |
 | Development | Tests, independent oracles, packaging, and rendering | [Validation and packaging](docs/testing.md) · [Manuscript build](docs/manuscript-build.md) |
 
-The codec uses Python's standard library. Registry and graph validation use bundled JSON Schemas through `jsonschema`. Export uses the same offline lookup pipeline. A checksum supports transcription checks. Keyed derivation checks a static match with the supplied seed. Registry and graph lookups establish membership in selected local data. Static envelopes are replayable. The application chooses the pins, controls access, and authenticates counterparties. [Design and assurance](docs/design-decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The codec derives a 128-bit value from a UUIDv7 and a secret seed in a named namespace and epoch. It uses Python's standard library and renders the value as proquints, z-base-32, or a fixed experimental emoji alphabet. Registry and graph validation use bundled JSON Schemas through `jsonschema`. Export uses the same offline lookup pipeline. A checksum supports transcription checks. Keyed derivation checks a static match with the supplied seed. Registry and graph lookups establish membership in selected local data. Static envelopes are replayable. The application chooses the pins, controls access, and authenticates counterparties. [Design and assurance](docs/design-decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
