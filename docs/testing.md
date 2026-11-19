@@ -5,6 +5,7 @@ Use a Python 3.12 or later virtual environment. Install from the source root wit
 ```sh
 python scripts/generate_vectors.py --check
 python scripts/generate_project_example.py --check
+python examples/project/citation_evidence.py --check
 python examples/portfolios/replay.py --check
 python examples/supplement/replay.py --check
 python scripts/generate_portfolio_figures.py --check
@@ -26,7 +27,7 @@ This optional unprofiled benchmark records actual source hashes, Python/platform
 
 The manuscript build binds its sources, template commit, runtime/tools, validation evidence, and PDF/HTML hashes in a receipt. See [the rendering workflow](manuscript-build.md). Generated outputs belong in ignored `build/`; do not check in cache trees, logs, private seeds, or machine-specific environments.
 
-The Harbor fixture has complete matching registry and graph pins. Its deterministic generator derives all 21 fixture envelopes independently of the package. Graph tests exercise kind constraints, missing and duplicate identities, dangling relations, project closure, digest pins, and CLI projection. The hosted matrix installs the wheel and resolves the Harbor project outside the checkout using the fixture's explicit as-of time. The [portfolio replay](../examples/portfolios/README.md) checks every published envelope against five selected bundles and confirms that the three representations agree. Its frozen results also drive both editable portfolio diagrams. The [supplement replay](../examples/supplement/README.md) checks the selected pins, structured output, and exact PNG bytes of three worked exports. Run the same replay from an unpacked source distribution to verify that its scripts and fixtures are present.
+The Harbor fixture has complete matching registry and graph pins. Its deterministic generator derives all 21 fixture envelopes independently of the package. Graph tests exercise kind constraints, missing and duplicate identities, dangling relations, project closure, digest pins, and CLI projection. The hosted matrix installs the wheel and resolves the Harbor project outside the checkout using the fixture's explicit as-of time. The [portfolio replay](../examples/portfolios/README.md) checks every published envelope against five selected bundles and confirms that the three representations agree. Its frozen results drive the portfolio comparison and information diagrams. The [Harbor example](../examples/project/README.md) also checks the editor-owned citation sidecar against the pinned graph, the exact source revisions, and the quoted sentence. Both evidence diagrams derive their labels and short digest values from tracked receipts. The [supplement replay](../examples/supplement/README.md) checks the selected pins, structured output, and exact PNG bytes of three worked exports. Run the same replay and the Harbor citation check from an unpacked source distribution to verify that their scripts, fixtures, and document revisions are present.
 
 ## Distribution contents and smoke check
 

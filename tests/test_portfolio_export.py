@@ -6,6 +6,7 @@ from binascii import crc32
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from pathlib import Path
 from struct import unpack_from
 from zlib import decompress
 
@@ -173,6 +174,59 @@ def test_binding_distinct_columns_changes_render_hash(case):
         columns[0], ExportColumn("PAIRED", *snapshots("DIFFERENT-ALIAS", bind_b=False)),
     ]
     assert build_export(**{**case, "columns": changed}).png_sha256 != artifact.png_sha256
+
+
+def test_harbor_checklist_title_changes_json_and_preserves_png():
+    fixture = Path(__file__).resolve().parents[1] / "examples/project"
+    codes = json.loads((fixture / "codes.json").read_bytes())
+    registry = Registry.from_json(
+        (fixture / "registry.json").read_bytes(), expected_sha256=codes["registry_sha256"],
+    )
+    graph_file = (fixture / "graph.json").read_bytes()
+    original = ProjectGraph.from_json(
+        graph_file, registry=registry, expected_sha256=codes["graph_sha256"],
+    )
+    checklist = codes["codes"]["CHECKLIST"]
+    revision = json.loads(graph_file)
+    record, = [item for item in revision["records"]
+               if item["canonical_id"] == checklist["canonical_id"]]
+    assert record["title"] == "Field checklist"
+    record["title"] = "Field checklist (revision two)"
+    revised = ProjectGraph.from_json(
+        json.dumps(revision), registry=registry,
+        expected_sha256="2cce1fab0c46c18a25fce5752b7ec8080142ba20d2df870c077dd378cad4f4a4",
+    )
+    assert revised.sha256 != original.sha256
+
+    selection = {
+        "title": "FIELD CHECKLIST EVIDENCE",
+        "at": datetime.fromisoformat(codes["at"]),
+        "rows": [ExportRow("CHECKLIST", checklist["surfaces"]["b"])],
+    }
+    baseline = build_export(**selection, columns=[ExportColumn("FULL", registry, original)])
+    changed = build_export(**selection, columns=[ExportColumn("FULL", registry, revised)])
+    assert baseline.metadata != changed.metadata
+    for artifact, graph, title, digest in (
+        (baseline, original, "Field checklist",
+         "47a301bc3ed072134f8af7676f4285a38dc8bd8baff4720697fa86796d4562ab"),
+        (changed, revised, "Field checklist (revision two)",
+         "b22f2b7e28df4bfae83c7852ba91551ec5a2e6c42dfc01fc3b5e769714327dc3"),
+    ):
+        metadata = json.loads(artifact.metadata)
+        assert metadata["columns"][0]["graph_sha256"] == graph.sha256
+        cell = metadata["rows"][0]["cells"][0]
+        assert (cell["status"], cell["kind"], cell["callsign"], cell["title"]) == (
+            "typed", "document", "CHECKLIST", title,
+        )
+        assert sha256(artifact.metadata).hexdigest() == digest
+        assert metadata["png"]["sha256"] == artifact.png_sha256
+
+    assert (baseline.width, baseline.height) == (832, 334)
+    assert baseline.png == changed.png
+    assert baseline.png_sha256 == changed.png_sha256 == (
+        "44a0f6257da351f13f2747395375f1164a3bfa4e829d803ee406871157c0481e"
+    )
+    assert sha256(baseline.png).hexdigest() == baseline.png_sha256
 
 
 @pytest.fixture
