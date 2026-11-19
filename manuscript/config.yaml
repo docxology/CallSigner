@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Four stages trace a scoped UUIDv7 through HMAC and three encodings to a pinned graph. Harbor has one project, two tasks, two documents, and two entities. A separate citation links the documents."
+      "alt": "The fictional Harbor Access Survey links the Field team's landing inspection to the Review desk's publication of an access guide. HARBOR identifies the project within the harbor namespace at epoch 7."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

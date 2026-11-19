@@ -2,7 +2,9 @@
 
 ## Read the Harbor handoff
 
-The Harbor Access Survey coordinates landing inspections and publishes an access guide. The project envelope opens the complete roster. A task envelope selects one work item and its declared outgoing links. A document envelope selects a document record, and an entity envelope selects a team or desk. The same identity can participate in several roles. INSPECT and PUBLISH both use the Field checklist, and the Field team is both INSPECT's assignee and the checklist's recorded author. Read the roster in [@tbl:project-catalog] or follow its directed edges in [@fig:project-workflow].
+The Harbor Access Survey is a fictional project with one inspection job and one publication job. The Field team carries out INSPECT at the landing and works from CHECKLIST, a document it authored. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it authored. CHECKLIST supplies the field procedure. GUIDE communicates it to readers and cites the checklist so they can locate its source.
+
+`HARBOR` is the callsign for the project record. Under the Full selection its envelope resolves to that record and all six members. An INSPECT envelope selects the task and its links to CHECKLIST and FIELD. A CHECKLIST envelope selects a document record, and a FIELD envelope selects the team entity. These four envelopes all carry namespace `harbor` and epoch `7`, written `harbor/7` here. Field and Review describe smaller handoffs of records in that same scope [@def:callsign-portfolio]. Read the full roster in [@tbl:project-catalog] or follow the directed links in [@fig:project-workflow].
 
 | Graph kind | Callsign | Display title | UUID suffix | Selected relation targets |
 |---|---|---|---|---|
@@ -102,7 +104,7 @@ callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
 
 ## Resolve a cited source in an editorial workflow
 
-The published worked example adds a reference in Access guide §2 to Field checklist §1 as the source for a procedure. The graph identifies both documents and shows that PUBLISH uses both of them. The editor supplies the citation occurrence, including the two locators and the purpose. CiTO likewise separates a reference made in a citing work from the bibliographic resource it refers to, and provides a vocabulary for reasons to cite a source [@shotton2010cito].
+The fictional Review editor prepares GUIDE for readers who will consult it for access procedures. Section 2 of GUIDE quotes a concrete instruction from CHECKLIST section 1. The procedure tells Field to record the tide stage before inspecting the landing. The quotation and citation let a reader trace that instruction to its source. The graph identifies the two documents and records that PUBLISH uses both. The editor supplies the citation occurrence, including the location in each document and the reason for the citation. CiTO likewise distinguishes the reference made in a citing work from its bibliographic resource and provides a vocabulary for reasons to cite a source [@shotton2010cito].
 
 ::: {.definition #def:editorial-citation title="Document identity and citation occurrence"}
 For an application that tracks references, let $O=(d,a,u,\ell,r)$ record a citing document UUID $d$, local citing anchor $a$, cited document UUID $u$, cited locator $\ell$, and purpose $r$. The source projection sends the occurrence to its target identity.
