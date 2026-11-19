@@ -1,14 +1,16 @@
 # Harbor Access Survey
 
-This fictional workload uses one project, two tasks, two documents, and two groups. Every record has a synthetic UUIDv7, a registry binding, and all three CallSigner surfaces. The field checklist is shared by both tasks. The review desk can receive the project code and recover the roster, or receive the PUBLISH code and recover just its task with assignment and document links.
+The fixture models one fictional project with two tasks, two documents, and two named entities. Both tasks use the same Field checklist. The Field team authored it and is assigned the inspection. The Review desk authored the Access guide and is assigned publication.
 
-| File | Use |
+| File | Contents |
 |---|---|
-| [Registry](registry.json) | Maps code values in namespace harbor and epoch 7 to UUIDs |
-| [Project graph](graph.json) | Adds record kinds, titles and typed relations via those UUIDs |
-| [Public codes and pins](codes.json) | Gives the exact digest pair, clock instant, test seed and 21 envelopes |
+| [Registry](registry.json) | Maps scoped code values in namespace harbor and epoch 7 to canonical UUIDs |
+| [Project graph](graph.json) | Adds four record kinds and 13 declared edges through those UUIDs |
+| [Codes and pins](codes.json) | Supplies the exact canonical digests, evaluation time, public test seed, and 21 envelopes |
 
-Run this example from the checkout root after installing CallSigner. The two constants select the canonical digests of the public fixture, rather than digests of the displayed indentation. A production reader obtains both pins from a separate trusted source.
+## Follow the project and a citation
+
+Run this example from the checkout root after installing CallSigner. The fixture's published pins select the canonical registry and graph, regardless of the formatting of their JSON files. Obtain production pins through an independent trusted channel.
 
 ~~~sh
 python - <<'PY'
@@ -18,12 +20,13 @@ import subprocess
 
 root = Path("examples/project")
 fixture = json.loads((root / "codes.json").read_text(encoding="utf-8"))
+codes = fixture["codes"]
 options = [
     "--registry", str(root / "registry.json"),
-    "--sha256", "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "--sha256", fixture["registry_sha256"],
     "--graph", str(root / "graph.json"),
-    "--graph-sha256", "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
-    "--at", "2026-11-17T12:00:00Z",
+    "--graph-sha256", fixture["graph_sha256"],
+    "--at", fixture["at"],
 ]
 
 def run(*arguments):
@@ -34,23 +37,83 @@ def run(*arguments):
     )
     return json.loads(result.stdout)
 
-print(run("validate"))
-codes = fixture["codes"]
-views = [run("resolve", codes["HARBOR"]["surfaces"][tag]) for tag in ("v", "b", "e")]
-assert views[0]["record"]["callsign"] == "HARBOR"
-assert all(view["record"] == views[0]["record"] and view["members"] == views[0]["members"]
-           for view in views)
-members = {member["canonical_id"]: member for member in views[0]["members"]}
-task = run("resolve", codes["PUBLISH"]["surfaces"]["b"])["record"]
-links = {(edge["relation"], members[edge["target"]]["callsign"]) for edge in task["relations"]}
-assert links == {("uses", "CHECKLIST"), ("uses", "GUIDE"), ("assigned-to", "REVIEW")}
-print(task["title"], sorted(links))
+def envelope(callsign, surface="b"):
+    return codes[callsign]["surfaces"][surface]
+
+summary = run("validate")
+assert summary["valid"] and (summary["records"], summary["relations"]) == (7, 13)
+views = [run("resolve", envelope("HARBOR", surface)) for surface in ("v", "b", "e")]
+project = views[0]["record"]
+members = views[0]["members"]
+assert project["callsign"] == "HARBOR" and project["kind"] == "project"
+assert project["canonical_id"] == codes["HARBOR"]["canonical_id"]
+assert len(members) == 6
+assert all(view["record"] == project and view["members"] == members for view in views)
+
+roster = {member["canonical_id"]: member for member in members}
+roster[project["canonical_id"]] = project
+expected_kinds = {
+    "INSPECT": "task", "PUBLISH": "task", "CHECKLIST": "document",
+    "GUIDE": "document", "FIELD": "entity", "REVIEW": "entity",
+}
+records = {"HARBOR": project}
+for callsign, kind in expected_kinds.items():
+    record = run("resolve", envelope(callsign))["record"]
+    assert record["kind"] == kind and record["callsign"] == callsign
+    assert record["canonical_id"] == codes[callsign]["canonical_id"]
+    assert record == roster[record["canonical_id"]]
+    records[callsign] = record
+
+expected_edges = {
+    "HARBOR": {("contains", callsign) for callsign in expected_kinds},
+    "INSPECT": {("uses", "CHECKLIST"), ("assigned-to", "FIELD")},
+    "PUBLISH": {("uses", "CHECKLIST"), ("uses", "GUIDE"), ("assigned-to", "REVIEW")},
+    "CHECKLIST": {("authored-by", "FIELD")},
+    "GUIDE": {("authored-by", "REVIEW")},
+    "FIELD": set(),
+    "REVIEW": set(),
+}
+for callsign, record in records.items():
+    links = {
+        (edge["relation"], roster[edge["target"]]["callsign"])
+        for edge in record["relations"]
+    }
+    assert links == expected_edges[callsign]
+
+# These example locators and purpose belong to the editorial application.
+citation = {
+    "citing_id": records["GUIDE"]["canonical_id"],
+    "anchor": "section 2",
+    "source_envelope": envelope("CHECKLIST"),
+    "locator": "section 1",
+    "purpose": "source for the procedure",
+}
+source = run("resolve", citation["source_envelope"])["record"]
+assert source == records["CHECKLIST"]
+used_by_publish = {
+    edge["target"] for edge in records["PUBLISH"]["relations"]
+    if edge["relation"] == "uses"
+}
+assert {citation["citing_id"], source["canonical_id"]} <= used_by_publish
+citing = roster[citation["citing_id"]]
+print(f'{project["title"]}: {summary["records"]} records, {summary["relations"]} edges')
+print(f'{citing["title"]} {citation["anchor"]} cites '
+      f'{source["title"]} {citation["locator"]} ({citation["purpose"]})')
 PY
 ~~~
 
-The title and assignment in the result are assertions of the selected graph. The command reads only the two JSON data files and resolves keys. Opening documents, proving authorship, and authenticating the person who supplied a code require separate application decisions.
+Expected output:
 
-The fixture seed is the public byte sequence with values 0 through 31. Use the source oracle to reproduce the three JSON files or check their committed bytes.
+~~~text
+Harbor Access Survey: 7 records, 13 edges
+Access guide section 2 cites Field checklist section 1 (source for the procedure)
+~~~
+
+The first line describes the selected graph. The second combines its resolved document identities with an illustrative editor-owned citation occurrence. The `uses` edges establish that both records belong to the publication task's dependency set. Locator verification requires the corresponding document revisions. Authorship and assignment in the CLI are claims in the selected graph. The receiving application makes decisions about access, document custody, and counterparty authentication.
+
+## Reproduce the public fixture
+
+The fixture seed is the public sequence of 32 bytes with values 0 through 31. These source commands use the independent generator. The recipient's lookup uses the pins, envelopes and selected files.
 
 ~~~sh
 python scripts/generate_project_example.py --check

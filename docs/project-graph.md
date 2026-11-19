@@ -38,3 +38,9 @@ In Python, construct a validated immutable graph with `ProjectGraph.from_json(pa
 Canonical graph bytes sort object keys and records by canonical ID, and sort each relation list by relation and target. Compact UTF-8 JSON has no trailing newline. Canonicalization preserves titles. Registry callsigns may be shown in results and are read from the selected registry.
 
 Treat edges as claims authored in the graph. They identify a document record or an entity reference. They do not fetch or hash the document body, attest authorship, grant access, expose a task tracker, or authenticate a speaker.
+
+## Represent a cited document
+
+Enroll the source work or chosen edition as a Document record. Associate bibliographic fields such as DOI, edition, publication venue, or artifact digest with its UUID in the application's bibliography or document store. The graph's four record kinds and edge vocabulary still apply. The composing editor separately records each citation occurrence with a citing document revision and anchor, the source UUID, and any edition-specific locator or purpose. Many occurrences can refer to one source UUID and use the same selection envelope.
+
+A task's `uses` edge identifies a document dependency. Resolve the publication task, citing document, and cited document under the same selected pair before checking that both documents are in the task's dependency set. That is the editorial policy demonstrated by the [Harbor citation walkthrough](../examples/project/README.md#follow-the-project-and-a-citation). Claims about the cited passage depend on the application's document revision and locator, while the graph and registry pins bind the resolved record and relation data.

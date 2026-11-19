@@ -35,6 +35,11 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     } | set(result["numbering"]["assets"]) | {RENDER.COVER_ASSET}
     assert RENDER.COVER_ASSET not in result["numbering"]["assets"]
     assert result["numbering"]["labels"][RENDER.GRAPHICAL_ABSTRACT_LABEL]["number"] == "1"
+    assert [(plate["label"], plate["number"]) for plate in result["frontmatter"]] == [
+        ("fig:graphical-abstract", "1"),
+        ("fig:graphical-case", "2"),
+        ("fig:graphical-verification", "3"),
+    ]
 
 
 @pytest.mark.parametrize(("patch", "diagnostic"), [
@@ -57,6 +62,16 @@ def test_graphical_abstract_refuses_body_content_on_the_opening_plate(tmp_path: 
     path = project / "manuscript" / RENDER.GRAPHICAL_ABSTRACT
     path.write_text(path.read_text() + "\nAdditional text outside the caption.\n")
     with pytest.raises(RENDER.BuildError, match="graphical abstract must contain"):
+        RENDER.check_sources(project)
+
+
+def test_frontmatter_rejects_reordered_plates(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/config.yaml"
+    config = json.loads(path.read_text())
+    config["paper"]["frontmatter"].reverse()
+    path.write_text(json.dumps(config))
+    with pytest.raises(RENDER.BuildError, match="paper.frontmatter.*in order"):
         RENDER.check_sources(project)
 
 
@@ -233,6 +248,25 @@ def test_html_asset_check_distinguishes_assets_from_citations() -> None:
     assert parser.remote == []
     parser.feed('<script src="https://example.invalid/math.js"></script>')
     assert parser.remote == ["script"]
+
+
+def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: Path) -> None:
+    dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    original = (
+        f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
+        '</head><body><a href="#fig:witness">1</a></body></html>'
+    )
+    pages = [tmp_path / "index.html", tmp_path / "manuscript__00_graphical_abstract.html"]
+    for page in pages:
+        page.write_text(original)
+    assert RENDER.style_web_edition(tmp_path) == 2
+    for page in pages:
+        styled = page.read_text()
+        assert f'dynamicPrefix: new URL("{dynamic}", document.baseURI).href' in styled
+        assert 'href="#fig:witness"' in styled
+        assert styled.count(RENDER.WEB_PRESENTATION) == 1
+    with pytest.raises(RENDER.BuildError, match="unique HTML presentation insertion point"):
+        RENDER.style_web_edition(tmp_path)
 
 
 def test_output_dotdot_alias_cannot_overlap_manuscript(tmp_path: Path) -> None:
