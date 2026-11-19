@@ -17,7 +17,7 @@ callsigner decode cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2
 callsigner registry validate examples/registry-v1.json
 ~~~
 
-The Harbor walkthrough resolves a project envelope and one task with its document and assignment links. The portfolio replay distinguishes a typed result, a registry binding without a graph record, and a registry miss. The worked exports produce a separate JSON and PNG pair for each small case. Their published fixture pins and fixed UTC times make the results reproducible.
+The Harbor walkthrough resolves a project envelope and one task with its document and assignment links. The portfolio replay distinguishes a typed result, a registry binding without a graph record, and a registry miss. The worked exports produce a separate JSON and PNG pair for each small case. Their published fixture pins and fixed UTC times make the results reproducible. Follow the [publication portfolio audit](docs/portfolio-export.md#export-and-audit-a-publication-portfolio) to compare a complete project roster, trace task dependencies and document credits, and verify both output files.
 
 ## Interfaces and contracts
 
