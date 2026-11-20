@@ -73,7 +73,7 @@ LABEL_MARKER = 'id="heading-callsigns-link"'
 def display_heading(spec: Heading) -> str:
     if spec.title is None:
         return f"# {spec.previous}"
-    return f"# {spec.title} ({spec.callsign}) {{#{spec.anchor}}}"
+    return f"# {spec.title} `({spec.callsign})` {{#{spec.anchor}}}"
 
 
 def reconcile_headings(project: Path, *, apply: bool = False) -> None:

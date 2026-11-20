@@ -1,4 +1,4 @@
-# Interpreting the evidence and choosing a deployment (DEPLOY) {#interpretation-and-deployment}
+# Interpreting the evidence and choosing a deployment `(DEPLOY)` {#interpretation-and-deployment}
 
 ## Relationship to the literature
 
