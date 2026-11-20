@@ -1,4 +1,4 @@
-# Conformance, performance method, and reproducible builds (EVALUATION) {#evaluation-and-reproducibility}
+# Conformance, performance method, and reproducible builds `(EVALUATION)` {#evaluation-and-reproducibility}
 
 ## Conformance questions
 

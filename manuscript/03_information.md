@@ -1,4 +1,4 @@
-# Information in the code and in the selected registry (INFO) {#information-representation-and-side-information}
+# Information in the code and in the selected registry `(INFO)` {#information-representation-and-side-information}
 
 A CallSigner value occupies 128 bits. The uncertainty of its source, the chance of an equality among sampled values, the length of the displayed envelope, and the effort needed to predict a keyed output are separate measurements. Shannon entropy describes uncertainty, Rényi entropy of order two describes equality between independent draws, and min-entropy describes the best single guess [@shannon1948; @renyi1961; @smith2009].
 

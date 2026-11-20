@@ -1,4 +1,4 @@
-# Objects, authorities, and contracts for local resolution (MODEL) {#model-and-assurance}
+# Objects, authorities, and contracts for local resolution `(MODEL)` {#model-and-assurance}
 
 ## Objects and authorities
 
