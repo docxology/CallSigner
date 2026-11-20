@@ -33,6 +33,10 @@ $$ {#eq:portfolio-png-digest}
 
 Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the complete SHA-256 digest against the caller's independently selected value. For a fixed intended artifact, substitution of different bytes invokes the second-preimage assumption described in [@def:pin-authority]. The PNG encodes the displayed labels, scope, selected time and summaries. The constructive example in [@prop:portfolio-image-noninvertibility] yields identical image bytes from two distinct selected graphs and JSON files. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Field dependency closure
 
 A task handoff needs enough context for the recipient to follow its declared links. Start from the requested records, then include their outgoing targets and continue until no new record is needed. Keep the project record and its links to the retained members.
@@ -42,6 +46,10 @@ A task handoff needs enough context for the recipient to follow its declared lin
 **Export.** Select Full and Field paired as columns. Probe the project, task, document and entity using their Base32 envelopes. Use PUBLISH as the check for a record outside this handoff. Full returns all five typed records. Field paired returns the first four and misses at the registry for PUBLISH, as shown in [@fig:supplement-closure]. Both columns select the same HARBOR project UUID. Full returns six direct members and Field paired returns three.
 
 ![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment.](../output/figures/supplement-closure.png){#fig:supplement-closure width=96%}
+
+```{=latex}
+\FloatBarrier
+```
 
 ## Review packaging boundary
 
@@ -53,6 +61,10 @@ An omitted graph record can still have a binding in the selected registry. Use t
 
 ![Review packaging across Full, Review graph-only and Review paired. INSPECT produces a typed task, registry-only binding and absence respectively. PUBLISH and FIELD stay typed in all three columns. The graph-only column retains every Full registry binding while selecting the reduced Review graph.](../output/figures/supplement-packaging.png){#fig:supplement-packaging width=96%}
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Joint handoff and a second scope
 
 When separate projects reuse a task label, group the probes by their actual namespace and epoch. The envelope carries that scope. The display label can help a person read the comparison.
@@ -62,6 +74,10 @@ When separate projects reuse a task label, group the probes by their actual name
 **Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the three Harbor probes, a typed result in either Harbor column covers all three callsigns. A typed result in both covers only CHECKLIST. All three Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes two in-scope misses from five scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
 
 ![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all five cross-scope cells report out of scope. Harbor's two in-scope misses are shown as absent.](../output/figures/supplement-composition.png){#fig:supplement-composition width=96%}
+
+```{=latex}
+\FloatBarrier
+```
 
 ## Replay and verify the three exports
 
