@@ -11,21 +11,21 @@ FIELD: typed, typed, typed, typed, typed.
 REVIEW: typed, registry only, absent, typed, typed.
 Columns: Full, Field graph only, Field paired, Review graph only, Review paired.</desc>
 <style>
-text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
-.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#fff}
-.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#43516b}
+text{font-family:"DejaVu Sans",sans-serif;fill:#2f2f2f}
+.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#ffffff}
+.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#505050}
 .status{font-size:18px;font-weight:700}.count{font-size:20px;font-weight:700}
 </style>
-<rect width="1080" height="683" rx="17" fill="#f5f6fa"/>
+<rect width="1080" height="683" rx="17" fill="#f6f6f6"/>
 <text x="30" y="45" class="title">What five selected bundles return</text>
 <text x="30" y="75" class="detail">Harbor · epoch 7 · seven records · three surfaces · 105 checks</text>
 <text x="30" y="159" class="label">Callsign</text>
 <text x="176" y="159" class="detail">Kind</text>
-<rect x="275" y="96" width="149" height="36" rx="7" fill="#324365"/>
+<rect x="275" y="96" width="149" height="36" rx="7" fill="#424242"/>
 <text x="349.5" y="121" class="group" text-anchor="middle">Full</text>
-<rect x="430" y="96" width="304" height="36" rx="7" fill="#394779"/>
+<rect x="430" y="96" width="304" height="36" rx="7" fill="#484848"/>
 <text x="582.0" y="121" class="group" text-anchor="middle">Field</text>
-<rect x="740" y="96" width="304" height="36" rx="7" fill="#6e483d"/>
+<rect x="740" y="96" width="304" height="36" rx="7" fill="#4f4f4f"/>
 <text x="892.0" y="121" class="group" text-anchor="middle">Review</text>
 <text x="350" y="159" class="detail" text-anchor="middle">Complete pair</text>
 <text x="505" y="159" class="detail" text-anchor="middle">Graph only</text>
@@ -35,95 +35,95 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}
 <rect x="27" y="176" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="202" class="label">HARBOR</text>
 <text x="176" y="201" class="detail">project</text>
-<rect x="275" y="176" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="202" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="176" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="505" y="202" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="585" y="176" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="660" y="202" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="740" y="176" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="202" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="176" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="202" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
+<rect x="275" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="505" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="585" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="660" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="740" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
 <rect x="27" y="220" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="246" class="label">INSPECT</text>
 <text x="176" y="245" class="detail">task</text>
-<rect x="275" y="220" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="246" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="220" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="505" y="246" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="585" y="220" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="660" y="246" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="740" y="220" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="815" y="246" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
-<rect x="895" y="220" width="149" height="38" rx="7" fill="#e9ebf0"/>
-<text x="970" y="246" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
+<rect x="275" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="505" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="585" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="660" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="740" y="220" width="149" height="38" rx="7" fill="#f0f0f0"/>
+<text x="815" y="246" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
+<rect x="895" y="220" width="149" height="38" rx="7" fill="#ebebeb"/>
+<text x="970" y="246" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
 <rect x="27" y="264" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="290" class="label">PUBLISH</text>
 <text x="176" y="289" class="detail">task</text>
-<rect x="275" y="264" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="290" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="264" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="290" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
-<rect x="585" y="264" width="149" height="38" rx="7" fill="#e9ebf0"/>
-<text x="660" y="290" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
-<rect x="740" y="264" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="290" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="264" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="290" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
+<rect x="275" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="264" width="149" height="38" rx="7" fill="#f0f0f0"/>
+<text x="505" y="290" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
+<rect x="585" y="264" width="149" height="38" rx="7" fill="#ebebeb"/>
+<text x="660" y="290" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
+<rect x="740" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
 <rect x="27" y="308" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="334" class="label">CHECKLIST</text>
 <text x="176" y="333" class="detail">document</text>
-<rect x="275" y="308" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="334" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="308" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="505" y="334" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="585" y="308" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="660" y="334" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="740" y="308" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="334" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="308" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="334" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
+<rect x="275" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="505" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="585" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="660" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="740" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
 <rect x="27" y="352" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="378" class="label">GUIDE</text>
 <text x="176" y="377" class="detail">document</text>
-<rect x="275" y="352" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="378" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="352" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="378" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
-<rect x="585" y="352" width="149" height="38" rx="7" fill="#e9ebf0"/>
-<text x="660" y="378" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
-<rect x="740" y="352" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="378" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="352" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="378" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
+<rect x="275" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="352" width="149" height="38" rx="7" fill="#f0f0f0"/>
+<text x="505" y="378" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
+<rect x="585" y="352" width="149" height="38" rx="7" fill="#ebebeb"/>
+<text x="660" y="378" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
+<rect x="740" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
 <rect x="27" y="396" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="422" class="label">FIELD</text>
 <text x="176" y="421" class="detail">entity</text>
-<rect x="275" y="396" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="422" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="396" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="505" y="422" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="585" y="396" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="660" y="422" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="740" y="396" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="422" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="396" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="422" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
+<rect x="275" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="505" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="585" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="660" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="740" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
 <rect x="27" y="440" width="232" height="38" rx="7" fill="#ffffff"/>
 <text x="39" y="466" class="label">REVIEW</text>
 <text x="176" y="465" class="detail">entity</text>
-<rect x="275" y="440" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="350" y="466" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="430" y="440" width="149" height="38" rx="7" fill="#ffeddb"/>
-<text x="505" y="466" class="status" text-anchor="middle" style="fill:#783d21">Binding only</text>
-<rect x="585" y="440" width="149" height="38" rx="7" fill="#e9ebf0"/>
-<text x="660" y="466" class="status" text-anchor="middle" style="fill:#495266">Absent</text>
-<rect x="740" y="440" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="815" y="466" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<rect x="895" y="440" width="149" height="38" rx="7" fill="#e1ebf8"/>
-<text x="970" y="466" class="status" text-anchor="middle" style="fill:#203f70">Typed</text>
-<path d="M29 492H1045" fill="none" stroke="#b8c0d1"/>
+<rect x="275" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="350" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="430" y="440" width="149" height="38" rx="7" fill="#f0f0f0"/>
+<text x="505" y="466" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
+<rect x="585" y="440" width="149" height="38" rx="7" fill="#ebebeb"/>
+<text x="660" y="466" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
+<rect x="740" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="815" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<rect x="895" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
+<text x="970" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
+<path d="M29 492H1045" fill="none" stroke="#c0c0c0"/>
 <text x="32" y="521" class="label">Registry bindings</text>
 <text x="350" y="521" class="count" text-anchor="middle">7</text>
 <text x="505" y="521" class="count" text-anchor="middle">7</text>
