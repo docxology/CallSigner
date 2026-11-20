@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "The cover prints the exact envelopes and UUIDs for INFO and its LEAK subsection. The pinned registry and graph resolve each heading document, and the reading index points to its location and parent."
+      "alt": "Copy the LEAK envelope, resolve it against selected snapshots, and open the subsection under INFO. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

@@ -20,7 +20,7 @@ The cover takes its publication identifier from `publication.doi` in `manuscript
 
 ## Heading callsigns
 
-The manuscript demonstrates CallSigner using enrolled section and subsection records. All sixteen main sections and forty-four subsections have a visible short callsign, an exact envelope, and a stable HTML anchor. The graph resolves each heading as a document in the manuscript project. The index records which main section contains each subsection in the authored hierarchy. The combined HTML links the cover's selectable subsection code to its reading location and includes the full local index after the contents. [Heading index fixture and commands](../examples/heading-index/README.md)
+The manuscript demonstrates CallSigner using enrolled section and subsection records. All sixteen main sections and forty-four subsections have a visible short callsign, an exact envelope, and a stable HTML anchor. The graph resolves each heading as a document in the manuscript project. The index records which main section contains each subsection in the authored hierarchy. The combined HTML links the cover's selectable subsection code to its reading location. Heading labels link to exact envelopes in the local index. The offline reading replay compares three checked inputs and serves the package-generated canonical JSON and exact PNG. [Heading index fixture and commands](../examples/heading-index/README.md)
 
 ## Rendering prerequisites
 

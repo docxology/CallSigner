@@ -2,6 +2,8 @@
 
 import runpy
 from collections import Counter
+from hashlib import sha256
+import json
 from pathlib import Path
 
 import pytest
@@ -81,7 +83,7 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     edition = tmp_path / "index.html"
     start = '<html><body><nav id="TOC"></nav><main>'
     headings = [
-        f'<h{item.level} id="{item.anchor}">{item.previous}</h{item.level}>'
+        f'<h{item.level} id="{item.anchor}">{item.previous} <code>({item.callsign})</code></h{item.level}>'
         for item in TOOLS["CATALOG"]
     ]
     end = "</main></body></html>"
@@ -96,6 +98,12 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert summary["sections"] == 60 and summary["index"] == "heading-index.html"
     assert (summary["major_sections"], summary["subsections"]) == (16, 44)
     assert 'href="heading-index.html"' in edition.read_text()
+    assert 'href="heading-index.html#heading-leak"' in edition.read_text()
+    assert '<tr id="heading-leak"' in (tmp_path / "heading-index.html").read_text()
+    assert summary["reading_demo"]["page"] == "reading-demo.html"
+    assert 'id="query-envelope"' in (tmp_path / "reading-demo.html").read_text()
+    for asset in ("reading-portfolio.json", "reading-portfolio.png"):
+        assert (tmp_path / "assets" / asset).read_bytes() == (FIXTURE / asset).read_bytes()
     index = (tmp_path / "heading-index.html").read_text()
     assert 'href="index.html#information-representation-and-side-information"' in index
     assert 'href="index.html#measuring-the-disclosure-of-a-lookup-report"' in index
@@ -104,3 +112,23 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7" in index
     for name, output in TOOLS["DOWNLOADS"].items():
         assert (tmp_path / "assets" / output).read_bytes() == (FIXTURE / name).read_bytes()
+
+
+
+def test_reading_comparison_replays_all_three_surfaces_and_binds_png():
+    lesson = runpy.run_path(str(FIXTURE / "reading_demo.py"))
+    exact = lesson["artifacts"]()
+    assert exact == {name: (FIXTURE / name).read_bytes() for name in exact}
+    report = json.loads(exact["reading-portfolio.json"])
+    assert sha256(exact["reading-portfolio.png"]).hexdigest() == report["png"]["sha256"]
+    learned = json.loads(exact["reading-surfaces.json"])
+    statuses = [
+        ["typed", "typed", "typed"],
+        ["typed", "registry-only", "absent"],
+        ["out-of-scope"] * 3,
+    ]
+    for row, expected in zip(report["rows"], statuses, strict=True):
+        assert [cell["status"] for cell in row["cells"]] == expected
+        for envelope in learned[row["label"]]["envelopes"].values():
+            replay = json.loads(lesson["compare"](envelope).metadata)
+            assert replay["rows"][0]["cells"] == row["cells"]

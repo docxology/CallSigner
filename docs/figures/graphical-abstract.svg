@@ -1,40 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="777" viewBox="0 0 1120 777" role="img" aria-labelledby="title description">
-<title id="title">Carry a reference between tools</title>
-<desc id="description">Issuer data creates an envelope. A reader checks it and looks up the scoped value in a pinned registry, then uses the bound graph to recover the kind, title, and links. A portfolio applies the same queries across selected views.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="834" viewBox="0 0 1120 834" role="img" aria-labelledby="title description">
+<title id="title">Follow one reference from text to record</title>
+<desc id="description">The actual LEAK envelope decodes to the printed scoped value. The pinned registry returns the printed UUID and the bound graph supplies the section title and document kind. The heading index maps that identity to its parent and reading location.</desc>
 
-<rect x="0" y="0" width="1120" height="777" rx="0" fill="#ffffff" stroke="none"/>
-<text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">GRAPHICAL   /   THE METHOD</text>
-<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Carry a reference between tools</text>
-<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Publish an envelope in one place. Resolve it using selected data somewhere else.</text>
+<rect x="0" y="0" width="1120" height="834" rx="0" fill="#ffffff" stroke="none"/>
+<text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">GRAPHICAL   /   EXECUTABLE LOOKUP</text>
+<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow one reference from text to record</text>
+<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">A reader gets a compact envelope. The selected data gives that envelope meaning.</text>
 <path d="M34 151H1086" stroke="#cedae3" stroke-width="2"/>
-<rect x="35" y="176" width="1050" height="122" rx="14" fill="#163551" stroke="none"/>
-<text x="56" y="211" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">ISSUE</text>
-<text x="56" y="254" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700">Seed + scope + UUIDv7</text>
-<path d="M412 244H472m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="500" y="254" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700">128-bit value</text>
-<text x="500" y="279" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">Truncated HMAC-SHA-256</text>
-<path d="M737 244H796m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="824" y="241" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="740">Envelope</text>
-<text x="824" y="273" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Voice · Base32 · emoji</text>
-<text x="37" y="344" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="730">RESOLVE OFFLINE</text>
-<rect x="35" y="366" width="330" height="123" rx="14" fill="#e8f0fa" stroke="#cedae3"/>
-<text x="51" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">1  /  DECODE</text>
-<text x="51" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Recover the scoped key</text>
-<text x="51" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Check form and checksum.</text>
-<rect x="395" y="366" width="330" height="123" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
-<text x="411" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">2  /  SELECT A REGISTRY</text>
-<text x="411" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Resolve the identity</text>
-<text x="411" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Find the canonical UUID.</text>
-<rect x="755" y="366" width="330" height="123" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
-<text x="771" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">3  /  JOIN A GRAPH</text>
-<text x="771" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Recover the record</text>
-<text x="771" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Get its kind, title and links.</text>
-<path d="M370 427H391m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M731 427H750m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="35" y="520" width="1050" height="91" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
-<text x="53" y="555" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Inputs supplied by the reader</text>
-<text x="53" y="585" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Expected digests for the selected snapshots and an evaluation time for registry freshness.</text>
-<text x="36" y="668" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">What you can open</text>
-<text x="36" y="706" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">A project roster, a task with dependencies, a document, or a named entity.</text>
-<text x="36" y="743" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Compare multiple selected views in a portfolio export with JSON and a hashable PNG.</text>
+<rect x="35" y="174" width="1050" height="112" rx="14" fill="#163551" stroke="none"/>
+<text x="55" y="214" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">REFERENCE AS COPIED</text>
+<text id="abstract-envelope" x="55" y="255" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
+<text x="37" y="329" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">PACKAGE OUTPUT BY STAGE</text>
+<rect x="35" y="352" width="1050" height="91" rx="14" fill="#e8f0fa" stroke="#cedae3"/>
+<text x="55" y="404" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Decode</text>
+<text id="abstract-value" x="315" y="388" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">a7011807f5185ede9514bf37de438bc0</text>
+<text x="317" y="420" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">128-bit value within manuscript/1</text>
+<rect x="35" y="458" width="1050" height="91" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
+<text x="55" y="510" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Registry</text>
+<text id="abstract-uuid" x="315" y="494" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8</text>
+<text x="317" y="526" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Identity selected by the scoped value</text>
+<rect x="35" y="564" width="1050" height="91" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
+<text x="55" y="616" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Graph</text>
+<text id="abstract-title" x="315" y="600" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Disclosure from lookup outcomes</text>
+<text x="317" y="632" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Typed document record</text>
+<rect x="35" y="684" width="1050" height="70" rx="14" fill="#f8e9ee" stroke="none"/>
+<text x="55" y="728" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="670">The heading index adds the exact link and the parent INFO.</text>
+<text x="37" y="800" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Provide trusted snapshot digests and a time. Voice and emoji carry the same scoped value.</text>
 </svg>
