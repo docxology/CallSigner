@@ -1,4 +1,4 @@
-# Interpretation and deployment
+# Interpreting the evidence and choosing a deployment (DEPLOY) {#interpretation-and-deployment}
 
 ## Relationship to the literature
 
@@ -10,12 +10,18 @@ The method combines a deterministic keyed value, a representation, and the reade
 | Proquints, z-base-32, and Bech32m [@proquint; @zbase32; @bech32m] | How can exact bytes be carried and checked in public? | Use canonical payloads and the defined polymod input. Evaluate human transcription under a separate channel model. |
 | JSON canonicalization and hash naming [@rfc8785; @rfc6920] | How do independent readers refer to the same data? | Normalize a closed schema and compare independent digest pins. |
 | Web Linking, PROV-DM, and CiTO [@rfc8288; @prov2013; @shotton2010cito] | How does a reader distinguish relation type, attribution, and reason for a citation? | Join typed local records on UUIDs. The citation occurrence supplies its own anchors and purpose. |
-| Finite closure and quantitative information flow [@tarski1955; @shannon1948; @smith2009] | Which dependencies must remain and what can a reported result reveal? | Compute a least roster and analyze the report under an explicit catalogue, prior, and observation model. |
+| Finite closure and quantitative information flow [@tarski1955; @shannon1948; @smith2009; @alvim2012] | Which dependencies must remain and what can a reported result reveal? | Compute a least roster and analyze the report under an explicit catalogue, prior, and observation model. |
 | End-to-end design and trusted updates [@saltzer1984; @tuf] | Which application holds the authority, key, or previous state needed for a stronger claim? | Carry selected evidence to the caller's publisher, rollback, and authorization policy. |
 
 : Literature organized by the question each source helps answer. The implementation and the stated assumptions determine which claims the example can support. {#tbl:scholarly-boundaries}
 
 An application that needs a proof of keyed evaluation for a verifier without the seed faces a different primitive choice. A verifiable random function supports proof verification under a public key [@rfc9381]. An oblivious PRF addresses a client's need to hide its input from the key holder during interactive evaluation [@rfc9497]. The reference CallSigner derivation runs locally with both the seed and frame available. A reader given only the envelope and snapshots checks an enrolled mapping. These are three different distributions of input knowledge and verification authority.
+
+## What the deployment has to count and disclose
+
+For issuance, count distinct framed inputs within each lookup scope. Budget the reserve term over the total. [@eq:scope-collision-budget] explains why the number of potential collisions can fall when separate dictionaries receive separate scopes, while the number of potential reserved outputs scales with the whole issuance workload. This relation concerns scoped storage. Authorization requires the application's own credentials and policy.
+
+For disclosure, inventory the data delivered with each handoff. A bare envelope supplies its public context and a linkable key. The same envelope plus a full selected registry can identify its UUID. A graph can disclose task relationships, authorship or assignment. A report that combines several handoffs can expose distinctions absent from an isolated report. [@tbl:prior-sensitive-disclosure] shows why even a fixed pair of handoff files admits different information estimates for readers with different prior knowledge. The privacy guidance in [@rfc6973] connects such exposure analysis to minimization, correlation, and separation of applications.
 
 ## Persistent identity and document evidence
 

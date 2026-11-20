@@ -1,4 +1,4 @@
-# Cryptographic evidence and trust boundaries
+# Cryptographic evidence for derivation, selection, and authentication (TRUST) {#cryptographic-evidence-and-trust-boundaries}
 
 A reader may establish that an envelope decodes, a seed reproduces its value, or selected data contains the value. These decisions have distinct inputs and authorities. Digital signatures and fresh proof of key possession address two further questions: who approved selected bytes, and who is participating in this exchange. CallSigner provides the first three decisions. The other two are application-layer choices. This placement follows the separation of privilege and end-to-end arguments in [@saltzer1975; @saltzer1984].
 
@@ -22,7 +22,19 @@ HMAC is a symmetric message authentication primitive [@rfc2104; @bellare1996]. C
 
 The CallSigner suffix uses Bech32m polymod on the context and recovered value [@def:context-checksum]. PNG export also uses public error-control redundancy at a separate layer: a PNG chunk CRC covers its type and data [@png2025]. A SHA-256 digest of the complete PNG addresses byte identity. The checksum and the CRC provide public consistency checks at their respective boundaries. Authenticity comes from how the verifier acquired a digest or signature.
 
-A consumer can compare scope and value across all three canonical surfaces using [@prop:surface-round-trip]. Reused values within the same namespace and epoch are linkable, and a registry reader may associate them with UUIDv7 identifiers, callsigns, and metadata. The UUIDv7 time field remains visible to a reader of the UUID [@rfc9562]. A graph may reveal additional links between tasks, documents, and entities. Review snapshot and export visibility at the point of sharing.
+A consumer can compare scope and value across all three canonical surfaces using [@prop:surface-round-trip]. Reused keys within a namespace and epoch support joins across notes and handoffs. They also permit correlation by any observer able to decode them [@rfc6973]. The UUIDv7 time field becomes available to a reader who recovers the UUID [@rfc9562]. The graph can expose further relationships. [@thm:report-refinement] describes how exposing a finer observation changes the information available to a recipient.
+
+::: {.proposition #prop:scoped-surface-linkage title="Surface-independent linkage under one registry"}
+Let two admitted envelopes decode to scopes and values $(N_1,E_1,V_1)$ and $(N_2,E_2,V_2)$. They denote the same lookup key exactly when the triples are equal. If both resolve in the same validated registry, they return the same canonical UUID exactly when their lookup keys are equal.
+:::
+
+Canonical decoding recovers both triples independently of their surface tags. Within the same selected registry, value and UUID uniqueness give the equivalence for successful lookups. The selection matters. [@prop:resolution-dependence] gives the case where independent registries bind the same value to different records. This linkage test reveals equality of keys without requiring either registry data or a seed.
+
+::: {.proposition #prop:cross-scope-value-experiment title="Value-only comparison across public scopes"}
+Choose distinct public scopes $c_1,c_2$ and two distinct UUIDs $u,u'$. Compare two experiments that use frames $(c_1,u),(c_2,u)$ or $(c_1,u),(c_2,u')$, respectively. The candidate frames have never been queried in the shared prior transcript. The observer receives the two raw prefixes or their reserve-rejection markers. A random function induces equal observation laws in the two experiments. For uniform secret $K$ and the PRF bound in [@prop:prf-issuance-bound], a fixed computational test can differ in acceptance probability by at most $2\epsilon_F$ between the two real experiments.
+:::
+
+In either ideal experiment, the two frames are distinct and their fresh outputs are independent uniforms. Truncation and reserve handling yield the same law in both cases. In each experiment, switching from HMAC to the random function changes the acceptance probability by at most the individual PRF term. The triangle inequality gives the two-term bound. The model fixes the public scopes and excludes a registry, shared UUIDs, titles, timing and any contextual evidence that differs between the experiments. Sharing registry and graph records across scopes can reveal a common UUID directly. Scope choice changes framed input and receiver lookup. Application data determines which cross-scope joins a recipient can actually make.
 
 ::: {.proposition #prop:static-replay title="Static evidence remains replayable"}
 For a deterministic decision $A(c;\theta)$ on envelope $c$ with fixed inputs $\theta$, if $A(c;\theta)$ succeeds once, the same $c$ succeeds again with those inputs. The inputs can include a seed, claimed UUID, selected snapshots, and explicit evaluation time.
