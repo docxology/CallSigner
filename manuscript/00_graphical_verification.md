@@ -1,3 +1,3 @@
-# Verification and portable evidence
+# Portfolio comparison and export
 
-![Read the three INSPECT rows with one fixed evaluation time. Full resolves the task. Review graph-only preserves the registry binding, and Review paired omits it. The structured export records the selections and outcomes in canonical JSON with the SHA-256 of the exact PNG. The upper rows identify the evidence each separate verification question needs.](../output/figures/graphical-verification.png){#fig:graphical-verification width=96%}
+![A portfolio compares the same query envelopes across selected snapshot pairs at one evaluation time. In the Harbor example, Full resolves INSPECT, Review graph-only returns the registry binding, and Review paired reports a registry miss. The Equipment Yard example illustrates a scope exclusion. Canonical JSON records the input selections and outcomes and identifies the exact PNG by SHA-256.](../output/figures/graphical-verification.png){#fig:graphical-verification width=96%}
