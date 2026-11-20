@@ -1,4 +1,4 @@
-# Dependency-preserving portfolios and multi-view comparisons `(PORTFOLIO)` {#callsign-portfolios}
+# Portfolio closure and comparisons across views `(PORTFOLIO)` {#callsign-portfolios}
 
 The Harbor coordinator prepares two handoffs from the Full roster in [@tbl:project-catalog]. For Field, the immediate job is inspecting the landing. The handoff needs INSPECT, the CHECKLIST procedure, and the FIELD team record. For Review, the immediate job is publishing GUIDE. The handoff needs PUBLISH, both document records, and the REVIEW and FIELD entities referenced by their relationships.
 

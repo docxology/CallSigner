@@ -1,4 +1,4 @@
-# Registry membership, canonical digests, and snapshot changes `(REGISTRY)` {#registry-methods}
+# Registry membership, digests, and update rules `(REGISTRY)` {#registry-methods}
 
 ## Structure and validation layers
 
