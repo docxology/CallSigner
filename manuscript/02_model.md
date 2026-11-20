@@ -1,6 +1,6 @@
 # Objects, authorities, and contracts for local resolution `(MODEL)` {#model-and-assurance}
 
-## Objects and authorities
+## Issuance inputs and authority boundaries `(INPUTS)` {#objects-and-authorities}
 
 ::: {.definition #def:issuance-input title="Issuance inputs and allowed values"}
 An issuance input is $(K,N,E,U)$. The seed $K$ is exactly 32 bytes. The namespace $N$ is an ASCII string matching [@tbl:context-domains]. The epoch $E$ is a positive 32-bit integer. The identity $U$ is a canonical UUIDv7. An allowed code value $V$ is a 16-byte string excluding the all-zero and all-one 128-bit patterns. The surface tag $s$ selects a reversible representation of $V$.
@@ -23,7 +23,7 @@ RFC 9562 specifies the UUIDv7 encoding and its network bit order [@rfc9562]. Cal
 
 ![A seed holder recomputes the expected value from issuance inputs and compares it with a decoded code. A registry reader uses the decoded value to look up a binding in a separately selected snapshot. Both paths consume the same canonical decoding and answer different application questions.](../output/figures/assurance-paths.png){#fig:assurance-paths width=95%}
 
-## Operation contracts
+## What each verification step establishes `(VERDICT)` {#operation-contracts}
 
 ::: {.definition #def:assurance-verdict title="Scoped keyed comparison"}
 Let $\operatorname{Decode}(c)=(N_c,E_c,s_c,V_c)$ for an admitted envelope $c$, and let $V_K(N,E,U)$ be the derived value for valid trusted inputs. The keyed verdict is
@@ -57,7 +57,7 @@ Assume keyed verification accepts a claim for UUID $U$ and the same envelope res
 
 **Argument.** The keyed verdict fixes the scope and value by [@eq:keyed-verdict]. Successful snapshot lookup consumes that scope and value and selects one binding by [@def:scoped-lookup]. Comparing the returned identity with the claimed UUID establishes the condition in [@prop:composed-identity-agreement]. A snapshot can contain opaque externally assigned values, so an application requiring this agreement checks both outcomes and equality of their identities. A seedless application uses the membership result alone under its selected data policy.
 
-## Collision model
+## Collision bounds for ideal output `(IDEAL)` {#collision-model}
 
 ::: {.proposition #prop:collision-bound title="Collision bound in the ideal-output model"}
 Assume $n$ distinct framed messages under a fixed key are modeled by independent uniform 128-bit outputs before reserve rejection. The chance that at least one pair collides satisfies

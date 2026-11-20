@@ -2,89 +2,428 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "79c5113b34b45b3fb18f450453f249cc4067d15af0b784586e5f3c4de95fcf37",
+  "graph_sha256": "8462f6c3ebd594bab893aeba33014a19dfee0a25fd70240e133eaa4d9c95d17f",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
       "canonical_id": "01a1f640-bc00-75a6-af39-47cf9c415fc0",
       "envelope": "cs1:manuscript:1:b:55ssupq7q71y19tmmsw4ri4hxr:paz6tz",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/00_abstract.md",
       "title": "Portable references and selected offline lookup"
+    },
+    "ATTEST": {
+      "anchor": "external-attestation-and-live-exchanges",
+      "canonical_id": "01a1f640-bc00-7dab-a958-c5f457a3bcc4",
+      "envelope": "cs1:manuscript:1:b:tsd9guo96k8zi954m7ycndzhnr:fgxlsw",
+      "level": 2,
+      "parent": "TRUST",
+      "source": "manuscript/05_security.md",
+      "title": "Publisher attestation and live proof"
+    },
+    "BUDGET": {
+      "anchor": "collision-reserve-and-guessing-experiments",
+      "canonical_id": "01a1f640-bc00-784e-8a78-9b17e16528d0",
+      "envelope": "cs1:manuscript:1:b:bmtgt8z7ozou1wkucsdfeuqgny:uz6lxa",
+      "level": 2,
+      "parent": "INFO",
+      "source": "manuscript/03_information.md",
+      "title": "Collision, reserve, and guessing bounds"
+    },
+    "BUILDS": {
+      "anchor": "manuscript-production",
+      "canonical_id": "01a1f640-bc00-7658-9d54-5c79ef47aa13",
+      "envelope": "cs1:manuscript:1:b:zirequt4w43j4ggxgfi49dhm9c:zzlh5n",
+      "level": 2,
+      "parent": "EVALUATION",
+      "source": "manuscript/06_evaluation.md",
+      "title": "Pinned builds and edition checks"
+    },
+    "CANON": {
+      "anchor": "canonical-content-identity",
+      "canonical_id": "01a1f640-bc00-7f8b-b162-843145bee8f5",
+      "envelope": "cs1:manuscript:1:b:o6awjs1tw7ogeuggwddjiwcjua:egzj0v",
+      "level": 2,
+      "parent": "REGISTRY",
+      "source": "manuscript/04_registry.md",
+      "title": "Canonical bytes and digest-pinned lookup"
+    },
+    "CAPACITY": {
+      "anchor": "counting-canonical-envelopes",
+      "canonical_id": "01a1f640-bc00-7a2f-84f6-4d51d6bbdf68",
+      "envelope": "cs1:manuscript:1:b:woej6cd74tyefutarqfanmdoka:kpgfyv",
+      "level": 2,
+      "parent": "INFO",
+      "source": "manuscript/03_information.md",
+      "title": "Code capacity and visible context"
     },
     "CASE": {
       "anchor": "worked-example-harbor-access-survey",
       "canonical_id": "01a1f640-bc00-738b-81c2-a4c385d6b57a",
       "envelope": "cs1:manuscript:1:b:htcy58x3177uiuf5iibhrraf9c:5y80qf",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/00_graphical_case.md",
       "title": "Worked example: Harbor Access Survey"
+    },
+    "CASEQA": {
+      "anchor": "reproduce-the-example",
+      "canonical_id": "01a1f640-bc00-75d9-a3dd-ddeac071a249",
+      "envelope": "cs1:manuscript:1:b:ha87pkm93smkbjczq434t59mby:0qjmud",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "Harbor replay and expected results"
+    },
+    "CELLS": {
+      "anchor": "read-one-cell-and-bind-one-image",
+      "canonical_id": "01a1f640-bc00-730d-9d1e-25fe8872d4d4",
+      "envelope": "cs1:manuscript:1:b:bx5zcifo69ag6dgxwxttiro7co:gdhruq",
+      "level": 2,
+      "parent": "SUPPLEMENT",
+      "source": "manuscript/08_supplement.md",
+      "title": "Read matrix outcomes and verify PNG bytes"
+    },
+    "CHANNEL": {
+      "anchor": "channel-choice-and-interpretation",
+      "canonical_id": "01a1f640-bc00-7208-8010-4c38d98340b2",
+      "envelope": "cs1:manuscript:1:b:9ussxe9x6kjirmfhe5s3kz5qye:au6y3g",
+      "level": 2,
+      "parent": "DEPLOY",
+      "source": "manuscript/07_discussion.md",
+      "title": "Choose a surface for the channel"
+    },
+    "CITING": {
+      "anchor": "resolve-a-cited-source-in-an-editorial-workflow",
+      "canonical_id": "01a1f640-bc00-7390-9e48-bd9ade5bc75d",
+      "envelope": "cs1:manuscript:1:b:5ae9g6yhjdcm8ytzcszu74kper:ec8wew",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "Resolve source identity and cite a passage"
+    },
+    "CLOSURE": {
+      "anchor": "construct-a-complete-handoff-from-requested-members",
+      "canonical_id": "01a1f640-bc00-7946-80ed-e9eab10e90a7",
+      "envelope": "cs1:manuscript:1:b:yuytyu14hfwddyufqn7prjn58c:xtxa5u",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Smallest roster preserving dependencies"
     },
     "CODEC": {
       "anchor": "codec-methods",
       "canonical_id": "01a1f640-bc00-797c-bd0b-82594f52df3b",
       "envelope": "cs1:manuscript:1:b:j8akomceoe8x611rf5q1icny5a:2negtx",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/03_codec.md",
       "title": "Deterministic derivation and reversible envelope formats"
+    },
+    "CONFORM": {
+      "anchor": "conformance-questions",
+      "canonical_id": "01a1f640-bc00-761d-a9ff-c8155715a5a2",
+      "envelope": "cs1:manuscript:1:b:xn4r4rf8utf9fhgrxwnwxugn3y:rj0kav",
+      "level": 2,
+      "parent": "EVALUATION",
+      "source": "manuscript/06_evaluation.md",
+      "title": "Conformance claims and test evidence"
+    },
+    "CROSSES": {
+      "anchor": "joint-handoff-and-a-second-scope",
+      "canonical_id": "01a1f640-bc00-7719-a7d9-6f1bc3e34625",
+      "envelope": "cs1:manuscript:1:b:4nunsdqmf9gwfp6fnc69rdjyrc:kxv277",
+      "level": 2,
+      "parent": "SUPPLEMENT",
+      "source": "manuscript/08_supplement.md",
+      "title": "Compare Harbor and Yard across scopes"
     },
     "DEPLOY": {
       "anchor": "interpretation-and-deployment",
       "canonical_id": "01a1f640-bc00-7e1d-8bc0-2480e848a856",
       "envelope": "cs1:manuscript:1:b:1gsj58dr64ysgmrdwzbe4nc5mh:38vx3h",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/07_discussion.md",
       "title": "Interpreting the evidence and choosing a deployment"
+    },
+    "DICT": {
+      "anchor": "resolution-with-a-selected-dictionary",
+      "canonical_id": "01a1f640-bc00-70de-93ee-9250f9024b73",
+      "envelope": "cs1:manuscript:1:b:zi3b58q3ffjsxjpn9jnzdmc81w:euqhvg",
+      "level": 2,
+      "parent": "INFO",
+      "source": "manuscript/03_information.md",
+      "title": "What a selected dictionary reveals"
+    },
+    "DIGEST": {
+      "anchor": "what-the-digests-verify",
+      "canonical_id": "01a1f640-bc00-7f23-b8b3-539430db7e95",
+      "envelope": "cs1:manuscript:1:b:dyc3um7iw3soqad4uf9wncfa1a:2xlplx",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Artifact digests and replay agreement"
+    },
+    "EDGES": {
+      "anchor": "type-the-edges-and-close-the-roster",
+      "canonical_id": "01a1f640-bc00-7de2-80ca-865f0f9088e0",
+      "envelope": "cs1:manuscript:1:b:rd97ck8sm55m59f5w3rg4zki1c:ylpaf8",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "Typed links and closed project rosters"
+    },
+    "ENCODE": {
+      "anchor": "reversible-surfaces",
+      "canonical_id": "01a1f640-bc00-7b96-8c8c-c29b29801e0a",
+      "envelope": "cs1:manuscript:1:b:49hhejyip3r6y333tze9qhjsaw:rqtmn7",
+      "level": 2,
+      "parent": "CODEC",
+      "source": "manuscript/03_codec.md",
+      "title": "Three reversible code formats"
     },
     "EVALUATION": {
       "anchor": "evaluation-and-reproducibility",
       "canonical_id": "01a1f640-bc00-78cb-b1bf-b1d5aa7c588e",
       "envelope": "cs1:manuscript:1:b:94ibfi8ch74ss1twa3sgxykjso:vz8v9q",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/06_evaluation.md",
       "title": "Testing, performance, and reproducible builds"
+    },
+    "EXPORT": {
+      "anchor": "export-the-selected-columns",
+      "canonical_id": "01a1f640-bc00-70b4-9618-c01d9a3eb25b",
+      "envelope": "cs1:manuscript:1:b:56b5n1b6prj3r3nrqn15cppxny:flfnlr",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Reproducible exports across views"
+    },
+    "FIELDSET": {
+      "anchor": "field-dependency-closure",
+      "canonical_id": "01a1f640-bc00-7790-b13f-bd4e2d7d2248",
+      "envelope": "cs1:manuscript:1:b:1joquij7mjkjujtrwmoiwy5nno:vv2wfg",
+      "level": 2,
+      "parent": "SUPPLEMENT",
+      "source": "manuscript/08_supplement.md",
+      "title": "Field case with a dependency-closed roster"
+    },
+    "FLAGS": {
+      "anchor": "information-in-the-reported-outcome",
+      "canonical_id": "01a1f640-bc00-71de-8a23-3c0d4e7f7d62",
+      "envelope": "cs1:manuscript:1:b:mih799r4qgt958q8crweix1pjw:g2spd5",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Information revealed by status flags"
+    },
+    "FRAME": {
+      "anchor": "derivation-message",
+      "canonical_id": "01a1f640-bc00-7068-ba98-4f10f6d3019c",
+      "envelope": "cs1:manuscript:1:b:e85p9sa3j1iupd74ye3dwpt5sr:sjp8z8",
+      "level": 2,
+      "parent": "CODEC",
+      "source": "manuscript/03_codec.md",
+      "title": "Byte framing and truncated HMAC"
+    },
+    "FRESH": {
+      "anchor": "time-and-transitions",
+      "canonical_id": "01a1f640-bc00-7263-9f33-717deadcd164",
+      "envelope": "cs1:manuscript:1:b:g9zkd7aiuawz3e9seqf6fwr8xc:dtsfj5",
+      "level": 2,
+      "parent": "REGISTRY",
+      "source": "manuscript/04_registry.md",
+      "title": "Expiry and admissible snapshot updates"
     },
     "GRAPHICAL": {
       "anchor": "graphical-abstract",
       "canonical_id": "01a1f640-bc00-7e5b-82c3-502b52717d1b",
       "envelope": "cs1:manuscript:1:b:rc1ws1ypfj8g4tpco3b3ahcaxe:ep36nv",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/00_graphical_abstract.md",
       "title": "Graphical abstract"
+    },
+    "HANDOFF": {
+      "anchor": "field-and-review-handoffs",
+      "canonical_id": "01a1f640-bc00-71ee-a29e-1e3014c97772",
+      "envelope": "cs1:manuscript:1:b:ochdzz9uaxt3occ3i56c65ojyo:lm64p3",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Compare Field and Review handoffs"
     },
     "HARBOR": {
       "anchor": "worked-example-and-typed-project-context",
       "canonical_id": "01a1f640-bc00-77df-aa37-478689c2126d",
       "envelope": "cs1:manuscript:1:b:h7ofn8rcrgzauinee1sttpmera:70ykdx",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/04_project_case.md",
       "title": "The Harbor workflow from task lookup to citation verification"
+    },
+    "IDEAL": {
+      "anchor": "collision-model",
+      "canonical_id": "01a1f640-bc00-7324-ae1f-f9f1254cb2db",
+      "envelope": "cs1:manuscript:1:b:jxdxqr5yztqoqke64kww6ywgte:9at6kw",
+      "level": 2,
+      "parent": "MODEL",
+      "source": "manuscript/02_model.md",
+      "title": "Collision bounds for ideal output"
+    },
+    "IMAGE": {
+      "anchor": "what-the-image-reveals",
+      "canonical_id": "01a1f640-bc00-7e63-b44d-db10451309c2",
+      "envelope": "cs1:manuscript:1:b:6s71jjzpgima8wqu6fkznqhw4c:pwr3dg",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Information retained in the PNG"
     },
     "INFO": {
       "anchor": "information-representation-and-side-information",
       "canonical_id": "01a1f640-bc00-75a8-be4c-de2a61e25792",
       "envelope": "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/03_information.md",
       "title": "Information in the code and in the selected registry"
+    },
+    "INPUTS": {
+      "anchor": "objects-and-authorities",
+      "canonical_id": "01a1f640-bc00-7909-b3ab-719e51b76c14",
+      "envelope": "cs1:manuscript:1:b:5ucx9yhn3nyrz3wjakoupuxiho:kssar9",
+      "level": 2,
+      "parent": "MODEL",
+      "source": "manuscript/02_model.md",
+      "title": "Issuance inputs and authority boundaries"
+    },
+    "LEAK": {
+      "anchor": "measuring-the-disclosure-of-a-lookup-report",
+      "canonical_id": "01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8",
+      "envelope": "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7",
+      "level": 2,
+      "parent": "INFO",
+      "source": "manuscript/03_information.md",
+      "title": "Disclosure from lookup outcomes"
+    },
+    "LINKAGE": {
+      "anchor": "keyed-derivation-public-error-control-and-linkability",
+      "canonical_id": "01a1f640-bc00-77aa-abbb-ddc582de0dda",
+      "envelope": "cs1:manuscript:1:b:3tmckocyp75nu7q7d156h5ihyo:vqyjjg",
+      "level": 2,
+      "parent": "TRUST",
+      "source": "manuscript/05_security.md",
+      "title": "Keyed derivation and observable linkage"
     },
     "MATRIX": {
       "anchor": "portfolio-comparison-and-export",
       "canonical_id": "01a1f640-bc00-7a6f-ac1b-d9d72995c6d5",
       "envelope": "cs1:manuscript:1:b:skktriqy88aahgtgh9hi54fp9y:6rsq9j",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/00_graphical_verification.md",
       "title": "Portfolio comparison and export"
+    },
+    "MEASURE": {
+      "anchor": "evidence-reporting-rule",
+      "canonical_id": "01a1f640-bc00-7fd3-9734-3e9ed39ad94a",
+      "envelope": "cs1:manuscript:1:b:1x7o6rtrzutw4f5d376i4swt5h:qf62ss",
+      "level": 2,
+      "parent": "EVALUATION",
+      "source": "manuscript/06_evaluation.md",
+      "title": "Bind measured results to exact inputs"
     },
     "MODEL": {
       "anchor": "model-and-assurance",
       "canonical_id": "01a1f640-bc00-756a-a43c-c2da58699d67",
       "envelope": "cs1:manuscript:1:b:qk4gzyx9rrkr98zk6skknsqb9w:kk8e5w",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/02_model.md",
       "title": "Objects, authorities, and contracts for local resolution"
+    },
+    "PACKAGES": {
+      "anchor": "review-packaging-boundary",
+      "canonical_id": "01a1f640-bc00-73c5-a821-5eb6907a52da",
+      "envelope": "cs1:manuscript:1:b:krqogszr5kuqxuajssh4x9d9ma:gscv4d",
+      "level": 2,
+      "parent": "SUPPLEMENT",
+      "source": "manuscript/08_supplement.md",
+      "title": "Review case across export packaging"
+    },
+    "PARSE": {
+      "anchor": "envelope-and-parsing",
+      "canonical_id": "01a1f640-bc00-71dd-89ac-739e2563d95a",
+      "envelope": "cs1:manuscript:1:b:wua9en7zeafurw4dr9rqki6ija:skcypx",
+      "level": 2,
+      "parent": "CODEC",
+      "source": "manuscript/03_codec.md",
+      "title": "Envelope syntax and strict parsing"
+    },
+    "PINNING": {
+      "anchor": "snapshot-identity-selection-authority-and-distribution",
+      "canonical_id": "01a1f640-bc00-758e-96bc-4613bf211a90",
+      "envelope": "cs1:manuscript:1:b:j1bgm8fdjgqgx554dzd8fwoqda:xvm3rr",
+      "level": 2,
+      "parent": "TRUST",
+      "source": "manuscript/05_security.md",
+      "title": "Snapshot integrity and pin authority"
+    },
+    "POLICY": {
+      "anchor": "what-the-deployment-has-to-count-and-disclose",
+      "canonical_id": "01a1f640-bc00-789c-8113-079a2ed78b01",
+      "envelope": "cs1:manuscript:1:b:8xo46fikts3pn1e7njqbzm3mur:fezp8a",
+      "level": 2,
+      "parent": "DEPLOY",
+      "source": "manuscript/07_discussion.md",
+      "title": "Deployment budgets and disclosure policy"
+    },
+    "POLYMOD": {
+      "anchor": "checksum-construction",
+      "canonical_id": "01a1f640-bc00-7708-8acc-94f0f59eecb1",
+      "envelope": "cs1:manuscript:1:b:hdrshmt6t35hpr7e3jeur6ik6y:vp874f",
+      "level": 2,
+      "parent": "CODEC",
+      "source": "manuscript/03_codec.md",
+      "title": "Polymod checksum over scope and value"
     },
     "PORTFOLIO": {
       "anchor": "callsign-portfolios",
       "canonical_id": "01a1f640-bc00-765b-9a9c-7874dc318c3f",
       "envelope": "cs1:manuscript:1:b:uf6gsex5bnf69pyjgyedyw8wqw:cyqsua",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/04_portfolios.md",
       "title": "Portfolio closure and comparisons across views"
+    },
+    "QUOTES": {
+      "anchor": "verify-the-cited-revision",
+      "canonical_id": "01a1f640-bc00-7c78-b801-f45c84067190",
+      "envelope": "cs1:manuscript:1:b:extsz6xzyjbgbk1iggewkwxcoy:h8pk9u",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "Verify exact revisions and quoted text"
+    },
+    "RECORDS": {
+      "anchor": "resolve-the-project-and-its-individual-records",
+      "canonical_id": "01a1f640-bc00-7250-937a-078660c9bb41",
+      "envelope": "cs1:manuscript:1:b:t4rwic8md1b5dscp199hq7ww4o:j2rxrp",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "Pinned lookup of project records"
     },
     "REFERENCES": {
       "anchor": "references",
       "canonical_id": "01a1f640-bc00-7651-a91c-26f3eb84eab2",
       "envelope": "cs1:manuscript:1:b:n637abtb3gq4tesnhfbwj6se3a:x8kauf",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/99_references.md",
       "title": "References"
     },
@@ -92,29 +431,118 @@
       "anchor": "registry-methods",
       "canonical_id": "01a1f640-bc00-773b-9ce1-2e1a5ab88f2a",
       "envelope": "cs1:manuscript:1:b:qbcf7i77s4t377osp7yqhjj1wa:q57x0f",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/04_registry.md",
       "title": "Registry membership, digests, and update rules"
+    },
+    "REPLAY": {
+      "anchor": "replay-and-verify-the-three-exports",
+      "canonical_id": "01a1f640-bc00-7210-8881-51f47ec74fb5",
+      "envelope": "cs1:manuscript:1:b:nhqfxb369bdcebywmhdprhezae:u29gn9",
+      "level": 2,
+      "parent": "SUPPLEMENT",
+      "source": "manuscript/08_supplement.md",
+      "title": "Replay all three pinned exports"
+    },
+    "REVISION": {
+      "anchor": "persistent-identity-and-document-evidence",
+      "canonical_id": "01a1f640-bc00-7cc4-9d35-cdbb4dcf4403",
+      "envelope": "cs1:manuscript:1:b:rsjmwngr6n7fpp77sp9mis3gzc:c9razg",
+      "level": 2,
+      "parent": "DEPLOY",
+      "source": "manuscript/07_discussion.md",
+      "title": "Persistent IDs and revision evidence"
+    },
+    "ROSTER": {
+      "anchor": "read-the-harbor-handoff",
+      "canonical_id": "01a1f640-bc00-7642-afa5-b963471b1229",
+      "envelope": "cs1:manuscript:1:b:ewe6e39fnojp9mx6uc9c1wu34y:q386z9",
+      "level": 2,
+      "parent": "HARBOR",
+      "source": "manuscript/04_project_case.md",
+      "title": "The Harbor roster and its dependencies"
     },
     "SCOPE": {
       "anchor": "scope-and-contribution",
       "canonical_id": "01a1f640-bc00-7068-9a29-678c1f90fea1",
       "envelope": "cs1:manuscript:1:b:br7weqwucai7dqssgabn5z8d8a:fhqakg",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/01_scope.md",
       "title": "Compact codes for work handoffs and selected lookup"
+    },
+    "SELECT": {
+      "anchor": "select-context-or-select-membership",
+      "canonical_id": "01a1f640-bc00-7a41-a2ff-c8e34d722583",
+      "envelope": "cs1:manuscript:1:b:u3guzwskgmpydzzaucwgnzmchw:tgqtgk",
+      "level": 2,
+      "parent": "PORTFOLIO",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Graph-only and paired registry selection"
+    },
+    "SOURCES": {
+      "anchor": "relationship-to-the-literature",
+      "canonical_id": "01a1f640-bc00-7503-b0dc-f6a4b6ce8759",
+      "envelope": "cs1:manuscript:1:b:y96smmqhfoe3cwp7rbzpx5oifr:ztem0m",
+      "level": 2,
+      "parent": "DEPLOY",
+      "source": "manuscript/07_discussion.md",
+      "title": "Published foundations and their roles"
     },
     "SUPPLEMENT": {
       "anchor": "worked-portfolio-export-supplement",
       "canonical_id": "01a1f640-bc00-73b9-8970-353ba25aeb72",
       "envelope": "cs1:manuscript:1:b:eccykgzgx8esxzm5f6jkny687y:3lvcn3",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/08_supplement.md",
       "title": "Worked exports for closure, packaging, and scope"
+    },
+    "TAKEAWAY": {
+      "anchor": "conclusion",
+      "canonical_id": "01a1f640-bc00-7499-9abd-6386e873e79c",
+      "envelope": "cs1:manuscript:1:b:85kgm6c99q4xftobz31hc7wo9o:hfds5w",
+      "level": 2,
+      "parent": "DEPLOY",
+      "source": "manuscript/07_discussion.md",
+      "title": "Local resolution and application trust"
+    },
+    "TIMING": {
+      "anchor": "performance-method",
+      "canonical_id": "01a1f640-bc00-7f34-9871-e5be9cff5c8a",
+      "envelope": "cs1:manuscript:1:b:wobxx1it1ss9y7p79yyrexw7or:gtvxql",
+      "level": 2,
+      "parent": "EVALUATION",
+      "source": "manuscript/06_evaluation.md",
+      "title": "Timing costs by operation and scale"
     },
     "TRUST": {
       "anchor": "cryptographic-evidence-and-trust-boundaries",
       "canonical_id": "01a1f640-bc00-7e0b-8e92-f374ca33afa1",
       "envelope": "cs1:manuscript:1:b:kunxygxx8h7g9eeg8xsm9gzawa:l56rsk",
+      "level": 1,
+      "parent": null,
       "source": "manuscript/05_security.md",
       "title": "Cryptographic evidence for derivation, selection, and authentication"
+    },
+    "VALIDATE": {
+      "anchor": "structure-and-validation-layers",
+      "canonical_id": "01a1f640-bc00-72c2-ae66-82ae033446cb",
+      "envelope": "cs1:manuscript:1:b:ms8ni1pnsfmjmrzhgnuhd85w6e:x9as46",
+      "level": 2,
+      "parent": "REGISTRY",
+      "source": "manuscript/04_registry.md",
+      "title": "Snapshot structure and validation checks"
+    },
+    "VERDICT": {
+      "anchor": "operation-contracts",
+      "canonical_id": "01a1f640-bc00-7069-ba8e-2c7d3603414c",
+      "envelope": "cs1:manuscript:1:b:eucf5qyoaxueorq4i8f6hghemh:kw9x80",
+      "level": 2,
+      "parent": "MODEL",
+      "source": "manuscript/02_model.md",
+      "title": "What each verification step establishes"
     }
   },
   "namespace": "manuscript",
@@ -125,5 +553,5 @@
     "title": "CallSigner manuscript"
   },
   "public_seed_hex": "19a7ab7290c9a4c9bdb8ebf045c34e198fea1c4506ea73b44f316c5f255b24e4",
-  "registry_sha256": "c987e4189a21026a9ab262b69e1fb812974bb569d31c3b032115afbc76cefcba"
+  "registry_sha256": "b8b61bee318bbbf2a4a3ef9f49e740903d09f8c4be8342b512ff648e7fe06f51"
 }

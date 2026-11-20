@@ -19,10 +19,11 @@ class Heading(NamedTuple):
     anchor: str
     previous: str
     title: str | None = None
+    level: int = 1
+    parent: str | None = None
 
 
-# Keep the original HTML fragment when editorial wording changes. The three
-# graphical plates and References use the pinned renderer's literal headings.
+# Keep the original HTML fragments and identity paths when wording changes.
 HEADINGS = (
     Heading("00_graphical_abstract.md", "GRAPHICAL", "graphical-abstract", "Graphical abstract"),
     Heading("00_graphical_case.md", "CASE", "worked-example-harbor-access-survey",
@@ -60,6 +61,192 @@ HEADINGS = (
             "Worked exports for closure, packaging, and scope"),
     Heading("99_references.md", "REFERENCES", "references", "References"),
 )
+SUBHEADINGS = (
+    Heading('02_model.md', 'INPUTS',
+            'objects-and-authorities',
+            'Objects and authorities', 'Issuance inputs and authority boundaries',
+            level=2, parent='MODEL'),
+    Heading('02_model.md', 'VERDICT',
+            'operation-contracts',
+            'Operation contracts', 'What each verification step establishes',
+            level=2, parent='MODEL'),
+    Heading('02_model.md', 'IDEAL',
+            'collision-model',
+            'Collision model', 'Collision bounds for ideal output',
+            level=2, parent='MODEL'),
+    Heading('03_codec.md', 'FRAME',
+            'derivation-message',
+            'Derivation message', 'Byte framing and truncated HMAC',
+            level=2, parent='CODEC'),
+    Heading('03_codec.md', 'PARSE',
+            'envelope-and-parsing',
+            'Envelope and parsing', 'Envelope syntax and strict parsing',
+            level=2, parent='CODEC'),
+    Heading('03_codec.md', 'ENCODE',
+            'reversible-surfaces',
+            'Reversible surfaces', 'Three reversible code formats',
+            level=2, parent='CODEC'),
+    Heading('03_codec.md', 'POLYMOD',
+            'checksum-construction',
+            'Checksum construction', 'Polymod checksum over scope and value',
+            level=2, parent='CODEC'),
+    Heading('03_information.md', 'CAPACITY',
+            'counting-canonical-envelopes',
+            'Counting canonical envelopes', 'Code capacity and visible context',
+            level=2, parent='INFO'),
+    Heading('03_information.md', 'BUDGET',
+            'collision-reserve-and-guessing-experiments',
+            'Collision, reserve, and guessing experiments', 'Collision, reserve, and guessing bounds',
+            level=2, parent='INFO'),
+    Heading('03_information.md', 'DICT',
+            'resolution-with-a-selected-dictionary',
+            'Resolution with a selected dictionary', 'What a selected dictionary reveals',
+            level=2, parent='INFO'),
+    Heading('03_information.md', 'LEAK',
+            'measuring-the-disclosure-of-a-lookup-report',
+            'Measuring the disclosure of a lookup report', 'Disclosure from lookup outcomes',
+            level=2, parent='INFO'),
+    Heading('04_registry.md', 'VALIDATE',
+            'structure-and-validation-layers',
+            'Structure and validation layers', 'Snapshot structure and validation checks',
+            level=2, parent='REGISTRY'),
+    Heading('04_registry.md', 'CANON',
+            'canonical-content-identity',
+            'Canonical content identity', 'Canonical bytes and digest-pinned lookup',
+            level=2, parent='REGISTRY'),
+    Heading('04_registry.md', 'FRESH',
+            'time-and-transitions',
+            'Time and transitions', 'Expiry and admissible snapshot updates',
+            level=2, parent='REGISTRY'),
+    Heading('04_project_case.md', 'ROSTER',
+            'read-the-harbor-handoff',
+            'Read the Harbor handoff', 'The Harbor roster and its dependencies',
+            level=2, parent='HARBOR'),
+    Heading('04_project_case.md', 'EDGES',
+            'type-the-edges-and-close-the-roster',
+            'Type the edges and close the roster', 'Typed links and closed project rosters',
+            level=2, parent='HARBOR'),
+    Heading('04_project_case.md', 'RECORDS',
+            'resolve-the-project-and-its-individual-records',
+            'Resolve the project and its individual records', 'Pinned lookup of project records',
+            level=2, parent='HARBOR'),
+    Heading('04_project_case.md', 'CITING',
+            'resolve-a-cited-source-in-an-editorial-workflow',
+            'Resolve a cited source in an editorial workflow', 'Resolve source identity and cite a passage',
+            level=2, parent='HARBOR'),
+    Heading('04_project_case.md', 'QUOTES',
+            'verify-the-cited-revision',
+            'Verify the cited revision', 'Verify exact revisions and quoted text',
+            level=2, parent='HARBOR'),
+    Heading('04_project_case.md', 'CASEQA',
+            'reproduce-the-example',
+            'Reproduce the example', 'Harbor replay and expected results',
+            level=2, parent='HARBOR'),
+    Heading('04_portfolios.md', 'CLOSURE',
+            'construct-a-complete-handoff-from-requested-members',
+            'Construct a complete handoff from requested members', 'Smallest roster preserving dependencies',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'SELECT',
+            'select-context-or-select-membership',
+            'Select context or select membership', 'Graph-only and paired registry selection',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'HANDOFF',
+            'field-and-review-handoffs',
+            'Field and review handoffs', 'Compare Field and Review handoffs',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'FLAGS',
+            'information-in-the-reported-outcome',
+            'Information in the reported outcome', 'Information revealed by status flags',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'EXPORT',
+            'export-the-selected-columns',
+            'Export the selected columns', 'Reproducible exports across views',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'IMAGE',
+            'what-the-image-reveals',
+            'What the image reveals', 'Information retained in the PNG',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'DIGEST',
+            'what-the-digests-verify',
+            'What the digests verify', 'Artifact digests and replay agreement',
+            level=2, parent='PORTFOLIO'),
+    Heading('05_security.md', 'LINKAGE',
+            'keyed-derivation-public-error-control-and-linkability',
+            'Keyed derivation, public error control, and linkability', 'Keyed derivation and observable linkage',
+            level=2, parent='TRUST'),
+    Heading('05_security.md', 'PINNING',
+            'snapshot-identity-selection-authority-and-distribution',
+            'Snapshot identity, selection authority, and distribution', 'Snapshot integrity and pin authority',
+            level=2, parent='TRUST'),
+    Heading('05_security.md', 'ATTEST',
+            'external-attestation-and-live-exchanges',
+            'External attestation and live exchanges', 'Publisher attestation and live proof',
+            level=2, parent='TRUST'),
+    Heading('06_evaluation.md', 'CONFORM',
+            'conformance-questions',
+            'Conformance questions', 'Conformance claims and test evidence',
+            level=2, parent='EVALUATION'),
+    Heading('06_evaluation.md', 'TIMING',
+            'performance-method',
+            'Performance method', 'Timing costs by operation and scale',
+            level=2, parent='EVALUATION'),
+    Heading('06_evaluation.md', 'BUILDS',
+            'manuscript-production',
+            'Manuscript production', 'Pinned builds and edition checks',
+            level=2, parent='EVALUATION'),
+    Heading('06_evaluation.md', 'MEASURE',
+            'evidence-reporting-rule',
+            'Evidence reporting rule', 'Bind measured results to exact inputs',
+            level=2, parent='EVALUATION'),
+    Heading('07_discussion.md', 'SOURCES',
+            'relationship-to-the-literature',
+            'Relationship to the literature', 'Published foundations and their roles',
+            level=2, parent='DEPLOY'),
+    Heading('07_discussion.md', 'POLICY',
+            'what-the-deployment-has-to-count-and-disclose',
+            'What the deployment has to count and disclose', 'Deployment budgets and disclosure policy',
+            level=2, parent='DEPLOY'),
+    Heading('07_discussion.md', 'REVISION',
+            'persistent-identity-and-document-evidence',
+            'Persistent identity and document evidence', 'Persistent IDs and revision evidence',
+            level=2, parent='DEPLOY'),
+    Heading('07_discussion.md', 'CHANNEL',
+            'channel-choice-and-interpretation',
+            'Channel choice and interpretation', 'Choose a surface for the channel',
+            level=2, parent='DEPLOY'),
+    Heading('07_discussion.md', 'TAKEAWAY',
+            'conclusion',
+            'Conclusion', 'Local resolution and application trust',
+            level=2, parent='DEPLOY'),
+    Heading('08_supplement.md', 'CELLS',
+            'read-one-cell-and-bind-one-image',
+            'Read one cell and bind one image', 'Read matrix outcomes and verify PNG bytes',
+            level=2, parent='SUPPLEMENT'),
+    Heading('08_supplement.md', 'FIELDSET',
+            'field-dependency-closure',
+            'Field dependency closure', 'Field case with a dependency-closed roster',
+            level=2, parent='SUPPLEMENT'),
+    Heading('08_supplement.md', 'PACKAGES',
+            'review-packaging-boundary',
+            'Review packaging boundary', 'Review case across export packaging',
+            level=2, parent='SUPPLEMENT'),
+    Heading('08_supplement.md', 'CROSSES',
+            'joint-handoff-and-a-second-scope',
+            'Joint handoff and a second scope', 'Compare Harbor and Yard across scopes',
+            level=2, parent='SUPPLEMENT'),
+    Heading('08_supplement.md', 'REPLAY',
+            'replay-and-verify-the-three-exports',
+            'Replay and verify the three exports', 'Replay all three pinned exports',
+            level=2, parent='SUPPLEMENT'),
+)
+
+def _ordered_headings():
+    for chapter in HEADINGS:
+        yield chapter
+        yield from (subsection for subsection in SUBHEADINGS if subsection.name == chapter.name)
+
+
+CATALOG = tuple(_ordered_headings())
 FIXTURE = Path("examples/heading-index")
 DOWNLOADS = {
     "heading-index.json": "heading-index.json",
@@ -71,23 +258,57 @@ LABEL_MARKER = 'id="heading-callsigns-link"'
 
 
 def display_heading(spec: Heading) -> str:
-    if spec.title is None:
-        return f"# {spec.previous}"
-    return f"# {spec.title} `({spec.callsign})` {{#{spec.anchor}}}"
+    title = spec.title or spec.previous
+    return f"{'#' * spec.level} {title} `({spec.callsign})` {{#{spec.anchor}}}"
+
+
+def _authored_subsections(lines: list[bytes]):
+    """Find authored level-two ATX headings while skipping literal examples."""
+    fence = b""
+    in_comment = False
+    for index, line in enumerate(lines):
+        if in_comment:
+            in_comment = b"-->" not in line
+            continue
+        marker = re.match(rb"^ {0,3}(`{3,}|~{3,})", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not line[marker.end():].strip():
+                fence = b""
+            continue
+        if marker:
+            fence = marker[1]
+            continue
+        if line.lstrip().startswith(b"<!--"):
+            in_comment = b"-->" not in line
+            continue
+        if line.startswith(b"## "):
+            yield index
 
 
 def reconcile_headings(project: Path, *, apply: bool = False) -> None:
-    """Admit the expected first lines and optionally migrate only those lines."""
+    """Admit the authored H1 and H2 headings and optionally migrate their lines."""
     pending = []
-    for spec in HEADINGS:
-        path = project / "manuscript" / spec.name
-        first, separator, rest = path.read_bytes().partition(b"\n")
-        expected = display_heading(spec).encode("utf-8")
-        if first == expected:
-            continue
-        if not apply or not separator or first != f"# {spec.previous}".encode():
-            raise ValueError(f"{spec.name} does not match its declared heading callsign")
-        pending.append((path, expected + separator + rest))
+    for chapter in HEADINGS:
+        path = project / "manuscript" / chapter.name
+        lines = path.read_bytes().splitlines(keepends=True)
+        authored = (0, *_authored_subsections(lines))
+        expected = (chapter, *(spec for spec in SUBHEADINGS if spec.name == chapter.name))
+        if not lines or len(authored) != len(expected):
+            raise ValueError(f"{chapter.name} has a different authored heading inventory")
+        changed = False
+        for index, spec in zip(authored, expected, strict=True):
+            line = lines[index]
+            text = line.rstrip(b"\r\n")
+            target = display_heading(spec).encode("utf-8")
+            if text == target:
+                continue
+            previous = f"{'#' * spec.level} {spec.previous}".encode()
+            if not apply or text != previous:
+                raise ValueError(f"{spec.name} does not match heading callsign {spec.callsign}")
+            lines[index] = target + line[len(text):]
+            changed = True
+        if changed:
+            pending.append((path, b"".join(lines)))
     for path, data in pending:
         path.write_bytes(data)
 
@@ -105,14 +326,24 @@ class _Identifiers(HTMLParser):
 
 def _index_html(manifest: dict) -> str:
     rows = []
-    for spec in HEADINGS:
+    for spec in CATALOG:
         entry = manifest["headings"][spec.callsign]
         title, anchor, envelope = (
             escape(entry[key], quote=True) for key in ("title", "anchor", "envelope")
         )
+        parent_attribute = parent_link = ""
+        if spec.parent:
+            parent = manifest["headings"][spec.parent]
+            parent_anchor = escape(parent["anchor"], quote=True)
+            parent_attribute = f' data-parent="{spec.parent}"'
+            parent_link = (
+                f'<small class="heading-parent">In <a href="index.html#{parent_anchor}">'
+                f'{spec.parent}</a></small>'
+            )
         rows.append(
-            f'<tr><th scope="row">{spec.callsign}</th><td><a href="index.html#{anchor}">'
-            f'{title}</a></td><td><code>{envelope}</code></td></tr>'
+            f'<tr data-callsign="{spec.callsign}" data-level="{spec.level}"{parent_attribute}>'
+            f'<th scope="row">{spec.callsign}</th><td><a href="index.html#{anchor}">'
+            f'{title}</a>{parent_link}</td><td><code>{envelope}</code></td></tr>'
         )
     downloads = "\n".join(
         f'<li><a href="assets/{target}" download>{label}</a></li>'
@@ -137,6 +368,9 @@ th:first-child{width:18%}
 @media(max-width:40rem){th,td{padding:.4rem}th:first-child{width:24%}}
 code{font-size:.9em}
 tbody th{white-space:nowrap}
+tr[data-level="1"]{background:#f1f3f5}
+.heading-parent{display:block;margin-top:.15rem}
+tr[data-level="2"] th{padding-inline-start:1.2rem}
 @media(max-width:40rem){
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   tbody tr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 .75rem;
@@ -149,9 +383,10 @@ tbody th{white-space:nowrap}
 <body>
 <p><a href="index.html">CallSigner manuscript</a></p>
 <h1>Manuscript heading callsigns</h1>
-<p>Each row connects one authored section to its full CallSigner envelope and its
-location in this edition. Copy the envelope to run a pinned lookup in the
-source package. Choose a heading to open that section in this local copy.</p>
+<p>Each row connects an authored section or subsection to its full CallSigner
+envelope and location in this edition. Subsections link back to their parent
+section. Copy an envelope for a pinned lookup in the source package or choose
+a heading to open it in this local copy.</p>
 <ul>
 """ + downloads + """
 </ul>
@@ -176,18 +411,20 @@ def publish_web_index(project: Path, web: Path) -> dict:
     if not (
         manifest["format"] == "callsigner-manuscript-heading-index"
         and manifest["namespace"] == "manuscript" and manifest["epoch"] == 1
-        and set(manifest["headings"]) == {spec.callsign for spec in HEADINGS}
+        and set(manifest["headings"]) == {spec.callsign for spec in CATALOG}
     ):
         raise ValueError("heading index has a different edition scope or heading inventory")
     for name, key in (("registry.json", "registry_sha256"), ("graph.json", "graph_sha256")):
         if sha256(bundle[name]).hexdigest() != manifest[key]:
             raise ValueError(f"published heading snapshot does not match its pin: {name}")
-    for spec in HEADINGS:
+    for spec in CATALOG:
         row = manifest["headings"][spec.callsign]
         if not (
             row["title"] == (spec.title or spec.previous)
             and row["source"] == f"manuscript/{spec.name}"
             and row["anchor"] == spec.anchor
+            and row["level"] == spec.level
+            and row["parent"] == spec.parent
             and re.fullmatch(r"cs1:manuscript:1:b:[a-z0-9]{26}:[a-z0-9]{6}", row["envelope"])
         ):
             raise ValueError(f"heading index entry differs from the declared heading: {spec.callsign}")
@@ -195,7 +432,7 @@ def publish_web_index(project: Path, web: Path) -> dict:
     source = combined.read_text(encoding="utf-8")
     parser = _Identifiers()
     parser.feed(source)
-    invalid = [spec.anchor for spec in HEADINGS if parser.ids[spec.anchor] != 1]
+    invalid = [spec.anchor for spec in CATALOG if parser.ids[spec.anchor] != 1]
     if invalid:
         raise ValueError(
             "native manuscript lost heading index targets or emitted duplicates: "
@@ -213,15 +450,18 @@ def publish_web_index(project: Path, web: Path) -> dict:
         f'<p {LABEL_MARKER}><a href="{INDEX}">Manuscript heading callsigns and exact envelopes</a></p>'
     )
     combined.write_text(source.replace("</nav>", f"</nav>\n{link}", 1), encoding="utf-8")
-    return {"sections": len(HEADINGS), "index": INDEX,
-            "manifest_sha256": sha256(bundle["heading-index.json"]).hexdigest()}
+    return {
+        "sections": len(CATALOG), "major_sections": len(HEADINGS),
+        "subsections": len(SUBHEADINGS), "index": INDEX,
+        "manifest_sha256": sha256(bundle["heading-index.json"]).hexdigest(),
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--check", action="store_true")
-    action.add_argument("--apply", action="store_true", help="Replace only the declared first lines")
+    action.add_argument("--apply", action="store_true", help="Replace only declared heading lines")
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
     options = parser.parse_args()
     try:

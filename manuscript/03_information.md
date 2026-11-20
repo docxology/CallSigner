@@ -2,7 +2,7 @@
 
 A CallSigner value occupies 128 bits. The uncertainty of its source, the chance of an equality among sampled values, the length of the displayed envelope, and the effort needed to predict a keyed output are separate measurements. Shannon entropy describes uncertainty, Rényi entropy of order two describes equality between independent draws, and min-entropy describes the best single guess [@shannon1948; @renyi1961; @smith2009].
 
-## Counting canonical envelopes
+## Code capacity and visible context `(CAPACITY)` {#counting-canonical-envelopes}
 
 ::: {.definition #def:information-context title="Context and source distribution"}
 Let $C=(N,E,s)$ be the displayed namespace, epoch, and surface. Let $V$ be an admitted value with conditional distribution $p_c$ when $C=c$, and let $Y$ be its canonical envelope. Use $M=2^{128}$ for the size of the raw value space. The all-zero and all-one reserves leave $M-2$ admitted values for each context.
@@ -58,7 +58,7 @@ $$ {#eq:envelope-context-information}
 
 The envelope and $(C,V)$ determine one another, so [@eq:envelope-context-information] follows by the chain rule. An observer who already knows a fixed context learns only through the value. When a namespace describes a project or a surface choice correlates with a recipient, the context itself can convey information. For example, if a sender always uses a voice envelope for an audio handoff and a Base32 envelope for a written one, the tag reveals which workflow was used even if the value distribution is the same in both. The public checksum is a function of this visible information. Correlation through persistent identifiers and contextual metadata is a protocol privacy concern [@rfc6973].
 
-## Collision, reserve, and guessing experiments
+## Collision, reserve, and guessing bounds `(BUDGET)` {#collision-reserve-and-guessing-experiments}
 
 ::: {.proposition #prop:collision-order-two title="Collision in an independent source model"}
 For independent draws $V_1,V_2$ with law $p$, write $H_2(p)$ for order-two Rényi entropy in bits. Then
@@ -145,7 +145,7 @@ $$ {#eq:blind-registry-hit}
 
 Exactly $m$ values out of the $M-2$ admitted values have entries. A seven-record registry therefore gives a blind hit probability of about $2.057\times10^{-38}$. This experiment fixes the registry and samples a value independently. The unseen-frame experiment in [@eq:fresh-frame-guessing] fixes a target frame and samples its unobserved output. A copied envelope with a known binding gives that binding when replayed under the same selected conditions [@prop:static-replay].
 
-## Resolution with a selected dictionary
+## What a selected dictionary reveals `(DICT)` {#resolution-with-a-selected-dictionary}
 
 For fixed seed and issuance scope $C_0=(N,E)$, the raw value is a deterministic function of $U$. Consider an identity source before reserve rejection. The information about that source carried by $V$, conditional on the seed and scope, satisfies
 
@@ -180,7 +180,7 @@ For the member pairs in [@eq:registry-side-information], a decoder supplied with
 A fixed graph $G$ contributes the relation content when it contains that UUID. An unknown value produces a registry miss. A registry member outside $G$ yields a distinct graph miss. A historical result therefore needs the selected registry digest, graph digest, and evaluation instant as well as the envelope.
 
 
-## Measuring the disclosure of a lookup report
+## Disclosure from lookup outcomes `(LEAK)` {#measuring-the-disclosure-of-a-lookup-report}
 
 An observation model says which artifact or field reaches the recipient. The returned status, an exposed UUID, a full graph, and a copied envelope are different observations. An identity prior describes which records the recipient considers probable before receiving the observation. Shannon entropy measures mean uncertainty. Average conditional min-entropy gives the optimal probability of one correct guess [@smith2009; @dodis2008]. When the recipient wants a property such as the record kind, take that property as the quantity to infer. Gain functions generalize this distinction to decisions with graded consequences [@alvim2012].
 

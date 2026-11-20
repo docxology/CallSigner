@@ -1,45 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 789" width="1120" height="789" role="img" aria-labelledby="title description">
-<title id="title">From shared code to usable record</title>
-<desc id="description">Issuers derive a 128-bit value with HMAC and carry it in a voice, Base32, or emoji envelope. Readers decode a shared envelope and choose a pinned registry to obtain a UUID. The graph bound to that registry adds record kind, title, and declared links. Reader-side lookup requires pinned data and an evaluation time.</desc>
-<defs>
-  <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
-  </linearGradient>
-  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-    <path d="M0 0 L7 3.5 L0 7 Z" fill="#3f5d7a"/>
-  </marker>
-</defs>
-<rect width="1120" height="789" rx="0" fill="#ffffff"/>
-<text x="36" y="66" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="37">From shared code to usable record</text>
-<text x="36" y="107" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">One exchange format for projects, tasks, documents, and entities.</text>
-<path d="M36 127 L1084 127" fill="none" stroke="#c8d5df" stroke-width="3"/>
-<rect x="36" y="151" width="1048" height="134" rx="16" fill="#e5f3ef" stroke="#adccc8" stroke-width="2"/>
-<text x="55" y="188" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">ISSUER  /  CREATE A CODE</text>
-<text x="55" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">Seed + scope + UUIDv7</text>
-<path d="M365 221 L425 221" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="456" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">128-bit HMAC value</text>
-<path d="M748 221 L803 221" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="833" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">Envelope</text>
-<text x="55" y="261" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Scope = namespace and epoch</text>
-<text x="833" y="261" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Voice, Base32, emoji</text>
-<text x="38" y="335" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="20">READER  /  RESOLVE A SHARED ENVELOPE</text>
-<rect x="36" y="355" width="332" height="166" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/>
-<text x="52" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Decode</text>
-<text x="52" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Check the form and checksum.</text>
-<text x="52" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Recover scope and value.</text>
-<rect x="394" y="355" width="332" height="166" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/>
-<text x="410" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Registry lookup</text>
-<text x="410" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Find the scoped value.</text>
-<text x="410" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Return its canonical UUID.</text>
-<rect x="752" y="355" width="332" height="166" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/>
-<text x="768" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Graph lookup</text>
-<text x="768" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Join on that UUID.</text>
-<text x="768" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Return kind, title, and links.</text>
-<path d="M369 438 L391 438" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M727 438 L749 438" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="36" y="549" width="1048" height="101" rx="16" fill="#f5f8fa" stroke="#d1dce5" stroke-width="2"/>
-<text x="55" y="587" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">READER-SUPPLIED INPUTS</text>
-<text x="55" y="626" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="580" font-size="20">Select local snapshots with trusted SHA-256 pins. Evaluate registry freshness at a chosen time.</text>
-<text x="38" y="704" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="27">A task result can name a checklist and an assigned team.</text>
-<text x="38" y="750" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="21">Looking up one code needs no issuer seed. The selected data supplies the record context.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="777" viewBox="0 0 1120 777" role="img" aria-labelledby="title description">
+<title id="title">Carry a reference between tools</title>
+<desc id="description">Issuer data creates an envelope. A reader checks it and looks up the scoped value in a pinned registry, then uses the bound graph to recover the kind, title, and links. A portfolio applies the same queries across selected views.</desc>
+
+<rect x="0" y="0" width="1120" height="777" rx="0" fill="#ffffff" stroke="none"/>
+<text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">GRAPHICAL   /   THE METHOD</text>
+<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Carry a reference between tools</text>
+<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Publish an envelope in one place. Resolve it using selected data somewhere else.</text>
+<path d="M34 151H1086" stroke="#cedae3" stroke-width="2"/>
+<rect x="35" y="176" width="1050" height="122" rx="14" fill="#163551" stroke="none"/>
+<text x="56" y="211" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">ISSUE</text>
+<text x="56" y="254" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700">Seed + scope + UUIDv7</text>
+<path d="M412 244H472m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="254" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700">128-bit value</text>
+<text x="500" y="279" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">Truncated HMAC-SHA-256</text>
+<path d="M737 244H796m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="824" y="241" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="740">Envelope</text>
+<text x="824" y="273" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Voice · Base32 · emoji</text>
+<text x="37" y="344" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="730">RESOLVE OFFLINE</text>
+<rect x="35" y="366" width="330" height="123" rx="14" fill="#e8f0fa" stroke="#cedae3"/>
+<text x="51" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">1  /  DECODE</text>
+<text x="51" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Recover the scoped key</text>
+<text x="51" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Check form and checksum.</text>
+<rect x="395" y="366" width="330" height="123" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
+<text x="411" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">2  /  SELECT A REGISTRY</text>
+<text x="411" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Resolve the identity</text>
+<text x="411" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Find the canonical UUID.</text>
+<rect x="755" y="366" width="330" height="123" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
+<text x="771" y="396" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">3  /  JOIN A GRAPH</text>
+<text x="771" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="730">Recover the record</text>
+<text x="771" y="466" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Get its kind, title and links.</text>
+<path d="M370 427H391m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M731 427H750m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35" y="520" width="1050" height="91" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
+<text x="53" y="555" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Inputs supplied by the reader</text>
+<text x="53" y="585" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Expected digests for the selected snapshots and an evaluation time for registry freshness.</text>
+<text x="36" y="668" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">What you can open</text>
+<text x="36" y="706" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">A project roster, a task with dependencies, a document, or a named entity.</text>
+<text x="36" y="743" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Compare multiple selected views in a portfolio export with JSON and a hashable PNG.</text>
 </svg>

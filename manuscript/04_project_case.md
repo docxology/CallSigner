@@ -1,6 +1,6 @@
 # The Harbor workflow from task lookup to citation verification `(HARBOR)` {#worked-example-and-typed-project-context}
 
-## Read the Harbor handoff
+## The Harbor roster and its dependencies `(ROSTER)` {#read-the-harbor-handoff}
 
 The Harbor Access Survey is a fictional project with one inspection job and one publication job. The Field team carries out INSPECT at the landing and works from CHECKLIST, a document it authored. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it authored. CHECKLIST supplies the field procedure. GUIDE communicates it to readers and cites the checklist so they can locate its source.
 
@@ -22,7 +22,7 @@ The registry maps a scoped 128-bit value to a UUID. The graph then maps the UUID
 
 ![Harbor's seven-record handoff. The project contains both tasks, both documents, and both named entities. Follow PUBLISH to its document dependencies and the Review desk, then follow CHECKLIST to the Field team. The lower strip shows the registry-to-graph join used to recover any of those typed records.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
 
-## Type the edges and close the roster
+## Typed links and closed project rosters `(EDGES)` {#type-the-edges-and-close-the-roster}
 
 ::: {.definition #def:project-context title="Project membership and in-scope edges"}
 Let $G(u)$ denote the typed record keyed by UUID $u$ in graph $G$, and let $E_G$ be its set of directed relation triples. A project $p$ has a set of direct members given by its outgoing containment edges.
@@ -55,7 +55,7 @@ If $u\in C_G(p)$ and $u$ has an outgoing relation to $w$, then $w\in C_G(p)$.
 
 **Argument.** A member of a direct roster is a task, document, or entity, so its outgoing edges are non-containment edges by [@tbl:project-relations]. Apply [@eq:project-edge-scope] to $p\in P_G(u)$ to conclude $p\in P_G(w)$. For Harbor this closes the chain from PUBLISH to CHECKLIST and its recorded author FIELD inside one roster. The rule also covers shared documents and entities across projects.
 
-## Resolve the project and its individual records
+## Pinned lookup of project records `(RECORDS)` {#resolve-the-project-and-its-individual-records}
 
 For [@eq:project-resolution], choose registry $S$ and graph $G$ by their separate canonical SHA-256 digests. Validate their binding and select the instant $t$ for registry freshness. Let $\operatorname{id}$ extract the UUID from a registry binding and $\operatorname{expand}_{S}$ perform the exact lookup in [@def:scoped-lookup].
 
@@ -102,7 +102,7 @@ callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
   --at 2026-11-17T12:00:00Z
 ~~~
 
-## Resolve a cited source in an editorial workflow
+## Resolve source identity and cite a passage `(CITING)` {#resolve-a-cited-source-in-an-editorial-workflow}
 
 The fictional Review editor prepares GUIDE for readers who will consult it for access procedures. Section 2 of GUIDE quotes a concrete instruction from CHECKLIST section 1. The procedure tells Field to record the tide stage before inspecting the landing. The quotation and citation let a reader trace that instruction to its source. The graph identifies the two documents and records that PUBLISH uses both. The editor supplies the citation occurrence, including the location in each document and the reason for the citation. CiTO likewise distinguishes the reference made in a citing work from its bibliographic resource and provides a vocabulary for reasons to cite a source [@shotton2010cito].
 
@@ -137,7 +137,7 @@ The walkthrough checks $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ after resolvi
 
 Applying [@eq:citation-source-projection] to separate instances of [@def:editorial-citation] can yield the same target UUID. Those instances can reuse the same Base32 CHECKLIST envelope in this scope. To verify a quotation or identify an exact edition, the editorial system must also obtain the source bytes and verify the relevant revision or digest. The registry and graph pins establish which identity and relation assertions the reader selected. A production bibliography can associate a DOI or other persistent identifier with a local document UUID while keeping citation occurrences in the writing system.
 
-## Verify the cited revision
+## Verify exact revisions and quoted text `(QUOTES)` {#verify-the-cited-revision}
 
 The editorial exercise ships two small UTF-8 documents and an application-side citation evidence sidecar. It pins the registry and graph separately from the document bytes. First resolve the graph records and PUBLISH's inputs. Then match the source bytes, locate the stipulated sections, and compare the quoted sentence under the cited section with the quoting paragraph. [@fig:citation-audit] shows the three checks on the same worked occurrence.
 
@@ -149,7 +149,7 @@ The checker reports successful fixture replay. Independently selected pins and a
 python examples/project/citation_evidence.py --check
 ~~~
 
-## Reproduce the example
+## Harbor replay and expected results `(CASEQA)` {#reproduce-the-example}
 
 The independent vector oracle derives all seven fixture values using a public 32-byte sequence with integers 0 through 31, then emits their three surfaces and the digest pair. Check the committed fixtures from a source checkout.
 

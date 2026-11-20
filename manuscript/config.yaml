@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "The exact INFO callsign envelope decodes to a scoped value. A selected registry returns its UUID, and the bound graph identifies the information theory section as a document in the manuscript project."
+      "alt": "The cover prints the exact envelopes and UUIDs for INFO and its LEAK subsection. The pinned registry and graph resolve each heading document, and the reading index points to its location and parent."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

@@ -12,11 +12,11 @@ A resolution request contains an envelope $c$ and a selected registry $S$. A gra
 
 The method composes four contracts. Injective framing gives each allowed context and UUID one byte message. Canonical surfaces give each scope, surface, and value one admitted envelope. A selected registry supplies at most one binding for a scoped value. The graph supplies at most one typed record per UUID and checks the kinds and project membership of relationship endpoints. [@def:resolution-request] makes data selection a caller input. The provenance of a trusted pin determines which file comparison the caller can rely on [@def:pin-authority]. Publisher identity, a live speaker's identity, exact document bytes, and application permissions each require evidence for that claim [@tbl:security-boundaries].
 
-This paper uses its section titles as a working example. A short label such as `INFO` identifies a row in the manuscript heading index. That row supplies an exact envelope, and the pinned registry and graph resolve it to a section document with a stable UUID. The combined HTML includes the full index after the table of contents. From an installed source checkout, resolve the envelope printed on the cover.
+This paper uses its headings as a working example. `INFO` labels a main section, and `LEAK` labels its subsection on disclosure from lookup outcomes. Each has its own envelope and UUID. The pinned registry and graph resolve the heading document, and the index supplies its parent and location. Open LEAK from the HTML cover or browse the full index after the table of contents. From an installed source checkout, resolve the subsection envelope printed on the cover.
 
 ~~~sh
 python examples/heading-index/replay.py resolve \
-  cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra
+  cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
 ~~~
 
 The fictional Harbor Access Survey demonstrates inspection and publication handoffs. The Field team inspects a landing using the Field checklist. The Review desk prepares an Access guide, which quotes the checklist's procedure. [@fig:graphical-case] relates the work records and [@tbl:harbor-citation-occurrence] traces the quoted passage to its source. The callsign `HARBOR` names the project record. The shorthand `harbor/7` identifies namespace `harbor` and epoch `7`, the scope shared by all seven records in [@tbl:project-catalog].
