@@ -20,7 +20,7 @@ The cover takes its publication identifier from `publication.doi` in `manuscript
 
 ## Heading callsigns
 
-The manuscript demonstrates CallSigner using enrolled section records. The twelve body headings use a descriptive title with a short callsign. The three opening plates and the bibliography keep the headings required by the template. All sixteen authored sections appear in the index. The registry, graph, and full envelopes can be replayed independently, and the combined HTML includes a local crosswalk. [Heading index fixture and commands](../examples/heading-index/README.md)
+The manuscript demonstrates CallSigner using enrolled section and subsection records. All sixteen main sections and forty-four subsections have a visible short callsign, an exact envelope, and a stable HTML anchor. The graph resolves each heading as a document in the manuscript project. The index records which main section contains each subsection in the authored hierarchy. The combined HTML links the cover's selectable subsection code to its reading location and includes the full local index after the contents. [Heading index fixture and commands](../examples/heading-index/README.md)
 
 ## Rendering prerequisites
 

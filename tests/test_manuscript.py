@@ -55,9 +55,15 @@ def test_harbor_plate_displays_the_published_inspection_envelope() -> None:
 def test_cover_identifiers_match_the_executable_heading_index() -> None:
     data = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())
     info = data["headings"]["INFO"]
+    leak = data["headings"]["LEAK"]
+    assert RENDER.cover_example(data) == {
+        "callsign": "LEAK", "anchor": leak["anchor"], "envelope": leak["envelope"], "parent": "INFO",
+    }
     expected = {
         "info-envelope": info["envelope"],
         "info-uuid": info["canonical_id"],
+        "leak-envelope": leak["envelope"],
+        "leak-uuid": leak["canonical_id"],
         "registry-prefix": "Registry  " + data["registry_sha256"][:16],
         "graph-prefix": "Graph  " + data["graph_sha256"][:16],
     }

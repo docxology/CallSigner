@@ -1,3 +1,3 @@
-# Worked example: Harbor Access Survey
+# Worked example: Harbor Access Survey `(CASE)` {#worked-example-harbor-access-survey}
 
-![The fictional survey shows how a project connects tasks, documents, and teams. Read each task card for its assignment and follow the arrows for document use and authorship. The Access guide cites the checklist's tide-stage instruction. Try the printed INSPECT envelope with the Full fixture pins to resolve the task and its two outgoing links.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}
+![The fictional Harbor Access Survey contains the six pictured members. Follow the task rows to the document used and the team assigned. Publication also uses CHECKLIST, and the guide cites its tide-stage instruction. The printed INSPECT envelope is the checked fixture value for the inspection task.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}

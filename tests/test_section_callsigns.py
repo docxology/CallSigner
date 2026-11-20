@@ -1,7 +1,7 @@
-"""Check the exact authored-section fixture and its edition links."""
+"""Check the authored heading inventory, exact envelopes, and edition links."""
 
-import json
 import runpy
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -13,48 +13,77 @@ FIXTURE = ROOT / "examples/heading-index"
 REPLAY = runpy.run_path(str(FIXTURE / "replay.py"))
 
 
-def test_all_authored_sections_and_exact_envelopes_match():
+def test_all_authored_headings_and_exact_envelopes_match():
     built = REPLAY["build_fixture"]()
     assert built == {name: (FIXTURE / name).read_bytes() for name in built}
-    manifest = json.loads(built["heading-index.json"])
+    manifest, graph = REPLAY["load_selected_fixture"]()
     headings = manifest["headings"]
-    assert len(headings) == 16
+    assert Counter(heading["level"] for heading in headings.values()) == {1: 16, 2: 44}
     assert {record["source"] for record in headings.values()} == {
         f"manuscript/{item.name}" for item in TOOLS["HEADINGS"]
     }
     for callsign, entry in headings.items():
-        assert REPLAY["resolve"](entry["envelope"]) == {
+        assert REPLAY["resolve_in_fixture"](entry["envelope"], manifest, graph) == {
             "callsign": callsign, "kind": "document", **entry,
         }
+        if entry["level"] == 2:
+            chapter = headings[entry["parent"]]
+            assert chapter["level"] == 1 and chapter["source"] == entry["source"]
+            assert entry["canonical_id"] == REPLAY["fixture_identity"](
+                f'{entry["source"]}#{entry["anchor"]}'
+            )
+        else:
+            assert entry["parent"] is None
+            assert entry["canonical_id"] == REPLAY["fixture_identity"](entry["source"])
     project = REPLAY["resolve"](manifest["project"]["envelope"])
     assert project["kind"] == "project" and set(project["members"]) == set(headings)
+    assert len(graph.records) == 61
     info = headings["INFO"]
     assert info["envelope"] == "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra"
     assert info["canonical_id"] == "01a1f640-bc00-75a8-be4c-de2a61e25792"
+    leak = headings["LEAK"]
+    assert leak["envelope"] == "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7"
+    assert leak["canonical_id"] == "01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8" and leak["parent"] == "INFO"
     with pytest.raises(RegistryError):
-        REPLAY["resolve"]("INFO")
+        REPLAY["resolve"]("LEAK")
 
 
-def test_apply_keeps_special_headings_and_rest_of_each_file(tmp_path):
+def test_apply_changes_only_authored_heading_lines(tmp_path):
     manuscript = tmp_path / "manuscript"
     manuscript.mkdir()
-    tail = b"\n\nBody keeps its bytes.\n"
-    for spec in TOOLS["HEADINGS"]:
-        (manuscript / spec.name).write_bytes(f"# {spec.previous}".encode() + tail)
+    tail = b"\n\nBody keeps its bytes.\n\n~~~md\n## A literal example\n~~~\n\n"
+    previous = {}
+    for chapter in TOOLS["HEADINGS"]:
+        path = manuscript / chapter.name
+        specs = [spec for spec in TOOLS["CATALOG"] if spec.name == chapter.name]
+        data = tail.join(f"{'#' * spec.level} {spec.previous}".encode() for spec in specs)
+        previous[path] = data + tail
+        path.write_bytes(previous[path])
+    unwanted = manuscript / "03_information.md"
+    unwanted.write_bytes(previous[unwanted] + b"## An undeclared authored subsection\n")
+    with pytest.raises(ValueError, match="different authored heading inventory"):
+        TOOLS["reconcile_headings"](tmp_path, apply=True)
+    for path, text in previous.items():
+        if path != unwanted:
+            assert path.read_bytes() == text
+    unwanted.write_bytes(previous[unwanted])
     TOOLS["reconcile_headings"](tmp_path, apply=True)
     TOOLS["reconcile_headings"](tmp_path)
-    for spec in TOOLS["HEADINGS"]:
-        heading = TOOLS["display_heading"](spec).encode("utf-8")
-        assert (manuscript / spec.name).read_bytes() == heading + tail
-    assert (manuscript / "99_references.md").read_bytes() == b"# References" + tail
-    assert (manuscript / "00_graphical_abstract.md").read_bytes() == b"# Graphical abstract" + tail
+    for chapter in TOOLS["HEADINGS"]:
+        path = manuscript / chapter.name
+        specs = [spec for spec in TOOLS["CATALOG"] if spec.name == chapter.name]
+        expected = tail.join(TOOLS["display_heading"](spec).encode("utf-8") for spec in specs)
+        assert path.read_bytes() == expected + tail
 
 
-def test_portable_crosswalk_keeps_anchors_and_exact_downloads(tmp_path):
+def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path):
     (tmp_path / "assets").mkdir()
     edition = tmp_path / "index.html"
     start = '<html><body><nav id="TOC"></nav><main>'
-    headings = [f'<h1 id="{item.anchor}">{item.previous}</h1>' for item in TOOLS["HEADINGS"]]
+    headings = [
+        f'<h{item.level} id="{item.anchor}">{item.previous}</h{item.level}>'
+        for item in TOOLS["CATALOG"]
+    ]
     end = "</main></body></html>"
     edition.write_text(start + "\n".join(headings[1:]) + end)
     with pytest.raises(ValueError, match="lost heading index targets"):
@@ -64,10 +93,14 @@ def test_portable_crosswalk_keeps_anchors_and_exact_downloads(tmp_path):
         TOOLS["publish_web_index"](ROOT, tmp_path)
     edition.write_text(start + "\n".join(headings) + end)
     summary = TOOLS["publish_web_index"](ROOT, tmp_path)
-    assert summary["sections"] == 16 and summary["index"] == "heading-index.html"
+    assert summary["sections"] == 60 and summary["index"] == "heading-index.html"
+    assert (summary["major_sections"], summary["subsections"]) == (16, 44)
     assert 'href="heading-index.html"' in edition.read_text()
     index = (tmp_path / "heading-index.html").read_text()
     assert 'href="index.html#information-representation-and-side-information"' in index
-    assert "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra" in index
+    assert 'href="index.html#measuring-the-disclosure-of-a-lookup-report"' in index
+    assert 'data-callsign="LEAK" data-level="2" data-parent="INFO"' in index
+    assert '<small class="heading-parent">In <a href="index.html#information-' in index
+    assert "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7" in index
     for name, output in TOOLS["DOWNLOADS"].items():
         assert (tmp_path / "assets" / output).read_bytes() == (FIXTURE / name).read_bytes()
