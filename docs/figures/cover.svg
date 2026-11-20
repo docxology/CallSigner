@@ -1,33 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="722" viewBox="0 0 1120 722" role="img" aria-labelledby="title description">
-<title id="title">Resolve a section of this paper with CallSigner</title>
-<desc id="description">The callsign INFO addresses the information theory section. Decode cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra, look up its value in the selected manuscript / 1 registry to obtain 01a1f640-bc00-75a8-be4c-de2a61e25792, then join it to the document record in the bound graph. The heading index provides the full SHA-256 pins and the evaluation time.</desc>
-<defs><linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1c32"/><stop offset="1" stop-color="#1b4356"/></linearGradient></defs>
-<rect width="1120" height="722" rx="24" fill="url(#background)"/>
-<text x="44" y="59" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">RESOLVE A SECTION OF THIS PAPER</text>
-<text x="44" y="123" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="760">From shared code to a place to read</text>
-<text x="45" y="169" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Start with INFO, the callsign beside the information theory section title.</text>
-<rect x="43" y="198" width="1034" height="111" rx="15" fill="#10253b" stroke="#56798c"/>
-<text x="62" y="234" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="730">INFO  ·  SCOPE manuscript / 1  ·  Z-BASE-32 ENVELOPE</text>
-<text id="info-envelope" x="62" y="281" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra</text>
-<rect x="43" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
-<text x="59" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">1   DECODE</text>
-<text x="59" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read scope and value</text>
-<text x="59" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Check form and checksum</text>
-<rect x="400" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
-<text x="416" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">2   LOOK UP</text>
-<text x="416" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read the selected registry</text>
-<text x="416" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Bind the scoped value to a UUID</text>
-<rect x="757" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
-<text x="773" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">3   JOIN</text>
-<text x="773" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read the bound graph</text>
-<text x="773" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Get section title and membership</text>
-<path d="M368 399h23m-8-6 8 6-8 6M725 399h23m-8-6 8 6-8 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="43" y="488" width="1034" height="95" rx="12" fill="#e5f3ef"/>
-<text x="63" y="522" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">DOCUMENT RECORD  ·  SECTION IDENTITY</text>
-<text id="info-uuid" x="63" y="560" fill="#132d46" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">01a1f640-bc00-75a8-be4c-de2a61e25792</text>
-<text x="723" y="558" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650">Project membership: MANUSCRIPT</text>
-<text x="46" y="629" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">PIN PREFIXES</text>
-<text id="registry-prefix" x="220" y="629" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">Registry  c987e4189a21026a</text>
-<text id="graph-prefix" x="615" y="629" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">Graph  79c5113b34b45b3f</text>
-<text x="46" y="674" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">The heading index holds 16 section records, both full pins, and the exact evaluation time.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="716" viewBox="0 0 1120 716" role="img" aria-labelledby="title description">
+<title id="title">Find a precise place to read</title>
+<desc id="description">INFO is a main section identified by cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra. LEAK is its subsection, identified by cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7. The selected registry resolves each envelope to a distinct UUID. The bound graph returns a heading document and the index identifies its rendered location and parent.</desc>
+<defs><linearGradient id="field" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0c1c32"/><stop offset="1" stop-color="#18435a"/></linearGradient></defs>
+<rect x="0" y="0" width="1120" height="716" rx="22" fill="url(#field)" stroke="none"/>
+<text x="43" y="51" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">WORKING EXAMPLE   /   SCOPE manuscript / 1</text>
+<text x="41" y="117" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="53" font-weight="750">Find a precise place to read</text>
+<text x="45" y="162" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">This paper uses CallSigner to address a section or one subsection.</text>
+<rect x="43" y="192" width="1033" height="105" rx="14" fill="#152f49" stroke="#587389"/>
+<text x="60" y="223" fill="#ade2d2" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">INFO</text>
+<text x="162" y="221" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="720">MAIN SECTION</text>
+<text x="60" y="252" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="660">Information in the code and in the selected registry</text>
+<text id="info-envelope" x="60" y="281" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra</text>
+<rect x="89" y="316" width="987" height="105" rx="14" fill="#152f49" stroke="#587389"/>
+<text x="106" y="347" fill="#ade2d2" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">LEAK</text>
+<text x="208" y="345" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="720">SUBSECTION OF INFO</text>
+<text x="106" y="376" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="660">Disclosure from lookup outcomes</text>
+<text id="leak-envelope" x="106" y="405" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
+<path d="M57 303V368H80" fill="none" stroke="#ade2d2" stroke-width="3"/>
+<rect x="43" y="449" width="1034" height="112" rx="14" fill="#e6f3ef" stroke="none"/>
+<text x="62" y="480" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">DECODE → PINNED REGISTRY → BOUND GRAPH → HEADING INDEX</text>
+<text x="62" y="518" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">Main UUID</text>
+<text x="560" y="518" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">Subsection UUID</text>
+<text id="info-uuid" x="62" y="543" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1f640-bc00-75a8-be4c-de2a61e25792</text>
+<text id="leak-uuid" x="560" y="543" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8</text>
+<text x="44" y="607" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="620">60 headings in the MANUSCRIPT project. The index adds parent links and locations.</text>
+<text x="44" y="643" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Pin prefixes</text>
+<text id="registry-prefix" x="220" y="643" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Registry  b8b61bee318bbbf2</text>
+<text id="graph-prefix" x="635" y="643" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Graph  8462f6c3ebd594ba</text>
+<text x="44" y="679" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Use the full pins and the recorded evaluation time from the heading index.</text>
 </svg>

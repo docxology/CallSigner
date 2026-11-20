@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 NAMESPACE = "manuscript"
 EPOCH = 1
+REGISTRY_VERSION = "1.1.0"
 GENERATED = "2026-11-20T00:00:00Z"
 AT = "2026-11-20T12:00:00Z"
 EXPIRES = "2027-11-20T00:00:00Z"
@@ -31,10 +32,10 @@ def json_bytes(document: object) -> bytes:
     return (json.dumps(document, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
-def fixture_identity(path: str) -> str:
-    """Construct this demonstration UUIDv7 from a fixed instant and the stable source path."""
+def fixture_identity(source_key: str) -> str:
+    """Derive a demo UUIDv7 from the stable source key and a fixed instant."""
     ms = int(datetime.fromisoformat(GENERATED).timestamp()) * 1000
-    suffix = int.from_bytes(sha256(DOMAIN + path.encode("ascii")).digest(), "big") % (1 << 74)
+    suffix = int.from_bytes(sha256(DOMAIN + source_key.encode("ascii")).digest(), "big") % (1 << 74)
     return str(UUID(int=(
         (ms << 80) | (7 << 76) | ((suffix >> 62) << 64) | (2 << 62) | (suffix & ((1 << 62) - 1))
     )))
@@ -46,13 +47,14 @@ def build_fixture() -> dict[str, bytes]:
     headings = {}
     entries = []
     records = []
-    for spec in source["HEADINGS"]:
+    for spec in source["CATALOG"]:
         path = f"manuscript/{spec.name}"
-        canonical_id = fixture_identity(path)
+        source_key = f"{path}#{spec.anchor}" if spec.level == 2 else path
+        canonical_id = fixture_identity(source_key)
         title = spec.title or spec.previous
         headings[spec.callsign] = {
             "source": path, "anchor": spec.anchor, "canonical_id": canonical_id,
-            "title": title,
+            "title": title, "level": spec.level, "parent": spec.parent,
             "envelope": derive(SEED, canonical_id, namespace=NAMESPACE, epoch=EPOCH, surface="b"),
         }
         entries.append({
@@ -80,7 +82,7 @@ def build_fixture() -> dict[str, bytes]:
         ],
     })
     registry = Registry.from_dict({
-        "format": "callsigner-registry", "schema_version": "1.0.0", "version": "1.0.0",
+        "format": "callsigner-registry", "schema_version": "1.0.0", "version": REGISTRY_VERSION,
         "namespace": NAMESPACE, "epoch": EPOCH, "generated": GENERATED, "expires": EXPIRES,
         "entries": sorted(entries, key=lambda item: item["canonical_id"]),
     })
@@ -97,7 +99,7 @@ def build_fixture() -> dict[str, bytes]:
     return {"registry.json": registry.to_json(), "graph.json": graph.to_json(), MANIFEST: json_bytes(manifest)}
 
 
-def resolve(envelope: str) -> dict:
+def load_selected_fixture() -> tuple[dict, ProjectGraph]:
     manifest = json.loads((HERE / MANIFEST).read_bytes())
     registry = Registry.from_json(
         (HERE / "registry.json").read_bytes(), expected_sha256=manifest["registry_sha256"],
@@ -106,6 +108,10 @@ def resolve(envelope: str) -> dict:
     graph = ProjectGraph.from_json(
         (HERE / "graph.json").read_bytes(), registry=registry, expected_sha256=manifest["graph_sha256"],
     )
+    return manifest, graph
+
+
+def resolve_in_fixture(envelope: str, manifest: dict, graph: ProjectGraph) -> dict:
     record = graph.resolve(envelope)
     if record.kind == "project":
         return {
@@ -117,6 +123,10 @@ def resolve(envelope: str) -> dict:
     if record.canonical_id != entry["canonical_id"] or record.title != entry["title"]:
         raise ValueError("heading crosswalk does not match the selected graph record")
     return {"callsign": record.callsign, "kind": record.kind, **entry}
+
+
+def resolve(envelope: str) -> dict:
+    return resolve_in_fixture(envelope, *load_selected_fixture())
 
 
 def main() -> int:
@@ -143,14 +153,14 @@ def main() -> int:
         for name, payload in expected.items():
             if (HERE / name).read_bytes() != payload:
                 raise ValueError(f"{name} does not match the reproducible heading fixture")
-        manifest = json.loads(expected[MANIFEST])
-        caught = []
+        manifest, graph = load_selected_fixture()
         for callsign, entry in manifest["headings"].items():
-            record = resolve(entry["envelope"])
+            record = resolve_in_fixture(entry["envelope"], manifest, graph)
             if record != {"callsign": callsign, "kind": "document", **entry}:
-                caught.append(callsign)
-        if caught or set(resolve(manifest["project"]["envelope"])["members"]) != set(manifest["headings"]):
-            raise ValueError("a checked envelope does not resolve to its declared manuscript heading")
+                raise ValueError(f"{callsign} does not resolve to its declared manuscript heading")
+        owner = resolve_in_fixture(manifest["project"]["envelope"], manifest, graph)
+        if set(owner["members"]) != set(manifest["headings"]):
+            raise ValueError("the manuscript project roster differs from the heading inventory")
         print(f"Verified {len(manifest['headings'])} pinned manuscript heading envelopes.")
     except (KeyError, OSError, ValueError) as failure:
         parser.exit(1, f"Heading fixture: {failure}\n")

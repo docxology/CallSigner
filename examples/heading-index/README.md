@@ -1,45 +1,37 @@
 # Manuscript heading callsigns
 
-Each authored first-level heading in the CallSigner manuscript has its own
-identity in this public fixture. The sections are document records contained by
-the MANUSCRIPT project. Their short callsigns appear in the reading copy and in
-the [heading index](heading-index.json), which also supplies every exact
-envelope, source path, and rendered HTML fragment. The selected canonical
-[registry](registry.json) and [graph](graph.json) contain 17 records, including
-the project and all 16 authored sections.
+The public fixture enrolls all 16 main sections and 44 subsections as document
+records in the MANUSCRIPT project. The rendered headings show short labels such
+as INFO and LEAK. The [heading index](heading-index.json) supplies the full
+envelope, UUID, source path, and stable HTML fragment for each label. It also
+names the parent main section of each subsection. The selected
+[registry](registry.json) and [graph](graph.json) contain 61 records, including
+the project.
 
 Install CallSigner, then run from the checkout or unpacked source distribution.
 
 ~~~sh
 python examples/heading-index/replay.py check
-python examples/heading-index/replay.py resolve cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra
+python examples/heading-index/replay.py resolve cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
 ~~~
 
-The second command returns section INFO, UUID
-`01a1f640-bc00-75a8-be4c-de2a61e25792`, and the location of the information
-section in the manuscript. Supply a complete envelope to the resolver. The
-callsign INFO is the display label returned after lookup. The published index
-contains the envelopes for all sections and the project itself. Resolving the
-project's envelope returns the list of section callsigns.
-
-The portable HTML edition links to its local heading index below the contents.
-The crosswalk provides the full codes, links to the existing section anchors,
-and downloads of the JSON index and both pinned snapshots.
+The second command resolves LEAK to the subsection on disclosure from lookup
+outcomes, with its exact UUID and HTML fragment. The registry and graph supply
+the document identity and title. The index supplies the parent INFO and reading
+location. Supply the complete envelope to the resolver. The HTML cover lets
+you copy the same envelope or open the subsection. The full offline index
+groups subsections under their main headings and offers downloads of all three
+fixture files.
 
 ## Identities and reproducibility
 
-The UUIDv7 fixture uses a fixed example timestamp and a domain-separated digest
-of each source path. The public seed, namespace `manuscript`, and epoch `1` are
-fixed. Changing a heading title or page number leaves that path identity and
-its derived envelope unchanged. A changed title in the graph changes the
-canonical graph digest. A renamed source path requires an explicit new identity
-choice. The recorded evaluation instant selects a repeatable freshness result.
-
-The three graphical plates and References retain their literal source headings
-for the native template. The fixture enrolls all four and maps their envelopes
-to the same anchors. The remaining first-level headings show the resolved short
-callsign in parentheses. The template-generated execution evidence is outside
-the set of authored sections.
+The UUIDv7 fixture uses a fixed example timestamp. Main section identities use
+a domain-separated digest of the source path, and subsection identities use the
+source path and stable heading anchor with their own domain. The public seed,
+namespace `manuscript`, and epoch `1` are fixed. A title or page number change
+can retain the identifier and envelope. A different title changes the
+canonical graph digest. The template-generated execution appendix sits
+outside the authored heading inventory.
 
 To reproduce the three fixture files in a new directory, run:
 

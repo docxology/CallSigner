@@ -1,49 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 825" width="1120" height="825" role="img" aria-labelledby="title description">
-<title id="title">Compare what each handoff can resolve</title>
-<desc id="description">Export rows are submitted envelopes and columns are selected snapshot pairs. The Harbor inspection envelope resolves to a typed task in Full, a binding only in Review graph-only, and a registry miss in Review paired. Equipment Yard has an independent scope. Canonical JSON records the exact PNG hash and comparison inputs.</desc>
-<defs>
-  <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
-  </linearGradient>
-  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-    <path d="M0 0 L7 3.5 L0 7 Z" fill="#3f5d7a"/>
-  </marker>
-</defs>
-<rect width="1120" height="825" rx="0" fill="#ffffff"/>
-<text x="36" y="66" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="37">Compare what each handoff can resolve</text>
-<text x="36" y="107" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">A portfolio export tests the same codes against selected registry and graph pairs.</text>
-<path d="M36 127 L1084 127" fill="none" stroke="#c8d5df" stroke-width="3"/>
-<rect x="36" y="153" width="332" height="111" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/>
-<text x="52" y="196" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="27">Rows</text>
-<text x="52" y="236" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Codes to resolve</text>
-<rect x="394" y="153" width="332" height="111" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/>
-<text x="410" y="196" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="27">Columns</text>
-<text x="410" y="236" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Pinned views to compare</text>
-<rect x="752" y="153" width="332" height="111" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/>
-<text x="768" y="196" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="27">Outputs</text>
-<text x="768" y="236" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Canonical JSON + linked PNG</text>
-<path d="M369 210 L391 210" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M727 210 L749 210" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="38" y="321" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="20">WORKED EXAMPLE  /  SAME HARBOR INSPECT CODE</text>
-<rect x="36" y="348" width="332" height="190" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/>
-<text x="52" y="388" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="25">Full</text>
-<text x="52" y="427" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">7 bindings · 7 graph records</text>
-<text x="52" y="478" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="24">Typed task</text>
-<text x="52" y="514" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Identity and task context</text>
-<rect x="394" y="348" width="332" height="190" rx="16" fill="#f9f0df" stroke="#c8d5df" stroke-width="2"/>
-<text x="410" y="388" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="25">Review graph-only</text>
-<text x="410" y="427" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">7 bindings · 6 graph records</text>
-<text x="410" y="478" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="24">Registry binding only</text>
-<text x="410" y="514" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Identity remains available</text>
-<rect x="752" y="348" width="332" height="190" rx="16" fill="#f8ecee" stroke="#c8d5df" stroke-width="2"/>
-<text x="768" y="388" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="25">Review paired</text>
-<text x="768" y="427" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">6 bindings · 6 graph records</text>
-<text x="768" y="478" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="24">Absent from registry</text>
-<text x="768" y="514" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">The scoped key has no entry</text>
-<rect x="36" y="570" width="1048" height="97" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/>
-<text x="55" y="609" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="24">A separate scope</text>
-<text x="55" y="644" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="21">The Harbor code is out of scope in Equipment Yard, which has its own INSPECT task.</text>
-<rect x="36" y="692" width="1048" height="97" rx="16" fill="#14354d" stroke="#14354d" stroke-width="2"/>
-<text x="55" y="729" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">REPRODUCIBLE RESULT</text>
-<text x="55" y="764" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="590" font-size="21">The JSON records the selections, evaluation time, outcomes, and SHA-256 of the exact PNG.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="774" viewBox="0 0 1120 774" role="img" aria-labelledby="title description">
+<title id="title">Compare what each view can recover</title>
+<desc id="description">Three Harbor views supply a typed task, a registry binding only, or no binding for the same inspection envelope. Equipment Yard excludes it by scope. A canonical JSON result records the comparison and the SHA-256 of its PNG.</desc>
+
+<rect x="0" y="0" width="1120" height="774" rx="0" fill="#ffffff" stroke="none"/>
+<text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">MATRIX   /   PORTABLE RESULTS</text>
+<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Compare what each view can recover</text>
+<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Keep the query fixed. Change the pinned snapshots selected for the lookup.</text>
+<path d="M34 151H1086" stroke="#cedae3" stroke-width="2"/>
+<rect x="35" y="177" width="1050" height="99" rx="14" fill="#163551" stroke="none"/>
+<text x="55" y="215" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">SAME QUERY  /  INSPECT</text>
+<text x="55" y="251" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Three Harbor columns give three results at one evaluation time.</text>
+<rect x="35" y="307" width="342" height="181" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
+<text x="51" y="348" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="740">Full</text>
+<text x="51" y="385" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">7 bindings · 7 records</text>
+<text x="51" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Typed task</text>
+<text x="51" y="464" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">UUID and task context</text>
+<rect x="389" y="307" width="342" height="181" rx="14" fill="#f9efda" stroke="#cedae3"/>
+<text x="405" y="348" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="740">Review graph-only</text>
+<text x="405" y="385" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">7 bindings · 6 records</text>
+<text x="405" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Registry binding only</text>
+<text x="405" y="464" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">UUID still available</text>
+<rect x="743" y="307" width="342" height="181" rx="14" fill="#f8e9ee" stroke="#cedae3"/>
+<text x="759" y="348" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="740">Review paired</text>
+<text x="759" y="385" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">6 bindings · 6 records</text>
+<text x="759" y="435" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Absent from registry</text>
+<text x="759" y="464" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">No binding for the scoped key</text>
+<rect x="35" y="516" width="1050" height="105" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
+<text x="54" y="556" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Equipment Yard</text>
+<text x="54" y="590" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">The Harbor envelope is out of scope. Yard has a distinct task also called INSPECT.</text>
+<rect x="35" y="653" width="1050" height="91" rx="14" fill="#163551" stroke="none"/>
+<text x="54" y="688" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">EXPORT</text>
+<text x="54" y="720" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="580">Canonical JSON records the selections, results, and SHA-256 of the exact PNG.</text>
 </svg>

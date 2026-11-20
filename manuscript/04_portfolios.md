@@ -4,7 +4,7 @@ The Harbor coordinator prepares two handoffs from the Full roster in [@tbl:proje
 
 Both recipients can use the same `HARBOR` project envelope in `harbor/7`. Each recipient opens the selected roster by providing the relevant files and pins. Field and Review are the handoff names. FIELD and REVIEW are callsigns for entity records inside the roster.
 
-## Construct a complete handoff from requested members
+## Smallest roster preserving dependencies `(CLOSURE)` {#construct-a-complete-handoff-from-requested-members}
 
 ::: {.definition #def:callsign-portfolio title="Callsign portfolio"}
 Fix an admitted registry and graph pair $S,G$ at evaluation time $t$ as in [@def:bound-snapshot-pair]. Choose a focal project $p$ and a set $A\subseteq C_G(p)$ of requested direct members. A callsign portfolio for $p$ supplies a separately selected snapshot pair carrying $p$, the requested members, and every target reached by following their non-containment edges. Its project edges name exactly that retained roster. The pair, its two expected digests, and the selected evaluation time identify the resolution context. An envelope still has the scope and meaning given in [@def:envelope].
@@ -38,7 +38,7 @@ $$ {#eq:portfolio-union}
 
 The union of two target-closed sets is target-closed, so it contains the least closure for the combined request. Conversely, that least closure is closed and contains both requests separately, so it contains both individual closures. The union identity implies monotonicity, and closure applied to an already closed roster gives the same roster. [@prop:portfolio-composition] governs the retained member sets. Each packaged pair still needs its own validated bytes and selected pins.
 
-## Select context or select membership
+## Graph-only and paired registry selection `(SELECT)` {#select-context-or-select-membership}
 
 Keep $p$ as a Project record and replace its contains edges with exactly $L_G(A)$. Copy the retained members with all their outgoing edges. Their original types and titles remain, and the focal project contains every surviving dependency target. Here are two ways to pair that reduced graph with a registry.
 
@@ -57,7 +57,7 @@ $$ {#eq:portfolio-domain}
 
 The registry entries for shared identities retain their original values, callsigns, and UUIDs. The resolver uses their unchanged lookup keys. In the graph-only case, graph lookup restricts the original registry's resolution domain. In the paired case, registry lookup already restricts that domain. [@prop:portfolio-resolution] follows by applying the partial join in [@eq:project-resolution] to the selected files. Pin and freshness checks precede the outcomes in [@eq:portfolio-domain].
 
-## Field and review handoffs
+## Compare Field and Review handoffs `(HANDOFF)` {#field-and-review-handoffs}
 
 Start the Field request with INSPECT. Its task links add CHECKLIST and FIELD. CHECKLIST credits the same team, so every one of those links has a target in the resulting handoff. Start Review with PUBLISH. That task uses both CHECKLIST and GUIDE and points to REVIEW for assignment. The GUIDE authorship link also points to REVIEW. Following CHECKLIST's authorship link adds FIELD to Review. Both portfolios retain HARBOR as the focal project and preserve those outgoing relations.
 
@@ -92,7 +92,7 @@ Replay the example using the project checkout and the CallSigner Python environm
 python examples/portfolios/replay.py --check
 ~~~
 
-## Information in the reported outcome
+## Information revealed by status flags `(FLAGS)` {#information-in-the-reported-outcome}
 
 A count of retained records measures file scope. A probability model and an observation rule determine information revealed by a lookup. Fix the public universe of the seven Harbor UUIDs and draw a UUID $U$ uniformly from it. Use its canonical envelope at the fixture instant. Hold the selected file pairs fixed. The observer knows the universe, outcome rule, and selected views, and sees only the reported outcome $O$. The observer in this experiment does not receive the envelope or its raw value.
 
@@ -137,7 +137,7 @@ If the report instead reveals a UUID on success and a common marker on failure, 
 
 The calculations apply to the declared report alone. A recipient who has the full registry can resolve every original binding, including the three outside Field. Recipients comparing portfolios can join shared UUIDs and code values in their common scope. Snapshot delivery limits which rows that handoff directly provides. Authority over delivery, document access, and any further use belongs to the application, as in [@saltzer1975; @saltzer1984].
 
-## Export the selected columns
+## Reproducible exports across views `(EXPORT)` {#export-the-selected-columns}
 
 One export evaluates an ordered set of labelled envelopes against an ordered set of selected snapshot pairs, all at the same UTC instant. The CLI checks the two pins for each pair before passing the admitted snapshots to the builder. The builder checks graph-to-registry binding, registry freshness, and canonical query envelopes. Each admitted cell then records a typed result, a registry-only result, a registry miss, or a scope mismatch [@tbl:portfolio-export-status]. The title and row and column labels describe the operator's selection. The scoped envelope and selected pair determine each lookup.
 
@@ -163,7 +163,7 @@ For fixed $x$ as defined in [@def:portfolio-export], the exporter returns the sa
 
 To establish [@prop:portfolio-export-replay], apply the deterministic partial join in [@eq:project-resolution] to each admitted column, in input order. The renderer receives [@def:portfolio-visual-projection]. Canonical serialization then records the full result and the digest in [@eq:portfolio-image-digest]. File paths locate the selected inputs and are absent from the output JSON. Repeating the digest computation over an image re-encoded by another program can yield a different value even when its pixels are equal.
 
-## What the image reveals
+## Information retained in the PNG `(IMAGE)` {#what-the-image-reveals}
 
 ::: {.proposition #prop:portfolio-image-noninvertibility title="One image can summarize different valid reports"}
 For the fixed v1 renderer, there exist admitted inputs $x_0,x_1$ with distinct structured outputs $J_0\ne J_1$ and byte-identical images $P_0=P_1$. Image byte equality therefore leaves some differences in the selected graph and the resolved records undetermined.
@@ -192,7 +192,7 @@ $$ {#eq:portfolio-information-order}
 
 Because $P$ is determined by $J$, the chain rule gives $I(X;J,P\mid W)=I(X;J\mid W)$. Expanding that same joint quantity in the reverse order gives [@eq:portfolio-information-order]. An observer with $J$ can compute $P$ and apply any decision rule available to an image reader. This is a deterministic case of comparison by postprocessing, as in Blackwell's comparison of experiments [@blackwell1953]. For a fair draw between the two graph titles in [@tbl:portfolio-visual-witness], with identical background in both cases, the structured report identifies the title and carries one bit about it. The PNG is the same in either case and carries zero bits about that draw. The conclusion depends on the property and the shared background. Holding a registry, graph, or trusted selection manifest can change what the reader already knows.
 
-## What the digests verify
+## Artifact digests and replay agreement `(DIGEST)` {#what-the-digests-verify}
 
 ::: {.definition #def:portfolio-evidence-verdict title="Artifact identity and replay agreement"}
 Let $d_J,d_P$ be expected SHA-256 digests from an authority trusted by the application for this handoff. After admitting the received JSON to the output model, retrieve its recorded image digest $J_{\mathrm{png}}$. A two-file byte check and a deterministic replay comparison are
