@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="title description">
-<title id="title">Harbor Access Survey fictional project</title>
-<desc id="description">The fictional Harbor Access Survey has a Field team assigned to inspect a waterfront landing and a Review desk assigned to publish an access guide. A CallSigner code selects a record from chosen data.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 625" width="1120" height="625" role="img" aria-labelledby="title description">
+<title id="title">Carry a reference across tools</title>
+<desc id="description">A compact code shared in a note, task thread, or handoff can resolve to a project roster, one task and its assignment, a document identity, or a team record using selected data. A portfolio export compares those views in JSON and a PNG whose bytes can be checked.</desc>
 <defs>
   <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
     <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
@@ -9,6 +9,31 @@
     <path d="M0 0 L7 3.5 L0 7 Z" fill="#89b8c1"/>
   </marker>
 </defs>
-<rect width="1120" height="660" rx="24" fill="url(#cover)"/>
-<text x="50" y="70" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="22">FICTIONAL WORKED EXAMPLE</text><text x="50" y="141" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="60">Harbor Access Survey</text><text x="50" y="189" fill="#d3e5eb" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="25">Two teams inspect a waterfront landing and prepare an access guide.</text><path d="M50 223 L1070 223" fill="none" stroke="#3f6175" stroke-width="3"/><rect x="50" y="250" width="498" height="188" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/><text x="72" y="292" fill="#b0ddd5" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">FIELD TEAM</text><text x="72" y="339" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="31">Inspect the landing</text><text x="72" y="380" fill="#e3eef0" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="24">Works from the Field checklist.</text><text x="72" y="414" fill="#b5ccd9" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="19">Task callsign  INSPECT</text><rect x="572" y="250" width="498" height="188" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/><text x="594" y="292" fill="#b0ddd5" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">REVIEW DESK</text><text x="594" y="339" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="31">Publish the access guide</text><text x="594" y="380" fill="#e3eef0" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="24">Uses the guide and the checklist.</text><text x="594" y="414" fill="#b5ccd9" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="19">Task callsign  PUBLISH</text><rect x="50" y="463" width="1020" height="111" rx="16" fill="#0e223a" stroke="#466579" stroke-width="2"/><text x="72" y="507" fill="#b0ddd5" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="28">What does CallSigner do here?</text><text x="72" y="546" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="24">A code selects a project, task, document or team from chosen data.</text><text x="51" y="621" fill="#d3e5eb" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">Project callsign  ·  HARBOR</text><text x="572" y="621" fill="#d3e5eb" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">Code scope  ·  harbor, epoch 7</text>
+<rect width="1120" height="625" rx="24" fill="url(#cover)"/>
+<text x="49" y="104" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="52">Carry a reference across tools</text>
+<text x="51" y="159" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="27">Use a compact code in a note, task thread, or handoff.</text>
+<text x="51" y="198" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="27">Resolve it to the record your chosen project data describes.</text>
+<path d="M51 232 L1069 232" fill="none" stroke="#466179" stroke-width="3"/>
+<rect x="50" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
+<text x="67" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">PROJECT</text>
+<text x="67" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Open a roster</text>
+<text x="67" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">See tasks, documents,</text>
+<text x="67" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">and teams in scope.</text>
+<rect x="311" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
+<text x="328" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">TASK</text>
+<text x="328" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Follow the work</text>
+<text x="328" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Find its inputs and</text>
+<text x="328" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">the assigned team.</text>
+<rect x="572" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
+<text x="589" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">DOCUMENT</text>
+<text x="589" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Find the source</text>
+<text x="589" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Recover its identity for</text>
+<text x="589" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">a separate citation.</text>
+<rect x="833" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
+<text x="850" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">ENTITY</text>
+<text x="850" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Identify the team</text>
+<text x="850" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Find the entity named</text>
+<text x="850" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">by an assignment.</text>
+<text x="51" y="535" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="680" font-size="23">For a handoff, compare what the same codes resolve to in each selected view.</text>
+<text x="51" y="577" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Export the results as structured JSON and a matching, hashable PNG.</text>
 </svg>
