@@ -1,0 +1,129 @@
+{
+  "at": "2026-11-20T12:00:00Z",
+  "epoch": 1,
+  "format": "callsigner-manuscript-heading-index",
+  "graph_sha256": "979b4322f33199cdbb9c8495ae6ce82043fd67540a8552ec00c7059d19792c59",
+  "headings": {
+    "ABSTRACT": {
+      "anchor": "abstract",
+      "canonical_id": "01a1f640-bc00-75a6-af39-47cf9c415fc0",
+      "envelope": "cs1:manuscript:1:b:55ssupq7q71y19tmmsw4ri4hxr:paz6tz",
+      "source": "manuscript/00_abstract.md",
+      "title": "Portable references and selected offline lookup"
+    },
+    "CASE": {
+      "anchor": "worked-example-harbor-access-survey",
+      "canonical_id": "01a1f640-bc00-738b-81c2-a4c385d6b57a",
+      "envelope": "cs1:manuscript:1:b:htcy58x3177uiuf5iibhrraf9c:5y80qf",
+      "source": "manuscript/00_graphical_case.md",
+      "title": "Worked example: Harbor Access Survey"
+    },
+    "CODEC": {
+      "anchor": "codec-methods",
+      "canonical_id": "01a1f640-bc00-797c-bd0b-82594f52df3b",
+      "envelope": "cs1:manuscript:1:b:j8akomceoe8x611rf5q1icny5a:2negtx",
+      "source": "manuscript/03_codec.md",
+      "title": "Deterministic derivation and reversible envelope formats"
+    },
+    "DEPLOY": {
+      "anchor": "interpretation-and-deployment",
+      "canonical_id": "01a1f640-bc00-7e1d-8bc0-2480e848a856",
+      "envelope": "cs1:manuscript:1:b:1gsj58dr64ysgmrdwzbe4nc5mh:38vx3h",
+      "source": "manuscript/07_discussion.md",
+      "title": "Interpreting the evidence and choosing a deployment"
+    },
+    "EVALUATION": {
+      "anchor": "evaluation-and-reproducibility",
+      "canonical_id": "01a1f640-bc00-78cb-b1bf-b1d5aa7c588e",
+      "envelope": "cs1:manuscript:1:b:94ibfi8ch74ss1twa3sgxykjso:vz8v9q",
+      "source": "manuscript/06_evaluation.md",
+      "title": "Conformance, performance method, and reproducible builds"
+    },
+    "GRAPHICAL": {
+      "anchor": "graphical-abstract",
+      "canonical_id": "01a1f640-bc00-7e5b-82c3-502b52717d1b",
+      "envelope": "cs1:manuscript:1:b:rc1ws1ypfj8g4tpco3b3ahcaxe:ep36nv",
+      "source": "manuscript/00_graphical_abstract.md",
+      "title": "Graphical abstract"
+    },
+    "HARBOR": {
+      "anchor": "worked-example-and-typed-project-context",
+      "canonical_id": "01a1f640-bc00-77df-aa37-478689c2126d",
+      "envelope": "cs1:manuscript:1:b:h7ofn8rcrgzauinee1sttpmera:70ykdx",
+      "source": "manuscript/04_project_case.md",
+      "title": "The Harbor workflow from task lookup to citation verification"
+    },
+    "INFO": {
+      "anchor": "information-representation-and-side-information",
+      "canonical_id": "01a1f640-bc00-75a8-be4c-de2a61e25792",
+      "envelope": "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra",
+      "source": "manuscript/03_information.md",
+      "title": "Information in the code and in the selected registry"
+    },
+    "MATRIX": {
+      "anchor": "portfolio-comparison-and-export",
+      "canonical_id": "01a1f640-bc00-7a6f-ac1b-d9d72995c6d5",
+      "envelope": "cs1:manuscript:1:b:skktriqy88aahgtgh9hi54fp9y:6rsq9j",
+      "source": "manuscript/00_graphical_verification.md",
+      "title": "Portfolio comparison and export"
+    },
+    "MODEL": {
+      "anchor": "model-and-assurance",
+      "canonical_id": "01a1f640-bc00-756a-a43c-c2da58699d67",
+      "envelope": "cs1:manuscript:1:b:qk4gzyx9rrkr98zk6skknsqb9w:kk8e5w",
+      "source": "manuscript/02_model.md",
+      "title": "Objects, authorities, and contracts for local resolution"
+    },
+    "PORTFOLIO": {
+      "anchor": "callsign-portfolios",
+      "canonical_id": "01a1f640-bc00-765b-9a9c-7874dc318c3f",
+      "envelope": "cs1:manuscript:1:b:uf6gsex5bnf69pyjgyedyw8wqw:cyqsua",
+      "source": "manuscript/04_portfolios.md",
+      "title": "Dependency-preserving portfolios and multi-view comparisons"
+    },
+    "REFERENCES": {
+      "anchor": "references",
+      "canonical_id": "01a1f640-bc00-7651-a91c-26f3eb84eab2",
+      "envelope": "cs1:manuscript:1:b:n637abtb3gq4tesnhfbwj6se3a:x8kauf",
+      "source": "manuscript/99_references.md",
+      "title": "References"
+    },
+    "REGISTRY": {
+      "anchor": "registry-methods",
+      "canonical_id": "01a1f640-bc00-773b-9ce1-2e1a5ab88f2a",
+      "envelope": "cs1:manuscript:1:b:qbcf7i77s4t377osp7yqhjj1wa:q57x0f",
+      "source": "manuscript/04_registry.md",
+      "title": "Registry membership, canonical digests, and snapshot changes"
+    },
+    "SCOPE": {
+      "anchor": "scope-and-contribution",
+      "canonical_id": "01a1f640-bc00-7068-9a29-678c1f90fea1",
+      "envelope": "cs1:manuscript:1:b:br7weqwucai7dqssgabn5z8d8a:fhqakg",
+      "source": "manuscript/01_scope.md",
+      "title": "Compact codes for work handoffs and selected lookup"
+    },
+    "SUPPLEMENT": {
+      "anchor": "worked-portfolio-export-supplement",
+      "canonical_id": "01a1f640-bc00-73b9-8970-353ba25aeb72",
+      "envelope": "cs1:manuscript:1:b:eccykgzgx8esxzm5f6jkny687y:3lvcn3",
+      "source": "manuscript/08_supplement.md",
+      "title": "Worked exports for closure, packaging, and independent scopes"
+    },
+    "TRUST": {
+      "anchor": "cryptographic-evidence-and-trust-boundaries",
+      "canonical_id": "01a1f640-bc00-7e0b-8e92-f374ca33afa1",
+      "envelope": "cs1:manuscript:1:b:kunxygxx8h7g9eeg8xsm9gzawa:l56rsk",
+      "source": "manuscript/05_security.md",
+      "title": "Cryptographic evidence for derivation, selection, and authentication"
+    }
+  },
+  "namespace": "manuscript",
+  "project": {
+    "callsign": "MANUSCRIPT",
+    "canonical_id": "01a1f640-bc00-76ff-95bd-f5b0a3b98a70",
+    "envelope": "cs1:manuscript:1:b:ixat9e698poowbx3dke5kp3jmc:l60p3l",
+    "title": "CallSigner manuscript"
+  },
+  "public_seed_hex": "19a7ab7290c9a4c9bdb8ebf045c34e198fea1c4506ea73b44f316c5f255b24e4",
+  "registry_sha256": "c987e4189a21026a9ab262b69e1fb812974bb569d31c3b032115afbc76cefcba"
+}

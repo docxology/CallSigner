@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="553" viewBox="0 0 1120 553" role="img" aria-labelledby="title desc">
+<title id="title">What the same status report reveals</title>
+<desc id="desc">Paired values show the uniform prior first. Full, -0.000 bits and 0.143 one-guess success. Full, -0.000 bits and 0.650 one-guess success. Field, 0.985 bits and 0.286 one-guess success. Field, 0.610 bits and 0.700 one-guess success. Review, 0.592 bits and 0.286 one-guess success. Review, 0.934 bits and 0.750 one-guess success. Field + Review, 1.449 bits and 0.429 one-guess success. Field + Review, 1.279 bits and 0.800 one-guess success.</desc>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#142c45}.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#455b6d}.column{font-size:17px;font-weight:700;fill:#455b6d}.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}.note{font-size:20px;fill:#455b6d}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}.inverse{font-size:21px;fill:#fff}.section{font-size:23px;font-weight:700}</style>
+<rect width="1120" height="553" fill="white"/>
+<text x="38" y="54" class="heading">What the same status report reveals</text>
+<text x="38" y="89" class="sub">Harbor hit/miss flags under two priors on the same seven records.</text>
+<rect x="39" y="112" width="14" height="14" rx="2" fill="#284e80"/>
+<text x="63" y="125" class="note">Uniform prior</text>
+<rect x="295" y="112" width="14" height="14" rx="2" fill="#8a4729"/>
+<text x="319" y="125" class="note">Inspection-heavy prior</text>
+<text x="229" y="171" class="section">Shannon information (bits)</text>
+<text x="709" y="171" class="section">Best single guess (probability)</text>
+<path d="M229.00 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="229.0" y="482" class="column" text-anchor="middle">0</text>
+<path d="M330.67 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="330.67" y="482" class="column" text-anchor="middle">0.5</text>
+<path d="M432.33 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="432.33" y="482" class="column" text-anchor="middle">1</text>
+<path d="M534.00 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="534.0" y="482" class="column" text-anchor="middle">1.5</text>
+<path d="M709.00 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="709.0" y="482" class="column" text-anchor="middle">0</text>
+<path d="M785.25 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="785.25" y="482" class="column" text-anchor="middle">0.25</text>
+<path d="M861.50 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="861.5" y="482" class="column" text-anchor="middle">0.5</text>
+<path d="M937.75 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="937.75" y="482" class="column" text-anchor="middle">0.75</text>
+<path d="M1014.00 191V459" stroke="#c4d1dc" stroke-width="1"/>
+<text x="1014.0" y="482" class="column" text-anchor="middle">1</text>
+<text x="38" y="228" class="section">Full</text>
+<rect x="229" y="202" width="2" height="16" rx="2" fill="#284e80"/>
+<text x="236.0" y="216" class="column" style="fill:#284e80">0.000</text>
+<rect x="709" y="202" width="43.57" height="16" rx="2" fill="#284e80"/>
+<text x="759.57" y="216" class="column" style="fill:#284e80">0.143</text>
+<rect x="229" y="226" width="2" height="16" rx="2" fill="#8a4729"/>
+<text x="236.0" y="240" class="column" style="fill:#8a4729">0.000</text>
+<rect x="709" y="226" width="198.25" height="16" rx="2" fill="#8a4729"/>
+<text x="914.25" y="240" class="column" style="fill:#8a4729">0.650</text>
+<text x="38" y="292" class="section">Field</text>
+<rect x="229" y="266" width="200.33" height="16" rx="2" fill="#284e80"/>
+<text x="436.33000000000004" y="280" class="column" style="fill:#284e80">0.985</text>
+<rect x="709" y="266" width="87.14" height="16" rx="2" fill="#284e80"/>
+<text x="803.14" y="280" class="column" style="fill:#284e80">0.286</text>
+<rect x="229" y="290" width="124.0" height="16" rx="2" fill="#8a4729"/>
+<text x="360.0" y="304" class="column" style="fill:#8a4729">0.610</text>
+<rect x="709" y="290" width="213.5" height="16" rx="2" fill="#8a4729"/>
+<text x="929.5" y="304" class="column" style="fill:#8a4729">0.700</text>
+<text x="38" y="356" class="section">Review</text>
+<rect x="229" y="330" width="120.31" height="16" rx="2" fill="#284e80"/>
+<text x="356.31" y="344" class="column" style="fill:#284e80">0.592</text>
+<rect x="709" y="330" width="87.14" height="16" rx="2" fill="#284e80"/>
+<text x="803.14" y="344" class="column" style="fill:#284e80">0.286</text>
+<rect x="229" y="354" width="189.93" height="16" rx="2" fill="#8a4729"/>
+<text x="425.93" y="368" class="column" style="fill:#8a4729">0.934</text>
+<rect x="709" y="354" width="228.75" height="16" rx="2" fill="#8a4729"/>
+<text x="944.75" y="368" class="column" style="fill:#8a4729">0.750</text>
+<text x="38" y="420" class="section">Field + Review</text>
+<rect x="229" y="394" width="294.59" height="16" rx="2" fill="#284e80"/>
+<text x="530.5899999999999" y="408" class="column" style="fill:#284e80">1.449</text>
+<rect x="709" y="394" width="130.71" height="16" rx="2" fill="#284e80"/>
+<text x="846.71" y="408" class="column" style="fill:#284e80">0.429</text>
+<rect x="229" y="418" width="260.04" height="16" rx="2" fill="#8a4729"/>
+<text x="496.04" y="432" class="column" style="fill:#8a4729">1.279</text>
+<rect x="709" y="418" width="244.0" height="16" rx="2" fill="#8a4729"/>
+<text x="960.0" y="432" class="column" style="fill:#8a4729">0.800</text>
+<text x="38" y="530" class="note">Inspection-heavy weights: INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.</text>
+</svg>

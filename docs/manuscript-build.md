@@ -14,6 +14,14 @@ python scripts/render_manuscript.py --check
 
 `manuscript/config.yaml` intentionally uses JSON syntax, which is valid YAML, so the independent preflight can parse it with the Python standard library. The native renderer reads it through its usual YAML loader.
 
+## Cover and DOI metadata
+
+The cover takes its publication identifier from `publication.doi` in `manuscript/config.yaml`. Leave it as `null` and set `publication.doi_status` to the display text for an unassigned DOI. After assignment, place the bare DOI in `publication.doi`. The cover uses the assigned value and links to the DOI Foundation resolver, and the combined HTML adds `citation_doi` metadata. This renderer accepts ASCII suffixes made of letters, digits, dashes, periods, underscores, slashes, semicolons, parentheses, colons, and plus signs, up to 100 characters. [DOI Foundation handbook](https://www.doi.org/doi-handbook/html/)
+
+## Heading callsigns
+
+The manuscript demonstrates CallSigner using enrolled section records. The twelve body headings use a descriptive title with a short callsign. The three opening plates and the bibliography keep the headings required by the template. All sixteen authored sections appear in the index. The registry, graph, and full envelopes can be replayed independently, and the combined HTML includes a local crosswalk. [Heading index fixture and commands](../examples/heading-index/README.md)
+
 ## Rendering prerequisites
 
 Use Python 3.12 or newer with the pinned template's rendering dependencies installed. The template's existing environment can be used if its interpreter resides on the admitted vault device. The build records its actual interpreter and selected dependency versions. The required native tools are `pandoc`, `pandoc-crossref`, `xelatex`, `pdfinfo`, `pdftotext`, `pdftoppm`, and `pdfimages`. Use a `pandoc-crossref` binary that matches the installed Pandoc API. The script preserves tool invocation names, including the `xelatex` symlink name that selects the LaTeX format, and separately records resolved executable paths. The script performs no dependency installation or network acquisition. TeX packages required by the pinned template and this manuscript preamble, including `fvextra`, `xurl`, and `microtype`, must already be present.

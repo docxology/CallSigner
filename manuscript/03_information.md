@@ -1,4 +1,4 @@
-# Information, representation, and side information
+# Information in the code and in the selected registry (INFO) {#information-representation-and-side-information}
 
 A CallSigner value occupies 128 bits. The uncertainty of its source, the chance of an equality among sampled values, the length of the displayed envelope, and the effort needed to predict a keyed output are separate measurements. Shannon entropy describes uncertainty, Rényi entropy of order two describes equality between independent draws, and min-entropy describes the best single guess [@shannon1948; @renyi1961; @smith2009].
 
@@ -47,6 +47,16 @@ H(Q\mid V,C)=0.
 $$ {#eq:checksum-conditional-entropy}
 
 Exactly one of the $32^6$ suffixes passes for a fixed valid body. Thus $2^{-30}$ is the acceptance probability for a uniform independent suffix guess on that body. A deliberate editor can compute the accepted suffix from the modified body. A real transcription model has to specify which bytes or symbols change and how those changes are correlated [@bech32m].
+
+::: {.proposition #prop:envelope-metadata-information title="Visible context carries its own information"}
+Let $X$ be the identity, record property, or other finite variable being inferred. Let $Z$ be any side information already available to an observer. The context $C=(N,E,s)$ may depend on $X$ or $Z$. For canonical envelope $Y$,
+
+$$
+I(X;Y\mid Z)=I(X;C\mid Z)+I(X;V\mid C,Z).
+$$ {#eq:envelope-context-information}
+:::
+
+The envelope and $(C,V)$ determine one another, so [@eq:envelope-context-information] follows by the chain rule. An observer who already knows a fixed context learns only through the value. When a namespace describes a project or a surface choice correlates with a recipient, the context itself can convey information. For example, if a sender always uses a voice envelope for an audio handoff and a Base32 envelope for a written one, the tag reveals which workflow was used even if the value distribution is the same in both. The public checksum is a function of this visible information. Correlation through persistent identifiers and contextual metadata is a protocol privacy concern [@rfc6973].
 
 ## Collision, reserve, and guessing experiments
 
@@ -104,6 +114,37 @@ $$ {#eq:fresh-frame-guessing}
 
 The test for [@eq:fresh-frame-guessing] needs an oracle call for the target frame as well as those used for the transcript. In the random-function experiment the target prefix is uniform given prior responses, so $a$ distinct candidates cover at most $a$ possible values. A registry entry or previously observed envelope can reveal a known issued value. Reusing that value is the separate experiment in [@prop:static-replay]. The same code across different surfaces preserves its recoverable scope and value, making those renderings linkable.
 
+::: {.proposition #prop:scope-collision-budget title="Collision and reserve budget by lookup scope"}
+Let $q_c$ bound the distinct framed derivations made in each scope $c=(N,E)$ under the model in [@prop:prf-issuance-bound]. Define failure as a duplicate raw prefix within one scope or any reserved raw prefix. With $M=2^{128}$,
+
+$$
+\Pr(\text{failure})\leq
+\min\!\left(1,\epsilon_F+
+\frac{\sum_c\binom{q_c}{2}+2\sum_c q_c}{M}\right).
+$$ {#eq:scope-collision-budget}
+
+For fixed frame lists with $q_c\leq M-2$ in every scope, the ideal probability of no failure is $\prod_c\prod_{i=0}^{q_c-1}(1-(i+2)/M)$.
+:::
+
+After $i$ distinct admitted raw values in a scope, exactly $i+2$ raw values are forbidden for its next independent ideal draw. This gives the product for fixed lists. The conditional probability is at most $(i+2)/M$ for that next query even when its unqueried frame is chosen from the prior transcript. Sum these probabilities up to each budget to obtain [@eq:scope-collision-budget] in the ideal experiment. A single oracle distinguisher tests the complete event to transfer the bound to HMAC. The dictionary key includes namespace and epoch. Equal raw values across different scopes are different lookup keys.
+
+| Allocation of 100,000 distinct frames | Within-scope pairs | Ideal pair-term bound | Ideal reserve-term bound |
+| --- | ---: | ---: | ---: |
+| One scope of 100,000 | 4,999,950,000 | $1.469\times10^{-29}$ | $5.877\times10^{-34}$ |
+| 100 scopes of 1,000 each | 49,950,000 | $1.468\times10^{-31}$ | $5.877\times10^{-34}$ |
+
+: Collision budget for two allocations of the same derivation count. The pair terms count only within-scope pairs and the reserve term counts every queried frame. These are the ideal terms in [@eq:scope-collision-budget]. The computational term depends on the derivation resources and key assumptions. {#tbl:scope-collision-budget}
+
+::: {.corollary #cor:blind-registry-hit title="Independent random lookup and a fixed roster"}
+Fix an admitted registry with $m$ distinct scoped bindings. For one independently uniform admitted value at that scope, the probability of finding a binding is
+
+$$
+\Pr(\text{binding})=\frac{m}{M-2}.
+$$ {#eq:blind-registry-hit}
+:::
+
+Exactly $m$ values out of the $M-2$ admitted values have entries. A seven-record registry therefore gives a blind hit probability of about $2.057\times10^{-38}$. This experiment fixes the registry and samples a value independently. The unseen-frame experiment in [@eq:fresh-frame-guessing] fixes a target frame and samples its unobserved output. A copied envelope with a known binding gives that binding when replayed under the same selected conditions [@prop:static-replay].
+
 ## Resolution with a selected dictionary
 
 For fixed seed and issuance scope $C_0=(N,E)$, the raw value is a deterministic function of $U$. Consider an identity source before reserve rejection. The information about that source carried by $V$, conditional on the seed and scope, satisfies
@@ -137,3 +178,44 @@ For the member pairs in [@eq:registry-side-information], a decoder supplied with
 :::
 
 A fixed graph $G$ contributes the relation content when it contains that UUID. An unknown value produces a registry miss. A registry member outside $G$ yields a distinct graph miss. A historical result therefore needs the selected registry digest, graph digest, and evaluation instant as well as the envelope.
+
+
+## Measuring the disclosure of a lookup report
+
+An observation model says which artifact or field reaches the recipient. The returned status, an exposed UUID, a full graph, and a copied envelope are different observations. An identity prior describes which records the recipient considers probable before receiving the observation. Shannon entropy measures mean uncertainty. Average conditional min-entropy gives the optimal probability of one correct guess [@smith2009; @dodis2008]. When the recipient wants a property such as the record kind, take that property as the quantity to infer. Gain functions generalize this distinction to decisions with graded consequences [@alvim2012].
+
+::: {.definition #def:report-observation title="One-guess probability after a report"}
+For finite variables $X$ and $W$, write $P_{\mathrm{guess}}(X\mid W)=\sum_w\max_x\Pr(X=x,W=w)$. This is the probability of a correct single guess when the guess can depend on $w$. The corresponding average conditional min-entropy in bits is $-\log_2 P_{\mathrm{guess}}(X\mid W)$. Taking $W$ constant gives the prior one-guess probability $\max_x\Pr(X=x)$.
+:::
+
+::: {.theorem #thm:report-refinement title="What report refinement can reveal"}
+Fix side information $Z=z$ of positive probability and write $p_z(u)=\Pr(U=u\mid Z=z)$. Observe a deterministic report $O=f_z(U)$ from a finite catalogue. Let $F_o$ be the set of identities with positive $p_z$ that map to $o$, and let $k$ count the nonempty $F_o$. Then
+
+$$
+\begin{aligned}
+I(U;O\mid Z=z)&=H(O\mid Z=z),\\
+P_{\mathrm{guess}}(U\mid O,Z=z)&=\sum_o\max_{u\in F_o} p_z(u),\\
+0\leq\log_2\!\frac{P_{\mathrm{guess}}(U\mid O,Z=z)}{\max_u p_z(u)}
+&\leq\log_2 k.
+\end{aligned}
+$$ {#eq:deterministic-report-risk}
+
+If a public deterministic function merges some report classes, both information and one-guess probability can only decrease.
+:::
+
+The deterministic map gives $H(O\mid U,Z=z)=0$. For a given $o$, the optimal guess is a member of its class with greatest prior probability. Multiplying the maximum posterior probability by $\Pr(O=o\mid Z=z)$ cancels the normalizer, giving the sum in [@eq:deterministic-report-risk]. The sum contains the greatest prior mass and each of its $k$ terms is bounded by that mass. Merging classes replaces a sum of separate maxima by their joint maximum. It also makes the entropy of the merged report at most that of the original report. Averaging the success probabilities across $z$ gives the unconditional side-information result. The uniform-prior Harbor calculation in [@prop:portfolio-observation] is a special case.
+
+The same portfolio files can disclose different amounts under different priors. Use the seven Harbor candidates and binary hit/miss reports in [@fig:portfolio-information]. As a hypothetical inspection-heavy prior, assign INSPECT probability $13/20$, CHECKLIST $2/20$, and each of the five other identities $1/20$. Field then reports hit with probability $17/20$, Review reports hit with probability $7/20$, and their joint report classes have masses $4/20,13/20,3/20$. Within each class the best guess depends on its heaviest member. [@fig:prior-disclosure] shows both disclosure measures under the two priors.
+
+| Binary report | Uniform information (bits) | Uniform best guess | Inspection-heavy information (bits) | Inspection-heavy best guess |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 0.000 | $1/7$ | 0.000 | $13/20$ |
+| Field | 0.985 | $2/7$ | 0.610 | $14/20$ |
+| Review | 0.592 | $2/7$ | 0.934 | $15/20$ |
+| Field and Review | 1.449 | $3/7$ | 1.279 | $16/20$ |
+
+: Exact one-guess success and rounded Shannon information for the same Harbor binary outcome classes under two declared priors. Full returns a constant hit. Under a uniform prior Field carries more Shannon information than Review. Under the inspection-heavy prior Review carries more. The observer receives outcome flags only, as in [@fig:portfolio-information]. {#tbl:prior-sensitive-disclosure}
+
+A richer report can refine these classes. If it also yields the canonical UUID on a hit, the hit classes become singletons. If a separately delivered envelope and a complete selected registry already identify the UUID, its conditional uncertainty is zero by [@eq:registry-side-information]. The same public code infrastructure supports all three observations, so each result should identify what the recipient actually sees.
+
+![Observed Harbor status flags under two identity priors. Left, Shannon information in bits. Right, probability of a correct single guess. Field reveals more bits with equal weights and Review reveals more under the declared inspection-heavy prior. Both panels use the same lookup outcomes.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}

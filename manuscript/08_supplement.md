@@ -1,4 +1,4 @@
-# Worked portfolio export supplement
+# Worked exports for closure, packaging, and independent scopes (SUPPLEMENT) {#worked-portfolio-export-supplement}
 
 Use a portfolio export to answer what different recipients can recover from the same references. Put one copied envelope in each row and choose one registry and graph pair per column. The exporter evaluates every row against every pair at a fixed instant and writes the ordered results as JSON and a PNG summary. The worked examples cover three choices a sender can make during a handoff.
 
