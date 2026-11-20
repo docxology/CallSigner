@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 from html import escape
+from math import log2
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -264,6 +266,51 @@ def audit_rect(x, y, width, height, fill, radius=9):
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{fill}"/>'
 
 
+def prior_disclosure_svg(status_model):
+    """Compare the same Harbor outcome partitions under two exact priors."""
+    rows = (("full", "Full"), ("field", "Field"), ("review", "Review"), ("field+review", "Field + Review"))
+    uniform = dict.fromkeys(ROWS, Fraction(1, 7))
+    inspection = dict.fromkeys(ROWS, Fraction(1, 20))
+    inspection.update(INSPECT=Fraction(13, 20), CHECKLIST=Fraction(2, 20))
+    priors = ((uniform, "#284e80"), (inspection, "#8a4729"))
+    heading = "What the same status report reveals"
+    parts = [
+        audit_label(38, 54, heading, "heading"),
+        audit_label(38, 89, "Harbor hit/miss flags under two priors on the same seven records.", "sub"),
+        audit_rect(39, 112, 14, 14, priors[0][1], 2),
+        audit_label(63, 125, "Uniform prior", "note"),
+        audit_rect(295, 112, 14, 14, priors[1][1], 2),
+        audit_label(319, 125, "Inspection-heavy prior", "note"),
+        audit_label(229, 171, "Shannon information (bits)", "section"),
+        audit_label(709, 171, "Best single guess (probability)", "section"),
+    ]
+    for start, limit, ticks in ((229, 1.5, (0, .5, 1, 1.5)), (709, 1, (0, .25, .5, .75, 1))):
+        for tick in ticks:
+            x = start + 305 * tick / limit
+            parts.append(f'<path d="M{x:.2f} 191V459" stroke="#c4d1dc" stroke-width="1"/>')
+            parts.append(audit_label(round(x, 2), 482, f"{tick:g}", "column", center=True))
+    sentence = []
+    for position, (key, label) in enumerate(rows):
+        top = 202 + 64 * position
+        parts.append(audit_label(38, top + 26, label, "section"))
+        groups = [group["records"] for group in status_model[key]["groups"]]
+        for series, (prior, color) in enumerate(priors):
+            masses = [sum(prior[name] for name in group) for group in groups]
+            entropy = -sum(float(mass) * log2(float(mass)) for mass in masses)
+            guess = sum(max(prior[name] for name in group) for group in groups)
+            sentence.append(f"{label}, {entropy:.3f} bits and {float(guess):.3f} one-guess success.")
+            for start, value, label_text, limit in (
+                (229, entropy, f"{abs(entropy):.3f}", 1.5), (709, guess, f"{float(guess):.3f}", 1)
+            ):
+                y = top + 24 * series
+                length = round(float(value) / limit * 305, 2)
+                parts.append(audit_rect(start, y, max(length, 2), 16, color, 2))
+                parts.append(audit_label(start + length + 7, y + 14, label_text, "column", color=color))
+    parts.append(audit_label(38, 530, "Inspection-heavy weights: INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.", "note"))
+    description = "Paired values show the uniform prior first. " + " ".join(sentence)
+    return audit_plate(heading, description, parts, 553)
+
+
 def supplement_audit_svg(receipt, matrices):
     """Display outcome totals and paired digests from the exact published exports."""
     receipts = {row["case"]: row for row in receipt["cases"]}
@@ -389,6 +436,7 @@ def main():
         "supplement-audit": supplement_audit_svg(receipt, matrices),
         "portfolio-views": bundle_matrix_svg(replay),
         "portfolio-information": information_svg(replay["status_model"]),
+        "prior-disclosure": prior_disclosure_svg(replay["status_model"]),
     }
     for name, source in figures.items():
         path = ROOT / "docs" / "figures" / f"{name}.svg"

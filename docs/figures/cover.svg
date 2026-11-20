@@ -1,39 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 625" width="1120" height="625" role="img" aria-labelledby="title description">
-<title id="title">Carry a reference across tools</title>
-<desc id="description">A compact code shared in a note, task thread, or handoff can resolve to a project roster, one task and its assignment, a document identity, or a team record using selected data. A portfolio export compares those views in JSON and a PNG whose bytes can be checked.</desc>
-<defs>
-  <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
-  </linearGradient>
-  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-    <path d="M0 0 L7 3.5 L0 7 Z" fill="#89b8c1"/>
-  </marker>
-</defs>
-<rect width="1120" height="625" rx="24" fill="url(#cover)"/>
-<text x="49" y="104" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="52">Carry a reference across tools</text>
-<text x="51" y="159" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="27">Use a compact code in a note, task thread, or handoff.</text>
-<text x="51" y="198" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="27">Resolve it to the record your chosen project data describes.</text>
-<path d="M51 232 L1069 232" fill="none" stroke="#466179" stroke-width="3"/>
-<rect x="50" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
-<text x="67" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">PROJECT</text>
-<text x="67" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Open a roster</text>
-<text x="67" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">See tasks, documents,</text>
-<text x="67" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">and teams in scope.</text>
-<rect x="311" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
-<text x="328" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">TASK</text>
-<text x="328" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Follow the work</text>
-<text x="328" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Find its inputs and</text>
-<text x="328" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">the assigned team.</text>
-<rect x="572" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
-<text x="589" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">DOCUMENT</text>
-<text x="589" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Find the source</text>
-<text x="589" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Recover its identity for</text>
-<text x="589" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">a separate citation.</text>
-<rect x="833" y="263" width="237" height="216" rx="16" fill="#17334d" stroke="#45667a" stroke-width="2"/>
-<text x="850" y="306" fill="#a6d7ce" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="17">ENTITY</text>
-<text x="850" y="357" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="720" font-size="23">Identify the team</text>
-<text x="850" y="409" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">Find the entity named</text>
-<text x="850" y="438" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="18">by an assignment.</text>
-<text x="51" y="535" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-weight="680" font-size="23">For a handoff, compare what the same codes resolve to in each selected view.</text>
-<text x="51" y="577" fill="#dcebf3" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Export the results as structured JSON and a matching, hashable PNG.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="722" viewBox="0 0 1120 722" role="img" aria-labelledby="title description">
+<title id="title">Resolve a section of this paper with CallSigner</title>
+<desc id="description">The callsign INFO addresses the information theory section. Decode cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra, look up its value in the selected manuscript / 1 registry to obtain 01a1f640-bc00-75a8-be4c-de2a61e25792, then join it to the document record in the bound graph. The heading index provides the full SHA-256 pins and the evaluation time.</desc>
+<defs><linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1c32"/><stop offset="1" stop-color="#1b4356"/></linearGradient></defs>
+<rect width="1120" height="722" rx="24" fill="url(#background)"/>
+<text x="44" y="59" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">RESOLVE A SECTION OF THIS PAPER</text>
+<text x="44" y="123" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="760">From shared code to a place to read</text>
+<text x="45" y="169" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Start with INFO, the callsign beside the information theory section title.</text>
+<rect x="43" y="198" width="1034" height="111" rx="15" fill="#10253b" stroke="#56798c"/>
+<text x="62" y="234" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="730">INFO  ·  SCOPE manuscript / 1  ·  Z-BASE-32 ENVELOPE</text>
+<text id="info-envelope" x="62" y="281" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra</text>
+<rect x="43" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
+<text x="59" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">1   DECODE</text>
+<text x="59" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read scope and value</text>
+<text x="59" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Check form and checksum</text>
+<rect x="400" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
+<text x="416" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">2   LOOK UP</text>
+<text x="416" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read the selected registry</text>
+<text x="416" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Bind the scoped value to a UUID</text>
+<rect x="757" y="336" width="320" height="125" rx="14" fill="#1b3a53" stroke="#537086"/>
+<text x="773" y="368" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">3   JOIN</text>
+<text x="773" y="406" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Read the bound graph</text>
+<text x="773" y="437" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Get section title and membership</text>
+<path d="M368 399h23m-8-6 8 6-8 6M725 399h23m-8-6 8 6-8 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="43" y="488" width="1034" height="95" rx="12" fill="#e5f3ef"/>
+<text x="63" y="522" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">DOCUMENT RECORD  ·  SECTION IDENTITY</text>
+<text id="info-uuid" x="63" y="560" fill="#132d46" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">01a1f640-bc00-75a8-be4c-de2a61e25792</text>
+<text x="723" y="558" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="650">Project membership: MANUSCRIPT</text>
+<text x="46" y="629" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">PIN PREFIXES</text>
+<text id="registry-prefix" x="220" y="629" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">Registry  c987e4189a21026a</text>
+<text id="graph-prefix" x="615" y="629" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">Graph  979b4322f33199cd</text>
+<text x="46" y="674" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">The heading index holds 16 section records, both full pins, and the exact evaluation time.</text>
 </svg>

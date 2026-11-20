@@ -1,4 +1,4 @@
-# Model and assurance
+# Objects, authorities, and contracts for local resolution (MODEL) {#model-and-assurance}
 
 ## Objects and authorities
 
@@ -39,7 +39,7 @@ $$ {#eq:keyed-verdict}
 A decoding failure produces false. Invalid trusted inputs or a reserved derivation result raise an error before decoding. The surface identifies how to recover $V_c$. Derivation consumes the context and UUID bytes.
 :::
 
-The implementation uses a constant-time byte comparison for the derived value in [@eq:keyed-verdict]. Its cryptographic interpretation depends on key generation and the keyed-function setting [@bellare1996; @bellare2006; @rfc2104]. Static codes can be copied. A live counterparty claim requires proof that binds a fresh exchange to that party.
+The implementation calls a constant-time byte comparison for the equal-length derived value in [@eq:keyed-verdict]. Parsing, scope checks and error handling are separate operations. Its cryptographic interpretation depends on key generation and the keyed-function setting [@bellare1996; @bellare2006; @rfc2104]. Static codes can be copied. A live counterparty claim requires proof that binds a fresh exchange to that party.
 
 | Decision | Additional input | Meaning of success |
 | --- | --- | --- |
@@ -69,6 +69,6 @@ $$ {#eq:collision-bound}
 The bound is first-order tight in the sparse regime where its right side is small. Its scope is the stated ideal model.
 :::
 
-Each of the $\binom{n}{2}$ unordered pairs has equality probability $2^{-128}$. Summing those probabilities gives [@eq:collision-bound]. One ideal raw output hits either reserved value with probability $2^{-127}$. The exact product and the effect of a nonuniform distribution appear in [@prop:collision-order-two]. Repeated evaluation of one tuple under a fixed key has the same value.
+Each of the $\binom{n}{2}$ unordered pairs has equality probability $2^{-128}$. Summing those probabilities gives [@eq:collision-bound]. One ideal raw output hits either reserved value with probability $2^{-127}$. The exact product appears in [@eq:collision-product], the effect of a nonuniform distribution in [@prop:collision-order-two], and the scoped enrollment budget in [@prop:scope-collision-budget]. Repeated evaluation of one tuple under a fixed key has the same value.
 
 Derivation rejects reserved outputs. Registry construction rejects duplicate code values, UUIDs, and callsigns. These checks enforce per-snapshot uniqueness on admitted data. An issuance collision requires an explicit enrollment decision. The same-epoch update rule in [@prop:same-epoch-preservation] determines which bindings must be preserved when applying that decision.

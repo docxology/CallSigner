@@ -1,4 +1,4 @@
-# Worked example and typed project context
+# The Harbor workflow from task lookup to citation verification (HARBOR) {#worked-example-and-typed-project-context}
 
 ## Read the Harbor handoff
 

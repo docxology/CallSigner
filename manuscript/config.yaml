@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Compact codes can be shared in notes or handoffs to recover a project roster, task with linked inputs, document identity, or team record. A portfolio compares selected views and exports JSON and a PNG."
+      "alt": "The exact INFO callsign envelope decodes to a scoped value. A selected registry returns its UUID, and the bound graph identifies the information theory section as a document in the manuscript project."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
@@ -22,6 +22,8 @@
   ],
   "publication": {
     "release_status": "unreleased",
+    "doi": null,
+    "doi_status": "Not assigned",
     "repository_url": "https://github.com/docxology/CallSigner",
     "repository_label": "CallSigner repository",
     "year": "2026",
