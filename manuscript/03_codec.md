@@ -1,4 +1,4 @@
-# Deterministic derivation and reversible envelope formats (CODEC) {#codec-methods}
+# Deterministic derivation and reversible envelope formats `(CODEC)` {#codec-methods}
 
 ## Derivation message
 

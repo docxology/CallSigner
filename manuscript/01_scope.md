@@ -1,4 +1,4 @@
-# Compact codes for work handoffs and selected lookup (SCOPE) {#scope-and-contribution}
+# Compact codes for work handoffs and selected lookup `(SCOPE)` {#scope-and-contribution}
 
 People relay work references in messages, speech, printed checklists, and files passed between systems. A short title can recur across projects, and the recipient may hold only a subset of the records the sender has. CallSigner gives an application a compact reference it can carry through those handoffs and resolve offline against data that the recipient has selected. A work coordinator can send one task envelope and let the recipient recover the relevant checklist and team from an admitted project view.
 

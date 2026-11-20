@@ -1,4 +1,4 @@
-# Cryptographic evidence for derivation, selection, and authentication (TRUST) {#cryptographic-evidence-and-trust-boundaries}
+# Cryptographic evidence for derivation, selection, and authentication `(TRUST)` {#cryptographic-evidence-and-trust-boundaries}
 
 A reader may establish that an envelope decodes, a seed reproduces its value, or selected data contains the value. These decisions have distinct inputs and authorities. Digital signatures and fresh proof of key possession address two further questions: who approved selected bytes, and who is participating in this exchange. CallSigner provides the first three decisions. The other two are application-layer choices. This placement follows the separation of privilege and end-to-end arguments in [@saltzer1975; @saltzer1984].
 
