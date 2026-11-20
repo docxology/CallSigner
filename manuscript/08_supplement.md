@@ -1,6 +1,10 @@
 # Worked portfolio export supplement
 
-Read each export as a handoff test. A row asks what a recipient learns from one copied envelope. A column chooses which registry and graph files that recipient has. The first test gives the landing inspection to Field. The second gives publication to Review and shows what happens to an inspection envelope in two Review packages. The third combines those handoffs with a separate Equipment Yard project that also has a task called INSPECT. The output pairs the machine-readable results with a PNG summary.
+Use a portfolio export to answer what different recipients can recover from the same references. Put one copied envelope in each row and choose one registry and graph pair per column. The exporter evaluates every row against every pair at a fixed instant and writes the ordered results as JSON and a PNG summary. The worked examples cover three choices a sender can make during a handoff.
+
+- **Keep the records needed to understand a task.** The fictional Harbor Access Survey's Field handoff keeps an inspection, its checklist, and its assigned team.
+- **Choose whether recipients can still resolve an omitted identity.** The Harbor Review handoff compares a smaller graph with either the full registry or a paired smaller registry.
+- **Compare independent scopes as well as views.** The joint example uses Harbor and the fictional Equipment Yard. Each has its own INSPECT task.
 
 The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts and pairs each JSON and PNG receipt for orientation. Outcome labels sit below the columns, so the counts can be read in grayscale.
 
@@ -29,7 +33,13 @@ $$ {#eq:portfolio-png-digest}
 
 Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the complete SHA-256 digest against the caller's independently selected value. For a fixed intended artifact, substitution of different bytes invokes the second-preimage assumption described in [@def:pin-authority]. The PNG encodes the displayed labels, scope, selected time and summaries. The constructive example in [@prop:portfolio-image-noninvertibility] yields identical image bytes from two distinct selected graphs and JSON files. The structured JSON provides the evaluation time, query envelopes and selected snapshot pins alongside the image digest. These data support a reproducible handoff. A recipient still obtains expected digests and authority for the data through the application.
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Field dependency closure
+
+A task handoff needs enough context for the recipient to follow its declared links. Start from the requested records, then include their outgoing targets and continue until no new record is needed. Keep the project record and its links to the retained members.
 
 **Request.** Give a Field recipient the `INSPECT` task in Harbor epoch 7 at the fixture evaluation instant. The task uses `CHECKLIST` and is assigned to `FIELD`. The checklist credits the same Field entity. Starting with $X_0=\{\text{INSPECT}\}$ in [@eq:portfolio-closure], the first expansion adds `CHECKLIST` and `FIELD`. The next inspection finds no further target. Including the `HARBOR` project gives four records. The three containment links, two task links and one document link give six edges.
 
@@ -37,7 +47,13 @@ Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the comp
 
 ![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment.](../output/figures/supplement-closure.png){#fig:supplement-closure width=96%}
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Review packaging boundary
+
+An omitted graph record can still have a binding in the selected registry. Use the graph-only package when the recipient can receive the full set of enrolled identities. Use a paired registry and graph to select which bindings travel with the view. The export exposes the stage where each lookup stops.
 
 **Request.** Give Review the task of publishing GUIDE. PUBLISH uses GUIDE and its cited source, CHECKLIST, and is assigned to REVIEW. GUIDE credits REVIEW. CHECKLIST credits FIELD, which enters the roster in the next expansion. The six-record graph has HARBOR and five direct members. Five containment links, three task links and two document links give ten edges.
 
@@ -45,7 +61,13 @@ Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the comp
 
 ![Review packaging across Full, Review graph-only and Review paired. INSPECT produces a typed task, registry-only binding and absence respectively. PUBLISH and FIELD stay typed in all three columns. The graph-only column retains every Full registry binding while selecting the reduced Review graph.](../output/figures/supplement-packaging.png){#fig:supplement-packaging width=96%}
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Joint handoff and a second scope
+
+When separate projects reuse a task label, group the probes by their actual namespace and epoch. The envelope carries that scope. The display label can help a person read the comparison.
 
 **Request.** Compare the Field and Review handoffs in `harbor/7` with a separate Equipment Yard project in namespace `yard` at epoch `1`. Its `YARD` project contains an `INSPECT` task and the `CREW` entity assigned to it. Yard's inspection task has its own UUID and envelope. The same display callsign appears in the two project inventories.
 
@@ -53,7 +75,11 @@ Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the comp
 
 ![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all five cross-scope cells report out of scope. Harbor's two in-scope misses are shown as absent.](../output/figures/supplement-composition.png){#fig:supplement-composition width=96%}
 
-## Replay and verify the three files
+```{=latex}
+\FloatBarrier
+```
+
+## Replay and verify the three exports
 
 From a checkout with the package installed, replay the generated artifacts using the public examples. The first command checks their source pins, all 31 outcomes, image dimensions and byte digests.
 
