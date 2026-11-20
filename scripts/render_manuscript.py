@@ -43,6 +43,7 @@ COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
 COVER_WEB_MARKER = '<div id="paper-cover"'
 HEADING_INDEX = "examples/heading-index/heading-index.json"
+SUPPLEMENT_PREVIEWS = {"supplement-closure.png", "supplement-packaging.png", "supplement-composition.png"}
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
 )
@@ -57,6 +58,16 @@ body {
 .paper-cover-example code { display: block; overflow-wrap: anywhere; }
 a:not(.skip-link), #TOC a, .figure-full-size-label { color: #a12427; }
 a:not(.skip-link):visited, #TOC a:visited { color: #821c26; }
+.heading-form {
+  display: inline-flex;
+  gap: .36em;
+  align-items: baseline;
+  white-space: nowrap;
+  font-size: .78em;
+  vertical-align: baseline;
+}
+.heading-reading-number { font: 600 .86em ui-monospace, monospace; }
+.heading-emoji { filter: grayscale(1); font-size: .83em; }
 @media (prefers-color-scheme: dark) {
   .theorem-box a:not(.skip-link), .theorem-box a:not(.skip-link):visited { color: #ff9e97; }
 }
@@ -760,6 +771,28 @@ def validate_opening(
     }
 
 
+def style_native_css(source: str) -> str:
+    """Apply the publication palette to the template's embedded styles."""
+    def palette(match: re.Match) -> str:
+        digits = match[0][1:]
+        if len(digits) == 3:
+            digits = "".join(channel * 2 for channel in digits)
+        red, green, blue = (int(digits[i:i + 2], 16) for i in (0, 2, 4))
+        if red > max(green, blue) + 32 and abs(green - blue) < 32:
+            return match[0]  # Retain the template's existing red emphasis.
+        shade = round((2126 * red + 7152 * green + 722 * blue) / 10000)
+        return "#" + f"{shade:02x}" * 3
+
+    def declaration(match: re.Match) -> str:
+        value = re.sub(r"(?<![\w-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])", palette, match["value"])
+        return match["key"] + value
+
+    def recolor(style: re.Match) -> str:
+        return re.sub(r"(?P<key>\b[a-z-]+:\s*)(?P<value>[^;{}]+)(?=;|})", declaration, style[0])
+
+    return re.sub(r"<style(?:\s[^>]*)?>.*?</style>", recolor, source, flags=re.S)
+
+
 def style_web_edition(
     web: Path, cover_doi: dict[str, str | None] | None = None, example: dict[str, str] | None = None,
 ) -> int:
@@ -776,6 +809,7 @@ def style_web_edition(
         # Resolve the bundled font path from the reading page before startup.
         page_prefix = f'dynamicPrefix: new URL("{OFFLINE_CHTML_DYNAMIC_PATH}", document.baseURI).href'
         source = source.replace(literal_prefix, page_prefix, 1)
+        source = style_native_css(source)
         head = WEB_PRESENTATION
         if path.name == "index.html" and cover_doi is not None:
             if source.count(COVER_WEB_MARKER) != 1 or 'id="paper-doi"' in source:
@@ -1009,11 +1043,17 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_path, source_commit)
     staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
+    from PIL import Image
+
     for name in preflight["numbering"]["assets"]:
         staged_figure = stage / "output/figures" / Path(name).name
         digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
         if digest != staged_hashes[name]:
             raise BuildError(f"figure input changed during staging: {name}")
+        if staged_figure.name in SUPPLEMENT_PREVIEWS:
+            with Image.open(stage / name, formats=("PNG",)) as canonical:
+                canonical.convert("L").save(staged_figure)
+            digest = sha256(staged_figure)
         staged_hashes[staged_figure.relative_to(stage).as_posix()] = digest
     sections = [manuscript / name for name in SECTIONS[:-1]]
     sections += [appendix, manuscript / SECTIONS[-1]]

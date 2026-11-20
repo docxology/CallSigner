@@ -1,12 +1,12 @@
 {
   "paper": {
-    "title": "CallSigner: Deterministic Identity Codes and Explicit Registry Trust",
+    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
     "subtitle": "An offline reference protocol for projects, tasks, documents, and teams",
     "version": "0.1.0",
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Copy the LEAK envelope, resolve it against selected snapshots, and open the subsection under INFO. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
+      "alt": "Find the reading label LEAK 08.04 and its two emoji symbols, then copy the full envelope and resolve it against selected snapshots. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

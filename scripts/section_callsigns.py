@@ -248,9 +248,26 @@ def _ordered_headings():
 
 
 CATALOG = tuple(_ordered_headings())
+
+
+def heading_numbers() -> dict[str, str]:
+    """Number the authored catalog, including the opening plates."""
+    chapters = {spec.callsign: f"{ordinal:02d}" for ordinal, spec in enumerate(HEADINGS, 1)}
+    children = Counter()
+    labels = {}
+    for spec in CATALOG:
+        if spec.parent:
+            children[spec.parent] += 1
+            labels[spec.callsign] = f"{chapters[spec.parent]}.{children[spec.parent]:02d}"
+        else:
+            labels[spec.callsign] = chapters[spec.callsign]
+    return labels
+
+
 FIXTURE = Path("examples/heading-index")
 DOWNLOADS = {
     "heading-index.json": "heading-index.json",
+    "heading-forms.json": "heading-forms.json",
     "registry.json": "heading-registry.json",
     "graph.json": "heading-graph.json",
 }
@@ -325,8 +342,16 @@ class _Identifiers(HTMLParser):
             self.ids[identifier] += 1
 
 
-def _link_heading_callsigns(source: str) -> str:
-    by_anchor = {spec.anchor: spec for spec in CATALOG}
+def _form_badge(form: dict) -> str:
+    number, pair = (escape(form[key]) for key in ("number", "emoji_prefix"))
+    return (
+        f'<span class="heading-reading-number">{number}</span>'
+        f'<span class="heading-emoji" aria-hidden="true">{pair}</span>'
+    )
+
+
+def _link_heading_callsigns(source: str, forms: dict, specs: tuple[Heading, ...] = CATALOG) -> str:
+    by_anchor = {spec.anchor: spec for spec in specs}
     linked = set()
 
     def link_label(match):
@@ -339,26 +364,35 @@ def _link_heading_callsigns(source: str) -> str:
         if title.count(code) != 1:
             raise ValueError(f"native heading lacks its label: {spec.callsign}")
         destination = f"{INDEX}#heading-{spec.callsign.lower()}"
-        accessible_label = f"Find the {spec.callsign} envelope in the heading index"
-        title = title.replace(code, f'<a href="{destination}" aria-label="{accessible_label}">{code}</a>', 1)
+        form = forms[spec.callsign]
+        accessible_label = (
+            f"{spec.callsign} {form['number']}. Find the exact envelopes in the heading index"
+        )
+        label = (
+            f'<a class="heading-form" href="{destination}" aria-label="{escape(accessible_label, quote=True)}">'
+            f'{code}{_form_badge(form)}</a>'
+        )
+        title = title.replace(code, label, 1)
         linked.add(spec.callsign)
         return f'<h{match["level"]}{attrs}>{title}</h{match["level"]}>'
 
     source = re.sub(
         r'<h(?P<level>[12])(?P<attrs>[^>]*)>(?P<title>.*?)</h(?P=level)>', link_label, source, flags=re.S,
     )
-    if len(linked) != len(CATALOG):
+    if len(linked) != len(specs):
         raise ValueError("unable to link every displayed heading callsign")
     return source
 
 
-def _index_html(manifest: dict) -> str:
+def _index_html(manifest: dict, forms: dict) -> str:
     rows = []
     for spec in CATALOG:
         entry = manifest["headings"][spec.callsign]
         title, anchor, envelope = (
             escape(entry[key], quote=True) for key in ("title", "anchor", "envelope")
         )
+        form = forms[spec.callsign]
+        voice, emoji = (escape(form["envelopes"][surface]) for surface in ("v", "e"))
         parent_attribute = parent_link = ""
         if spec.parent:
             parent = manifest["headings"][spec.parent]
@@ -371,16 +405,22 @@ def _index_html(manifest: dict) -> str:
         rows.append(
             f'<tr id="heading-{spec.callsign.lower()}" data-callsign="{spec.callsign}" data-level="{spec.level}"{parent_attribute}>'
             f'<th scope="row">{spec.callsign}</th><td><a href="index.html#{anchor}">'
-            f'{title}</a>{parent_link}</td><td><code>{envelope}</code></td></tr>'
+            f'{title}</a>{parent_link}<small class="heading-forms-preview">{_form_badge(form)}</small></td>'
+            f'<td><code>{envelope}</code><details><summary>Voice and emoji</summary>'
+            f'<p>Voice <code data-surface="v">{voice}</code></p>'
+            f'<p>Emoji <code data-surface="e">{emoji}</code></p></details></td></tr>'
         )
     downloads = "\n".join(
         f'<li><a href="assets/{target}" download>{label}</a></li>'
         for target, label in (
             ("heading-index.json", "Heading index JSON"),
+            ("heading-forms.json", "Numbers, emoji previews, and exact envelopes JSON"),
             ("heading-registry.json", "Pinned registry JSON"),
             ("heading-graph.json", "Pinned graph JSON"),
         )
     )
+    pairs = Counter(form["emoji_prefix"] for form in forms.values())
+    distinct_pairs = len(pairs)
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -388,6 +428,7 @@ def _index_html(manifest: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CallSigner manuscript heading callsigns</title>
 <style>
+:root{color-scheme:light;color:#171717;background:#fff}
 body{margin:1.5rem auto;padding:0 1rem;max-width:72rem;font:1rem/1.5 system-ui,sans-serif}
 a{color:#a12427}a:visited{color:#821c26}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -396,9 +437,14 @@ th:first-child{width:18%}
 @media(max-width:40rem){th,td{padding:.4rem}th:first-child{width:24%}}
 code{font-size:.9em}
 tbody th{white-space:nowrap}
-tr[data-level="1"]{background:#f1f3f5}
-tr:target{background:#e0f3ea; outline:2px solid #28775d; outline-offset:-2px}
-.heading-parent{display:block;margin-top:.15rem}
+tr[data-level="1"]{background:#f2f2f2}
+tr:target{background:#faeded; outline:2px solid #a12427; outline-offset:-2px}
+.heading-parent,.heading-forms-preview{display:block;margin-top:.15rem}
+.heading-reading-number{font:600 .95em ui-monospace,monospace; margin-inline-end:.4em}
+.heading-emoji,code[data-surface="e"]{filter:grayscale(1)}
+details{margin-top:.35rem}
+summary{color:#a12427;cursor:pointer}
+details p{margin:.25rem 0}
 tr[data-level="2"] th{padding-inline-start:1.2rem}
 @media(max-width:40rem){
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -412,16 +458,19 @@ tr[data-level="2"] th{padding-inline-start:1.2rem}
 <body>
 <p><a href="index.html">CallSigner manuscript</a> · <a href="reading-demo.html">Replay a lookup</a></p>
 <h1>Manuscript heading callsigns</h1>
-<p>Each row connects an authored section or subsection to its full CallSigner
-envelope and location in this edition. Subsections link back to their parent
-section. Copy an envelope for a pinned lookup in the source package or choose
-a heading to open it in this local copy.</p>
+<p>Each heading combines a callsign word, a catalog number, and a two-symbol
+emoji preview. <strong>LEAK 08.04 <span class="heading-emoji" aria-hidden="true">""" + escape(forms["LEAK"]["emoji_prefix"]) + """</span></strong>
+names the fourth subsection of INFO, item 08 in the authored catalog.</p>
+<p>Two positions in the 16-symbol alphabet give 256 possible previews. This
+edition uses """ + str(distinct_pairs) + """ distinct pairs across """ + str(len(forms)) + """
+headings. Copy the complete z-base-32, voice, or emoji envelope to reproduce
+a pinned lookup. All three decode to the same scoped 128-bit value.</p>
 <ul>
 """ + downloads + """
 </ul>
 <table>
 <thead><tr><th scope="col">Callsign</th><th scope="col">Manuscript heading</th>
-<th scope="col">Exact envelope</th></tr></thead>
+<th scope="col">Exact envelopes</th></tr></thead>
 <tbody>
 """ + "\n".join(rows) + """
 </tbody>
@@ -446,8 +495,28 @@ def publish_web_index(project: Path, web: Path) -> dict:
     for name, key in (("registry.json", "registry_sha256"), ("graph.json", "graph_sha256")):
         if sha256(bundle[name]).hexdigest() != manifest[key]:
             raise ValueError(f"published heading snapshot does not match its pin: {name}")
+    forms_bundle = json.loads(bundle["heading-forms.json"])
+    forms = forms_bundle["headings"]
+    numbers = heading_numbers()
+    if (
+        forms_bundle["format"] != "callsigner-heading-forms-v1"
+        or forms_bundle["heading_index_sha256"] != sha256(bundle["heading-index.json"]).hexdigest()
+        or forms.keys() != numbers.keys()
+    ):
+        raise ValueError("heading forms differ from the published catalog")
     for spec in CATALOG:
         row = manifest["headings"][spec.callsign]
+        form = forms[spec.callsign]
+        envelopes = form["envelopes"]
+        if not (
+            form["number"] == numbers[spec.callsign]
+            and envelopes.keys() == {"b", "v", "e"}
+            and envelopes["b"] == row["envelope"]
+            and re.fullmatch(r"cs1:manuscript:1:v:[a-z-]{47}:[a-z0-9]{6}", envelopes["v"])
+            and (emoji := re.fullmatch(r"cs1:manuscript:1:e:([^:]{32}):[a-z0-9]{6}", envelopes["e"]))
+            and form["emoji_prefix"] == emoji[1][:2]
+        ):
+            raise ValueError(f"heading forms differ from the declared heading: {spec.callsign}")
         if not (
             row["title"] == (spec.title or spec.previous)
             and row["source"] == f"manuscript/{spec.name}"
@@ -469,15 +538,21 @@ def publish_web_index(project: Path, web: Path) -> dict:
         )
     if source.count("</nav>") != 1 or LABEL_MARKER in source:
         raise ValueError("cannot locate a unique heading index insertion point after the contents")
-    source = _link_heading_callsigns(source)
+    source = _link_heading_callsigns(source, forms)
+    for chapter in HEADINGS:
+        path = web / f"manuscript__{Path(chapter.name).stem}.html"
+        if path.exists():
+            specs = tuple(spec for spec in CATALOG if spec.name == chapter.name)
+            linked = _link_heading_callsigns(path.read_text(encoding="utf-8"), forms, specs)
+            path.write_text(linked, encoding="utf-8")
     demo = runpy.run_path(str(project / "scripts/reading_demo_page.py"))
-    reading_demo = demo["publish"](project, web, manifest)
+    reading_demo = demo["publish"](project, web, manifest, forms)
     assets = web / "assets"
     for name, target in DOWNLOADS.items():
         with (assets / target).open("xb") as stream:
             stream.write(bundle[name])
     with (web / INDEX).open("x", encoding="utf-8") as stream:
-        stream.write(_index_html(manifest))
+        stream.write(_index_html(manifest, forms))
     link = (
         f'<p {LABEL_MARKER}><a href="{INDEX}">Manuscript heading callsigns and exact envelopes</a></p>'
     )
@@ -486,6 +561,7 @@ def publish_web_index(project: Path, web: Path) -> dict:
         "sections": len(CATALOG), "major_sections": len(HEADINGS),
         "subsections": len(SUBHEADINGS), "index": INDEX,
         "manifest_sha256": sha256(bundle["heading-index.json"]).hexdigest(),
+        "forms_sha256": sha256(bundle["heading-forms.json"]).hexdigest(),
         "reading_demo": reading_demo,
     }
 
