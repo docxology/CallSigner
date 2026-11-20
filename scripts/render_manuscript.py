@@ -277,7 +277,8 @@ def cover_example_html(example: dict[str, str]) -> str:
     return (
         f'<p id="paper-cover-example" class="paper-cover-example">'
         f'<a href="#{anchor}">Open {code}<code>{envelope}</code></a>'
-        '<a href="heading-index.html">Browse all heading callsigns</a></p>'
+        '<a href="reading-demo.html">Replay the lookup</a> · '
+        '<a href="heading-index.html">Browse heading callsigns</a></p>'
     )
 
 

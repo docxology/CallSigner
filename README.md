@@ -17,7 +17,7 @@ The fictional Harbor Access Survey shows a project with two tasks, two documents
 
 The Field view starts from the inspection task, and the Review view starts from publication. Both retain the checklist and the Field team because publication also uses the checklist. The supplements compare these views, show what a registry binding can reveal when the graph omits its record, and use a separate Equipment Yard project to demonstrate a scope mismatch.
 
-[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns](examples/heading-index/README.md)
+[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns and lookup replay](examples/heading-index/README.md)
 
 ## Install and try
 

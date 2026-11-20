@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="804" viewBox="0 0 1120 804" role="img" aria-labelledby="title description">
-<title id="title">Two tasks share one source</title>
+<title id="title">Follow a task to the right checklist</title>
 <desc id="description">HARBOR is a fictional project. INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. Each team authors its text. The access guide cites the inspection checklist. The figure prints the checked INSPECT envelope.</desc>
 
 <rect x="0" y="0" width="1120" height="804" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
-<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Two tasks share one source</text>
-<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Field inspects a landing. Review prepares an access guide from the same procedure.</text>
+<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow a task to the right checklist</text>
+<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.</text>
 <path d="M34 151H1086" stroke="#cedae3" stroke-width="2"/>
 <rect x="35" y="174" width="1050" height="65" rx="14" fill="#163551" stroke="none"/>
 <text x="55" y="214" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">HARBOR</text>
@@ -42,9 +42,10 @@
 <path d="M321 519H414m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="710" y="499" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">authored by</text>
 <path d="M707 519H799m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="435" y="581" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">PUBLISH also uses CHECKLIST</text>
 <rect x="35" y="600" width="1050" height="87" rx="14" fill="#f8e9ee" stroke="#cedae3"/>
 <text x="53" y="636" fill="#7b2d49" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">GUIDE §2 cites CHECKLIST §1</text>
-<text x="53" y="665" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Publication also uses CHECKLIST. The citation verifier checks the quoted revision.</text>
-<text x="36" y="736" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Published INSPECT envelope</text>
+<text x="53" y="665" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Record the tide stage before inspecting the landing.</text>
+<text x="36" y="736" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Published INSPECT envelope  →  task · checklist · Field team</text>
 <text id="inspect-envelope" x="36" y="770" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
 </svg>
