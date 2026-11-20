@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | The fictional Harbor Access Survey, from landing inspection by the Field team to publication of an access guide by the Review desk. |
-| Graphical abstract | The exact published INSPECT envelope followed through decoding, registry binding, and a typed task lookup. The issuer inset shows keyed derivation. |
-| Harbor at a glance | The seven Harbor records with assignments, document dependencies, authorship, and a citation from the Access guide to the Field checklist. |
-| Verification and portable evidence | The evidence needed for five verification questions, then three pinned INSPECT outcomes and their structured PNG export. |
+| Cover | Four uses for compact references carried between tools, followed by the portable portfolio outputs. |
+| Graphical abstract | Issuance and reader-side resolution, from the envelope to the canonical UUID and typed record. |
+| Harbor worked example | The fictional Harbor project and its six members, the guide citation, and the exact INSPECT fixture envelope. |
+| Portfolio comparison and export | The query and views used in a portfolio, three Harbor INSPECT outcomes, Equipment Yard as a separate scope, and the JSON-to-PNG digest binding. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |

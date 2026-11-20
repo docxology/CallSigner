@@ -1,12 +1,12 @@
 {
   "paper": {
     "title": "CallSigner: Deterministic Identity Codes and Explicit Registry Trust",
-    "subtitle": "A reference protocol for typed resolution and reproducible portfolio exports",
+    "subtitle": "An offline reference protocol for projects, tasks, documents, and teams",
     "version": "0.1.0",
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "The fictional Harbor Access Survey links the Field team's landing inspection to the Review desk's publication of an access guide. HARBOR identifies the project within the harbor namespace at epoch 7."
+      "alt": "Compact codes can be shared in notes or handoffs to recover a project roster, task with linked inputs, document identity, or team record. A portfolio compares selected views and exports JSON and a PNG."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

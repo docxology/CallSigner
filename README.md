@@ -1,12 +1,21 @@
 # CallSigner
 
-CallSigner gives projects, tasks, documents, and teams compact codes that resolve against a selected registry and project graph. A portfolio export compares the same codes across views and writes structured JSON and a hashable PNG.
+CallSigner gives you compact codes to carry references between notes, task trackers, documents, and team handoffs. Paste a code for a task into a note, for instance, and a reader with the selected data can recover the task's identity, title, linked documents, and recorded assignee. The same workflow works for a project, a document, or a team.
 
-## Start with the Harbor Access Survey
+## From a shared code to a usable record
 
-Harbor is the fictional example used throughout the package. The Field team inspects the landing using the Field checklist. The Review desk prepares and publishes the Access guide, which quotes and links to a procedure in that checklist. Each task, document, and team has its own record under the project.
+1. **Share a code.** Derive a code for an enrolled identity and copy its envelope into the place you work. The canonical envelope carries the namespace and epoch.
+2. **Decode it.** `callsigner decode` checks the envelope checksum and reads the scope and code value. A pinned lookup can take the same envelope directly.
+3. **Look up the record.** Supply the registry and its expected SHA-256 digest to `callsigner expand` to recover the canonical UUID and callsign. Also supply the graph and its expected digest to `callsigner project resolve` to get the record's kind, title, and outgoing links. Use the UUIDs to join results to application records and follow links such as task to document or document to author.
+4. **Compare what different views resolve.** `callsigner portfolio export` applies the same set of codes to several selected registry and graph pairs. It writes structured JSON for inspection or processing and a deterministic PNG for review. For a reproducible comparison, supply the expected pins and a fixed evaluation time.
 
-`HARBOR` is the project's callsign. `harbor`, epoch `7`, is the scope of the codes for all seven records in the example. Field and Review are names for two portfolio views of the same project. The Field view starts with inspection, and the Review view starts with publication. Both include the checklist and the Field team because publication also uses the checklist. The supplement introduces a separate Equipment Yard project to show what happens when a code belongs to another scope.
+Your application supplies the registry and graph snapshots, chooses which digests to trust, and controls who receives the records or exports. The CallSigner commands work offline on the supplied data. You can keep a code in a task tracker or a document using its existing text fields.
+
+## Worked examples
+
+The fictional Harbor Access Survey shows a project with two tasks, two documents, and two teams. The Field team inspects a landing using the Field checklist. The Review desk publishes the Access guide, which quotes and links to the checklist's procedure. The project uses callsign `HARBOR`, and all seven records use the `harbor` namespace at epoch `7`.
+
+The Field view starts from the inspection task, and the Review view starts from publication. Both retain the checklist and the Field team because publication also uses the checklist. The supplements compare these views, show what a registry binding can reveal when the graph omits its record, and use a separate Equipment Yard project to demonstrate a scope mismatch.
 
 [Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png)
 
