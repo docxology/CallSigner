@@ -5,6 +5,7 @@ const choice = document.getElementById("query-example");
 const surface = document.getElementById("query-surface");
 const input = document.getElementById("query-envelope");
 const message = document.getElementById("message");
+const preview = document.getElementById("reading-preview");
 const results = document.getElementById("reading-results");
 
 const outcomes = {
@@ -31,9 +32,20 @@ function replay() {
         Object.values(data.examples[name].envelopes).includes(input.value)
     );
     results.replaceChildren();
+    preview.hidden = true;
+    input.dataset.surface = label
+        ? Object.keys(data.examples[label].envelopes).find((key) => data.examples[label].envelopes[key] === input.value)
+        : surface.value;
     if (!label) {
         message.textContent = "This envelope is outside the published browser examples. Use the Python comparison for other inputs.";
         return;
+    }
+    const location = data.locations[label];
+    if (location) {
+        const pair = element("span", location.emoji_prefix);
+        pair.setAttribute("aria-hidden", "true");
+        preview.replaceChildren(`Reading label · ${label} ${location.number} `, pair);
+        preview.hidden = false;
     }
     const row = data.comparison.rows.find((item) => item.label === label);
     message.textContent = label + " · " + row.namespace + "/" + row.epoch
@@ -46,9 +58,9 @@ function replay() {
         card.append(element("h3", view.label), element("p", views[view.label]),
             element("strong", outcomes[cell.status]));
         if (cell.canonical_id) card.append(element("p", cell.callsign + " · " + cell.canonical_id));
-        if (cell.status === "typed" && data.locations[label]) {
+        if (cell.status === "typed" && location) {
             const link = element("a", "Open " + label + " in the manuscript");
-            link.href = "index.html#" + data.locations[label].anchor;
+            link.href = "index.html#" + location.anchor;
             card.append(element("p", cell.title), link);
         }
         const pins = element("small", "Registry " + view.registry_sha256.slice(0, 12)

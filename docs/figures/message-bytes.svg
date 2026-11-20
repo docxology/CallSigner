@@ -3,34 +3,34 @@
   <desc id="desc">Starting at byte zero, concatenate the fixed 21-byte domain, one byte of namespace length, that many ASCII namespace bytes, four big-endian epoch bytes, then sixteen UUID network-order bytes. The complete input is 42 plus the namespace length bytes. The diagram is not to scale.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#3C5361"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4f4f4f"/>
     </marker>
   </defs>
   <rect width="960" height="423" fill="white"/>
-  <text x="27" y="42" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="600" fill="#142633">HMAC input, in byte order</text>
-  <text x="27" y="80" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#3C5361">Offsets are zero-based. Let n be the ASCII namespace length.</text>
-  <rect x="26" y="106" width="201" height="107" rx="0" fill="#EAF1F8" stroke="#3C5361" stroke-width="2"/>
-  <text x="126.5" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#142633">Domain</text>
-  <text x="126.5" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">21 bytes</text>
-  <text x="126.5" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">0–20</text>
-  <rect x="227" y="106" width="144" height="107" rx="0" fill="#F2F5F6" stroke="#3C5361" stroke-width="2"/>
-  <text x="299.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#142633">Length</text>
-  <text x="299.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">1 byte</text>
-  <text x="299.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">21</text>
-  <rect x="371" y="106" width="184" height="107" rx="0" fill="#E4F4F3" stroke="#3C5361" stroke-width="2"/>
-  <text x="463.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#142633">Namespace</text>
-  <text x="463.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">n bytes</text>
-  <text x="463.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">22 … 21+n</text>
-  <rect x="555" y="106" width="167" height="107" rx="0" fill="#F2F5F6" stroke="#3C5361" stroke-width="2"/>
-  <text x="638.5" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#142633">Epoch</text>
-  <text x="638.5" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">4 bytes</text>
-  <text x="638.5" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">22+n … 25+n</text>
-  <rect x="722" y="106" width="212" height="107" rx="0" fill="#EAF1F8" stroke="#3C5361" stroke-width="2"/>
-  <text x="828.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#142633">UUIDv7</text>
-  <text x="828.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">16 bytes</text>
-  <text x="828.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#3C5361">26+n … 41+n</text>
-  <rect x="26" y="278" width="908" height="52" rx="10" fill="#F2F5F6" stroke="#9DB3BB" stroke-width="2"/>
-  <text x="44" y="312" text-anchor="start" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="23" font-weight="600" fill="#142633">CallSigner · NUL · hex 4d 30 · NUL · derive · NUL</text>
-  <text x="27" y="370" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#142633">Epoch: unsigned, big-endian. UUID: RFC network byte order.</text>
-  <text x="27" y="403" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#142633">Total message length: 42 + n bytes (43–74 bytes).</text>
+  <text x="27" y="42" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="600" fill="#232323">HMAC input, in byte order</text>
+  <text x="27" y="80" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#4f4f4f">Offsets are zero-based. Let n be the ASCII namespace length.</text>
+  <rect x="26" y="106" width="201" height="107" rx="0" fill="#f0f0f0" stroke="#4f4f4f" stroke-width="2"/>
+  <text x="126.5" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#232323">Domain</text>
+  <text x="126.5" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">21 bytes</text>
+  <text x="126.5" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#4f4f4f">0–20</text>
+  <rect x="227" y="106" width="144" height="107" rx="0" fill="#f4f4f4" stroke="#4f4f4f" stroke-width="2"/>
+  <text x="299.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#232323">Length</text>
+  <text x="299.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">1 byte</text>
+  <text x="299.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#4f4f4f">21</text>
+  <rect x="371" y="106" width="184" height="107" rx="0" fill="#f1f1f1" stroke="#4f4f4f" stroke-width="2"/>
+  <text x="463.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#232323">Namespace</text>
+  <text x="463.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">n bytes</text>
+  <text x="463.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#4f4f4f">22 … 21+n</text>
+  <rect x="555" y="106" width="167" height="107" rx="0" fill="#f4f4f4" stroke="#4f4f4f" stroke-width="2"/>
+  <text x="638.5" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#232323">Epoch</text>
+  <text x="638.5" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">4 bytes</text>
+  <text x="638.5" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#4f4f4f">22+n … 25+n</text>
+  <rect x="722" y="106" width="212" height="107" rx="0" fill="#f0f0f0" stroke="#4f4f4f" stroke-width="2"/>
+  <text x="828.0" y="144" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#232323">UUIDv7</text>
+  <text x="828.0" y="183" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">16 bytes</text>
+  <text x="828.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" fill="#4f4f4f">26+n … 41+n</text>
+  <rect x="26" y="278" width="908" height="52" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
+  <text x="44" y="312" text-anchor="start" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="23" font-weight="600" fill="#232323">CallSigner · NUL · hex 4d 30 · NUL · derive · NUL</text>
+  <text x="27" y="370" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#232323">Epoch: unsigned, big-endian. UUID: RFC network byte order.</text>
+  <text x="27" y="403" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#232323">Total message length: 42 + n bytes (43–74 bytes).</text>
 </svg>

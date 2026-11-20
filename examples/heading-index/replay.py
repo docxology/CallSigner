@@ -11,7 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
 
-from callsigner import derive, derive_value
+from callsigner import decode, derive, derive_value, encode
 from callsigner.project import ProjectGraph
 from callsigner.registry import Registry
 
@@ -26,6 +26,7 @@ EXPIRES = "2027-11-20T00:00:00Z"
 SEED = sha256(b"CallSigner manuscript heading fixture v1 (public)").digest()
 DOMAIN = b"CallSigner manuscript heading identity v1\0"
 MANIFEST = "heading-index.json"
+FORMS = "heading-forms.json"
 
 
 def json_bytes(document: object) -> bytes:
@@ -96,7 +97,27 @@ def build_fixture() -> dict[str, bytes]:
         "at": AT, "registry_sha256": registry.sha256, "graph_sha256": graph.sha256,
         "public_seed_hex": SEED.hex(), "project": project, "headings": headings,
     }
-    return {"registry.json": registry.to_json(), "graph.json": graph.to_json(), MANIFEST: json_bytes(manifest)}
+    manifest_bytes = json_bytes(manifest)
+    numbers = source["heading_numbers"]()
+    forms = {}
+    for label, entry in headings.items():
+        code = decode(entry["envelope"])
+        envelopes = {"b": entry["envelope"]}
+        for surface in ("v", "e"):
+            envelopes[surface] = encode(code.value, namespace=code.namespace, epoch=code.epoch, surface=surface)
+        forms[label] = {
+            "number": numbers[label],
+            "emoji_prefix": envelopes["e"].split(":")[4][:2],
+            "envelopes": envelopes,
+        }
+    return {
+        "registry.json": registry.to_json(), "graph.json": graph.to_json(), MANIFEST: manifest_bytes,
+        FORMS: json_bytes({
+            "format": "callsigner-heading-forms-v1",
+            "heading_index_sha256": sha256(manifest_bytes).hexdigest(),
+            "headings": forms,
+        }),
+    }
 
 
 def load_selected_fixture() -> tuple[dict, ProjectGraph]:
@@ -154,14 +175,16 @@ def main() -> int:
             if (HERE / name).read_bytes() != payload:
                 raise ValueError(f"{name} does not match the reproducible heading fixture")
         manifest, graph = load_selected_fixture()
+        forms = json.loads(expected[FORMS])["headings"]
         for callsign, entry in manifest["headings"].items():
-            record = resolve_in_fixture(entry["envelope"], manifest, graph)
-            if record != {"callsign": callsign, "kind": "document", **entry}:
-                raise ValueError(f"{callsign} does not resolve to its declared manuscript heading")
+            for envelope in forms[callsign]["envelopes"].values():
+                record = resolve_in_fixture(envelope, manifest, graph)
+                if record != {"callsign": callsign, "kind": "document", **entry}:
+                    raise ValueError(f"{callsign} does not resolve to its declared manuscript heading")
         owner = resolve_in_fixture(manifest["project"]["envelope"], manifest, graph)
         if set(owner["members"]) != set(manifest["headings"]):
             raise ValueError("the manuscript project roster differs from the heading inventory")
-        print(f"Verified {len(manifest['headings'])} pinned manuscript heading envelopes.")
+        print(f"Verified {len(manifest['headings'])} pinned manuscript headings on all three surfaces.")
     except (KeyError, OSError, ValueError) as failure:
         parser.exit(1, f"Heading fixture: {failure}\n")
     return 0

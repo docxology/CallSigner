@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import xml.etree.ElementTree as ET
 
@@ -31,6 +32,12 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert result["sections"] == len(RENDER.SECTIONS)
     assert result["cover_doi"] == {"name": None, "label": "Not assigned", "url": None}
     assert result["bibliography_entries"] >= 8
+    metadata = json.loads((ROOT / "manuscript/config.yaml").read_bytes())
+    assert metadata["paper"]["title"] == "CallSigner for Portable Identity and Pinned Record Lookup"
+    for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
+        for digits in re.findall(r"(?<![\w-])#([0-9a-fA-F]{6})(?![\w-])", diagram.read_text()):
+            red, green, blue = (int(digits[index:index + 2], 16) for index in (0, 2, 4))
+            assert red == green == blue or (red > green and abs(green - blue) <= 16), (diagram.name, digits)
     assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")

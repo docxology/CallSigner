@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
-from callsigner import RegistryError
+from callsigner import RegistryError, decode
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = runpy.run_path(str(ROOT / "scripts/section_callsigns.py"))
@@ -20,14 +20,30 @@ def test_all_authored_headings_and_exact_envelopes_match():
     assert built == {name: (FIXTURE / name).read_bytes() for name in built}
     manifest, graph = REPLAY["load_selected_fixture"]()
     headings = manifest["headings"]
+    forms = json.loads(built[REPLAY["FORMS"]])
+    assert forms["heading_index_sha256"] == sha256(built[REPLAY["MANIFEST"]]).hexdigest()
+    assert forms["headings"].keys() == headings.keys()
+    assert sorted(form["number"] for form in forms["headings"].values()) == list(TOOLS["heading_numbers"]().values())
+    assert len({form["emoji_prefix"] for form in forms["headings"].values()}) == 53
+    assert forms["headings"]["ABSTRACT"]["emoji_prefix"] == forms["headings"]["CITING"]["emoji_prefix"] == "⚓🔑"
     assert Counter(heading["level"] for heading in headings.values()) == {1: 16, 2: 44}
     assert {record["source"] for record in headings.values()} == {
         f"manuscript/{item.name}" for item in TOOLS["HEADINGS"]
     }
     for callsign, entry in headings.items():
-        assert REPLAY["resolve_in_fixture"](entry["envelope"], manifest, graph) == {
-            "callsign": callsign, "kind": "document", **entry,
-        }
+        form = forms["headings"][callsign]
+        assert form["envelopes"]["b"] == entry["envelope"]
+        assert form["emoji_prefix"] == form["envelopes"]["e"].split(":")[4][:2]
+        reference = decode(entry["envelope"])
+        for surface, envelope in form["envelopes"].items():
+            decoded = decode(envelope)
+            assert decoded.surface == surface
+            assert (decoded.namespace, decoded.epoch, decoded.value) == (
+                reference.namespace, reference.epoch, reference.value,
+            )
+            assert REPLAY["resolve_in_fixture"](envelope, manifest, graph) == {
+                "callsign": callsign, "kind": "document", **entry,
+            }
         if entry["level"] == 2:
             chapter = headings[entry["parent"]]
             assert chapter["level"] == 1 and chapter["source"] == entry["source"]
@@ -99,6 +115,10 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert (summary["major_sections"], summary["subsections"]) == (16, 44)
     assert 'href="heading-index.html"' in edition.read_text()
     assert 'href="heading-index.html#heading-leak"' in edition.read_text()
+    assert edition.read_text().count('class="heading-form"') == 60
+    assert 'class="heading-reading-number">08.04</span>' in edition.read_text()
+    assert 'class="heading-emoji" aria-hidden="true">🎈🌻</span>' in edition.read_text()
+    assert summary["forms_sha256"] == sha256((FIXTURE / "heading-forms.json").read_bytes()).hexdigest()
     assert '<tr id="heading-leak"' in (tmp_path / "heading-index.html").read_text()
     assert summary["reading_demo"]["page"] == "reading-demo.html"
     assert 'id="query-envelope"' in (tmp_path / "reading-demo.html").read_text()
@@ -110,6 +130,8 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert 'data-callsign="LEAK" data-level="2" data-parent="INFO"' in index
     assert '<small class="heading-parent">In <a href="index.html#information-' in index
     assert "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7" in index
+    assert index.count('<summary>Voice and emoji</summary>') == 60
+    assert 'data-surface="e">cs1:manuscript:1:e:🎈🌻' in index
     for name, output in TOOLS["DOWNLOADS"].items():
         assert (tmp_path / "assets" / output).read_bytes() == (FIXTURE / name).read_bytes()
 

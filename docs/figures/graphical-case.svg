@@ -3,49 +3,49 @@
 <desc id="description">HARBOR is a fictional project. INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. Each team authors its text. The access guide cites the inspection checklist. The figure prints the checked INSPECT envelope.</desc>
 
 <rect x="0" y="0" width="1120" height="804" rx="0" fill="#ffffff" stroke="none"/>
-<text x="34" y="37" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
-<text x="34" y="90" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow a task to the right checklist</text>
-<text x="34" y="131" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.</text>
-<path d="M34 151H1086" stroke="#cedae3" stroke-width="2"/>
-<rect x="35" y="174" width="1050" height="65" rx="14" fill="#163551" stroke="none"/>
+<text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
+<text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow a task to the right checklist</text>
+<text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.</text>
+<path d="M34 151H1086" stroke="#d8d8d8" stroke-width="2"/>
+<rect x="35" y="174" width="1050" height="65" rx="14" fill="#303030" stroke="none"/>
 <text x="55" y="214" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">HARBOR</text>
-<text x="229" y="214" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Project record · Six members</text>
-<text x="861" y="214" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Scope  harbor / 7</text>
-<text x="35" y="282" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TASK &amp; ASSIGNMENT</text>
-<text x="420" y="282" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">DOCUMENT</text>
-<text x="805" y="282" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TEAM RECORD</text>
-<rect x="35" y="306" width="280" height="105" rx="14" fill="#e8f0fa" stroke="#cedae3"/>
-<text x="49" y="347" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">INSPECT</text>
-<text x="49" y="382" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Inspect the landing</text>
-<rect x="420" y="306" width="280" height="105" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
-<text x="434" y="347" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">CHECKLIST</text>
-<text x="434" y="382" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Field checklist</text>
-<rect x="805" y="306" width="280" height="105" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
-<text x="819" y="347" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">FIELD</text>
-<text x="819" y="382" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Field team</text>
-<text x="50" y="435" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">Assigned to FIELD</text>
-<text x="335" y="352" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">uses</text>
-<path d="M321 372H414m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="710" y="352" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">authored by</text>
-<path d="M707 372H799m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="35" y="453" width="280" height="105" rx="14" fill="#e8f0fa" stroke="#cedae3"/>
-<text x="49" y="494" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">PUBLISH</text>
-<text x="49" y="529" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Publish the access guide</text>
-<rect x="420" y="453" width="280" height="105" rx="14" fill="#f3f7fa" stroke="#cedae3"/>
-<text x="434" y="494" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">GUIDE</text>
-<text x="434" y="529" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Access guide</text>
-<rect x="805" y="453" width="280" height="105" rx="14" fill="#e3f2ed" stroke="#cedae3"/>
-<text x="819" y="494" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">REVIEW</text>
-<text x="819" y="529" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Review desk</text>
-<text x="50" y="582" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">Assigned to REVIEW</text>
-<text x="335" y="499" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">uses</text>
-<path d="M321 519H414m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="710" y="499" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">authored by</text>
-<path d="M707 519H799m-9 -6 9 6 -9 6" fill="none" stroke="#527289" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="435" y="581" fill="#294f86" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">PUBLISH also uses CHECKLIST</text>
-<rect x="35" y="600" width="1050" height="87" rx="14" fill="#f8e9ee" stroke="#cedae3"/>
-<text x="53" y="636" fill="#7b2d49" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">GUIDE §2 cites CHECKLIST §1</text>
-<text x="53" y="665" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Record the tide stage before inspecting the landing.</text>
-<text x="36" y="736" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Published INSPECT envelope  →  task · checklist · Field team</text>
-<text id="inspect-envelope" x="36" y="770" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<text x="229" y="214" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Project record · Six members</text>
+<text x="861" y="214" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Scope  harbor / 7</text>
+<text x="35" y="282" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TASK &amp; ASSIGNMENT</text>
+<text x="420" y="282" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">DOCUMENT</text>
+<text x="805" y="282" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TEAM RECORD</text>
+<rect x="35" y="306" width="280" height="105" rx="14" fill="#efefef" stroke="#d8d8d8"/>
+<text x="49" y="347" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">INSPECT</text>
+<text x="49" y="382" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Inspect the landing</text>
+<rect x="420" y="306" width="280" height="105" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="434" y="347" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">CHECKLIST</text>
+<text x="434" y="382" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Field checklist</text>
+<rect x="805" y="306" width="280" height="105" rx="14" fill="#eeeeee" stroke="#d8d8d8"/>
+<text x="819" y="347" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">FIELD</text>
+<text x="819" y="382" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Field team</text>
+<text x="50" y="435" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">Assigned to FIELD</text>
+<text x="335" y="352" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">uses</text>
+<path d="M321 372H414m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="710" y="352" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">authored by</text>
+<path d="M707 372H799m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35" y="453" width="280" height="105" rx="14" fill="#efefef" stroke="#d8d8d8"/>
+<text x="49" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">PUBLISH</text>
+<text x="49" y="529" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Publish the access guide</text>
+<rect x="420" y="453" width="280" height="105" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="434" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">GUIDE</text>
+<text x="434" y="529" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Access guide</text>
+<rect x="805" y="453" width="280" height="105" rx="14" fill="#eeeeee" stroke="#d8d8d8"/>
+<text x="819" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">REVIEW</text>
+<text x="819" y="529" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Review desk</text>
+<text x="50" y="582" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">Assigned to REVIEW</text>
+<text x="335" y="499" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">uses</text>
+<path d="M321 519H414m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="710" y="499" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">authored by</text>
+<path d="M707 519H799m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="435" y="581" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="680">PUBLISH also uses CHECKLIST</text>
+<rect x="35" y="600" width="1050" height="87" rx="14" fill="#f9ecec" stroke="#d8d8d8"/>
+<text x="53" y="636" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">GUIDE §2 cites CHECKLIST §1</text>
+<text x="53" y="665" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Record the tide stage before inspecting the landing.</text>
+<text x="36" y="736" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Published INSPECT envelope  →  task · checklist · Field team</text>
+<text id="inspect-envelope" x="36" y="770" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
 </svg>

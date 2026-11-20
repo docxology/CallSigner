@@ -3,29 +3,29 @@
   <desc id="desc">Compare two validated snapshots in the same namespace. Identical canonical bytes return successfully as a no-op. Other updates must increase stable semantic version and preserve nondecreasing epoch and generation time. At the same epoch every old identity binding must remain equal. At a higher epoch changes to the record set are allowed by this local comparison. Freshness, selected digest, and distribution authority are separate.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#3C5361"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4f4f4f"/>
     </marker>
   </defs>
   <rect width="960" height="483" fill="white"/>
-  <rect x="26" y="16" width="908" height="88" rx="10" fill="#F2F5F6" stroke="#9DB3BB" stroke-width="2"/>
-  <text x="44" y="49" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#142633">Two validated snapshots, one namespace</text>
-  <text x="44" y="81" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">Identical canonical bytes are accepted as a no-op.</text>
-  <line x1="480" y1="106" x2="480" y2="131" stroke="#3C5361" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="133" width="908" height="88" rx="10" fill="#F2F5F6" stroke="#9DB3BB" stroke-width="2"/>
-  <text x="44" y="166" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#142633">For different canonical bytes</text>
-  <text x="44" y="198" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">Version must increase. Epoch and generation time cannot decrease.</text>
-  <line x1="480" y1="223" x2="480" y2="251" stroke="#3C5361" stroke-width="2.5"/>
-  <line x1="246" y1="251" x2="714" y2="251" stroke="#3C5361" stroke-width="2.5"/>
-  <line x1="246" y1="251" x2="246" y2="276" stroke="#3C5361" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <line x1="714" y1="251" x2="714" y2="276" stroke="#3C5361" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="278" width="440" height="124" rx="10" fill="#E4F4F3" stroke="#006D73" stroke-width="2"/>
-  <text x="44" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#142633">Same epoch</text>
-  <text x="44" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">Keep every earlier binding equal.</text>
-  <text x="44" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">Add only nonconflicting records.</text>
-  <rect x="494" y="278" width="440" height="124" rx="10" fill="#EAF1F8" stroke="#244E78" stroke-width="2"/>
-  <text x="512" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#142633">Higher epoch</text>
-  <text x="512" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">May rotate or remove bindings.</text>
-  <text x="512" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#3C5361">Validate the new snapshot itself.</text>
-  <rect x="26" y="423" width="908" height="46" rx="10" fill="#FFF5DF" stroke="#7B4B0C" stroke-width="2"/>
-  <text x="44" y="454" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#7B4B0C">Digest selection and freshness are separate caller checks.</text>
+  <rect x="26" y="16" width="908" height="88" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
+  <text x="44" y="49" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Two validated snapshots, one namespace</text>
+  <text x="44" y="81" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Identical canonical bytes are accepted as a no-op.</text>
+  <line x1="480" y1="106" x2="480" y2="131" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="26" y="133" width="908" height="88" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
+  <text x="44" y="166" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">For different canonical bytes</text>
+  <text x="44" y="198" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Version must increase. Epoch and generation time cannot decrease.</text>
+  <line x1="480" y1="223" x2="480" y2="251" stroke="#4f4f4f" stroke-width="2.5"/>
+  <line x1="246" y1="251" x2="714" y2="251" stroke="#4f4f4f" stroke-width="2.5"/>
+  <line x1="246" y1="251" x2="246" y2="276" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="714" y1="251" x2="714" y2="276" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="26" y="278" width="440" height="124" rx="10" fill="#f1f1f1" stroke="#565656" stroke-width="2"/>
+  <text x="44" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Same epoch</text>
+  <text x="44" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Keep every earlier binding equal.</text>
+  <text x="44" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Add only nonconflicting records.</text>
+  <rect x="494" y="278" width="440" height="124" rx="10" fill="#f0f0f0" stroke="#484848" stroke-width="2"/>
+  <text x="512" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Higher epoch</text>
+  <text x="512" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">May rotate or remove bindings.</text>
+  <text x="512" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Validate the new snapshot itself.</text>
+  <rect x="26" y="423" width="908" height="46" rx="10" fill="#f6f6f6" stroke="#515151" stroke-width="2"/>
+  <text x="44" y="454" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#515151">Digest selection and freshness are separate caller checks.</text>
 </svg>

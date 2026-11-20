@@ -1,9 +1,12 @@
 # Manuscript heading callsigns
 
 The public fixture enrolls all 16 main sections and 44 subsections as document
-records in the MANUSCRIPT project. The rendered headings show short labels such
-as INFO and LEAK. The [heading index](heading-index.json) supplies the full
-envelope, UUID, source path, and stable HTML fragment for each label. It also
+records in the MANUSCRIPT project. The HTML headings combine a callsign word,
+a catalog number, and two emoji payload symbols. LEAK 08.04 🎈🌻 points to the
+fourth subsection of INFO, item 08 in the authored catalog. The
+[heading forms](heading-forms.json) bind those fields and all three complete
+envelopes to the digest of the [heading index](heading-index.json). The index
+supplies the UUID, source path, and stable HTML fragment for each label. It also
 names the parent main section of each subsection. The selected
 [registry](registry.json) and [graph](graph.json) contain 61 records, including
 the project.
@@ -20,8 +23,9 @@ outcomes, with its exact UUID and HTML fragment. The registry and graph supply
 the document identity and title. The index supplies the parent INFO and reading
 location. Supply the complete envelope to the resolver. The HTML cover lets
 you copy the same envelope or open the subsection. The full offline index
-groups subsections under their main headings and offers downloads of all three
-fixture files.
+groups subsections under their main headings and offers all four fixture files.
+There are 256 possible two-symbol previews and 53 distinct pairs in the checked
+catalog. ABSTRACT and CITING both begin ⚓🔑. Use the whole envelope for resolution.
 
 ## Replay the same envelope across three views
 
@@ -62,7 +66,7 @@ can retain the identifier and envelope. A different title changes the
 canonical graph digest. The template-generated execution appendix sits
 outside the authored heading inventory.
 
-To reproduce the three fixture files in a new directory, run:
+Reproduce the four fixture files in a new directory.
 
 ~~~sh
 mkdir -p build
