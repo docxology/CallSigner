@@ -43,9 +43,9 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     ]
 
 
-def test_graphical_abstract_displays_the_published_inspection_envelope() -> None:
+def test_harbor_plate_displays_the_published_inspection_envelope() -> None:
     fixture = json.loads((ROOT / "examples/project/codes.json").read_text(encoding="utf-8"))
-    figure = ET.parse(ROOT / "docs/figures/graphical-abstract.svg")
+    figure = ET.parse(ROOT / "docs/figures/graphical-case.svg")
     label = figure.find(".//{http://www.w3.org/2000/svg}text[@id='inspect-envelope']")
     assert label is not None
     assert label.text == fixture["codes"]["INSPECT"]["surfaces"]["b"]

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 854" width="1120" height="854" role="img" aria-labelledby="title description">
-<title id="title">Resolve an inspection task</title>
-<desc id="description">A reader decodes the Base32 INSPECT envelope. The selected registry resolves the value to 01a1e6cd-a800-7000-8000-000000000002; the selected graph returns the task Inspect the landing, its use of the Field checklist and its Field team assignment. A seed holder can separately recompute the value.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 789" width="1120" height="789" role="img" aria-labelledby="title description">
+<title id="title">From shared code to usable record</title>
+<desc id="description">Issuers derive a 128-bit value with HMAC and carry it in a voice, Base32, or emoji envelope. Readers decode a shared envelope and choose a pinned registry to obtain a UUID. The graph bound to that registry adds record kind, title, and declared links. Reader-side lookup requires pinned data and an evaluation time.</desc>
 <defs>
   <linearGradient id="cover" x2="1" y2="1" gradientUnits="objectBoundingBox">
     <stop stop-color="#0d1c33"/><stop offset="1" stop-color="#163850"/>
@@ -9,6 +9,37 @@
     <path d="M0 0 L7 3.5 L0 7 Z" fill="#3f5d7a"/>
   </marker>
 </defs>
-<rect width="1120" height="854" rx="0" fill="#ffffff"/>
-<text x="36" y="66" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="37">Resolve an inspection task</text><text x="36" y="107" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">A reader receives the INSPECT code from the fictional Harbor Access Survey.</text><path d="M36 127 L1084 127" fill="none" stroke="#c8d5df" stroke-width="3"/><rect x="36" y="151" width="1048" height="93" rx="12" fill="#14354d" stroke="#14354d" stroke-width="2"/><text x="55" y="183" fill="#addad2" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="19">INSPECT · BASE32 ENVELOPE</text><text id="inspect-envelope" x="55" y="219" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="25">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text><rect x="36" y="278" width="324" height="154" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/><text x="55" y="319" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Decode</text><text x="55" y="359" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Scope: harbor, epoch 7</text><text x="55" y="390" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Recover the 128-bit value</text><rect x="398" y="278" width="324" height="154" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/><text x="417" y="319" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Registry lookup</text><text x="417" y="359" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Value selects a UUID</text><text x="417" y="390" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">UUID ends in 000002</text><rect x="760" y="278" width="324" height="154" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/><text x="779" y="319" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Graph lookup</text><text x="779" y="359" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">UUID selects a task</text><text x="779" y="390" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Inspect the landing</text><path d="M363 357 L395 357" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><path d="M726 357 L757 357" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/><text x="38" y="484" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">What the selected task record gives the reader</text><rect x="36" y="510" width="507" height="129" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/><text x="55" y="551" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Uses CHECKLIST</text><text x="55" y="591" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Field checklist · document</text><rect x="576" y="510" width="508" height="129" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/><text x="595" y="551" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="28">Assigned to FIELD</text><text x="595" y="591" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">Field team · entity</text><rect x="36" y="673" width="1048" height="108" rx="11" fill="#f5f8fa" stroke="#d1dce5" stroke-width="2"/><text x="55" y="712" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="19">ISSUER / KEYED VERIFIER</text><text x="55" y="747" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">With a seed, HMAC-SHA-256 derives the value from the scope and UUID.</text><text x="36" y="827" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="22">SHA-256 pins select the files. The reader also supplies the evaluation time.</text>
+<rect width="1120" height="789" rx="0" fill="#ffffff"/>
+<text x="36" y="66" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="37">From shared code to usable record</text>
+<text x="36" y="107" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="23">One exchange format for projects, tasks, documents, and entities.</text>
+<path d="M36 127 L1084 127" fill="none" stroke="#c8d5df" stroke-width="3"/>
+<rect x="36" y="151" width="1048" height="134" rx="16" fill="#e5f3ef" stroke="#adccc8" stroke-width="2"/>
+<text x="55" y="188" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">ISSUER  /  CREATE A CODE</text>
+<text x="55" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">Seed + scope + UUIDv7</text>
+<path d="M365 221 L425 221" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="456" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">128-bit HMAC value</text>
+<path d="M748 221 L803 221" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="833" y="227" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="26">Envelope</text>
+<text x="55" y="261" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Scope = namespace and epoch</text>
+<text x="833" y="261" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19">Voice, Base32, emoji</text>
+<text x="38" y="335" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="20">READER  /  RESOLVE A SHARED ENVELOPE</text>
+<rect x="36" y="355" width="332" height="166" rx="16" fill="#e8f0f8" stroke="#c8d5df" stroke-width="2"/>
+<text x="52" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Decode</text>
+<text x="52" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Check the form and checksum.</text>
+<text x="52" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Recover scope and value.</text>
+<rect x="394" y="355" width="332" height="166" rx="16" fill="#f5f8fa" stroke="#c8d5df" stroke-width="2"/>
+<text x="410" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Registry lookup</text>
+<text x="410" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Find the scoped value.</text>
+<text x="410" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Return its canonical UUID.</text>
+<rect x="752" y="355" width="332" height="166" rx="16" fill="#e5f3ef" stroke="#c8d5df" stroke-width="2"/>
+<text x="768" y="403" fill="#006970" font-family="DejaVu Sans, sans-serif" font-weight="740" font-size="30">Graph lookup</text>
+<text x="768" y="452" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Join on that UUID.</text>
+<text x="768" y="485" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20">Return kind, title, and links.</text>
+<path d="M369 438 L391 438" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M727 438 L749 438" fill="none" stroke="#3f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="36" y="549" width="1048" height="101" rx="16" fill="#f5f8fa" stroke="#d1dce5" stroke-width="2"/>
+<text x="55" y="587" fill="#2e527c" font-family="DejaVu Sans, sans-serif" font-weight="760" font-size="19">READER-SUPPLIED INPUTS</text>
+<text x="55" y="626" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="580" font-size="20">Select local snapshots with trusted SHA-256 pins. Evaluate registry freshness at a chosen time.</text>
+<text x="38" y="704" fill="#142c45" font-family="DejaVu Sans, sans-serif" font-weight="750" font-size="27">A task result can name a checklist and an assigned team.</text>
+<text x="38" y="750" fill="#455b6d" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="21">Looking up one code needs no issuer seed. The selected data supplies the record context.</text>
 </svg>
