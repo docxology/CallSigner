@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="716" viewBox="0 0 1120 716" role="img" aria-labelledby="title description">
-<title id="title">Find a precise place to read</title>
-<desc id="description">INFO is a main section identified by cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra. LEAK is its subsection, identified by cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7. The selected registry resolves each envelope to a distinct UUID. The bound graph returns a heading document and the index identifies its rendered location and parent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="777" viewBox="0 0 1120 777" role="img" aria-labelledby="title description">
+<title id="title">Share the subsection you mean</title>
+<desc id="description">Copy cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7 to address LEAK. Decode it, select the pinned registry and graph, then use the heading index to open the typed subsection under INFO. Both documents have their own identifiers. The cover shows the actual envelopes, UUIDs, and digest prefixes.</desc>
 <defs><linearGradient id="field" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0c1c32"/><stop offset="1" stop-color="#18435a"/></linearGradient></defs>
-<rect x="0" y="0" width="1120" height="716" rx="22" fill="url(#field)" stroke="none"/>
-<text x="43" y="51" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">WORKING EXAMPLE   /   SCOPE manuscript / 1</text>
-<text x="41" y="117" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="53" font-weight="750">Find a precise place to read</text>
-<text x="45" y="162" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">This paper uses CallSigner to address a section or one subsection.</text>
-<rect x="43" y="192" width="1033" height="105" rx="14" fill="#152f49" stroke="#587389"/>
-<text x="60" y="223" fill="#ade2d2" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">INFO</text>
-<text x="162" y="221" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="720">MAIN SECTION</text>
-<text x="60" y="252" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="660">Information in the code and in the selected registry</text>
-<text id="info-envelope" x="60" y="281" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra</text>
-<rect x="89" y="316" width="987" height="105" rx="14" fill="#152f49" stroke="#587389"/>
-<text x="106" y="347" fill="#ade2d2" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">LEAK</text>
-<text x="208" y="345" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="720">SUBSECTION OF INFO</text>
-<text x="106" y="376" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="660">Disclosure from lookup outcomes</text>
-<text id="leak-envelope" x="106" y="405" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
-<path d="M57 303V368H80" fill="none" stroke="#ade2d2" stroke-width="3"/>
-<rect x="43" y="449" width="1034" height="112" rx="14" fill="#e6f3ef" stroke="none"/>
-<text x="62" y="480" fill="#006861" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">DECODE → PINNED REGISTRY → BOUND GRAPH → HEADING INDEX</text>
-<text x="62" y="518" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">Main UUID</text>
-<text x="560" y="518" fill="#496071" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700">Subsection UUID</text>
-<text id="info-uuid" x="62" y="543" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1f640-bc00-75a8-be4c-de2a61e25792</text>
-<text id="leak-uuid" x="560" y="543" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8</text>
-<text x="44" y="607" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="620">60 headings in the MANUSCRIPT project. The index adds parent links and locations.</text>
-<text x="44" y="643" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700">Pin prefixes</text>
-<text id="registry-prefix" x="220" y="643" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Registry  b8b61bee318bbbf2</text>
-<text id="graph-prefix" x="635" y="643" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Graph  8462f6c3ebd594ba</text>
-<text x="44" y="679" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Use the full pins and the recorded evaluation time from the heading index.</text>
+<rect x="0" y="0" width="1120" height="777" rx="22" fill="url(#field)" stroke="none"/>
+<text x="45" y="53" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">MANUSCRIPT WALKTHROUGH    ·    manuscript / 1</text>
+<text x="43" y="122" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="750">Share the subsection you mean</text>
+<text x="45" y="171" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="500">Send an exact reference to one reading location in a document.</text>
+<rect x="44" y="207" width="1032" height="112" rx="14" fill="#102740" stroke="#597a92"/>
+<text x="64" y="246" fill="#ade2d2" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="750">COPY THE LEAK ENVELOPE</text>
+<text id="leak-envelope" x="64" y="289" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
+<rect x="44" y="354" width="324" height="95" rx="14" fill="#1b3a54" stroke="#55728a"/>
+<text x="61" y="393" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="740">Decode</text>
+<text x="61" y="426" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Recover scope and value</text>
+<rect x="398" y="354" width="324" height="95" rx="14" fill="#1b3a54" stroke="#55728a"/>
+<text x="415" y="393" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="740">Resolve</text>
+<text x="415" y="426" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Select a registry and graph</text>
+<rect x="752" y="354" width="324" height="95" rx="14" fill="#1b3a54" stroke="#55728a"/>
+<text x="769" y="393" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="740">Read</text>
+<text x="769" y="426" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Open LEAK under INFO</text>
+<path d="M373 402H392m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M727 402H746m-9 -6 9 6 -9 6" fill="none" stroke="#ade2d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="480" width="1032" height="181" rx="14" fill="#e3f2ed" stroke="none"/>
+<text x="66" y="516" fill="#006861" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">INFO</text>
+<text x="180" y="516" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="650">Information in the code and in the selected registry</text>
+<text id="info-envelope" x="182" y="546" fill="#152b44" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra</text>
+<text id="info-uuid" x="182" y="570" fill="#496071" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="500">01a1f640-bc00-75a8-be4c-de2a61e25792</text>
+<path d="M86 543V609h32" fill="none" stroke="#24836c" stroke-width="3" stroke-linecap="round"/>
+<text x="134" y="615" fill="#006861" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">LEAK</text>
+<text x="242" y="615" fill="#152b44" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="650">Disclosure from lookup outcomes</text>
+<text id="leak-uuid" x="244" y="643" fill="#496071" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="500">01a1f640-bc00-7950-8b2e-c2e7c1dcd9c8</text>
+<text x="45" y="706" fill="#ade2d2" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="720">PIN PREFIXES</text>
+<text id="registry-prefix" x="221" y="706" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Registry  b8b61bee318bbbf2</text>
+<text id="graph-prefix" x="645" y="706" fill="#d8e9f3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">Graph  8462f6c3ebd594ba</text>
+<text x="46" y="744" fill="#d8e9f3" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The heading index supplies both pinned files and the exact evaluation time.</text>
 </svg>

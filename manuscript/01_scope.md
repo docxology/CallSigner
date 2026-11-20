@@ -12,10 +12,12 @@ A resolution request contains an envelope $c$ and a selected registry $S$. A gra
 
 The method composes four contracts. Injective framing gives each allowed context and UUID one byte message. Canonical surfaces give each scope, surface, and value one admitted envelope. A selected registry supplies at most one binding for a scoped value. The graph supplies at most one typed record per UUID and checks the kinds and project membership of relationship endpoints. [@def:resolution-request] makes data selection a caller input. The provenance of a trusted pin determines which file comparison the caller can rely on [@def:pin-authority]. Publisher identity, a live speaker's identity, exact document bytes, and application permissions each require evidence for that claim [@tbl:security-boundaries].
 
-This paper uses its headings as a working example. `INFO` labels a main section, and `LEAK` labels its subsection on disclosure from lookup outcomes. Each has its own envelope and UUID. The pinned registry and graph resolve the heading document, and the index supplies its parent and location. Open LEAK from the HTML cover or browse the full index after the table of contents. From an installed source checkout, resolve the subsection envelope printed on the cover.
+Try the package on this paper. Copy the full LEAK envelope from the cover or from the heading index. It addresses the subsection on disclosure within INFO. First resolve the typed document under the full pinned pair. Then replay the same envelope across Full, Main graph, and Main paired. The second command returns a document, a registry binding only, and an in-scope miss, in that order. The HTML edition links every short callsign to its exact envelope and supplies an offline replay with all three surfaces.
 
 ~~~sh
 python examples/heading-index/replay.py resolve \
+  cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
+python examples/heading-index/reading_demo.py compare \
   cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
 ~~~
 

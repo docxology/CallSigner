@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import runpy
 from collections import Counter
 from hashlib import sha256
 from html import escape
@@ -324,6 +325,33 @@ class _Identifiers(HTMLParser):
             self.ids[identifier] += 1
 
 
+def _link_heading_callsigns(source: str) -> str:
+    by_anchor = {spec.anchor: spec for spec in CATALOG}
+    linked = set()
+
+    def link_label(match):
+        attrs, title = match["attrs"], match["title"]
+        identifier = re.search(r'(?:^|\s)id="([^"]+)"', attrs)
+        spec = by_anchor.get(identifier[1]) if identifier else None
+        if spec is None:
+            return match[0]
+        code = f"<code>({spec.callsign})</code>"
+        if title.count(code) != 1:
+            raise ValueError(f"native heading lacks its label: {spec.callsign}")
+        destination = f"{INDEX}#heading-{spec.callsign.lower()}"
+        accessible_label = f"Find the {spec.callsign} envelope in the heading index"
+        title = title.replace(code, f'<a href="{destination}" aria-label="{accessible_label}">{code}</a>', 1)
+        linked.add(spec.callsign)
+        return f'<h{match["level"]}{attrs}>{title}</h{match["level"]}>'
+
+    source = re.sub(
+        r'<h(?P<level>[12])(?P<attrs>[^>]*)>(?P<title>.*?)</h(?P=level)>', link_label, source, flags=re.S,
+    )
+    if len(linked) != len(CATALOG):
+        raise ValueError("unable to link every displayed heading callsign")
+    return source
+
+
 def _index_html(manifest: dict) -> str:
     rows = []
     for spec in CATALOG:
@@ -341,7 +369,7 @@ def _index_html(manifest: dict) -> str:
                 f'{spec.parent}</a></small>'
             )
         rows.append(
-            f'<tr data-callsign="{spec.callsign}" data-level="{spec.level}"{parent_attribute}>'
+            f'<tr id="heading-{spec.callsign.lower()}" data-callsign="{spec.callsign}" data-level="{spec.level}"{parent_attribute}>'
             f'<th scope="row">{spec.callsign}</th><td><a href="index.html#{anchor}">'
             f'{title}</a>{parent_link}</td><td><code>{envelope}</code></td></tr>'
         )
@@ -369,6 +397,7 @@ th:first-child{width:18%}
 code{font-size:.9em}
 tbody th{white-space:nowrap}
 tr[data-level="1"]{background:#f1f3f5}
+tr:target{background:#e0f3ea; outline:2px solid #28775d; outline-offset:-2px}
 .heading-parent{display:block;margin-top:.15rem}
 tr[data-level="2"] th{padding-inline-start:1.2rem}
 @media(max-width:40rem){
@@ -381,7 +410,7 @@ tr[data-level="2"] th{padding-inline-start:1.2rem}
 </style>
 </head>
 <body>
-<p><a href="index.html">CallSigner manuscript</a></p>
+<p><a href="index.html">CallSigner manuscript</a> · <a href="reading-demo.html">Replay a lookup</a></p>
 <h1>Manuscript heading callsigns</h1>
 <p>Each row connects an authored section or subsection to its full CallSigner
 envelope and location in this edition. Subsections link back to their parent
@@ -440,6 +469,9 @@ def publish_web_index(project: Path, web: Path) -> dict:
         )
     if source.count("</nav>") != 1 or LABEL_MARKER in source:
         raise ValueError("cannot locate a unique heading index insertion point after the contents")
+    source = _link_heading_callsigns(source)
+    demo = runpy.run_path(str(project / "scripts/reading_demo_page.py"))
+    reading_demo = demo["publish"](project, web, manifest)
     assets = web / "assets"
     for name, target in DOWNLOADS.items():
         with (assets / target).open("xb") as stream:
@@ -454,6 +486,7 @@ def publish_web_index(project: Path, web: Path) -> dict:
         "sections": len(CATALOG), "major_sections": len(HEADINGS),
         "subsections": len(SUBHEADINGS), "index": INDEX,
         "manifest_sha256": sha256(bundle["heading-index.json"]).hexdigest(),
+        "reading_demo": reading_demo,
     }
 
 

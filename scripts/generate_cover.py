@@ -80,101 +80,93 @@ def opening(tag, heading, strap):
     ]
 
 
-def stage(x, y, width, number, title, detail, fill):
-    return [
-        box(x, y, width, 123, fill),
-        text(x + 16, y + 30, number, size=16, color=TEAL, weight=750),
-        text(x + 16, y + 69, title, size=25, weight=730),
-        text(x + 16, y + 100, detail, size=18, color=SLATE),
-    ]
-
-
 def render(index: dict) -> str:
     info = index["headings"]["INFO"]
     child = index["headings"]["LEAK"]
-    if info["level"] != 1 or child["level"] != 2 or child["parent"] != "INFO":
+    if child["parent"] != "INFO":
         raise ValueError("the cover requires LEAK to be a subsection of INFO")
     scope = f'{index["namespace"]} / {index["epoch"]}'
     parts = [
-        text(43, 51, f"WORKING EXAMPLE   /   SCOPE {scope}", size=18, color=MINT, weight=750),
-        text(41, 117, "Find a precise place to read", size=53, color=WHITE, weight=750),
-        text(45, 162, "This paper uses CallSigner to address a section or one subsection.", size=25, color=PALE),
+        text(45, 53, f"MANUSCRIPT WALKTHROUGH    ·    {scope}", size=19, color=MINT, weight=750),
+        text(43, 122, "Share the subsection you mean", size=52, color=WHITE, weight=750),
+        text(45, 171, "Send an exact reference to one reading location in a document.", size=26, color=PALE),
+        box(44, 207, 1032, 112, "#102740", stroke="#597a92"),
+        text(64, 246, "COPY THE LEAK ENVELOPE", size=20, color=MINT, mono=True, weight=750),
+        text(64, 289, child["envelope"], size=25, color=WHITE, mono=True, label="leak-envelope"),
     ]
-    for y, label, row, level in (
-        (192, "INFO", info, "MAIN SECTION"),
-        (316, "LEAK", child, "SUBSECTION OF INFO"),
+    for x, heading, detail in (
+        (44, "Decode", "Recover scope and value"),
+        (398, "Resolve", "Select a registry and graph"),
+        (752, "Read", "Open LEAK under INFO"),
     ):
-        x = 43 if label == "INFO" else 89
-        parts.extend([
-            box(x, y, 1076 - x, 105, "#152f49", stroke="#587389"),
-            text(x + 17, y + 31, label, size=22, color=MINT, mono=True, weight=750),
-            text(x + 119, y + 29, level, size=15, color=MINT, weight=720),
-            text(x + 17, y + 60, row["title"], size=22, color=WHITE, weight=660),
-            text(x + 17, y + 89, row["envelope"], size=21, color=PALE, mono=True,
-                 label=label.lower() + "-envelope"),
-        ])
+        parts += [
+            box(x, 354, 324, 95, "#1b3a54", stroke="#55728a"),
+            text(x + 17, 393, heading, size=27, color=WHITE, weight=740),
+            text(x + 17, 426, detail, size=18, color=PALE),
+        ]
+    parts += [arrow(373, 402, 392, color=MINT), arrow(727, 402, 746, color=MINT)]
     parts += [
-        f'<path d="M57 303V368H80" fill="none" stroke="{MINT}" stroke-width="3"/>',
-        box(43, 449, 1034, 112, "#e6f3ef", stroke="none"),
-        text(62, 480, "DECODE → PINNED REGISTRY → BOUND GRAPH → HEADING INDEX", size=21, color=TEAL, weight=750),
-        text(62, 518, "Main UUID", size=15, color=SLATE, weight=700),
-        text(560, 518, "Subsection UUID", size=15, color=SLATE, weight=700),
-        text(62, 543, info["canonical_id"], size=18, mono=True, label="info-uuid"),
-        text(560, 543, child["canonical_id"], size=18, mono=True, label="leak-uuid"),
-        text(44, 607, f'{len(index["headings"])} headings in the MANUSCRIPT project. The index adds parent links and locations.',
-             size=22, color=WHITE, weight=620),
-        text(44, 643, "Pin prefixes", size=17, color=MINT, weight=700),
-        text(220, 643, "Registry  " + index["registry_sha256"][:16], size=18, color=PALE, mono=True,
+        box(44, 480, 1032, 181, SAGE, stroke="none"),
+        text(66, 516, "INFO", size=23, color=TEAL, mono=True, weight=750),
+        text(180, 516, info["title"], size=22, weight=650),
+        text(182, 546, info["envelope"], size=17, mono=True, label="info-envelope"),
+        text(182, 570, info["canonical_id"], size=16, color=SLATE, mono=True, label="info-uuid"),
+        '<path d="M86 543V609h32" fill="none" stroke="#24836c" stroke-width="3" stroke-linecap="round"/>',
+        text(134, 615, "LEAK", size=23, color=TEAL, mono=True, weight=750),
+        text(242, 615, child["title"], size=22, weight=650),
+        text(244, 643, child["canonical_id"], size=16, color=SLATE, mono=True, label="leak-uuid"),
+        text(45, 706, "PIN PREFIXES", size=16, color=MINT, weight=720),
+        text(221, 706, "Registry  " + index["registry_sha256"][:16], size=18, color=PALE, mono=True,
              label="registry-prefix"),
-        text(635, 643, "Graph  " + index["graph_sha256"][:16], size=18, color=PALE, mono=True, label="graph-prefix"),
-        text(44, 679, "Use the full pins and the recorded evaluation time from the heading index.", size=20, color=PALE),
+        text(645, 706, "Graph  " + index["graph_sha256"][:16], size=18, color=PALE, mono=True,
+             label="graph-prefix"),
+        text(46, 744, "The heading index supplies both pinned files and the exact evaluation time.", size=20, color=PALE),
     ]
-    description = (
-        f'INFO is a main section identified by {info["envelope"]}. LEAK is its subsection, identified by '
-        f'{child["envelope"]}. The selected registry resolves each envelope to a distinct UUID. The bound graph '
-        "returns a heading document and the index identifies its rendered location and parent."
-    )
-    return svg(716, "Find a precise place to read", description, parts, dark=True)
+    description = (f'Copy {child["envelope"]} to address LEAK. Decode it, select the pinned registry and graph, '
+                   'then use the heading index to open the typed subsection under INFO. Both documents have their own '
+                   'identifiers. The cover shows the actual envelopes, UUIDs, and digest prefixes.')
+    return svg(777, "Share the subsection you mean", description, parts, dark=True)
 
 
-def abstract_svg():
-    title = "Carry a reference between tools"
-    content = opening("GRAPHICAL   /   THE METHOD", title,
-                      "Publish an envelope in one place. Resolve it using selected data somewhere else.")
+def abstract_svg(index, surfaces):
+    info = index["headings"]["LEAK"]
+    example = surfaces["LEAK"]
+    title = "Follow one reference from text to record"
+    content = opening("GRAPHICAL   /   EXECUTABLE LOOKUP", title,
+                      "A reader gets a compact envelope. The selected data gives that envelope meaning.")
     content += [
-        box(35, 176, 1050, 122, "#163551", stroke="none"),
-        text(56, 211, "ISSUE", size=17, color=MINT, weight=740),
-        text(56, 254, "Seed + scope + UUIDv7", size=28, color=WHITE, weight=700),
-        arrow(412, 244, 472, color=MINT),
-        text(500, 254, "128-bit value", size=28, color=WHITE, weight=700),
-        text(500, 279, "Truncated HMAC-SHA-256", size=16, color=PALE),
-        arrow(737, 244, 796, color=MINT),
-        text(824, 241, "Envelope", size=27, color=WHITE, weight=740),
-        text(824, 273, "Voice · Base32 · emoji", size=17, color=PALE),
-        text(37, 344, "RESOLVE OFFLINE", size=18, color=BLUE, weight=730),
-        *stage(35, 366, 330, "1  /  DECODE", "Recover the scoped key", "Check form and checksum.", ICE),
-        *stage(395, 366, 330, "2  /  SELECT A REGISTRY", "Resolve the identity", "Find the canonical UUID.", PAPER),
-        *stage(755, 366, 330, "3  /  JOIN A GRAPH", "Recover the record", "Get its kind, title and links.", SAGE),
-        arrow(370, 427, 391), arrow(731, 427, 750),
-        box(35, 520, 1050, 91, PAPER),
-        text(53, 555, "Inputs supplied by the reader", size=22, color=BLUE, weight=730),
-        text(53, 585, "Expected digests for the selected snapshots and an evaluation time for registry freshness.",
-             size=20, color=SLATE),
-        text(36, 668, "What you can open", size=24, weight=750),
-        text(36, 706, "A project roster, a task with dependencies, a document, or a named entity.", size=22, color=SLATE),
-        text(36, 743, "Compare multiple selected views in a portfolio export with JSON and a hashable PNG.",
-             size=21, color=SLATE),
+        box(35, 174, 1050, 112, "#163551", stroke="none"),
+        text(55, 214, "REFERENCE AS COPIED", size=18, color=MINT, weight=740),
+        text(55, 255, example["envelopes"]["b"], size=25, color=WHITE, mono=True, label="abstract-envelope"),
+        text(37, 329, "PACKAGE OUTPUT BY STAGE", size=18, color=BLUE, weight=740),
     ]
-    return svg(777, title, "Issuer data creates an envelope. A reader checks it and looks up the scoped value "
-               "in a pinned registry, then uses the bound graph to recover the kind, title, and links. "
-               "A portfolio applies the same queries across selected views.", content)
+    for y, label, value, description, color, ident in (
+        (352, "Decode", example["value"], "128-bit value within manuscript/1", ICE, "abstract-value"),
+        (458, "Registry", info["canonical_id"], "Identity selected by the scoped value", PAPER, "abstract-uuid"),
+        (564, "Graph", info["title"], "Typed document record", SAGE, "abstract-title"),
+    ):
+        content += [
+            box(35, y, 1050, 91, color),
+            text(55, y + 52, label, size=28, weight=740),
+            text(315, y + 36, value, size=23, mono=label != "Graph", label=ident),
+            text(317, y + 68, description, size=20, color=SLATE),
+        ]
+    content += [
+        box(35, 684, 1050, 70, ROSE, stroke="none"),
+        text(55, 728, "The heading index adds the exact link and the parent INFO.", size=23, weight=670),
+        text(37, 800, "Provide trusted snapshot digests and a time. Voice and emoji carry the same scoped value.",
+             size=20, color=SLATE),
+    ]
+    return svg(834, title, "The actual LEAK envelope decodes to the printed scoped value. The pinned registry "
+               "returns the printed UUID and the bound graph supplies the section title and document kind. The "
+               "heading index maps that identity to its parent and reading location.", content)
 
 
-def harbor_svg(codes):
-    title = "Two tasks share one source"
+def harbor_svg(codes, evidence):
+    title = "Follow a task to the right checklist"
     envelope = codes["codes"]["INSPECT"]["surfaces"]["b"]
     content = opening("CASE   /   FICTIONAL HARBOR ACCESS SURVEY", title,
-                      "Field inspects a landing. Review prepares an access guide from the same procedure.")
+                      "Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.")
     content += [
         box(35, 174, 1050, 65, "#163551", stroke="none"),
         text(55, 214, "HARBOR", size=26, color=WHITE, weight=750),
@@ -202,11 +194,12 @@ def harbor_svg(codes):
             arrow(707, y + 66, 799),
         ]
     content += [
+        text(435, 581, "PUBLISH also uses CHECKLIST", size=17, color=BLUE, weight=680),
         box(35, 600, 1050, 87, ROSE),
         text(53, 636, "GUIDE §2 cites CHECKLIST §1", size=24, color="#7b2d49", weight=750),
-        text(53, 665, "Publication also uses CHECKLIST. The citation verifier checks the quoted revision.", size=20,
+        text(53, 665, evidence["citation"]["quotation"], size=20,
              color=SLATE),
-        text(36, 736, "Published INSPECT envelope", size=21, weight=750),
+        text(36, 736, "Published INSPECT envelope  →  task · checklist · Field team", size=21, weight=750),
         text(36, 770, envelope, size=22, mono=True, label="inspect-envelope"),
     ]
     return svg(804, title, "HARBOR is a fictional project. INSPECT uses CHECKLIST and is assigned to FIELD. "
@@ -214,53 +207,46 @@ def harbor_svg(codes):
                "The access guide cites the inspection checklist. The figure prints the checked INSPECT envelope.", content)
 
 
-def portfolio_svg(replay, composition):
-    title = "Compare what each view can recover"
-    parts = opening("MATRIX   /   PORTABLE RESULTS", title,
-                    "Keep the query fixed. Change the pinned snapshots selected for the lookup.")
-    parts += [
-        box(35, 177, 1050, 99, "#163551", stroke="none"),
-        text(55, 215, "SAME QUERY  /  INSPECT", size=19, color=MINT, weight=750),
-        text(55, 251, "Three Harbor columns give three results at one evaluation time.", size=24, color=WHITE),
-    ]
-    status = {
-        "typed": ("Typed task", "UUID and task context", SAGE),
-        "registry-only": ("Registry binding only", "UUID still available", AMBER),
-        "absent": ("Absent from registry", "No binding for the scoped key", ROSE),
-    }
-    views = replay["portfolios"]
-    for i, (view, package, name) in enumerate((
-        ("full", "full", "Full"), ("review", "graph-only", "Review graph-only"), ("review", "paired", "Review paired"),
-    )):
-        x = 35 + i * 354
-        portfolio = views[view]
-        bundle = portfolio["bundles"][package]
-        outcome, meaning, fill = status[bundle["outcomes"]["INSPECT"]]
+def portfolio_svg(report):
+    title = "Change the selected data, keep the code"
+    parts = opening("MATRIX   /   REPRODUCIBLE READING VIEWS", title,
+                    "Replay the same three envelopes across three pinned registry and graph pairs.")
+    widths = (232, 278, 278, 264)
+    xs = (35, 267, 545, 823)
+    column_titles = ("Full", "Main graph", "Main paired")
+    details = ("All headings", "Full registry", "Main-only registry")
+    for x, width, name, detail in zip(xs[1:], widths[1:], column_titles, details, strict=True):
         parts += [
-            box(x, 307, 342, 181, fill),
-            text(x + 16, 348, name, size=25, weight=740),
-            text(x + 16, 385, f'{bundle["registry_entries"]} bindings · {len(portfolio["visible_records"])} records',
-                 size=17, color=SLATE),
-            text(x + 16, 435, outcome, size=22, weight=730),
-            text(x + 16, 464, meaning, size=18, color=SLATE),
+            box(x, 184, width - 9, 81, "#163551", stroke="none"),
+            text(x + 16, 218, name, size=23, color=WHITE, weight=700),
+            text(x + 16, 248, detail, size=18, color=PALE),
         ]
-    yard = next(i for i, c in enumerate(composition["columns"]) if c["namespace"] == "yard")
-    harbor_probe = next(r for r in composition["rows"] if r["label"] == "HARBOR INSPECT" and r["namespace"] == "harbor")
-    if harbor_probe["cells"][yard]["status"] != "out-of-scope":
-        raise ValueError("the worked Equipment Yard example must exclude the Harbor inspection")
+    outcomes = {
+        "typed": ("Typed document", SAGE),
+        "registry-only": ("Registry binding only", AMBER),
+        "absent": ("Absent from registry", ROSE),
+        "out-of-scope": ("Out of scope", PAPER),
+    }
+    for index, row in enumerate(report["rows"]):
+        y = 285 + 94 * index
+        parts += [
+            box(xs[0], y, widths[0] - 9, 75, ICE),
+            text(xs[0] + 13, y + 46, row["label"], size=19, mono=True, weight=700),
+        ]
+        for x, width, cell in zip(xs[1:], widths[1:], row["cells"], strict=True):
+            label, fill = outcomes[cell["status"]]
+            parts += [box(x, y, width - 9, 75, fill), text(x + 14, y + 46, label, size=20, weight=670)]
     parts += [
-        box(35, 516, 1050, 105, PAPER),
-        text(54, 556, "Equipment Yard", size=24, color=BLUE, weight=750),
-        text(54, 590, "The Harbor envelope is out of scope. Yard has a distinct task also called INSPECT.",
-             size=21, color=SLATE),
-        box(35, 653, 1050, 91, "#163551", stroke="none"),
-        text(54, 688, "EXPORT", size=17, color=MINT, weight=740),
-        text(54, 720, "Canonical JSON records the selections, results, and SHA-256 of the exact PNG.",
-             size=22, color=WHITE, weight=580),
+        box(35, 585, 1050, 91, PAPER),
+        text(52, 621, "The graph-only view keeps the LEAK identity but omits its document.", size=23, weight=730),
+        text(52, 652, "The paired view omits its registry entry too. Harbor uses another scope.", size=21, color=SLATE),
+        box(35, 704, 1050, 89, "#163551", stroke="none"),
+        text(51, 739, "EXACT PACKAGE EXPORT", size=18, color=MINT, weight=740),
+        text(51, 769, "PNG SHA-256  " + report["png"]["sha256"], size=17, mono=True, color=WHITE, label="reading-png-digest"),
     ]
-    return svg(774, title, "Three Harbor views supply a typed task, a registry binding only, or no binding "
-               "for the same inspection envelope. Equipment Yard excludes it by scope. A canonical JSON result "
-               "records the comparison and the SHA-256 of its PNG.", parts)
+    return svg(823, title, "INFO is a typed document in all three pinned views. LEAK is typed, registry only, and "
+               "absent across those views. A Harbor inspection envelope lies outside all three scopes. The figure "
+               "shows the digest of the package-produced PNG for these exact cells.", parts)
 
 
 def main() -> int:
@@ -271,13 +257,15 @@ def main() -> int:
     def read(path):
         return json.loads((ROOT / path).read_bytes())
 
+    index = read(INDEX)
+    source = Path("examples/heading-index")
     figures = {
-        "cover": render(read(INDEX)),
-        "graphical-abstract": abstract_svg(),
-        "graphical-case": harbor_svg(read("examples/project/codes.json")),
-        "graphical-verification": portfolio_svg(
-            read("examples/portfolios/results.json"), read("examples/supplement/composition.json"),
+        "cover": render(index),
+        "graphical-abstract": abstract_svg(index, read(source / "reading-surfaces.json")),
+        "graphical-case": harbor_svg(
+            read("examples/project/codes.json"), read("examples/project/citation-evidence.json"),
         ),
+        "graphical-verification": portfolio_svg(read(source / "reading-portfolio.json")),
     }
     for name, expected in figures.items():
         path = FIGURE.with_name(name + ".svg")
