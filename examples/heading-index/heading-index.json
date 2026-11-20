@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "979b4322f33199cdbb9c8495ae6ce82043fd67540a8552ec00c7059d19792c59",
+  "graph_sha256": "79c5113b34b45b3fb18f450453f249cc4067d15af0b784586e5f3c4de95fcf37",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -37,7 +37,7 @@
       "canonical_id": "01a1f640-bc00-78cb-b1bf-b1d5aa7c588e",
       "envelope": "cs1:manuscript:1:b:94ibfi8ch74ss1twa3sgxykjso:vz8v9q",
       "source": "manuscript/06_evaluation.md",
-      "title": "Conformance, performance method, and reproducible builds"
+      "title": "Testing, performance, and reproducible builds"
     },
     "GRAPHICAL": {
       "anchor": "graphical-abstract",
@@ -79,7 +79,7 @@
       "canonical_id": "01a1f640-bc00-765b-9a9c-7874dc318c3f",
       "envelope": "cs1:manuscript:1:b:uf6gsex5bnf69pyjgyedyw8wqw:cyqsua",
       "source": "manuscript/04_portfolios.md",
-      "title": "Dependency-preserving portfolios and multi-view comparisons"
+      "title": "Portfolio closure and comparisons across views"
     },
     "REFERENCES": {
       "anchor": "references",
@@ -93,7 +93,7 @@
       "canonical_id": "01a1f640-bc00-773b-9ce1-2e1a5ab88f2a",
       "envelope": "cs1:manuscript:1:b:qbcf7i77s4t377osp7yqhjj1wa:q57x0f",
       "source": "manuscript/04_registry.md",
-      "title": "Registry membership, canonical digests, and snapshot changes"
+      "title": "Registry membership, digests, and update rules"
     },
     "SCOPE": {
       "anchor": "scope-and-contribution",
@@ -107,7 +107,7 @@
       "canonical_id": "01a1f640-bc00-73b9-8970-353ba25aeb72",
       "envelope": "cs1:manuscript:1:b:eccykgzgx8esxzm5f6jkny687y:3lvcn3",
       "source": "manuscript/08_supplement.md",
-      "title": "Worked exports for closure, packaging, and independent scopes"
+      "title": "Worked exports for closure, packaging, and scope"
     },
     "TRUST": {
       "anchor": "cryptographic-evidence-and-trust-boundaries",
