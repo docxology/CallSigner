@@ -136,6 +136,14 @@ th,td{padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid 
 th:first-child{width:18%}
 @media(max-width:40rem){th,td{padding:.4rem}th:first-child{width:24%}}
 code{font-size:.9em}
+tbody th{white-space:nowrap}
+@media(max-width:40rem){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 .75rem;
+           align-items:baseline;border-bottom:1px solid #bbb}
+  tbody th,tbody td{border:0;padding:.4rem .1rem}
+  tbody td:last-child{grid-column:1/-1;padding-top:0;padding-bottom:.65rem}
+}
 </style>
 </head>
 <body>

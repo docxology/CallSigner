@@ -48,7 +48,9 @@ This is a determinism argument on identical inputs. A freshness interval can cha
 Let $b$ be admitted canonical bytes and $h$ an expected digest selected by the caller. Digest verification checks $H(b)=h$ for $H=\operatorname{SHA256}$. A verifier interprets this equality through a trusted association between $h$ and the intended artifact.
 :::
 
-Hash names give content a stable reference [@rfc6920]. Given the intended bytes, a fixed-reference substitution asks for a distinct candidate matching their digest and belongs to the second-preimage experiment. A party that can prepare both alternatives in advance faces a collision experiment. These are distinct cryptographic properties [@rogaway2004]. A source allowed to choose both content and the expected digest can compute a consistent pair for its own content.
+Hash names give content a stable reference [@rfc6920].
+
+The security experiments have distinct goals [@rogaway2004]. In a second-preimage experiment, the intended bytes are fixed and the search is for a distinct candidate with the same digest. In a collision experiment, both candidates can be chosen. A source that supplies both content and the expected digest can compute a consistent pair for its own content.
 
 ::: {.proposition #prop:trusted-pair-commitment title="Selected pair consistency"}
 Let $B_R$ and $B_G$ be the canonical bytes of the admitted registry and graph. Let $h_R$ and $h_G$ be the two caller-selected pins. Write $\operatorname{regpin}(G)$ for the graph's declared registry digest. The pin part of successful paired resolution establishes
