@@ -43,7 +43,10 @@ COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
 COVER_WEB_MARKER = '<div id="paper-cover"'
 HEADING_INDEX = "examples/heading-index/heading-index.json"
-SUPPLEMENT_PREVIEWS = {"supplement-closure.png", "supplement-packaging.png", "supplement-composition.png"}
+SUPPLEMENT_PREVIEWS = {
+    "supplement-closure.png", "supplement-packaging.png", "supplement-composition.png",
+    "supplement-workshop.png", "supplement-archive.png",
+}
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
 )
@@ -86,6 +89,8 @@ SECTIONS = (
     "06_evaluation.md",
     "07_discussion.md",
     "08_supplement.md",
+    "08_supplement_workshop.md",
+    "08_supplement_archive.md",
     "99_references.md",
 )
 MAX_SOURCE_BYTES = 2 * 1024 * 1024
@@ -294,7 +299,9 @@ def cover_example_html(example: dict[str, str]) -> str:
         f'<a href="{COVER_WEB_PATH}">Enlarge cover</a> · '
         '<a href="#graphical-abstract">Read a code</a> · '
         '<a href="#worked-example-harbor-access-survey">Follow a task and citation</a> · '
-        '<a href="#portfolio-comparison-and-export">Compare selected views</a></p>'
+        '<a href="#portfolio-comparison-and-export">Compare selected views</a> · '
+        '<a href="#supplement-workshop">Replay Workshop</a> · '
+        '<a href="#supplement-archive">Replay Archive</a></p>'
     )
 
 

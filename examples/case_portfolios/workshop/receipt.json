@@ -1,0 +1,112 @@
+{
+  "at": "2026-11-21T12:00:00Z",
+  "citation": {
+    "assignee": "OPERATIONS",
+    "cited": {
+      "author": "LAB",
+      "locator": "reference-mass",
+      "path": "documents/certificate.md",
+      "record": "CERTIFICATE",
+      "sha256": "3d384526d31764312c13144c27e3dd3a704980ea5008c6fb3af9b52ce4cd0dbe"
+    },
+    "citing": {
+      "author": "OPERATIONS",
+      "locator": "release-basis",
+      "path": "documents/memo.md",
+      "record": "MEMO",
+      "sha256": "1c6106d5b2caebe18b8609df26bcbe6bd31ed1c291d59611d79c6a985b75d122"
+    },
+    "project": "WORKSHOP",
+    "quote": "The reference mass for the bench scale is 2.000 kg.",
+    "task": "RELEASE"
+  },
+  "columns": [
+    {
+      "bindings": 7,
+      "citation": {
+        "missing_typed": [],
+        "status": "verified"
+      },
+      "graph": "snapshots/1-graph.json",
+      "graph_sha256": "3668449f1088765b55037371b5a2a78c20d2e58e11b0ce4e6a2cea4cd7808bef",
+      "label": "FULL",
+      "mode": "full",
+      "registry": "snapshots/1-registry.json",
+      "registry_sha256": "7c24ffd23aab62b4885edd47e0bcb4ea835742b59211fcc265e45af9cf13f602",
+      "retained": [
+        "CALIBRATE",
+        "CERTIFICATE",
+        "LAB",
+        "MEMO",
+        "OPERATIONS",
+        "RELEASE",
+        "WORKSHOP"
+      ]
+    },
+    {
+      "bindings": 4,
+      "citation": {
+        "missing_typed": [
+          "MEMO",
+          "OPERATIONS",
+          "RELEASE"
+        ],
+        "status": "unavailable"
+      },
+      "graph": "snapshots/2-graph.json",
+      "graph_sha256": "67917d0a993f375101386a40591d169715de182a28699f8ca0b8ba536aba45f7",
+      "label": "CALIBRATION",
+      "mode": "paired",
+      "registry": "snapshots/2-registry.json",
+      "registry_sha256": "89622bf50c690909a21fac18ea498e777b79b69d4888303c91e434c8a9451a2a",
+      "retained": [
+        "CALIBRATE",
+        "CERTIFICATE",
+        "LAB",
+        "WORKSHOP"
+      ]
+    },
+    {
+      "bindings": 6,
+      "citation": {
+        "missing_typed": [],
+        "status": "verified"
+      },
+      "graph": "snapshots/3-graph.json",
+      "graph_sha256": "f26711ec643be703129c39b2172fd12c3420d8e4366ed1f61174ed47737d1021",
+      "label": "RELEASE",
+      "mode": "paired",
+      "registry": "snapshots/3-registry.json",
+      "registry_sha256": "1ae22c273d591d6035898cd008880b3a1787c53551a906aea4fc134a24d3fc94",
+      "retained": [
+        "CERTIFICATE",
+        "LAB",
+        "MEMO",
+        "OPERATIONS",
+        "RELEASE",
+        "WORKSHOP"
+      ]
+    }
+  ],
+  "format": "callsigner-standalone-example-v1",
+  "project_label": "WORKSHOP/buu8",
+  "scope": {
+    "epoch": 3,
+    "namespace": "workshop"
+  },
+  "sha256": {
+    "case.json": "fc5a12bc737f435b87edaf1f0d7a60ec806aced84add57aaf26d9b0f4e59ebc3",
+    "documents/certificate.md": "3d384526d31764312c13144c27e3dd3a704980ea5008c6fb3af9b52ce4cd0dbe",
+    "documents/memo.md": "1c6106d5b2caebe18b8609df26bcbe6bd31ed1c291d59611d79c6a985b75d122",
+    "portfolio.input.json": "b52ebf14c67789a48d311703f80010171ef9616297545d34ce962c8a426e09dd",
+    "portfolio.json": "2232f6cf335fb7eddf5ae3c95eed061e95f91839a4ea44a8207a9d0c8fdb7ca1",
+    "portfolio.png": "30c4aa64c362c5a7a865c945a0274ab31eb15137193f82ba0fe16e2599a0f6e5",
+    "snapshots/1-graph.json": "3668449f1088765b55037371b5a2a78c20d2e58e11b0ce4e6a2cea4cd7808bef",
+    "snapshots/1-registry.json": "7c24ffd23aab62b4885edd47e0bcb4ea835742b59211fcc265e45af9cf13f602",
+    "snapshots/2-graph.json": "67917d0a993f375101386a40591d169715de182a28699f8ca0b8ba536aba45f7",
+    "snapshots/2-registry.json": "89622bf50c690909a21fac18ea498e777b79b69d4888303c91e434c8a9451a2a",
+    "snapshots/3-graph.json": "f26711ec643be703129c39b2172fd12c3420d8e4366ed1f61174ed47737d1021",
+    "snapshots/3-registry.json": "1ae22c273d591d6035898cd008880b3a1787c53551a906aea4fc134a24d3fc94"
+  },
+  "title": "WORKSHOP CALIBRATION"
+}

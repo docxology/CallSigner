@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1171" viewBox="0 0 1120 1171" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1231" viewBox="0 0 1120 1231" role="img" aria-labelledby="title description">
 <title id="title">Change the selected data, keep the code</title>
-<desc id="description">INFO is a typed document in all three pinned views. LEAK is typed, registry only, and absent across those views. A Harbor inspection envelope lies outside all three scopes. The figure shows the digest of the package-produced PNG for these exact cells.</desc>
+<desc id="description">INFO is typed in all three pinned views. LEAK is typed, registry only, and absent across those views. Harbor INSPECT lies outside the manuscript scope. The plate gives the exact PNG digest for the comparison and summarizes two independent replay cases.</desc>
 
-<rect x="0" y="0" width="1120" height="1171" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="1231" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">MATRIX   /   REPRODUCIBLE READING VIEWS</text>
 <text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Change the selected data, keep the code</text>
 <text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Replay the same three envelopes across three pinned registry and graph pairs.</text>
@@ -60,10 +60,20 @@
 <text x="53" y="853" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="730">A binding can still disclose a UUID when the typed record is absent.</text>
 <text x="53" y="884" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Full and Main graph share a registry. Main paired binds the reduced graph to a different registry.</text>
 <text x="53" y="913" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Harbor is outside manuscript/1. Scope rejection occurs before a registry membership check.</text>
-<rect x="35" y="948" width="1050" height="190" rx="14" fill="#303030" stroke="none"/>
-<text x="54" y="990" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">EXACT PACKAGE EXPORT</text>
-<text id="matrix-time" x="54" y="1029" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-20T12:00:00Z</text>
-<text id="matrix-size" x="773" y="1029" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">932 × 448 PNG</text>
-<text id="reading-png-digest" x="54" y="1067" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">PNG SHA-256  9a8be9399b44d12dfd70d9666529b3760239be37d1dc51d44019b650186c1bd1</text>
-<text x="54" y="1107" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Canonical JSON records the full pins and the outcome of every cell.</text>
+<rect x="35" y="945" width="1050" height="117" rx="14" fill="#303030" stroke="none"/>
+<text x="54" y="974" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">EXACT PACKAGE EXPORT   /   CANONICAL JSON AND PNG</text>
+<text id="matrix-time" x="54" y="1007" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-20T12:00:00Z</text>
+<text id="matrix-size" x="773" y="1007" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">932 × 448 PNG</text>
+<text id="reading-png-digest" x="54" y="1038" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">PNG SHA-256  9a8be9399b44d12dfd70d9666529b3760239be37d1dc51d44019b650186c1bd1</text>
+<text x="36" y="1094" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">APPLY THE SAME EXPORT TO TWO INDEPENDENT PROJECTS</text>
+<rect x="40" y="1107" width="511" height="104" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text id="case-workshop-label" x="56" y="1134" fill="#a12427" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="740">WORKSHOP/buu8</text>
+<text id="case-workshop-scope" x="401" y="1134" fill="#5c5c5c" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">workshop/3</text>
+<text x="56" y="1164" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="720">One certificate across two task handoffs</text>
+<text id="case-workshop-result" x="56" y="1191" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Typed rows 7/4/6 · Citation verified in 2 of 3 views</text>
+<rect x="569" y="1107" width="511" height="104" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text id="case-archive-label" x="585" y="1134" fill="#a12427" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="740">ARCHIVE/amje</text>
+<text id="case-archive-scope" x="930" y="1134" fill="#5c5c5c" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">archive/4</text>
+<text x="585" y="1164" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="720">One custody graph, two binding policies</text>
+<text id="case-archive-result" x="585" y="1191" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Typed rows 7/4/4 · Citation verified in 1 of 3 views</text>
 </svg>
