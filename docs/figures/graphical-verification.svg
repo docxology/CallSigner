@@ -9,13 +9,13 @@
 <path d="M34 151H1086" stroke="#d8d8d8" stroke-width="2"/>
 <rect x="267" y="184" width="269" height="81" rx="14" fill="#303030" stroke="none"/>
 <text x="283" y="218" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Full</text>
-<text x="283" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">All headings</text>
+<text x="283" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Full registry and graph</text>
 <rect x="545" y="184" width="269" height="81" rx="14" fill="#303030" stroke="none"/>
 <text x="561" y="218" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Main graph</text>
-<text x="561" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Full registry</text>
+<text x="561" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Full registry, main graph</text>
 <rect x="823" y="184" width="255" height="81" rx="14" fill="#303030" stroke="none"/>
 <text x="839" y="218" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">Main paired</text>
-<text x="839" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Main-only registry</text>
+<text x="839" y="248" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Main registry and graph</text>
 <rect x="35" y="285" width="223" height="75" rx="14" fill="#efefef" stroke="#d8d8d8"/>
 <text x="48" y="331" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="700">INFO</text>
 <rect x="267" y="285" width="269" height="75" rx="14" fill="#eeeeee" stroke="#d8d8d8"/>
@@ -56,12 +56,14 @@
 <text id="selection-2-registry" x="838" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">6666bfac3bd09714</text>
 <rect x="823" y="733" width="255" height="53" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text id="selection-2-graph" x="838" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">43f6cec6c480d7b3</text>
-<rect x="35" y="824" width="1050" height="99" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text x="53" y="865" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="730">Full and Main graph share a registry. Only the graph changes.</text>
-<text x="53" y="897" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Main paired changes both selections. Harbor is outside manuscript/1.</text>
+<rect x="35" y="820" width="1050" height="111" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="53" y="853" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="730">A binding can still disclose a UUID when the typed record is absent.</text>
+<text x="53" y="884" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Full and Main graph share a registry. Main paired binds the reduced graph to a different registry.</text>
+<text x="53" y="913" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Harbor is outside manuscript/1. Scope rejection occurs before a registry membership check.</text>
 <rect x="35" y="948" width="1050" height="190" rx="14" fill="#303030" stroke="none"/>
 <text x="54" y="990" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">EXACT PACKAGE EXPORT</text>
 <text id="matrix-time" x="54" y="1029" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-20T12:00:00Z</text>
+<text id="matrix-size" x="773" y="1029" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">932 × 448 PNG</text>
 <text id="reading-png-digest" x="54" y="1067" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">PNG SHA-256  9a8be9399b44d12dfd70d9666529b3760239be37d1dc51d44019b650186c1bd1</text>
 <text x="54" y="1107" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Canonical JSON records the full pins and the outcome of every cell.</text>
 </svg>
