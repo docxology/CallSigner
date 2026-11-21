@@ -1,0 +1,23 @@
+# Standalone portfolios with document citations
+
+Each synthetic case has its own issuance seed, scope, project, two tasks, two documents, two team entities, and one passage citation. Each defines its complete graph and the selection rule for every column in its own `case.json`.
+
+| Case | Scope | What the selected views demonstrate |
+| --- | --- | --- |
+| [Workshop Calibration](../../manuscript/08_supplement_workshop.md) | `workshop/3` | Two task closures share the certificate and its author. The release view retains enough typed evidence to verify the citation. |
+| [Community Archive Release](../../manuscript/08_supplement_archive.md) | `archive/4` | The same four typed custody records can be paired with all seven bindings or four bindings. This changes whether publication references return UUIDs or miss. |
+
+Install CallSigner, then run from the repository root with either case name.
+
+```sh
+python -m pip install .
+python examples/case_portfolios/replay.py workshop --check
+python examples/case_portfolios/replay.py archive --check
+python examples/case_portfolios/replay.py workshop --emit build/workshop
+python examples/case_portfolios/replay.py workshop --verify build/workshop
+callsigner portfolio export build/workshop/portfolio.input.json --output-dir build/workshop-export
+```
+
+Each case contains the checked canonical `portfolio.json`, its `receipt.json`, and the exact `documents/` bytes. The canonical images are [Workshop PNG](../../manuscript/figures/supplement-workshop.png) and [Archive PNG](../../manuscript/figures/supplement-archive.png). The replay emits a self-contained copy with those files, the PNG, all numbered registry and graph snapshots, and the CLI export input. Use a fresh directory for each `--emit` and each CLI export. The receipt pins all emitted files except itself and records each column's citation outcome. `--verify` compares an emitted copy with the checked example.
+
+The example checker pins both document bytes, finds their cited headings, checks the exact quotation and source link, and resolves the required roles and edges for each column. `unavailable` identifies typed records the column lacks. A changed document, invalid locator, or inconsistent relationship fails replay. The SHA-256 pins are supplied by the checked fixtures and both seeds are public test inputs. In an application, choose trusted pins and establish authorship or publisher identity with evidence appropriate to the workflow.
