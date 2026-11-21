@@ -40,10 +40,6 @@ The reference delegates HMAC to Python's standard library. Published HMAC-SHA-25
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
-```{=latex}
-\FloatBarrier
-```
-
 ## Envelope syntax and strict parsing `(PARSE/wua9)` {#envelope-and-parsing}
 
 ::: {.definition #def:envelope title="Canonical envelope"}
@@ -65,6 +61,10 @@ The strict decoder checks the envelope in [@def:envelope] in the following order
 5. Return the context and raw value. Any failed check ends the operation.
 
 This procedure returns one interpretation or an error. Fuzzy suggestions, if provided by another application, require a separate user decision followed by decoding of the complete selected string.
+
+```{=latex}
+\clearpage
+```
 
 ## Three reversible code formats `(ENCODE/49hh)` {#reversible-surfaces}
 
