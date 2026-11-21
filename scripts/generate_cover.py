@@ -107,15 +107,15 @@ def render(index: dict, forms: dict) -> str:
     scope = f'{index["namespace"]} / {index["epoch"]}'
     info_label = f'INFO {forms["INFO"]["number"]}'
     leak = forms["LEAK"]
-    leak_label = f'LEAK {leak["number"]}'
+    leak_label = f'LEAK/{child["envelope"].split(":")[4][:4]} {leak["number"]}'
     parts = [
         text(45, 53, f"MANUSCRIPT WALKTHROUGH    ·    {scope}", size=19, color=ACCENT_ON_DARK, weight=750),
         text(43, 122, "Share the subsection you mean", size=52, color=WHITE, weight=750),
         text(45, 171, "Send an exact reference to one reading location in a document.", size=26, color=LIGHT_TEXT),
         box(44, 207, 1032, 112, "#242424", stroke="#757575"),
         text(64, 246, leak_label, size=23, color=ACCENT_ON_DARK, mono=True, weight=750, label="leak-label"),
-        emoji_preview(223, 225, leak["emoji_prefix"]),
-        text(316, 246, "COPY THE FULL ENVELOPE FOR LOOKUP", size=18, color=LIGHT_TEXT, weight=700),
+        emoji_preview(296, 225, leak["emoji_prefix"]),
+        text(382, 246, "COPY THE FULL ENVELOPE FOR LOOKUP", size=18, color=LIGHT_TEXT, weight=700),
         text(64, 289, child["envelope"], size=25, color=WHITE, mono=True, label="leak-envelope"),
     ]
     for x, heading, detail in (
@@ -136,9 +136,9 @@ def render(index: dict, forms: dict) -> str:
         text(205, 546, info["envelope"], size=17, mono=True, label="info-envelope"),
         text(205, 570, info["canonical_id"], size=16, color=GRAY_TEXT, mono=True, label="info-uuid"),
         '<path d="M86 543V609h32" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round"/>',
-        text(134, 615, leak_label, size=23, color=ACCENT, mono=True, weight=750),
-        text(315, 615, child["title"], size=22, weight=650),
-        text(317, 643, child["canonical_id"], size=16, color=GRAY_TEXT, mono=True, label="leak-uuid"),
+        text(134, 615, leak_label, size=19, color=ACCENT, mono=True, weight=750),
+        text(343, 615, child["title"], size=22, weight=650),
+        text(345, 643, child["canonical_id"], size=16, color=GRAY_TEXT, mono=True, label="leak-uuid"),
         text(45, 706, "PIN PREFIXES", size=16, color=ACCENT_ON_DARK, weight=720),
         text(221, 706, "Registry  " + index["registry_sha256"][:16], size=18, color=LIGHT_TEXT, mono=True,
              label="registry-prefix"),
@@ -147,7 +147,7 @@ def render(index: dict, forms: dict) -> str:
         text(46, 744, "The heading index supplies both pinned files and the exact evaluation time.", size=20, color=LIGHT_TEXT),
     ]
     description = (
-        f'{leak_label} {leak["emoji_prefix"]} combines a callsign word, catalog number, and two payload symbols. '
+        f'{leak_label} {leak["emoji_prefix"]} combines a word, four Base32 symbols, a catalog number, and two emoji symbols. '
         f'Copy {child["envelope"]} to address the subsection. Decode it, select the pinned registry and graph, '
         f'and use the heading index to open the typed subsection under {info_label}. Both headings have an exact '
         'envelope and UUID. The cover also shows the registry and graph digest prefixes.'
@@ -159,14 +159,15 @@ def abstract_svg(index, surfaces, forms):
     info = index["headings"]["LEAK"]
     example = surfaces["LEAK"]
     leak = forms["LEAK"]
+    prefix = example["envelopes"]["b"].split(":")[4][:4]
     title = "Follow one reference from text to record"
     content = opening("GRAPHICAL   /   EXECUTABLE LOOKUP", title,
                       "A reader gets a compact envelope. The selected data gives that envelope meaning.")
     content += [
         box(35, 174, 1050, 112, "#303030", stroke="none"),
-        text(55, 214, f'LEAK {leak["number"]}', size=22, color=ACCENT_ON_DARK, mono=True, weight=740),
-        emoji_preview(203, 193, leak["emoji_prefix"]),
-        text(291, 214, "WORD  +  CATALOG NUMBER  +  FIRST TWO EMOJI SYMBOLS",
+        text(55, 214, f'LEAK/{prefix} {leak["number"]}', size=22, color=ACCENT_ON_DARK, mono=True, weight=740),
+        emoji_preview(291, 193, leak["emoji_prefix"]),
+        text(376, 214, "READING LABEL WITH REAL PAYLOAD PREFIXES",
              size=17, color=LIGHT_TEXT, weight=710),
         text(55, 255, example["envelopes"]["b"], size=25, color=WHITE, mono=True, label="abstract-envelope"),
         text(37, 329, "PACKAGE OUTPUT BY STAGE", size=18, color=SECTION_INK, weight=740),
@@ -183,14 +184,27 @@ def abstract_svg(index, surfaces, forms):
             text(317, y + 68, description, size=20, color=GRAY_TEXT),
         ]
     content += [
-        box(35, 684, 1050, 70, ACCENT_PAPER, stroke="none"),
-        text(55, 728, "The heading index adds the exact link and the parent INFO.", size=23, weight=670),
-        text(37, 800, "The 32-symbol emoji payload carries the same 128 bits as the Base32 payload above.",
-             size=20, color=GRAY_TEXT),
+        text(37, 708, "THREE SURFACES FOR THE SAME VALUE", size=18, color=ACCENT, weight=740),
+        box(35, 730, 1050, 86, PAPER),
+        text(55, 763, "VOICE   /   COMPLETE ENVELOPE", size=17, color=GRAY_TEXT, weight=740),
+        text(55, 795, example["envelopes"]["v"], size=20, mono=True, label="abstract-voice"),
+        box(35, 826, 1050, 91, "#303030", stroke="none"),
+        emoji_preview(56, 851, leak["emoji_prefix"]),
+        text(138, 865, "EMOJI   /   TWO OF 32 PAYLOAD SYMBOLS", size=17, color=ACCENT_ON_DARK, weight=740),
+        text(138, 894, "The first two symbols encode the first byte. The index gives the full envelope.",
+             size=20, color=WHITE),
+        text(37, 966, "SELECTION USED IN THIS LOOKUP", size=18, color=ACCENT, weight=740),
+        box(35, 984, 1050, 155, PAPER),
+        text(55, 1022, "Registry   " + index["registry_sha256"][:16], size=20, mono=True, label="abstract-registry-pin"),
+        text(561, 1022, "Graph   " + index["graph_sha256"][:16], size=20, mono=True, label="abstract-graph-pin"),
+        text(55, 1063, "As of  " + index["at"], size=20, mono=True, label="abstract-time"),
+        text(55, 1111, "Replay with the full digests in the index, then open LEAK under INFO.",
+             size=21, color=GRAY_TEXT),
     ]
-    return svg(834, title, "The actual LEAK envelope decodes to the printed scoped value. The pinned registry "
-               "returns the printed UUID and the bound graph supplies the section title and document kind. The "
-               "heading index maps that identity to its parent and reading location.", content)
+    return svg(1171, title, "The Base32 and voice envelopes shown encode the actual LEAK value. The first "
+               "two emoji symbols encode its first byte. The pinned registry returns the printed UUID and "
+               "the bound graph supplies the document title. The local index supplies the reading location, "
+               "the parent INFO, and the full pins for replay at the printed time.", content)
 
 
 def harbor_svg(codes, evidence):
@@ -224,18 +238,34 @@ def harbor_svg(codes, evidence):
             text(710, y + 46, "authored by", size=15),
             arrow(707, y + 66, 799),
         ]
+    citation = evidence["citation"]
     content += [
         text(435, 581, "PUBLISH also uses CHECKLIST", size=17, color=SECTION_INK, weight=680),
         box(35, 600, 1050, 87, ACCENT_PAPER),
         text(53, 636, "GUIDE §2 cites CHECKLIST §1", size=24, color="#a12427", weight=750),
         text(53, 665, evidence["citation"]["quotation"], size=20,
              color=GRAY_TEXT),
-        text(36, 736, "Published INSPECT envelope  →  task · checklist · Field team", size=21, weight=750),
-        text(36, 770, envelope, size=22, mono=True, label="inspect-envelope"),
+        text(36, 730, "ISSUED TASK REFERENCE", size=18, color=ACCENT, weight=740),
+        text(36, 767, envelope, size=22, mono=True, label="inspect-envelope"),
+        text(36, 822, "EXACT CITATION OCCURRENCE IN TWO SELECTED REVISIONS", size=18, color=ACCENT, weight=740),
     ]
-    return svg(804, title, "HARBOR is a fictional project. INSPECT uses CHECKLIST and is assigned to FIELD. "
-               "PUBLISH uses both documents and is assigned to REVIEW. Each team authors its text. "
-               "The access guide cites the inspection checklist. The figure prints the checked INSPECT envelope.", content)
+    for y, item, role, identifier in (
+        (845, citation["citing"], "Citing document", "citing-revision"),
+        (964, citation["source"], "Source document", "source-revision"),
+    ):
+        content += [
+            box(35, y, 1050, 101, PAPER),
+            text(55, y + 37, f'{role}   ·   {item["callsign"]}   ·   {item["heading"]}', size=22, weight=700),
+            text(55, y + 75, "SHA-256  " + item["sha256"], size=18, mono=True, label=identifier),
+        ]
+    content += [
+        text(36, 1113, "The editor’s evidence binds the quotation to both selected text revisions.", size=20, color=GRAY_TEXT),
+        text(36, 1144, "The task and document graph supplies the links and recorded authors.", size=20, color=GRAY_TEXT),
+    ]
+    return svg(1171, title, "In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. "
+               "PUBLISH uses both documents and is assigned to REVIEW. The citation links the two printed "
+               "section locations and checks the selected revisions by exact digest. The plate prints the "
+               "actual INSPECT envelope and the quoted checklist passage.", content)
 
 
 def portfolio_svg(report):
@@ -268,14 +298,30 @@ def portfolio_svg(report):
             label, fill = outcomes[cell["status"]]
             parts += [box(x, y, width - 9, 75, fill), text(x + 14, y + 46, label, size=20, weight=670)]
     parts += [
-        box(35, 585, 1050, 91, PAPER),
-        text(52, 621, "The graph-only view keeps the LEAK identity but omits its document.", size=23, weight=730),
-        text(52, 652, "The paired view omits its registry entry too. Harbor uses another scope.", size=21, color=GRAY_TEXT),
-        box(35, 704, 1050, 89, "#303030", stroke="none"),
-        text(51, 739, "EXACT PACKAGE EXPORT", size=18, color=ACCENT_ON_DARK, weight=740),
-        text(51, 769, "PNG SHA-256  " + report["png"]["sha256"], size=17, mono=True, color=WHITE, label="reading-png-digest"),
+        text(36, 608, "WHAT CHANGES BETWEEN THE COLUMNS", size=18, color=ACCENT, weight=740),
+        text(36, 642, "Digest prefixes for the selected snapshots", size=20, color=GRAY_TEXT),
+        text(51, 699, "Registry", size=19, weight=740),
+        text(51, 767, "Graph", size=19, weight=740),
     ]
-    return svg(823, title, "INFO is a typed document in all three pinned views. LEAK is typed, registry only, and "
+    for position, (x, width, column) in enumerate(zip(xs[1:], widths[1:], report["columns"], strict=True)):
+        for y, key in ((665, "registry"), (733, "graph")):
+            shared = key == "registry" and position in (0, 1)
+            parts += [
+                box(x, y, width - 9, 53, PANEL if shared else PAPER),
+                text(x + 15, y + 33, column[f"{key}_sha256"][:16], size=19, mono=True,
+                     label=f"selection-{position}-{key}"),
+            ]
+    parts += [
+        box(35, 824, 1050, 99, PAPER),
+        text(53, 865, "Full and Main graph share a registry. Only the graph changes.", size=22, weight=730),
+        text(53, 897, "Main paired changes both selections. Harbor is outside manuscript/1.", size=20, color=GRAY_TEXT),
+        box(35, 948, 1050, 190, "#303030", stroke="none"),
+        text(54, 990, "EXACT PACKAGE EXPORT", size=18, color=ACCENT_ON_DARK, weight=740),
+        text(54, 1029, "As of  " + report["at"], size=20, mono=True, color=WHITE, label="matrix-time"),
+        text(54, 1067, "PNG SHA-256  " + report["png"]["sha256"], size=18, mono=True, color=WHITE, label="reading-png-digest"),
+        text(54, 1107, "Canonical JSON records the full pins and the outcome of every cell.", size=20, color=LIGHT_TEXT),
+    ]
+    return svg(1171, title, "INFO is a typed document in all three pinned views. LEAK is typed, registry only, and "
                "absent across those views. A Harbor inspection envelope lies outside all three scopes. The figure "
                "shows the digest of the package-produced PNG for these exact cells.", parts)
 

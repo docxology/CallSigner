@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="804" viewBox="0 0 1120 804" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1171" viewBox="0 0 1120 1171" role="img" aria-labelledby="title description">
 <title id="title">Follow a task to the right checklist</title>
-<desc id="description">HARBOR is a fictional project. INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. Each team authors its text. The access guide cites the inspection checklist. The figure prints the checked INSPECT envelope.</desc>
+<desc id="description">In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. The citation links the two printed section locations and checks the selected revisions by exact digest. The plate prints the actual INSPECT envelope and the quoted checklist passage.</desc>
 
-<rect x="0" y="0" width="1120" height="804" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="1171" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
 <text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow a task to the right checklist</text>
 <text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.</text>
@@ -46,6 +46,15 @@
 <rect x="35" y="600" width="1050" height="87" rx="14" fill="#f9ecec" stroke="#d8d8d8"/>
 <text x="53" y="636" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">GUIDE §2 cites CHECKLIST §1</text>
 <text x="53" y="665" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Record the tide stage before inspecting the landing.</text>
-<text x="36" y="736" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Published INSPECT envelope  →  task · checklist · Field team</text>
-<text id="inspect-envelope" x="36" y="770" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<text x="36" y="730" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">ISSUED TASK REFERENCE</text>
+<text id="inspect-envelope" x="36" y="767" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<text x="36" y="822" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">EXACT CITATION OCCURRENCE IN TWO SELECTED REVISIONS</text>
+<rect x="35" y="845" width="1050" height="101" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="55" y="882" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">Citing document   ·   GUIDE   ·   2. Landing access</text>
+<text id="citing-revision" x="55" y="920" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">SHA-256  80cefb2b55aede0f5ec89631de3c5d72392090c21123dc10a5aca1f79533bf8b</text>
+<rect x="35" y="964" width="1050" height="101" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="55" y="1001" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">Source document   ·   CHECKLIST   ·   1. Landing procedure</text>
+<text id="source-revision" x="55" y="1039" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">SHA-256  907c30fbe967f274b6960838de23ac72e6ca346048c7848e61d5dde7aaeb701d</text>
+<text x="36" y="1113" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The editor’s evidence binds the quotation to both selected text revisions.</text>
+<text x="36" y="1144" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The task and document graph supplies the links and recorded authors.</text>
 </svg>
