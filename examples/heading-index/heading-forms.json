@@ -1,0 +1,546 @@
+{
+  "format": "callsigner-heading-forms-v1",
+  "heading_index_sha256": "6a641fed19f148e79f659e68f7201828157e642ce6e2ef2694b1cc9a3aec91dd",
+  "headings": {
+    "ABSTRACT": {
+      "emoji_prefix": "⚓🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:55ssupq7q71y19tmmsw4ri4hxr:paz6tz",
+        "e": "cs1:manuscript:1:e:⚓🔑🔑⚓🌵🍋🎲🦉⚓⚓🌻🌻🌵🐙🐝🍋🌻🔑🐬🎲🦉⚓🎈🍋🎈🐬🦉🌻🦉🚀🌻🍋:tx65sd",
+        "v": "cs1:manuscript:1:v:turot-kokuj-tujul-kiban-lumor-jukon-panil-judun:ntnmae"
+      },
+      "number": "04"
+    },
+    "ATTEST": {
+      "emoji_prefix": "🍎⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:tsd9guo96k8zi954m7ycndzhnr:fgxlsw",
+        "e": "cs1:manuscript:1:e:🍎⚓🍎🌻💡🦊🐙🔑🐢💡💡🐬🍎💡🌻🎈💡💡🌻🎈🦉💡🐙🐝🚀🐢🐝🔑💡🚀🐢🐢:rn73tp",
+        "v": "cs1:manuscript:1:v:mukal-zatav-duzuf-mutup-zutup-jutab-sahav-zubid:m7h7x4"
+      },
+      "number": "12.03"
+    },
+    "BUDGET": {
+      "emoji_prefix": "🐝🎈",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:bmtgt8z7ozou1wkucsdfeuqgny:uz6lxa",
+        "e": "cs1:manuscript:1:e:🐝🎈🔑🐬🌵🍎🍋🔑💡⚓🍎🦉🔑🐢🦊🍋🦉🐢🦉🦊🌵🦉🍎🌵🦉🐙🐙⚓🚀🌵🐢🐝:kez3aj",
+        "v": "cs1:manuscript:1:v:borof-kofiv-zukaj-vahun-jajig-kikak-jidat-simib:w5t7sx"
+      },
+      "number": "08.02"
+    },
+    "BUILDS": {
+      "emoji_prefix": "🎲⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:zirequt4w43j4ggxgfi49dhm9c:zzlh5n",
+        "e": "cs1:manuscript:1:e:🎲⚓🐙🍎🍎🌻🐙🔑🦊🎈🎈🌵🎲🐬🍋⚓🐢🍎🚀💡🦊🐢🌵🎲🎈💡🍎💡🍎🎲💡🎲:ge8e0u",
+        "v": "cs1:manuscript:1:v:rujam-mitav-gopok-rapit-dogaz-gajor-puvaz-mozur:s5wkzg"
+      },
+      "number": "13.03"
+    },
+    "CANON": {
+      "emoji_prefix": "🍎🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:o6awjs1tw7ogeuggwddjiwcjua:egzj0v",
+        "e": "cs1:manuscript:1:e:🍎🌻🎲🐢🐙🐙⚓🎈🦉🐢🎈🌻🌵🐝🌵🐙🐙🚀🚀🌵🎈🐝🚀🌵🍋🎈⚓🐢🍎🍋🍋🔑:nn6u5r",
+        "v": "cs1:manuscript:1:v:mivud-higip-jakol-kadoh-hugak-pagak-norid-mokiv:t7nneh"
+      },
+      "number": "09.02"
+    },
+    "CAPACITY": {
+      "emoji_prefix": "🎈🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:woej6cd74tyefutarqfanmdoka:kpgfyv",
+        "e": "cs1:manuscript:1:e:🎈🐙🐢🐝🍋💡🦊🐝🌻⚓⚓🐙🐙🐝🍎🐬🚀🔑🦊🍎🐬🦊🍎🎲🍎🐢🐬🚀🌻🐝🦉🌵:u6s8lr",
+        "v": "cs1:manuscript:1:v:pibib-nusub-lulih-hafaf-sumum-favar-mahos-ladik:yhegjh"
+      },
+      "number": "08.01"
+    },
+    "CASE": {
+      "emoji_prefix": "🔑🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:htcy58x3177uiuf5iibhrraf9c:5y80qf",
+        "e": "cs1:manuscript:1:e:🔑🐙🦉🍎🐝⚓🍋⚓💡🍋🍋🌻🌻🎲🦊🎈🚀🚀🎲🎲🎈⚓🐙🦊🚀🐬🐢🦊🐝🦉💡🎲:7llpmx",
+        "v": "cs1:manuscript:1:v:vidim-bukit-zokil-losup-sufur-pujag-samig-bilur:xjkwkj"
+      },
+      "number": "02"
+    },
+    "CASEQA": {
+      "emoji_prefix": "🔑🌵",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:ha87pkm93smkbjczq434t59mby:0qjmud",
+        "e": "cs1:manuscript:1:e:🔑🌵🐝💡⚓🌵🎈🍋🌻💡🚀⚓🍋🌵🎈🐝🎈🦉🍋🌻🌻🌵🎲🦊🎈🍎🔑💡🔑🎲🐝🍎:9m248z",
+        "v": "cs1:manuscript:1:v:vimaz-tipon-luzat-nipob-pikil-lipug-pogoz-vosam:akr62k"
+      },
+      "number": "10.06"
+    },
+    "CELLS": {
+      "emoji_prefix": "🐝🎲",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:bx5zcifo69ag6dgxwxttiro7co:gdhruq",
+        "e": "cs1:manuscript:1:e:🐝🎲💡🌻🌻🌵🦉🐙🎲🐝💡🌻💡🐝🌵💡🐝🚀🚀💡🎈🦊🔑🦊🐢🎈🍋🐬🐢⚓🌵🐙:zk0d80",
+        "v": "cs1:manuscript:1:v:bozul-linih-ragul-zadoz-bugaz-pazog-dopif-dujoh:6mxz2m"
+      },
+      "number": "15.01"
+    },
+    "CHANNEL": {
+      "emoji_prefix": "💡🚀",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:9ussxe9x6kjirmfhe5s3kz5qye:au6y3g",
+        "e": "cs1:manuscript:1:e:💡🚀🔑⚓🌵🌻🎈🦊🔑💡💡🐬🍋🦊🦉🐬🐬🚀🎲🚀🐙🌵🔑⚓🍋🦉🦉💡🌵🔑🐝🐬:h8z228",
+        "v": "cs1:manuscript:1:v:zugot-kivog-vuzuf-natif-fufus-hirot-nijiz-kumaf:02t98n"
+      },
+      "number": "14.04"
+    },
+    "CITING": {
+      "emoji_prefix": "⚓🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:5ae9g6yhjdcm8ytzcszu74kper:ec8wew",
+        "e": "cs1:manuscript:1:e:⚓🔑🐢🐢💡🦊🌻🍎🐢🚀🐙🍎⚓🍎🎲🦊🍎🐬🦊🌻🌵🦉🎈💡🦊🔑🔑🍋🐙⚓🐙🐢:nrlqzp",
+        "v": "cs1:manuscript:1:v:tumid-zatum-dudam-tofug-mamul-kikoz-guron-hujad:twk004"
+      },
+      "number": "10.04"
+    },
+    "CLOSURE": {
+      "emoji_prefix": "🐝🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:yuytyu14hfwddyufqn7prjn58c:xtxa5u",
+        "e": "cs1:manuscript:1:e:🐝🐙🚀🐢🐢🐝🐙🔑🦉🎈🔑🐢🌵🍎🦊🐢🍎🐬🌵🦉🌻🐝🎲🎈⚓🐬🐬🐙🦉🎲🦊🎲:vs7n0n",
+        "v": "cs1:manuscript:1:v:bigad-dadav-jorod-kobud-manoj-lafup-tamoh-josur:5ahuz8"
+      },
+      "number": "11.01"
+    },
+    "CODEC": {
+      "emoji_prefix": "🐙🍋",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:j8akomceoe8x611rf5q1icny5a:2negtx",
+        "e": "cs1:manuscript:1:e:🐙🍋💡🐝🎈🍎🐬⚓🍎🍎🍎🐬🐝🔑💡💡🐙🎈🐙🐙🐬🔑⚓⚓🐬🎈🎲🐝🐙🐝⚓🔑:qgpxsf",
+        "v": "cs1:manuscript:1:v:holub-pobot-mofaf-buruz-honah-furit-fopub-hagiv:c9gfaa"
+      },
+      "number": "07"
+    },
+    "CONFORM": {
+      "emoji_prefix": "🌻🍎",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:xn4r4rf8utf9fhgrxwnwxugn3y:rj0kav",
+        "e": "cs1:manuscript:1:e:🌻🍎🎲🐙🐙⚓🐢🐝🎈🌻🍋🚀🐙🎲💡🐬💡🐝🚀🐙🌻⚓🐝🦉🐙🌻🚀🚀🚀🐬🚀🍎:ffhcxr",
+        "v": "cs1:manuscript:1:v:lofuh-huhib-pivis-hozuf-zagah-luhaj-hizas-saram:3y7hth"
+      },
+      "number": "13.01"
+    },
+    "CROSSES": {
+      "emoji_prefix": "⚓🐝",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:4nunsdqmf9gwfp6fnc69rdjyrc:kxv277",
+        "e": "cs1:manuscript:1:e:⚓🐝🎈🌵🐬🎲🐝⚓🚀🎲🐬💡🚀⚓🐙🐬🎲🌻🚀🦉🐢🦊🦊⚓💡🐬🐝⚓🐬🐝🐬🦊:ua5y93",
+        "v": "cs1:manuscript:1:v:tafok-fosat-sosoz-sujaf-rizaj-dasut-zamat-fabog:ysatg9"
+      },
+      "number": "15.04"
+    },
+    "DEPLOY": {
+      "emoji_prefix": "🍋🐢",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:1gsj58dr64ysgmrdwzbe4nc5mh:38vx3h",
+        "e": "cs1:manuscript:1:e:🍋🐢🎈🚀🍋⚓🍋🚀🌵🐙💡🌵🍎🐢🌵🦊🐬🚀🍎🦊🎈🦉🚀🐬🍎⚓🐝🍋🍋🎲🦉💡:mu5g2c",
+        "v": "cs1:manuscript:1:v:nakos-nukis-kiguk-majog-fufag-pilaf-muhan-notiz:r3a88v"
+      },
+      "number": "14"
+    },
+    "DICT": {
+      "emoji_prefix": "🎲⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:zi3b58q3ffjsxjpn9jnzdmc81w:euqhvg",
+        "e": "cs1:manuscript:1:e:🎲⚓🌻🐬🐢⚓🍋⚓⚓🍋🐬🍋🦉🦊🌵🌻🎈🦉🎈🐬💡🎈🐙🦉🌻🐢🎈⚓🍎🌻🍋🦉:n8ceh8",
+        "v": "cs1:manuscript:1:v:rujuf-dukit-tohon-jatol-pikof-zonaj-lakot-mivij:t23k6n"
+      },
+      "number": "08.03"
+    },
+    "DIGEST": {
+      "emoji_prefix": "🐢🍎",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:dyc3um7iw3soqad4uf9wncfa1a:2xlplx",
+        "e": "cs1:manuscript:1:e:🐢🍎🐢🍋🍋🍋🎈💡🎲🦉🎈🌵🌵⚓🐝🌻🌵🐝🌻🎈🍋🍋🌻💡🐙🐢🦊🐝🎲🍎🍋🌵:qa80yf",
+        "v": "cs1:manuscript:1:v:dobin-nokoz-rikok-kuhal-kadup-nojuz-hahub-rofik:cswqfa"
+      },
+      "number": "11.07"
+    },
+    "EDGES": {
+      "emoji_prefix": "🐬🐝",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:rd97ck8sm55m59f5w3rg4zki1c:ylpaf8",
+        "e": "cs1:manuscript:1:e:🐬🐝💡💡⚓🌵🐬🍎💡🌵🦉🔑💡🌵🎲⚓💡🚀🎲🎲🎈🌵🐙🍎🌵⚓🦉⚓🦉🦉🍋🦊:wyenjg",
+        "v": "cs1:manuscript:1:v:faguz-timom-ziniv-ziput-zufur-pinam-kujit-jikig:kfsulu"
+      },
+      "number": "10.02"
+    },
+    "ENCODE": {
+      "emoji_prefix": "⚓🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:49hhejyip3r6y333tze9qhjsaw:rqtmn7",
+        "e": "cs1:manuscript:1:e:⚓🌻💡🍋🚀🐙🐬🐙🐢🦉🌵🔑🐙🍋🔑🐝🌵🌻🦊🍋🍎⚓⚓🐢💡🌻🌻🐢🦊🌵🚀🦉:fmn4g3",
+        "v": "cs1:manuscript:1:v:tizun-siboh-dijov-holob-kisun-mulid-zitud-giraj:3k6699"
+      },
+      "number": "07.03"
+    },
+    "EVALUATION": {
+      "emoji_prefix": "💡🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:94ibfi8ch74ss1twa3sgxykjso:vz8v9q",
+        "e": "cs1:manuscript:1:e:💡🔑🎈🎈🐢🐬⚓🐙🔑🚀🔑🌻🌻🦉🌵🎲🐙🎈🦊🐙🚀🌵🌵🚀🌵🌻🍎🐢🐙🍋🎲🐙:xelz70",
+        "v": "cs1:manuscript:1:v:zupop-darih-vugol-lijor-homuh-sinos-kivad-hokuh:75kdnm"
+      },
+      "number": "13"
+    },
+    "EXPORT": {
+      "emoji_prefix": "⚓💡",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:56b5n1b6prj3r3nrqn15cppxny:flfnlr",
+        "e": "cs1:manuscript:1:e:⚓💡🍎🦊🎲🐢🐙🍎🦊🔑🌵🍋🐢🦊🍋🐬🌵🐙🐙🐙🌻🐝🎈🦉🎲🌵🦊🦉🎈💡🐢🐝:ry3ayv",
+        "v": "cs1:manuscript:1:v:tuvag-rajam-gunon-davif-kidah-lafoj-rimuj-pusib:mfcjfc"
+      },
+      "number": "11.05"
+    },
+    "FIELDSET": {
+      "emoji_prefix": "🍋🐬",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:1joquij7mjkjujtrwmoiwy5nno:vv2wfg",
+        "e": "cs1:manuscript:1:e:🍋🐬🌵🐝🔑🍋⚓🦉🦊⚓🦉🎈🦉🐙🍋🍋🎈🌵🐬🐙🎈🐬🔑🐢🦉🎈🐝🦊🌵🐬🐢🐙:xhjqj8",
+        "v": "cs1:manuscript:1:v:nanob-volij-gujip-jifin-pimoh-parod-jomag-kamih:76m0ln"
+      },
+      "number": "15.02"
+    },
+    "FLAGS": {
+      "emoji_prefix": "🦉⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:mih799r4qgt958q8crweix1pjw:g2spd5",
+        "e": "cs1:manuscript:1:e:🦉⚓🌻🍋⚓💡💡🚀🍋🎈🌻🐢🎈🦊💡⚓🍋⚓🚀🌻🌵🐢🐬🍎🍎🎈🎲🔑🐙⚓🐙⚓:z3g0km",
+        "v": "cs1:manuscript:1:v:jujun-tuzus-nonud-pazut-nulal-kahom-mopuv-hujat:6upqm0"
+      },
+      "number": "11.04"
+    },
+    "FRAME": {
+      "emoji_prefix": "🐙🐢",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:e85p9sa3j1iupd74ye3dwpt5sr:sjp8z8",
+        "e": "cs1:manuscript:1:e:🐙🐢💡🌵⚓💡⚓🎲🐢🍋🐙🚀🎈🎲🦊🌵🍎💡🎲🎈🐝🐬🦊🐬🦊🎈🦊🌵🦊🎲🎲🐢:6fefeg",
+        "v": "cs1:manuscript:1:v:haluk-tuzir-dojas-posuk-muvup-bamuf-gomuk-govud:zysx5u"
+      },
+      "number": "07.01"
+    },
+    "FRESH": {
+      "emoji_prefix": "🦊🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:g9zkd7aiuawz3e9seqf6fwr8xc:dtsfj5",
+        "e": "cs1:manuscript:1:e:🦊🌻🔑🔑🎈🐢💡🌻🐢🦉🍋🔑🐬🍋🌻🚀🎈🦊💡🌵🐙🦊🍎🎲🔑🐬⚓🐝🍎🌻🌻🎲:8sg8fm",
+        "v": "cs1:manuscript:1:v:gizov-palul-dikiv-fojus-pazuk-havar-varib-mitur:lapgy0"
+      },
+      "number": "09.03"
+    },
+    "GRAPHICAL": {
+      "emoji_prefix": "🐬🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:rc1ws1ypfj8g4tpco3b3ahcaxe:ep36nv",
+        "e": "cs1:manuscript:1:e:🐬🦊🐬🦉🐙🎲🐙🍎🐝⚓🐬🎈🐙🔑🌵⚓🐙🦉🎈🚀🍎🌵🐙🦊🍋🚀🌻🐢🍋🍎🌻🎈:n6f5gr",
+        "v": "cs1:manuscript:1:v:fasoj-hotam-buhop-hunot-hikos-minag-nudud-nodup:thqm9h"
+      },
+      "number": "01"
+    },
+    "HANDOFF": {
+      "emoji_prefix": "🍎🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:ochdzz9uaxt3occ3i56c65ojyo:lm64p3",
+        "e": "cs1:manuscript:1:e:🍎🦊🦊🍎🦊🎲⚓💡💡🦊🚀🦊🔑🦊🍋🍎🦊🐢🍋🍋🎈🔑💡🚀🚀💡🌵🔑🐝🍋🐝🐙:4qzm67",
+        "v": "cs1:manuscript:1:v:masum-goziz-zazag-vavim-gakin-purus-sutov-bohah:ddt5h2"
+      },
+      "number": "11.03"
+    },
+    "HARBOR": {
+      "emoji_prefix": "🔑🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:h7ofn8rcrgzauinee1sttpmera:70ykdx",
+        "e": "cs1:manuscript:1:e:🔑🌻🌵🐝🦉🐢🐢🚀🍎🚀🐬🐢🎈💡🍎🍋⚓🐙🐙🍎🐙🐙🎈⚓🐢🍎🎲🦉🌵🍎🐬🌵:55uckf",
+        "v": "cs1:manuscript:1:v:vitob-jahis-mubod-puvan-tidam-hifot-dofuj-kobok:ve4hma"
+      },
+      "number": "10"
+    },
+    "IDEAL": {
+      "emoji_prefix": "🐙🎲",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:jxdxqr5yztqoqke64kww6ywgte:9at6kw",
+        "e": "cs1:manuscript:1:e:🐙🎲🚀🌵💡🌻🐢🦊🌵🐝🎲🚀🦉⚓🐝🌻🐬🍋🐢🔑⚓🐬🎈🍋🐙💡🐝🐬🍎🌵🍎🎈:0xn5dp",
+        "v": "cs1:manuscript:1:v:hozak-zisig-kafus-juhal-fohiv-tapon-husaf-mipap:ht6mq4"
+      },
+      "number": "06.03"
+    },
+    "IMAGE": {
+      "emoji_prefix": "💡🦉",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:6s71jjzpgima8wqu6fkznqhw4c:pwr3dg",
+        "e": "cs1:manuscript:1:e:💡🦉🎲🎲🐬🐙🎈🌵🔑⚓🦊🦉🦉🌻🍎🦊⚓🐢⚓🦊💡🐢🦉🦉🌻🐢🦊🎲🍋🐙⚓🦊:t4mlk8",
+        "v": "cs1:manuscript:1:v:zikur-fifok-vuhuj-jivag-talig-zajij-lahur-nigig:ncjsmn"
+      },
+      "number": "11.06"
+    },
+    "INFO": {
+      "emoji_prefix": "🌵🌵",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra",
+        "e": "cs1:manuscript:1:e:🌵🌵🌻🦉🎲🚀🌵🍋⚓🚀🌻⚓🌻🍎🌵🎈🎈🍎🚀🌵🌵🌻🚀🦉🦊🦊🌻🔑🐙🌵🐬🐬:ssspcj",
+        "v": "cs1:manuscript:1:v:kinuj-rudon-tudut-lodop-pogak-kizaj-gatuv-himof:gaew4x"
+      },
+      "number": "08"
+    },
+    "INPUTS": {
+      "emoji_prefix": "⚓🚀",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:5ucx9yhn3nyrz3wjakoupuxiho:kssar9",
+        "e": "cs1:manuscript:1:e:⚓🚀⚓🍎💡💡🍎🦊🍎🐬🚀🍎🍎🐝🐙🎲🔑🌵🍎🍋🚀🐬🎈🐢🦊🌵🚀⚓💡🦉🔑🐙:utgnc2",
+        "v": "cs1:manuscript:1:v:tugim-zuvag-maram-madar-vipan-sapod-girat-ziloh:yxpu47"
+      },
+      "number": "06.01"
+    },
+    "LEAK": {
+      "emoji_prefix": "🎈🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7",
+        "e": "cs1:manuscript:1:e:🎈🌻🐝🐢🐢🍎🐝🌻💡🦉🐢🍎🦉🔑⚓🔑🍋🦉🐢🐙🎲💡🦊🌻⚓🔑🐙🦊🍎🎲🚀🐝:gr0wh3",
+        "v": "cs1:manuscript:1:v:pisad-dobal-zihim-juriv-nihih-rusul-tunag-mozab:swxp69"
+      },
+      "number": "08.04"
+    },
+    "LINKAGE": {
+      "emoji_prefix": "🚀🚀",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:3tmckocyp75nu7q7d156h5ihyo:vqyjjg",
+        "e": "cs1:manuscript:1:e:🚀🚀🦉🌵🚀🦉🐙🐢🍎🐝🌵💡🌻🌵🐬🍋💡🦉⚓⚓🐢🚀🎲🌻🔑🔑🌵🔑🎲🚀🐝🐙:xmuuf8",
+        "v": "cs1:manuscript:1:v:sudik-sijad-madoz-limon-zilit-duful-vunov-rubah:7k4nyn"
+      },
+      "number": "12.01"
+    },
+    "MATRIX": {
+      "emoji_prefix": "🎲🐬",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:skktriqy88aahgtgh9hi54fp9y:6rsq9j",
+        "e": "cs1:manuscript:1:e:🎲🐬🍋🦉🐢🐬🦉🦉🚀🐝🦊🍋💡🐢🍎🔑🐢🎈🐬🌵🔑🌻💡🍋🦉⚓🔑🍎🎈⚓💡🍎:scgw7a",
+        "v": "cs1:manuscript:1:v:rapij-danij-sabun-zakav-domok-vizun-julom-pulum:g4ppnf"
+      },
+      "number": "03"
+    },
+    "MEASURE": {
+      "emoji_prefix": "🍋🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:1x7o6rtrzutw4f5d376i4swt5h:qf62ss",
+        "e": "cs1:manuscript:1:e:🍋🦊💡🎲🐝💡🐢🐬🐬🐙🎲🚀🔑🦊🐙⚓🐢🌻🌵🦊🚀💡🌻⚓🦉⚓🦉🎈🍋🐢⚓💡:2jzytl",
+        "v": "cs1:manuscript:1:v:nazur-busif-fifus-vatat-ditog-sutut-jujip-naliz:jlttxt"
+      },
+      "number": "13.04"
+    },
+    "MODEL": {
+      "emoji_prefix": "🌻🐬",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:qk4gzyx9rrkr98zk6skknsqb9w:kk8e5w",
+        "e": "cs1:manuscript:1:e:🌻🐬🎲🐙🌵🎲🍎🐢💡💡🐬🐢🐢🐙🐙💡🍋🔑🔑🎈💡🦉🍋🐙🎈🐢🦉🍋🚀🐢💡⚓:udlh0p",
+        "v": "cs1:manuscript:1:v:lapuh-kovad-zusod-didaz-nurop-zikih-pajin-salut:yqkcz4"
+      },
+      "number": "06"
+    },
+    "PACKAGES": {
+      "emoji_prefix": "🦉🐢",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:krqogszr5kuqxuajssh4x9d9ma:gscv4d",
+        "e": "cs1:manuscript:1:e:🦉🐢🐢⚓🐝🦊🦉🎈🔑🐙⚓🎈🎈🌵🔑🌻🚀💡🐝🍋🎲🦉🎲🍋🎈🌻💡🚀🌻💡🦉🔑:ztqzwz",
+        "v": "cs1:manuscript:1:v:jahit-batip-vigip-pirol-susan-rikun-pizus-lutiv:6xfdrk"
+      },
+      "number": "15.03"
+    },
+    "PARSE": {
+      "emoji_prefix": "🎈🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:wua9en7zeafurw4dr9rqki6ija:skcypx",
+        "e": "cs1:manuscript:1:e:🎈🐙💡🐢💡🐙🐝🎲🎲🌻🐙🌵🐝🎲🦊🐬🦉🦊🐙🦊🐬🌻🚀🍎🔑🦉🦉🌻⚓🦉🐙🔑:6dq26f",
+        "v": "cs1:manuscript:1:v:pigud-zibar-ritak-bosuf-jatag-fizam-vijil-tijav:zqf9ha"
+      },
+      "number": "07.02"
+    },
+    "PINNING": {
+      "emoji_prefix": "🐙🚀",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:j1bgm8fdjgqgx554dzd8fwoqda:xvm3rr",
+        "e": "cs1:manuscript:1:e:🐙🚀🍎🐬🌵🦉🍋🚀🎈🦊🐙🍋🍋🚀🌵🌻🔑💡🌻🎈🐢⚓🚀🌵🌻🐬⚓🐬🐝🔑🐢🔑:vhrlcv",
+        "v": "cs1:manuscript:1:v:hufaf-kikis-patan-nudol-vutup-dulak-larif-bumiv:562s4c"
+      },
+      "number": "12.02"
+    },
+    "POLICY": {
+      "emoji_prefix": "🦊🎲",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:8xo46fikts3pn1e7njqbzm3mur:fezp8a",
+        "e": "cs1:manuscript:1:e:🦊🎲🔑🐢🎈💡🐢🌵🎈🎈🍎⚓🎲🐬⚓🐢🐙🍋🐢⚓🐢🐬🦉🚀🐢🎲🎈💡🐬🎲🍋🍋:rz60uj",
+        "v": "cs1:manuscript:1:v:gozod-pusik-popat-rarid-hohit-danis-dovoz-fovin:m0nq3x"
+      },
+      "number": "14.02"
+    },
+    "POLYMOD": {
+      "emoji_prefix": "🔑🐝",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:hdrshmt6t35hpr7e3jeur6ik6y:vp874f",
+        "e": "cs1:manuscript:1:e:🔑🐝🚀🍋🌵🔑🐬🔑🦊🔑🍎🔑🌻🌻🚀🌵🍋🦊🎈🍎🚀🎈🦉🐢🦊🐬🌻🎈🎈🎈💡🐝:x6lswx",
+        "v": "cs1:manuscript:1:v:vagan-kumov-gupav-lizak-navom-sonid-ganup-porub:7hklrj"
+      },
+      "number": "07.04"
+    },
+    "PORTFOLIO": {
+      "emoji_prefix": "🍋🍋",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:uf6gsex5bnf69pyjgyedyw8wqw:cyqsua",
+        "e": "cs1:manuscript:1:e:🍋🍋🌻🚀🌵🎲🐬🐢💡🎲🐝🍎🍎🎲🔑💡🎲🐙🐝🍋🦊🐝🐢🐝🦊🐝🦉🐝💡🐙🌻🦉:jlc78j",
+        "v": "cs1:manuscript:1:v:nojus-kosod-zosam-mozoz-riban-gabib-gadib-ziduj:2j332x"
+      },
+      "number": "11"
+    },
+    "QUOTES": {
+      "emoji_prefix": "🐙🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:extsz6xzyjbgbk1iggewkwxcoy:h8pk9u",
+        "e": "cs1:manuscript:1:e:🐙🦊🔑🦊🌵🎲💡🍋💡🌻🐝🐬🐙🐬🌵🐝🎈🎈🦉🦉🦊🐢🍋🐢🐙🦉🦉🐢🔑🚀🍎🐝:auec7n",
+        "v": "cs1:manuscript:1:v:hazog-kozun-zisaf-hanob-ponij-gakid-hijid-vufab:93shn8"
+      },
+      "number": "10.05"
+    },
+    "RECORDS": {
+      "emoji_prefix": "🍎🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:t4rwic8md1b5dscp199hq7ww4o:j2rxrp",
+        "e": "cs1:manuscript:1:e:🍎🔑🍎🍋🐙🎈🎲🐝🔑🎲🐢🚀🍎🦊🎲🐢⚓🍋🍎⚓🍋🌻💡💡🚀🌻🌻🌵🍋🐙⚓🐙:c3mgcw",
+        "v": "cs1:manuscript:1:v:mupan-hopub-vosis-mavud-tokat-nizuz-situk-nigih:quj846"
+      },
+      "number": "10.03"
+    },
+    "REFERENCES": {
+      "emoji_prefix": "🐢🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:n637abtb3gq4tesnhfbwj6se3a:x8kauf",
+        "e": "cs1:manuscript:1:e:🐢🌻🎲🦊⚓🚀🐝🌵🐬🐢🚀🍋🍋⚓🎈🍎🎈🐬🚀🐬🔑🐢🐙🦊🐙🐙💡🎈🚀🍎🚀🔑:vuwn8x",
+        "v": "cs1:manuscript:1:v:divug-tubak-falan-nukom-paraf-vajag-higup-sogav:538u2j"
+      },
+      "number": "16"
+    },
+    "REGISTRY": {
+      "emoji_prefix": "🌻🐝",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:qbcf7i77s4t377osp7yqhjj1wa:q57x0f",
+        "e": "cs1:manuscript:1:e:🌻🐝🦉🍎🦉🔑⚓🌻🎲⚓🎲🌵🎈🦊🍋🔑💡🌵🐢🌵🌵💡🐙🐝🔑🔑🐬🦉🦊🐬🎈🌵:20xg5x",
+        "v": "cs1:manuscript:1:v:ladim-juril-rukuk-paviv-zimik-kutab-vumoj-gapok:jz08ej"
+      },
+      "number": "09"
+    },
+    "REPLAY": {
+      "emoji_prefix": "🐢🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:nhqfxb369bdcebywmhdprhezae:u29gn9",
+        "e": "cs1:manuscript:1:e:🐢🌻🐢🚀🦉🌻🍎🌻🦊🔑💡🍎🐙🌵🚀🐙🐝🐙🐢🐙🦉💡🐝🌵⚓🐬🌻🐢🐢🌻🚀🐬:k3axg2",
+        "v": "cs1:manuscript:1:v:disis-jival-gurum-hirah-bibih-jusak-tanud-dizaf:wu5f97"
+      },
+      "number": "15.05"
+    },
+    "REVISION": {
+      "emoji_prefix": "🐬🦉",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:rsjmwngr6n7fpp77sp9mis3gzc:c9razg",
+        "e": "cs1:manuscript:1:e:🐬🦉🍋🐬🎲🎈🐝🍎🚀🐙💡🐝🎲🎈🦉🌵🎲🌻🎲⚓🎲🦊🌻🔑🎲🎈⚓🎲🐬🌵🎲🎲:j7mne8",
+        "v": "cs1:manuscript:1:v:fikif-romam-sigub-ronik-rivut-ratuv-rorir-fipur:2nju5n"
+      },
+      "number": "14.03"
+    },
+    "ROSTER": {
+      "emoji_prefix": "🐙🦉",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:ewe6e39fnojp9mx6uc9c1wu34y:q386z9",
+        "e": "cs1:manuscript:1:e:🐙🦉🐢🐢🔑🐙🌵🌻🔑🦉🐢🐙🐢🐬⚓💡🎈⚓💡🔑🍋🎲🦊🔑🚀🍋🦉🐬🌻🍋⚓🐝:22l5e2",
+        "v": "cs1:manuscript:1:v:hihid-vidol-vihih-dariz-puluv-nosuv-sojif-lolib:j8km57"
+      },
+      "number": "10.01"
+    },
+    "SCOPE": {
+      "emoji_prefix": "🐝🍋",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:br7weqwucai7dqssgabn5z8d8a:fhqakg",
+        "e": "cs1:manuscript:1:e:🐝🍋🦊🎲🐙🐙🦊🎈🍋🦊🌵🌵🐬🎲⚓🐢🎲🎈⚓🌵🦊🌵🐝🐬🐬⚓⚓🚀🔑🦊🦊🔑:rvcnd8",
+        "v": "cs1:manuscript:1:v:bohur-hibup-natok-fozid-rorik-gimaf-fulis-vasuv:mp3uqn"
+      },
+      "number": "05"
+    },
+    "SELECT": {
+      "emoji_prefix": "🍋🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:u3guzwskgmpydzzaucwgnzmchw:tgqtgk",
+        "e": "cs1:manuscript:1:e:🍋🔑🐙⚓🦊🎲⚓🐬🚀🎈🦊🐬⚓🎈🐝🐢⚓🔑💡🍎🍋🎲🐬🍎🌵🐢🦉⚓🌵🚀🔑🦉:pnc9ne",
+        "v": "cs1:manuscript:1:v:nunat-gozif-somuf-tomad-turum-nosom-kajit-kugoj:e7327d"
+      },
+      "number": "11.02"
+    },
+    "SOURCES": {
+      "emoji_prefix": "🐝🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:y96smmqhfoe3cwp7rbzpx5oifr:ztem0m",
+        "e": "cs1:manuscript:1:e:🐝🌻💡⚓🌵🦉🎈⚓⚓🚀🐬🚀🐢🐢🍋🌵🦉🐢🎲⚓🐬🐝🌵🔑⚓🌻🔑🔑🐢🦉🐬🍋:gsp455",
+        "v": "cs1:manuscript:1:v:bizut-kikot-tubos-dakik-jakut-fadov-tizov-dihon:sag6eq"
+      },
+      "number": "14.01"
+    },
+    "SUPPLEMENT": {
+      "emoji_prefix": "🐙🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:eccykgzgx8esxzm5f6jkny687y:3lvcn3",
+        "e": "cs1:manuscript:1:e:🐙🦊🐢🍎🐝🦉🐢🎈🔑🌵🌻🍋⚓🐢🌵🌻⚓⚓🌻🎲🐬💡🍋🐬🎈🐢🐝🦊🚀🌻🔑🍎:my5kg7",
+        "v": "cs1:manuscript:1:v:hasim-bihip-vinun-tajol-tujur-fuvif-pahag-sizom:rfae92"
+      },
+      "number": "15"
+    },
+    "TAKEAWAY": {
+      "emoji_prefix": "🦊🔑",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:85kgm6c99q4xftobz31hc7wo9o:hfds5w",
+        "e": "cs1:manuscript:1:e:🦊🔑⚓🐙🌵🦉💡🍋🍋💡💡🎲🎲🐙💡🐬🚀🌵🐝🐢🎲🔑🌵🦉🚀🌵🌻🌵🍋🐝💡🚀:aj470p",
+        "v": "cs1:manuscript:1:v:gurih-kilun-nuzur-riguf-simad-runoj-sinuk-nagus:9lu3z4"
+      },
+      "number": "14.05"
+    },
+    "TIMING": {
+      "emoji_prefix": "🎈🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:wobxx1it1ss9y7p79yyrexw7or:gtvxql",
+        "e": "cs1:manuscript:1:e:🎈🐙🐝🐬💡🌻🚀🎈🎲🐢🍋🦉🎈⚓💡🐝🌻🦉🎲⚓💡🍎🐝🐝🐙🐙🦊🔑🍋⚓🍎🐢:zs5gms",
+        "v": "cs1:manuscript:1:v:pibaf-zizap-rakij-pulub-likut-zobab-hibuv-nukad:6aa8ky"
+      },
+      "number": "13.02"
+    },
+    "TRUST": {
+      "emoji_prefix": "🦉🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:kunxygxx8h7g9eeg8xsm9gzawa:l56rsk",
+        "e": "cs1:manuscript:1:e:🦉🐙🚀🐙💡🐝🐢🍋🔑💡🦊💡🦊🎈🌵💡🎈🐢🐝🌵🦊🎲🔑🚀🎲💡🍋🎈💡🍎🎈🌵:40zdte",
+        "v": "cs1:manuscript:1:v:jigah-zabin-vusuz-gonoz-pahak-gozos-ruvip-zofok:dztzxd"
+      },
+      "number": "12"
+    },
+    "VALIDATE": {
+      "emoji_prefix": "🦉⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:ms8ni1pnsfmjmrzhgnuhd85w6e:x9as46",
+        "e": "cs1:manuscript:1:e:🦉⚓🍎🔑🐬🎈🚀🍋🎈🐬🎲🐢🦉🌵🍋🦉🍋🐬💡🚀🦊🐝🎈🌻🚀🐢🍋💡🌻🐙💡🐬:v797w4",
+        "v": "cs1:manuscript:1:v:jukav-foran-papud-jipij-narus-gafol-sakiz-liguf:5nv3rp"
+      },
+      "number": "09.01"
+    },
+    "VERDICT": {
+      "emoji_prefix": "🐙🐙",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:eucf5qyoaxueorq4i8f6hghemh:kw9x80",
+        "e": "cs1:manuscript:1:e:🐙🐙⚓🍎🦉⚓🎲🍎🐢🐝🚀🦊🔑🌵🍎🍎🐢🐢⚓🎈🎈🍋🚀🎲🔑🔑🐢🎲🍎🍎🦉💡:u4aguq",
+        "v": "cs1:manuscript:1:v:higim-jukum-dagag-vipam-dalip-polar-vumir-modiz:yc5835"
+      },
+      "number": "06.02"
+    }
+  }
+}

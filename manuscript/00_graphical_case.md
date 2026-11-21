@@ -1,3 +1,3 @@
-# Worked example: Harbor Access Survey
+# Worked example: Harbor Access Survey `(CASE)` {#worked-example-harbor-access-survey}
 
-![The fictional survey shows how a project connects tasks, documents, and teams. Read each task card for its assignment and follow the arrows for document use and authorship. The Access guide cites the checklist's tide-stage instruction. Try the printed INSPECT envelope with the Full fixture pins to resolve the task and its two outgoing links.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}
+![The same lookup pattern works for a task handoff. Resolve the fictional Harbor INSPECT envelope to the task, then follow its links to the Field checklist and assigned Field team. Publication uses the checklist and the Access guide, which quotes the checklist’s tide-stage instruction.](../output/figures/graphical-case.png){#fig:graphical-case width=96%}

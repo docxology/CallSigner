@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 from html import escape
+from math import log2
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +21,9 @@ COLUMNS = (
     ("review", "paired", "Paired"),
 )
 STATUS = {
-    "typed": ("Typed", "#e1ebf8", "#203f70"),
-    "registry-only": ("Binding only", "#ffeddb", "#783d21"),
-    "absent": ("Absent", "#e9ebf0", "#495266"),
+    "typed": ("Typed", "#eaeaea", "#3c3c3c"),
+    "registry-only": ("Binding only", "#f0f0f0", "#484848"),
+    "absent": ("Absent", "#ebebeb", "#525252"),
 }
 
 
@@ -45,12 +47,12 @@ def bundle_matrix_svg(replay):
         '<title id="title">Resolution across five Harbor portfolio bundles</title>',
         *aside,
         '<style>',
-        'text{font-family:"DejaVu Sans",sans-serif;fill:#20304b}',
-        '.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#fff}',
-        '.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#43516b}',
+        'text{font-family:"DejaVu Sans",sans-serif;fill:#2f2f2f}',
+        '.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#ffffff}',
+        '.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#505050}',
         '.status{font-size:18px;font-weight:700}.count{font-size:20px;font-weight:700}',
         '</style>',
-        '<rect width="1080" height="683" rx="17" fill="#f5f6fa"/>',
+        '<rect width="1080" height="683" rx="17" fill="#f6f6f6"/>',
     ]
 
     def label(x, y, value, style, centered=False, color=""):
@@ -65,7 +67,7 @@ def bundle_matrix_svg(replay):
         label(176, 159, "Kind", "detail"),
     ])
     for start, span, name, fill in (
-        (0, 1, "Full", "#324365"), (1, 2, "Field", "#394779"), (3, 2, "Review", "#6e483d"),
+        (0, 1, "Full", "#424242"), (1, 2, "Field", "#484848"), (3, 2, "Review", "#4f4f4f"),
     ):
         left = 275 + start * 155
         width = span * 155 - 6
@@ -87,7 +89,7 @@ def bundle_matrix_svg(replay):
             rows.append(f'<rect x="{left}" y="{top}" width="149" height="38" rx="7" fill="{fill}"/>')
             rows.append(label(left + 75, top + 26, status, "status", True, foreground))
 
-    rows.append('<path d="M29 492H1045" fill="none" stroke="#b8c0d1"/>')
+    rows.append('<path d="M29 492H1045" fill="none" stroke="#c0c0c0"/>')
     metrics = (
         ("Registry bindings", lambda view, bundle: bundle["registry_entries"]),
         ("Typed records", lambda view, bundle: len(view["visible_records"])),
@@ -117,12 +119,12 @@ def information_svg(status_model: dict) -> str:
         ("field+review", "Field + Review"),
     )
     colors = {
-        ("typed",): ("#e8ecf7", "#394779"),
-        ("miss",): ("#faebe2", "#854e32"),
-        ("typed", "typed"): ("#e0e6f6", "#394779"),
-        ("typed", "miss"): ("#f2e4d8", "#854e32"),
-        ("miss", "typed"): ("#e9e5f0", "#65577a"),
-        ("miss", "miss"): ("#eff0f2", "#4f5767"),
+        ("typed",): ("#ececec", "#484848"),
+        ("miss",): ("#f9ecec", "#585858"),
+        ("typed", "typed"): ("#e6e6e6", "#484848"),
+        ("typed", "miss"): ("#e6e6e6", "#585858"),
+        ("miss", "typed"): ("#e7e7e7", "#5d5d5d"),
+        ("miss", "miss"): ("#f0f0f0", "#565656"),
     }
     left, right, row_top = 216, 824, 132
     unit = (right - left) / 7
@@ -147,21 +149,21 @@ def information_svg(status_model: dict) -> str:
         "the number of callsigns with a given typed or miss outcome. "
         + escape(summary) + ".</desc>",
         "  <style>",
-        "    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #20304b;}",
+        "    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #2f2f2f;}",
         "    .title {font-size: 35px; font-weight: 700;}",
-        "    .subtitle {font-size: 19px; fill: #485770;}",
-        "    .header {font-size: 17px; font-weight: 700; fill: #485770;}",
+        "    .subtitle {font-size: 19px; fill: #565656;}",
+        "    .header {font-size: 17px; font-weight: 700; fill: #565656;}",
         "    .row-label {font-size: 21px; font-weight: 700;}",
         "    .flags {font-size: 16px; font-weight: 700;}",
         "    .records {font-size: 16px; font-weight: 600;}",
         (
-            "    .bits {font-size: 31px; font-weight: 700; fill: #394779; "
+            "    .bits {font-size: 31px; font-weight: 700; fill: #484848; "
             "font-variant-numeric: tabular-nums;}"
         ),
-        "    .foot {font-size: 18px; fill: #485770;}",
+        "    .foot {font-size: 18px; fill: #565656;}",
         "  </style>",
         '  <rect width="1080" height="552" fill="#ffffff"/>',
-        '  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f5f6fa"/>',
+        '  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f6f6f6"/>',
     ]
 
     def add_text(x, y, value, css, *, anchor="start", color=None):
@@ -214,7 +216,7 @@ def information_svg(status_model: dict) -> str:
         if count != 7:
             raise ValueError(f"{key} must partition the seven candidate callsigns")
 
-    parts.append('  <path d="M32 475H1048" stroke="#d6dce8" stroke-width="1"/>')
+    parts.append('  <path d="M32 475H1048" stroke="#dcdcdc" stroke-width="1"/>')
     add_text(32, 502, "T = typed, M = miss. Joint flags are ordered Field, then Review.", "foot")
     add_text(
         32, 528, "Uniform prior and flags only. Best guess is the posterior average one-try success.", "foot"
@@ -224,10 +226,10 @@ def information_svg(status_model: dict) -> str:
 
 
 AUDIT_STATES = {
-    "typed": ("Typed", "#e4f2ee", "#095e60"),
-    "registry-only": ("Registry only", "#fff0db", "#7a470d"),
-    "absent": ("Absent", "#eaedf3", "#43536c"),
-    "out-of-scope": ("Out of scope", "#eee9f5", "#593c75"),
+    "typed": ("Typed", "#efefef", "#4c4c4c"),
+    "registry-only": ("Registry only", "#f2f2f2", "#4e4e4e"),
+    "absent": ("Absent", "#ededed", "#515151"),
+    "out-of-scope": ("Out of scope", "#ebebeb", "#464646"),
 }
 AUDIT_CASES = (
     ("closure", "Field closure", "Full and Field paired"),
@@ -242,12 +244,12 @@ def audit_plate(title, description, content, height):
         f'height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
-        '<style>text{font-family:DejaVu Sans,sans-serif;fill:#142c45}'
-        '.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#455b6d}'
-        '.column{font-size:17px;font-weight:700;fill:#455b6d}'
+        '<style>text{font-family:DejaVu Sans,sans-serif;fill:#292929}'
+        '.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#585858}'
+        '.column{font-size:17px;font-weight:700;fill:#585858}'
         '.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}'
-        '.note{font-size:20px;fill:#455b6d}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}'
-        '.inverse{font-size:21px;fill:#fff}.section{font-size:23px;font-weight:700}'
+        '.note{font-size:20px;fill:#585858}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}'
+        '.inverse{font-size:21px;fill:#ffffff}.section{font-size:23px;font-weight:700}'
         '</style>',
         f'<rect width="1120" height="{height}" fill="white"/>',
         *content, '</svg>', '',
@@ -262,6 +264,51 @@ def audit_label(x, y, text, style, *, center=False, color=None):
 
 def audit_rect(x, y, width, height, fill, radius=9):
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{fill}"/>'
+
+
+def prior_disclosure_svg(status_model):
+    """Compare the same Harbor outcome partitions under two exact priors."""
+    rows = (("full", "Full"), ("field", "Field"), ("review", "Review"), ("field+review", "Field + Review"))
+    uniform = dict.fromkeys(ROWS, Fraction(1, 7))
+    inspection = dict.fromkeys(ROWS, Fraction(1, 20))
+    inspection.update(INSPECT=Fraction(13, 20), CHECKLIST=Fraction(2, 20))
+    priors = ((uniform, "#4a4a4a"), (inspection, "#a12427"))
+    heading = "What the same status report reveals"
+    parts = [
+        audit_label(38, 54, heading, "heading"),
+        audit_label(38, 89, "Harbor hit/miss flags under two priors on the same seven records.", "sub"),
+        audit_rect(39, 112, 14, 14, priors[0][1], 2),
+        audit_label(63, 125, "Uniform prior", "note"),
+        audit_rect(295, 112, 14, 14, priors[1][1], 2),
+        audit_label(319, 125, "Inspection-heavy prior", "note"),
+        audit_label(229, 171, "Shannon information (bits)", "section"),
+        audit_label(709, 171, "Best single guess (probability)", "section"),
+    ]
+    for start, limit, ticks in ((229, 1.5, (0, .5, 1, 1.5)), (709, 1, (0, .25, .5, .75, 1))):
+        for tick in ticks:
+            x = start + 305 * tick / limit
+            parts.append(f'<path d="M{x:.2f} 191V459" stroke="#cfcfcf" stroke-width="1"/>')
+            parts.append(audit_label(round(x, 2), 482, f"{tick:g}", "column", center=True))
+    sentence = []
+    for position, (key, label) in enumerate(rows):
+        top = 202 + 64 * position
+        parts.append(audit_label(38, top + 26, label, "section"))
+        groups = [group["records"] for group in status_model[key]["groups"]]
+        for series, (prior, color) in enumerate(priors):
+            masses = [sum(prior[name] for name in group) for group in groups]
+            entropy = -sum(float(mass) * log2(float(mass)) for mass in masses)
+            guess = sum(max(prior[name] for name in group) for group in groups)
+            sentence.append(f"{label}, {entropy:.3f} bits and {float(guess):.3f} one-guess success.")
+            for start, value, label_text, limit in (
+                (229, entropy, f"{abs(entropy):.3f}", 1.5), (709, guess, f"{float(guess):.3f}", 1)
+            ):
+                y = top + 24 * series
+                length = round(float(value) / limit * 305, 2)
+                parts.append(audit_rect(start, y, max(length, 2), 16, color, 2))
+                parts.append(audit_label(start + length + 7, y + 14, label_text, "column", color=color))
+    parts.append(audit_label(38, 530, "Inspection-heavy weights: INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.", "note"))
+    description = "Paired values show the uniform prior first. " + " ".join(sentence)
+    return audit_plate(heading, description, parts, 553)
 
 
 def supplement_audit_svg(receipt, matrices):
@@ -295,7 +342,7 @@ def supplement_audit_svg(receipt, matrices):
             raise ValueError(f"{key} has an unknown lookup outcome")
         y = 147 + i * 110
         parts.extend([
-            audit_rect(29, y, 1062, 101, "#f4f7fa"),
+            audit_rect(29, y, 1062, 101, "#f7f7f7"),
             audit_label(45, y + 32, example, "name"),
             audit_label(45, y + 60, columns, "note"),
             audit_label(45, y + 87, f'{row["rows"]} × {row["columns"]} queries × views', "note"),
@@ -312,7 +359,7 @@ def supplement_audit_svg(receipt, matrices):
     for i, (_, (label, _, ink)) in enumerate(AUDIT_STATES.items()):
         parts.append(audit_label(410 + 116 * i, 493, label, "column", center=True, color=ink))
     parts.extend([
-        audit_rect(29, 521, 1062, 58, "#14354d"),
+        audit_rect(29, 521, 1062, 58, "#303030"),
         audit_label(48, 558, "The full receipt records all 64 hex digits for the input, JSON and PNG.", "inverse"),
     ])
     return audit_plate(title, ". ".join(description) + ".", parts, 600)
@@ -344,17 +391,17 @@ def citation_audit_svg(manifest):
     parts = [
         audit_label(30, 51, caption, "heading"),
         audit_label(30, 86, f'{selection["namespace"]}, epoch {selection["epoch"]} · {selection["at"]}', "sub"),
-        audit_rect(30, 115, 1060, 122, "#14354d"),
+        audit_rect(30, 115, 1060, 122, "#303030"),
         audit_label(52, 151, "1   SELECT PROJECT DATA", "inverse"),
         audit_label(52, 189, f'{project["callsign"]} contains {task["callsign"]}, assigned to '
                     f'{task["assigned_to"]["callsign"]}. Its two inputs follow below.', "inverse"),
-        audit_label(52, 220, f'Registry  {selection["registry_sha256"][:12]}', "mono", color="#dce8ee"),
-        audit_label(528, 220, f'Graph  {selection["graph_sha256"][:12]}', "mono", color="#dce8ee"),
+        audit_label(52, 220, f'Registry  {selection["registry_sha256"][:12]}', "mono", color="#e6e6e6"),
+        audit_label(528, 220, f'Graph  {selection["graph_sha256"][:12]}', "mono", color="#e6e6e6"),
         audit_label(35, 283, "2   CHECK BOTH EXACT DOCUMENT REVISIONS", "section"),
     ]
     for x, label, document in ((30, "CITING", citing), (572, "CITED", source)):
         parts.extend([
-            audit_rect(x, 308, 517, 148, "#edf4f8"),
+            audit_rect(x, 308, 517, 148, "#f3f3f3"),
             audit_label(x + 20, 340, f'{label} · {document["callsign"]}', "section"),
             audit_label(x + 20, 372, document["heading"], "note"),
             audit_label(x + 20, 400, f'Recorded author: {document["recorded_author"]["callsign"]}', "note"),
@@ -362,8 +409,8 @@ def citation_audit_svg(manifest):
         ])
     parts.extend([
         audit_label(35, 500, "3   MATCH THE EDITORIAL OCCURRENCE", "section"),
-        audit_rect(30, 524, 1060, 101, "#f8ecee"),
-        audit_label(50, 564, f'“{citation["quotation"]}”', "section", color="#8f2237"),
+        audit_rect(30, 524, 1060, 101, "#f9ecec"),
+        audit_label(50, 564, f'“{citation["quotation"]}”', "section", color="#a12427"),
         audit_label(50, 599, f'Purpose: {citation["purpose"]}. The quoted words and link match the two anchors.', "note"),
         audit_label(34, 665, "Use the full pins in the sidecar. The citation links two documents in the application.", "note"),
     ])
@@ -389,6 +436,7 @@ def main():
         "supplement-audit": supplement_audit_svg(receipt, matrices),
         "portfolio-views": bundle_matrix_svg(replay),
         "portfolio-information": information_svg(replay["status_model"]),
+        "prior-disclosure": prior_disclosure_svg(replay["status_model"]),
     }
     for name, source in figures.items():
         path = ROOT / "docs" / "figures" / f"{name}.svg"
