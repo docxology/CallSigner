@@ -85,7 +85,10 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     assert RENDER.cover_example(data) == example
     links = RENDER.cover_example_html(example)
     assert leak["envelope"] in links
-    for target in ("assets/paper-cover.png", *(f"#{label}" for _, label in RENDER.FRONTMATTER)):
+    for target in (
+        "assets/paper-cover.png", "#graphical-abstract",
+        "#worked-example-harbor-access-survey", "#portfolio-comparison-and-export",
+    ):
         assert f'href="{target}"' in links
 
     fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())["codes"]
