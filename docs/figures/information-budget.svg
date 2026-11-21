@@ -3,43 +3,43 @@
   <desc id="desc">For fixed public namespace harbor and epoch 7, separators, context fields and six checksum characters contribute 22 bytes in every surface. Base-32 totals 48 bytes including 26 payload bytes, proquint totals 69 including 47 payload bytes, and emoji totals 118 to 150 including 96 to 128 payload bytes. The allowable 128-bit value space excludes two reserved values. The checksum adds zero conditional entropy once context and value are known.</desc>
   <defs>
     <pattern id="range" width="12" height="12" patternUnits="userSpaceOnUse">
-      <rect width="12" height="12" fill="#DFEFEE"/>
-      <path d="M-3 9 L9 -3 M3 15 L15 3" stroke="#2B7780" stroke-width="2"/>
+      <rect width="12" height="12" fill="#ececec"/>
+      <path d="M-3 9 L9 -3 M3 15 L15 3" stroke="#676767" stroke-width="2"/>
     </pattern>
   </defs>
-  <rect width="960" height="604" fill="#FFFFFF"/>
+  <rect width="960" height="604" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
-    <text x="24" y="46" font-size="32" font-weight="700" fill="#142633">One value capacity, different UTF-8 costs</text>
-    <text x="24" y="83" font-size="25" fill="#3C5361">Complete envelopes in namespace harbor at epoch 7</text>
-    <g font-size="23" fill="#142633">
-      <rect x="24" y="108" width="26" height="20" rx="2" fill="#596E7C"/>
+    <text x="24" y="46" font-size="32" font-weight="700" fill="#232323">One value capacity, different UTF-8 costs</text>
+    <text x="24" y="83" font-size="25" fill="#4f4f4f">Complete envelopes in namespace harbor at epoch 7</text>
+    <g font-size="23" fill="#232323">
+      <rect x="24" y="108" width="26" height="20" rx="2" fill="#6b6b6b"/>
       <text x="60" y="126">22 fixed bytes</text>
-      <rect x="266" y="108" width="26" height="20" rx="2" fill="#076B74"/>
+      <rect x="266" y="108" width="26" height="20" rx="2" fill="#565656"/>
       <text x="302" y="126">Payload bytes</text>
-      <rect x="523" y="108" width="26" height="20" rx="2" fill="url(#range)" stroke="#2B7780"/>
+      <rect x="523" y="108" width="26" height="20" rx="2" fill="url(#range)" stroke="#676767"/>
       <text x="559" y="126">Extra UTF-8 bytes by symbol</text>
     </g>
-    <g fill="none" stroke="#DFE7EB" stroke-width="2">
+    <g fill="none" stroke="#e6e6e6" stroke-width="2">
       <path d="M195 148 V386 M425 148 V386 M655 148 V386 M885 148 V386"/>
     </g>
-    <path d="M195 386 H885" stroke="#6E828E" stroke-width="2"/>
-    <g font-size="24" fill="#142633" font-weight="600">
+    <path d="M195 386 H885" stroke="#7f7f7f" stroke-width="2"/>
+    <g font-size="24" fill="#232323" font-weight="600">
       <text x="25" y="180">b · z-base-32</text>
       <text x="25" y="262">v · proquint</text>
       <text x="25" y="344" font-size="21">e · emoji16-v1</text>
     </g>
-    <g fill="#596E7C">
+    <g fill="#6b6b6b">
       <rect x="195" y="153" width="101.2" height="42"/>
       <rect x="195" y="235" width="101.2" height="42"/>
       <rect x="195" y="317" width="101.2" height="42"/>
     </g>
-    <g fill="#076B74">
+    <g fill="#565656">
       <rect x="296.2" y="153" width="119.6" height="42"/>
       <rect x="296.2" y="235" width="216.2" height="42"/>
       <rect x="296.2" y="317" width="441.6" height="42"/>
     </g>
-    <rect x="737.8" y="317" width="147.2" height="42" fill="url(#range)" stroke="#2B7780" stroke-width="2"/>
-    <g fill="#FFFFFF" font-size="24" font-weight="700" text-anchor="middle">
+    <rect x="737.8" y="317" width="147.2" height="42" fill="url(#range)" stroke="#676767" stroke-width="2"/>
+    <g fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">
       <text x="245.6" y="182">22</text>
       <text x="245.6" y="264">22</text>
       <text x="245.6" y="346">22</text>
@@ -47,21 +47,21 @@
       <text x="404.3" y="264">47</text>
       <text x="517" y="346">96 minimum</text>
     </g>
-    <text x="811.4" y="346" fill="#142633" font-size="23" font-weight="700" text-anchor="middle">up to 32</text>
-    <g fill="#142633" font-size="25" font-weight="700">
+    <text x="811.4" y="346" fill="#232323" font-size="23" font-weight="700" text-anchor="middle">up to 32</text>
+    <g fill="#232323" font-size="25" font-weight="700">
       <text x="428" y="182">48 B</text>
       <text x="524" y="264">69 B</text>
       <text x="885" y="308" text-anchor="end">118–150 B</text>
     </g>
-    <g fill="#3C5361" font-size="22" text-anchor="middle">
+    <g fill="#4f4f4f" font-size="22" text-anchor="middle">
       <text x="195" y="418">0</text>
       <text x="425" y="418">50</text>
       <text x="655" y="418">100</text>
       <text x="885" y="418">150</text>
       <text x="540" y="452" font-size="23">UTF-8 bytes</text>
     </g>
-    <rect x="24" y="476" width="912" height="107" rx="12" fill="#ECF4F8" stroke="#A7BFCD" stroke-width="2"/>
-    <text x="44" y="516" font-size="25" font-weight="700" fill="#142633">Same 2<tspan baseline-shift="super" font-size="17">128</tspan> − 2 allowed values in each surface.</text>
-    <text x="44" y="550" font-size="23" fill="#3C5361">With context fixed, the public checksum is determined by the value.</text>
+    <rect x="24" y="476" width="912" height="107" rx="12" fill="#f3f3f3" stroke="#bbbbbb" stroke-width="2"/>
+    <text x="44" y="516" font-size="25" font-weight="700" fill="#232323">Same 2<tspan baseline-shift="super" font-size="17">128</tspan> − 2 allowed values in each surface.</text>
+    <text x="44" y="550" font-size="23" fill="#4f4f4f">With context fixed, the public checksum is determined by the value.</text>
   </g>
 </svg>

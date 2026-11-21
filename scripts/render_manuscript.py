@@ -11,6 +11,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+from html import escape
 from html.parser import HTMLParser
 import importlib
 import importlib.metadata
@@ -19,6 +20,7 @@ import math
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import stat
 import subprocess
@@ -39,6 +41,9 @@ FRONTMATTER = (
 )
 COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
+COVER_WEB_MARKER = '<div id="paper-cover"'
+HEADING_INDEX = "examples/heading-index/heading-index.json"
+SUPPLEMENT_PREVIEWS = {"supplement-closure.png", "supplement-packaging.png", "supplement-composition.png"}
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
 )
@@ -48,8 +53,21 @@ body {
   max-width: 56rem;
   padding-inline: clamp(.625rem, 2vw, 1rem);
 }
+.paper-doi { text-align: center; font-family: sans-serif; margin: .35rem 0 1rem; }
+.paper-cover-example { text-align: center; font: .95rem/1.5 sans-serif; margin: .6rem auto 1.25rem; }
+.paper-cover-example code { display: block; overflow-wrap: anywhere; }
 a:not(.skip-link), #TOC a, .figure-full-size-label { color: #a12427; }
 a:not(.skip-link):visited, #TOC a:visited { color: #821c26; }
+.heading-form {
+  display: inline-flex;
+  gap: .36em;
+  align-items: baseline;
+  white-space: nowrap;
+  font-size: .78em;
+  vertical-align: baseline;
+}
+.heading-reading-number { font: 600 .86em ui-monospace, monospace; }
+.heading-emoji { filter: grayscale(1); font-size: .83em; }
 @media (prefers-color-scheme: dark) {
   .theorem-box a:not(.skip-link), .theorem-box a:not(.skip-link):visited { color: #ff9e97; }
 }
@@ -234,6 +252,47 @@ def cover_alternative(paper: dict[str, Any]) -> str:
     return alt
 
 
+def cover_publication(publication: dict[str, Any]) -> dict[str, str | None]:
+    """Select the bare DOI or its one-line status for both cover formats."""
+    doi = publication.get("doi")
+    if doi is not None:
+        if not isinstance(doi, str) or not re.fullmatch(r"10\.[0-9]+(?:\.[0-9]+)*/[-A-Za-z0-9._/;():+]{1,100}", doi):
+            raise BuildError("publication.doi must be a bare DOI with a supported ASCII suffix")
+        return {"name": doi, "label": doi, "url": "https://doi.org/" + doi}
+    status = publication.get("doi_status", "Not assigned")
+    if not isinstance(status, str) or not 1 <= len(status) <= 96 or status != " ".join(status.split()):
+        raise BuildError("publication.doi_status must be one nonempty line")
+    return {"name": None, "label": status, "url": None}
+
+
+def cover_doi_html(publication: dict[str, str | None]) -> str:
+    name = escape(publication["label"] or "")
+    url = publication["url"]
+    if url is not None:
+        name = f'<a href="{escape(url)}">{name}</a>'
+    return f'<p id="paper-doi" class="paper-doi">DOI: {name}</p>'
+
+
+def cover_example(index: dict[str, Any]) -> dict[str, str]:
+    """Bind the visible cover probe to the published heading fixture."""
+    code = "LEAK"
+    row = index["headings"][code]
+    anchor, envelope, parent = (row[key] for key in ("anchor", "envelope", "parent"))
+    if row["level"] != 2 or parent != "INFO":
+        raise BuildError("the cover example must identify a subsection of INFO")
+    return {"callsign": code, "anchor": anchor, "envelope": envelope, "parent": parent}
+
+
+def cover_example_html(example: dict[str, str]) -> str:
+    anchor, code, envelope = (escape(example[key]) for key in ("anchor", "callsign", "envelope"))
+    return (
+        f'<p id="paper-cover-example" class="paper-cover-example">'
+        f'<a href="#{anchor}">Open {code}<code>{envelope}</code></a>'
+        '<a href="reading-demo.html">Replay the lookup</a> · '
+        '<a href="heading-index.html">Browse heading callsigns</a></p>'
+    )
+
+
 def check_frontmatter(
     paper: dict[str, Any], sections: dict[str, str], numbering: dict[str, Any]
 ) -> list[dict[str, str]]:
@@ -246,10 +305,13 @@ def check_frontmatter(
         image = label.removeprefix("fig:") + ".png"
         asset = f"manuscript/figures/{image}"
         expected = {"section": section, "number": str(number), "asset": asset}
+        heading = re.fullmatch(
+            r"# (?P<title>[^`]+) `\((?P<callsign>[A-Z][A-Z0-9]{1,15})\)` \{#[a-z0-9-]+\}", lines[0]
+        ) if lines else None
         if (
             len(lines) != 3
-            or not lines[0][2:].strip()
-            or (section == GRAPHICAL_ABSTRACT and lines[0] != "# Graphical abstract")
+            or heading is None
+            or (section == GRAPHICAL_ABSTRACT and heading["title"] != "Graphical abstract")
             or lines[1].strip()
             or not re.fullmatch(
                 rf"!\[[^\]\n]+\]\(\.\./output/figures/{re.escape(image)}\)"
@@ -259,7 +321,9 @@ def check_frontmatter(
         ):
             kind = label.removeprefix("fig:").replace("-", " ")
             raise BuildError(f"{kind} must contain one heading and its local numbered figure and caption")
-        plates.append({**expected, "label": label, "heading": lines[0][2:]})
+        plates.append({
+            **expected, "label": label, "heading": f'{heading["title"]} ({heading["callsign"]})',
+        })
     return plates
 
 
@@ -310,6 +374,7 @@ def check_sources(project: Path) -> dict[str, Any]:
         or bookends.get("enabled") is not False
     ):
         raise BuildError("unrequested workflow features must be explicitly disabled")
+    cover_doi = cover_publication(publication)
     bibliography = (manuscript / "references.bib").read_text(encoding="utf-8")
     entries = re.findall(r"@\w+\s*\{\s*([A-Za-z][\w:-]*)\s*,", bibliography)
     if not entries or len(set(entries)) != len(entries):
@@ -340,7 +405,8 @@ def check_sources(project: Path) -> dict[str, Any]:
         png_dimensions(data, path.name)
         hashes[asset] = hashlib.sha256(data).hexdigest()
     return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries),
-            "words": words, "numbering": numbering, "cover_alt": cover_alt, "frontmatter": frontmatter}
+            "words": words, "numbering": numbering, "cover_alt": cover_alt, "cover_doi": cover_doi,
+            "frontmatter": frontmatter}
 
 
 def command(args: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -653,7 +719,16 @@ def validate_opening(
     """Verify the native cover, three full plates and following contents."""
     web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
     parser = _ResourceParser()
-    parser.feed(ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8"))
+    web = ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+    parser.feed(web)
+    marker = cover_doi_html(preflight["cover_doi"])
+    if web.count(marker + "\n" + COVER_WEB_MARKER) != 1:
+        raise BuildError("HTML cover DOI differs from publication metadata")
+    if web.count(cover_example_html(preflight["cover_example"])) != 1:
+        raise BuildError("HTML cover example differs from its heading index entry")
+    page_one = command([tools["pdftotext"]["path"], "-f", "1", "-l", "1", str(pdf), "-"])
+    if "DOI: " + preflight["cover_doi"]["label"] not in " ".join(page_one.split()):
+        raise BuildError("PDF cover DOI differs from publication metadata")
     if (
         hashlib.sha256(web_cover).hexdigest() != preflight["source_hashes"][COVER_ASSET]
         or parser.cover_alternatives != [preflight["cover_alt"]]
@@ -686,6 +761,8 @@ def validate_opening(
         raise BuildError(f"PDF table of contents must open on page {toc_page}")
     return {
         "cover_pdf_page": 1,
+        "cover_doi": preflight["cover_doi"],
+        "cover_example": preflight["cover_example"],
         "graphical_abstract_pdf_page": numbers[GRAPHICAL_ABSTRACT_LABEL],
         "frontmatter_pdf_pages": numbers,
         "table_of_contents_pdf_page": int(toc_page),
@@ -694,7 +771,31 @@ def validate_opening(
     }
 
 
-def style_web_edition(web: Path) -> int:
+def style_native_css(source: str) -> str:
+    """Apply the publication palette to the template's embedded styles."""
+    def palette(match: re.Match) -> str:
+        digits = match[0][1:]
+        if len(digits) == 3:
+            digits = "".join(channel * 2 for channel in digits)
+        red, green, blue = (int(digits[i:i + 2], 16) for i in (0, 2, 4))
+        if red > max(green, blue) + 32 and abs(green - blue) < 32:
+            return match[0]  # Retain the template's existing red emphasis.
+        shade = round((2126 * red + 7152 * green + 722 * blue) / 10000)
+        return "#" + f"{shade:02x}" * 3
+
+    def declaration(match: re.Match) -> str:
+        value = re.sub(r"(?<![\w-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])", palette, match["value"])
+        return match["key"] + value
+
+    def recolor(style: re.Match) -> str:
+        return re.sub(r"(?P<key>\b[a-z-]+:\s*)(?P<value>[^;{}]+)(?=;|})", declaration, style[0])
+
+    return re.sub(r"<style(?:\s[^>]*)?>.*?</style>", recolor, source, flags=re.S)
+
+
+def style_web_edition(
+    web: Path, cover_doi: dict[str, str | None] | None = None, example: dict[str, str] | None = None,
+) -> int:
     """Apply project presentation after native rendering and before export hashing."""
     pages = sorted(web.glob("*.html"))
     for path in pages:
@@ -708,7 +809,21 @@ def style_web_edition(web: Path) -> int:
         # Resolve the bundled font path from the reading page before startup.
         page_prefix = f'dynamicPrefix: new URL("{OFFLINE_CHTML_DYNAMIC_PATH}", document.baseURI).href'
         source = source.replace(literal_prefix, page_prefix, 1)
-        path.write_text(source.replace("</head>", WEB_PRESENTATION + "\n</head>", 1), encoding="utf-8")
+        source = style_native_css(source)
+        head = WEB_PRESENTATION
+        if path.name == "index.html" and cover_doi is not None:
+            if source.count(COVER_WEB_MARKER) != 1 or 'id="paper-doi"' in source:
+                raise BuildError("cannot locate the unique HTML cover DOI insertion point")
+            lead, marker, tail = source.partition(COVER_WEB_MARKER)
+            if example is not None:
+                cover, closing, remainder = tail.partition("</div>")
+                if not closing:
+                    raise BuildError("HTML cover is missing its closing element")
+                tail = cover + closing + "\n" + cover_example_html(example) + remainder
+            source = lead + cover_doi_html(cover_doi) + "\n" + marker + tail
+            if cover_doi["name"] is not None:
+                head += f'\n<meta name="citation_doi" content="{escape(cover_doi["name"])}">'
+        path.write_text(source.replace("</head>", head + "\n</head>", 1), encoding="utf-8")
     return len(pages)
 
 
@@ -928,11 +1043,17 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_path, source_commit)
     staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
+    from PIL import Image
+
     for name in preflight["numbering"]["assets"]:
         staged_figure = stage / "output/figures" / Path(name).name
         digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
         if digest != staged_hashes[name]:
             raise BuildError(f"figure input changed during staging: {name}")
+        if staged_figure.name in SUPPLEMENT_PREVIEWS:
+            with Image.open(stage / name, formats=("PNG",)) as canonical:
+                canonical.convert("L").save(staged_figure)
+            digest = sha256(staged_figure)
         staged_hashes[staged_figure.relative_to(stage).as_posix()] = digest
     sections = [manuscript / name for name in SECTIONS[:-1]]
     sections += [appendix, manuscript / SECTIONS[-1]]
@@ -965,13 +1086,20 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         html = manager.render_combined_web(sections, manuscript, project_name=PROJECT_NAME)
     finally:
         os.chdir(previous_cwd)
-    styled_pages = style_web_edition(html.parent)
+    heading_index = load_json(project / HEADING_INDEX, MAX_SOURCE_BYTES)
+    preflight["cover_example"] = cover_example(heading_index)
+    styled_pages = style_web_edition(html.parent, preflight["cover_doi"], preflight["cover_example"])
     from infrastructure.rendering.latex_log_quality import collect_latex_log_findings
     findings = collect_latex_log_findings(list((stage / "output/pdf").glob("*.log")))
     if findings:
         kinds = sorted({finding.kind for finding in findings})
         raise BuildError("LaTeX quality gate failed: " + ", ".join(kinds))
     checks = validate_derivatives(pdf, html, tools)
+    heading_tools = runpy.run_path(str(project / "scripts/section_callsigns.py"))
+    try:
+        checks["heading_callsigns"] = heading_tools["publish_web_index"](project, html.parent)
+    except (OSError, ValueError) as exc:
+        raise BuildError(f"cannot publish the manuscript heading index: {exc}") from exc
     checks["web_presentation_pages"] = styled_pages
     checks["opening"] = validate_opening(stage, pdf, html, preflight, tools)
     numbering = preflight["numbering"]

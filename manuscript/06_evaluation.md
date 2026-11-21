@@ -1,6 +1,6 @@
-# Evaluation and reproducibility
+# Testing, performance, and reproducible builds `(EVALUATION)` {#evaluation-and-reproducibility}
 
-## Conformance questions
+## Conformance claims and test evidence `(CONFORM)` {#conformance-questions}
 
 The evaluation compares independent byte computations, tests exact inversion, checks predictable rejection, and repeats reads under fixed selection. [@tbl:conformance-evidence] links each claim to an observable unit. Human recall, visual confusion, and communication in noise require participants and predefined outcomes.
 
@@ -22,7 +22,7 @@ Property checks use a bounded deterministic corpus. They test each surface's rou
 
 Boundary parser cases include wrong UUID versions and variants, Boolean epochs, leading zeros, whitespace, alternate case, extra or missing fields, unsupported alphabets, invalid checksum lengths, corrupted checksums, and reserved values. Registry tests add duplicate keys, malformed UTF-8, non-finite JSON extensions, unknown properties, duplicate bindings, unsorted or duplicate tags, invalid timestamp relationships, oversized inputs, count limits, absent lookups, and incompatible transitions. Each case specifies an invariant and its corresponding admitted or rejected outcome.
 
-## Performance method
+## Timing costs by operation and scale `(TIMING)` {#performance-method}
 
 The local benchmark constructs 10,000 entries with consecutive UUIDv7 integers and a public seed. It times one construction from a Python mapping, including schema checks, canonicalization and index creation. JSON file reads and decoding are outside that interval. For each surface it precomputes envelopes, warms 200 checked lookups, and takes 1,000 unprofiled samples each of lookup, decode, encode and derive. The timed lookup includes envelope decoding and an assertion of the resolved identity. Each operation has its own ordered sample sequence and recorded timer units.
 
@@ -36,7 +36,7 @@ The median uses the middle order statistic, averaging the middle pair for an eve
 
 Scheduling, caches, runtime versions, and measurement overhead can change the observed distribution. Repetitions within one process capture within-process variation. A comparative estimate can account for variation between independent process runs as well [@kalibera2013]. The resulting empirical quantiles characterize this 10,000-entry fixture on the recorded runtime.
 
-## Manuscript production
+## Pinned builds and edition checks `(BUILDS)` {#manuscript-production}
 
 The manuscript build requires a clean CallSigner source tree and a clean, exact `docxology/template` commit. Its preflight checks the section roster, citation keys, metadata, and unresolved tokens without importing the template. The rendering command supplies the template path and expected commit explicitly. It uses the template's supported combined PDF and HTML APIs and local web assets, with slides and online review features disabled.
 
@@ -46,7 +46,7 @@ The producer captures original and staged source hashes, source and template com
 
 The governed offline runner enforces the network policy. The render process consumes local assets. Manuscript, template, and native toolchain are trusted build inputs under the recorded runtime.
 
-## Evidence reporting rule
+## Bind measured results to exact inputs `(MEASURE)` {#evidence-reporting-rule}
 
 ::: {.definition #def:evidence-binding title="Measured evidence binding"}
 The renderer admits a supplied report when its declared source commit matches the rendered source. The appendix records the report's SHA-256 digest and selected fields. The receipt also binds the source inputs and derivative inventory.

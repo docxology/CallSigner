@@ -2,18 +2,18 @@
   <title id="title">Observed flags partition the candidate set</title>
   <desc id="description">Four bars each represent seven equally likely callsigns. Segment widths show the number of callsigns with a given typed or miss outcome. Full, typed 7, 0.000 bits and best single guess 1 in 7; Field, typed 4, miss 3, 0.985 bits and best single guess 2 in 7; Review, typed 6, miss 1, 0.592 bits and best single guess 2 in 7; Field + Review, typed/typed 3, typed/miss 1, miss/typed 3, 1.449 bits and best single guess 3 in 7.</desc>
   <style>
-    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #20304b;}
+    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #2f2f2f;}
     .title {font-size: 35px; font-weight: 700;}
-    .subtitle {font-size: 19px; fill: #485770;}
-    .header {font-size: 17px; font-weight: 700; fill: #485770;}
+    .subtitle {font-size: 19px; fill: #565656;}
+    .header {font-size: 17px; font-weight: 700; fill: #565656;}
     .row-label {font-size: 21px; font-weight: 700;}
     .flags {font-size: 16px; font-weight: 700;}
     .records {font-size: 16px; font-weight: 600;}
-    .bits {font-size: 31px; font-weight: 700; fill: #394779; font-variant-numeric: tabular-nums;}
-    .foot {font-size: 18px; fill: #485770;}
+    .bits {font-size: 31px; font-weight: 700; fill: #484848; font-variant-numeric: tabular-nums;}
+    .foot {font-size: 18px; fill: #565656;}
   </style>
   <rect width="1080" height="552" fill="#ffffff"/>
-  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f5f6fa"/>
+  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f6f6f6"/>
   <text x="31" y="49" class="title" text-anchor="start">Observed flags partition the candidate set</text>
   <text x="31" y="82" class="subtitle" text-anchor="start">Each bar represents the same seven equally likely callsigns.</text>
   <text x="40" y="126" class="header" text-anchor="start">Observed views</text>
@@ -23,42 +23,42 @@
   <text x="40" y="169" class="row-label" text-anchor="start">Full</text>
   <text x="875" y="176" class="bits" text-anchor="middle">0.000</text>
   <text x="994" y="176" class="bits" text-anchor="middle">1/7</text>
-  <rect x="216.000" y="132" width="608.000" height="72" fill="#e8ecf7" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="154" class="flags" text-anchor="start" style="fill: #394779">TYPED · 7/7</text>
+  <rect x="216.000" y="132" width="608.000" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="228" y="154" class="flags" text-anchor="start" style="fill: #484848">TYPED · 7/7</text>
   <text x="226" y="175" class="records" text-anchor="start">CHECKLIST · FIELD · GUIDE · HARBOR</text>
   <text x="226" y="194" class="records" text-anchor="start">INSPECT · PUBLISH · REVIEW</text>
   <text x="40" y="250" class="row-label" text-anchor="start">Field</text>
   <text x="875" y="257" class="bits" text-anchor="middle">0.985</text>
   <text x="994" y="257" class="bits" text-anchor="middle">2/7</text>
-  <rect x="216.000" y="213" width="347.429" height="72" fill="#e8ecf7" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="235" class="flags" text-anchor="start" style="fill: #394779">TYPED · 4/7</text>
+  <rect x="216.000" y="213" width="347.429" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="228" y="235" class="flags" text-anchor="start" style="fill: #484848">TYPED · 4/7</text>
   <text x="226" y="256" class="records" text-anchor="start">CHECKLIST · FIELD · HARBOR · INSPECT</text>
-  <rect x="563.429" y="213" width="260.571" height="72" fill="#faebe2" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="575.429" y="235" class="flags" text-anchor="start" style="fill: #854e32">MISS · 3/7</text>
+  <rect x="563.429" y="213" width="260.571" height="72" fill="#f9ecec" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="575.429" y="235" class="flags" text-anchor="start" style="fill: #585858">MISS · 3/7</text>
   <text x="573.429" y="256" class="records" text-anchor="start">GUIDE · PUBLISH · REVIEW</text>
   <text x="40" y="331" class="row-label" text-anchor="start">Review</text>
   <text x="875" y="338" class="bits" text-anchor="middle">0.592</text>
   <text x="994" y="338" class="bits" text-anchor="middle">2/7</text>
-  <rect x="216.000" y="294" width="521.143" height="72" fill="#e8ecf7" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="316" class="flags" text-anchor="start" style="fill: #394779">TYPED · 6/7</text>
+  <rect x="216.000" y="294" width="521.143" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="228" y="316" class="flags" text-anchor="start" style="fill: #484848">TYPED · 6/7</text>
   <text x="226" y="337" class="records" text-anchor="start">CHECKLIST · FIELD · GUIDE · HARBOR</text>
   <text x="226" y="356" class="records" text-anchor="start">PUBLISH · REVIEW</text>
-  <rect x="737.143" y="294" width="86.857" height="72" fill="#faebe2" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="780.571" y="316" class="flags" text-anchor="middle" style="fill: #854e32">MISS · 1/7</text>
+  <rect x="737.143" y="294" width="86.857" height="72" fill="#f9ecec" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="780.571" y="316" class="flags" text-anchor="middle" style="fill: #585858">MISS · 1/7</text>
   <text x="780.571" y="338" class="records" text-anchor="middle">INSPECT</text>
   <text x="40" y="412" class="row-label" text-anchor="start">Field + Review</text>
   <text x="875" y="419" class="bits" text-anchor="middle">1.449</text>
   <text x="994" y="419" class="bits" text-anchor="middle">3/7</text>
-  <rect x="216.000" y="375" width="260.571" height="72" fill="#e0e6f6" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="397" class="flags" text-anchor="start" style="fill: #394779">T/T · 3/7</text>
+  <rect x="216.000" y="375" width="260.571" height="72" fill="#e6e6e6" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="228" y="397" class="flags" text-anchor="start" style="fill: #484848">T/T · 3/7</text>
   <text x="226" y="418" class="records" text-anchor="start">CHECKLIST · FIELD · HARBOR</text>
-  <rect x="476.571" y="375" width="86.857" height="72" fill="#f2e4d8" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="520" y="397" class="flags" text-anchor="middle" style="fill: #854e32">T/M · 1/7</text>
+  <rect x="476.571" y="375" width="86.857" height="72" fill="#e6e6e6" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="520" y="397" class="flags" text-anchor="middle" style="fill: #585858">T/M · 1/7</text>
   <text x="520" y="419" class="records" text-anchor="middle">INSPECT</text>
-  <rect x="563.429" y="375" width="260.571" height="72" fill="#e9e5f0" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="575.429" y="397" class="flags" text-anchor="start" style="fill: #65577a">M/T · 3/7</text>
+  <rect x="563.429" y="375" width="260.571" height="72" fill="#e7e7e7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="575.429" y="397" class="flags" text-anchor="start" style="fill: #5d5d5d">M/T · 3/7</text>
   <text x="573.429" y="418" class="records" text-anchor="start">GUIDE · PUBLISH · REVIEW</text>
-  <path d="M32 475H1048" stroke="#d6dce8" stroke-width="1"/>
+  <path d="M32 475H1048" stroke="#dcdcdc" stroke-width="1"/>
   <text x="32" y="502" class="foot" text-anchor="start">T = typed, M = miss. Joint flags are ordered Field, then Review.</text>
   <text x="32" y="528" class="foot" text-anchor="start">Uniform prior and flags only. Best guess is the posterior average one-try success.</text>
 </svg>
