@@ -44,7 +44,6 @@ def fixture_identity(source_key: str) -> str:
 
 def build_fixture() -> dict[str, bytes]:
     source = runpy.run_path(str(ROOT / "scripts/section_callsigns.py"))
-    source["reconcile_headings"](ROOT)
     headings = {}
     entries = []
     records = []
@@ -110,6 +109,7 @@ def build_fixture() -> dict[str, bytes]:
             "emoji_prefix": envelopes["e"].split(":")[4][:2],
             "envelopes": envelopes,
         }
+    source["reconcile_headings"](ROOT, forms=forms)
     return {
         "registry.json": registry.to_json(), "graph.json": graph.to_json(), MANIFEST: manifest_bytes,
         FORMS: json_bytes({

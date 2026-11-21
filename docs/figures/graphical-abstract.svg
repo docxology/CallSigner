@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="834" viewBox="0 0 1120 834" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1171" viewBox="0 0 1120 1171" role="img" aria-labelledby="title description">
 <title id="title">Follow one reference from text to record</title>
-<desc id="description">The actual LEAK envelope decodes to the printed scoped value. The pinned registry returns the printed UUID and the bound graph supplies the section title and document kind. The heading index maps that identity to its parent and reading location.</desc>
+<desc id="description">The Base32 and voice envelopes shown encode the actual LEAK value. The first two emoji symbols encode its first byte. The pinned registry returns the printed UUID and the bound graph supplies the document title. The local index supplies the reading location, the parent INFO, and the full pins for replay at the printed time.</desc>
 
-<rect x="0" y="0" width="1120" height="834" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="1171" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">GRAPHICAL   /   EXECUTABLE LOOKUP</text>
 <text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow one reference from text to record</text>
 <text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">A reader gets a compact envelope. The selected data gives that envelope meaning.</text>
 <path d="M34 151H1086" stroke="#d8d8d8" stroke-width="2"/>
 <rect x="35" y="174" width="1050" height="112" rx="14" fill="#303030" stroke="none"/>
-<text x="55" y="214" fill="#ffaaa4" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="740">LEAK 08.04</text>
-<g transform="translate(203 193)" aria-label="Balloon and sunflower"><ellipse cx="11" cy="11" rx="9" ry="11" fill="#ffaaa4"/><path d="M11 21l-2 4h4z" fill="#ffaaa4"/><path d="M11 25c0 3 5 4 2 8" stroke="#efefef" fill="none" stroke-width="1.4"/><g fill="#efefef"><ellipse cx="42" cy="13" rx="4.5" ry="12"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(60 42 13)"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(120 42 13)"/></g><circle cx="42" cy="13" r="5" fill="#424242"/><path d="M42 21v11m0-4 6-4" stroke="#efefef" fill="none" stroke-width="1.4"/></g>
-<text x="291" y="214" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="710">WORD  +  CATALOG NUMBER  +  FIRST TWO EMOJI SYMBOLS</text>
+<text x="55" y="214" fill="#ffaaa4" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="740">LEAK/whyt 08.04</text>
+<g transform="translate(291 193)" aria-label="Balloon and sunflower"><ellipse cx="11" cy="11" rx="9" ry="11" fill="#ffaaa4"/><path d="M11 21l-2 4h4z" fill="#ffaaa4"/><path d="M11 25c0 3 5 4 2 8" stroke="#efefef" fill="none" stroke-width="1.4"/><g fill="#efefef"><ellipse cx="42" cy="13" rx="4.5" ry="12"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(60 42 13)"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(120 42 13)"/></g><circle cx="42" cy="13" r="5" fill="#424242"/><path d="M42 21v11m0-4 6-4" stroke="#efefef" fill="none" stroke-width="1.4"/></g>
+<text x="376" y="214" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="710">READING LABEL WITH REAL PAYLOAD PREFIXES</text>
 <text id="abstract-envelope" x="55" y="255" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
 <text x="37" y="329" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">PACKAGE OUTPUT BY STAGE</text>
 <rect x="35" y="352" width="1050" height="91" rx="14" fill="#efefef" stroke="#d8d8d8"/>
@@ -25,7 +25,18 @@
 <text x="55" y="616" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Graph</text>
 <text id="abstract-title" x="315" y="600" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Disclosure from lookup outcomes</text>
 <text x="317" y="632" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Typed document record</text>
-<rect x="35" y="684" width="1050" height="70" rx="14" fill="#f9ecec" stroke="none"/>
-<text x="55" y="728" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="670">The heading index adds the exact link and the parent INFO.</text>
-<text x="37" y="800" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The 32-symbol emoji payload carries the same 128 bits as the Base32 payload above.</text>
+<text x="37" y="708" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">THREE SURFACES FOR THE SAME VALUE</text>
+<rect x="35" y="730" width="1050" height="86" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text x="55" y="763" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">VOICE   /   COMPLETE ENVELOPE</text>
+<text id="abstract-voice" x="55" y="795" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">cs1:manuscript:1:v:pisad-dobal-zihim-juriv-nihih-rusul-tunag-mozab:swxp69</text>
+<rect x="35" y="826" width="1050" height="91" rx="14" fill="#303030" stroke="none"/>
+<g transform="translate(56 851)" aria-label="Balloon and sunflower"><ellipse cx="11" cy="11" rx="9" ry="11" fill="#ffaaa4"/><path d="M11 21l-2 4h4z" fill="#ffaaa4"/><path d="M11 25c0 3 5 4 2 8" stroke="#efefef" fill="none" stroke-width="1.4"/><g fill="#efefef"><ellipse cx="42" cy="13" rx="4.5" ry="12"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(60 42 13)"/><ellipse cx="42" cy="13" rx="4.5" ry="12" transform="rotate(120 42 13)"/></g><circle cx="42" cy="13" r="5" fill="#424242"/><path d="M42 21v11m0-4 6-4" stroke="#efefef" fill="none" stroke-width="1.4"/></g>
+<text x="138" y="865" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">EMOJI   /   TWO OF 32 PAYLOAD SYMBOLS</text>
+<text x="138" y="894" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The first two symbols encode the first byte. The index gives the full envelope.</text>
+<text x="37" y="966" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">SELECTION USED IN THIS LOOKUP</text>
+<rect x="35" y="984" width="1050" height="155" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
+<text id="abstract-registry-pin" x="55" y="1022" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">Registry   b8b61bee318bbbf2</text>
+<text id="abstract-graph-pin" x="561" y="1022" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">Graph   8462f6c3ebd594ba</text>
+<text id="abstract-time" x="55" y="1063" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-20T12:00:00Z</text>
+<text x="55" y="1111" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">The index checks the complete digests and opens the subsection under INFO.</text>
 </svg>
