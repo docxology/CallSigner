@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Find the reading label LEAK 08.04 and its two emoji symbols, then copy the full envelope and resolve it against selected snapshots. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
+      "alt": "Find the reading label LEAK/whyt 08.04 and its two emoji symbols, then copy the full envelope and resolve it against selected snapshots. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
@@ -25,7 +25,7 @@
     "doi": null,
     "doi_status": "Not assigned",
     "repository_url": "https://github.com/docxology/CallSigner",
-    "repository_label": "CallSigner repository",
+    "repository_label": "docxology/CallSigner",
     "year": "2026",
     "transmission_bookends": {
       "enabled": false
