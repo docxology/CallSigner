@@ -292,9 +292,9 @@ def cover_example_html(example: dict[str, str]) -> str:
         '<a href="heading-index.html">Browse heading callsigns</a></p>'
         '<p class="paper-cover-example" id="paper-opening-links">'
         f'<a href="{COVER_WEB_PATH}">Enlarge cover</a> · '
-        '<a href="#fig:graphical-abstract">Read a code</a> · '
-        '<a href="#fig:graphical-case">Follow a task and citation</a> · '
-        '<a href="#fig:graphical-verification">Compare selected views</a></p>'
+        '<a href="#graphical-abstract">Read a code</a> · '
+        '<a href="#worked-example-harbor-access-survey">Follow a task and citation</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare selected views</a></p>'
     )
 
 
