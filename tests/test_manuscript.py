@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import xml.etree.ElementTree as ET
 
@@ -29,7 +30,14 @@ def manuscript_copy(tmp_path: Path) -> Path:
 def test_committed_manuscript_preflight_is_complete() -> None:
     result = RENDER.check_sources(ROOT)
     assert result["sections"] == len(RENDER.SECTIONS)
+    assert result["cover_doi"] == {"name": None, "label": "Not assigned", "url": None}
     assert result["bibliography_entries"] >= 8
+    metadata = json.loads((ROOT / "manuscript/config.yaml").read_bytes())
+    assert metadata["paper"]["title"] == "CallSigner for Portable Identity and Pinned Record Lookup"
+    for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
+        for digits in re.findall(r"(?<![\w-])#([0-9a-fA-F]{6})(?![\w-])", diagram.read_text()):
+            red, green, blue = (int(digits[index:index + 2], 16) for index in (0, 2, 4))
+            assert red == green == blue or (red > green and abs(green - blue) <= 16), (diagram.name, digits)
     assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
@@ -49,6 +57,26 @@ def test_harbor_plate_displays_the_published_inspection_envelope() -> None:
     label = figure.find(".//{http://www.w3.org/2000/svg}text[@id='inspect-envelope']")
     assert label is not None
     assert label.text == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+
+
+def test_cover_identifiers_match_the_executable_heading_index() -> None:
+    data = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())
+    info = data["headings"]["INFO"]
+    leak = data["headings"]["LEAK"]
+    assert RENDER.cover_example(data) == {
+        "callsign": "LEAK", "anchor": leak["anchor"], "envelope": leak["envelope"], "parent": "INFO",
+    }
+    expected = {
+        "info-envelope": info["envelope"],
+        "info-uuid": info["canonical_id"],
+        "leak-envelope": leak["envelope"],
+        "leak-uuid": leak["canonical_id"],
+        "registry-prefix": "Registry  " + data["registry_sha256"][:16],
+        "graph-prefix": "Graph  " + data["graph_sha256"][:16],
+    }
+    figure = ET.parse(ROOT / "docs/figures/cover.svg")
+    labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
+    assert {key: labels[key] for key in expected} == expected
 
 
 @pytest.mark.parametrize(("patch", "diagnostic"), [
@@ -276,6 +304,29 @@ def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: 
         assert styled.count(RENDER.WEB_PRESENTATION) == 1
     with pytest.raises(RENDER.BuildError, match="unique HTML presentation insertion point"):
         RENDER.style_web_edition(tmp_path)
+
+
+@pytest.mark.parametrize("value", ["", "https://doi.org/10.1000/182", "10.1000/a\nb", 193])
+def test_cover_refuses_noncanonical_doi_fields(value) -> None:
+    with pytest.raises(RENDER.BuildError, match="publication.doi"):
+        RENDER.cover_publication({"doi": value})
+
+
+@pytest.mark.parametrize("value, status", [(None, "Not assigned"), ("10.1000/182", "")])
+def test_cover_doi_is_visible_and_links_only_an_assigned_name(tmp_path: Path, value, status) -> None:
+    html = tmp_path / "index.html"
+    html.write_text(
+        f'<html><head><script>const x = {{dynamicPrefix: "{RENDER.OFFLINE_CHTML_DYNAMIC_PATH}"}};</script>'
+        '</head><body><div id="paper-cover"><img src="assets/paper-cover.png"></div></body></html>'
+    )
+    RENDER.style_web_edition(tmp_path, RENDER.cover_publication({"doi": value, "doi_status": status}))
+    styled = html.read_text()
+    assert 'id="paper-doi"' in styled
+    if value is None:
+        assert ">DOI: Not assigned</p>" in styled and "citation_doi" not in styled
+    else:
+        assert f'href="https://doi.org/{value}">{value}</a>' in styled
+        assert f'<meta name="citation_doi" content="{value}">' in styled
 
 
 def test_output_dotdot_alias_cannot_overlap_manuscript(tmp_path: Path) -> None:

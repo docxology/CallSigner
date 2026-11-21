@@ -1,4 +1,4 @@
-# Abstract
+# Portable references and selected offline lookup `(ABSTRACT)` {#abstract}
 
 A task reference in a note or a document handoff is more useful when the recipient can recover the record and follow its links. CallSigner provides compact codes for carrying references between notes, task trackers, documents, and teams. A recipient can decode the scope and code value offline, supply a registry selected by its expected digest to recover a canonical UUID, and add a separately selected project graph to recover a record's kind, title, and relations. The UUID supports joins to application data. An ordered export compares how the same codes resolve across selected registry and graph pairs and produces structured JSON and an exactly reproducible PNG.
 

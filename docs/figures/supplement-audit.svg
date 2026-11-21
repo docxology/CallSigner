@@ -1,59 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
 <title id="title">Audit the three published exports</title>
 <desc id="desc">Field closure: 9 Typed, 0 Registry only, 1 Absent, 0 Out of scope. Review packaging: 7 Typed, 1 Registry only, 1 Absent, 0 Out of scope. Harbor and Yard: 5 Typed, 0 Registry only, 2 Absent, 5 Out of scope.</desc>
-<style>text{font-family:DejaVu Sans,sans-serif;fill:#142c45}.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#455b6d}.column{font-size:17px;font-weight:700;fill:#455b6d}.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}.note{font-size:20px;fill:#455b6d}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}.inverse{font-size:21px;fill:#fff}.section{font-size:23px;font-weight:700}</style>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#292929}.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#585858}.column{font-size:17px;font-weight:700;fill:#585858}.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}.note{font-size:20px;fill:#585858}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}.inverse{font-size:21px;fill:#ffffff}.section{font-size:23px;font-weight:700}</style>
 <rect width="1120" height="600" fill="white"/>
 <text x="30" y="51" class="heading">Audit the three published exports</text>
 <text x="30" y="85" class="sub">Fixed selection time 2026-11-17T12:00:00Z. Counts are matrix cells.</text>
 <text x="35" y="132" class="column">EXAMPLE AND INPUT SELECTION</text>
 <text x="552" y="132" class="column" text-anchor="middle">LOOKUP OUTCOMES</text>
 <text x="981" y="132" class="column" text-anchor="middle">SHA-256 PREFIXES</text>
-<rect x="29" y="147" width="1062" height="101" rx="9" fill="#f4f7fa"/>
+<rect x="29" y="147" width="1062" height="101" rx="9" fill="#f7f7f7"/>
 <text x="45" y="179" class="name">Field closure</text>
 <text x="45" y="207" class="note">Full and Field paired</text>
 <text x="45" y="234" class="note">5 × 2 queries × views</text>
-<rect x="356" y="161" width="107" height="70" rx="9" fill="#e4f2ee"/>
-<text x="410" y="208" class="count" text-anchor="middle" style="fill:#095e60">9</text>
-<rect x="472" y="161" width="107" height="70" rx="9" fill="#fff0db"/>
-<text x="526" y="208" class="count" text-anchor="middle" style="fill:#7a470d">0</text>
-<rect x="588" y="161" width="107" height="70" rx="9" fill="#eaedf3"/>
-<text x="642" y="208" class="count" text-anchor="middle" style="fill:#43536c">1</text>
-<rect x="704" y="161" width="107" height="70" rx="9" fill="#eee9f5"/>
-<text x="758" y="208" class="count" text-anchor="middle" style="fill:#593c75">0</text>
+<rect x="356" y="161" width="107" height="70" rx="9" fill="#efefef"/>
+<text x="410" y="208" class="count" text-anchor="middle" style="fill:#4c4c4c">9</text>
+<rect x="472" y="161" width="107" height="70" rx="9" fill="#f2f2f2"/>
+<text x="526" y="208" class="count" text-anchor="middle" style="fill:#4e4e4e">0</text>
+<rect x="588" y="161" width="107" height="70" rx="9" fill="#ededed"/>
+<text x="642" y="208" class="count" text-anchor="middle" style="fill:#515151">1</text>
+<rect x="704" y="161" width="107" height="70" rx="9" fill="#ebebeb"/>
+<text x="758" y="208" class="count" text-anchor="middle" style="fill:#464646">0</text>
 <text x="838" y="186" class="mono">JSON 1e215752adc3</text>
 <text x="838" y="222" class="mono">PNG  ebb2f5e1c45c</text>
-<rect x="29" y="257" width="1062" height="101" rx="9" fill="#f4f7fa"/>
+<rect x="29" y="257" width="1062" height="101" rx="9" fill="#f7f7f7"/>
 <text x="45" y="289" class="name">Review packaging</text>
 <text x="45" y="317" class="note">Full and two Review packages</text>
 <text x="45" y="344" class="note">3 × 3 queries × views</text>
-<rect x="356" y="271" width="107" height="70" rx="9" fill="#e4f2ee"/>
-<text x="410" y="318" class="count" text-anchor="middle" style="fill:#095e60">7</text>
-<rect x="472" y="271" width="107" height="70" rx="9" fill="#fff0db"/>
-<text x="526" y="318" class="count" text-anchor="middle" style="fill:#7a470d">1</text>
-<rect x="588" y="271" width="107" height="70" rx="9" fill="#eaedf3"/>
-<text x="642" y="318" class="count" text-anchor="middle" style="fill:#43536c">1</text>
-<rect x="704" y="271" width="107" height="70" rx="9" fill="#eee9f5"/>
-<text x="758" y="318" class="count" text-anchor="middle" style="fill:#593c75">0</text>
+<rect x="356" y="271" width="107" height="70" rx="9" fill="#efefef"/>
+<text x="410" y="318" class="count" text-anchor="middle" style="fill:#4c4c4c">7</text>
+<rect x="472" y="271" width="107" height="70" rx="9" fill="#f2f2f2"/>
+<text x="526" y="318" class="count" text-anchor="middle" style="fill:#4e4e4e">1</text>
+<rect x="588" y="271" width="107" height="70" rx="9" fill="#ededed"/>
+<text x="642" y="318" class="count" text-anchor="middle" style="fill:#515151">1</text>
+<rect x="704" y="271" width="107" height="70" rx="9" fill="#ebebeb"/>
+<text x="758" y="318" class="count" text-anchor="middle" style="fill:#464646">0</text>
 <text x="838" y="296" class="mono">JSON 038de7dd6caf</text>
 <text x="838" y="332" class="mono">PNG  6304b5110b61</text>
-<rect x="29" y="367" width="1062" height="101" rx="9" fill="#f4f7fa"/>
+<rect x="29" y="367" width="1062" height="101" rx="9" fill="#f7f7f7"/>
 <text x="45" y="399" class="name">Harbor and Yard</text>
 <text x="45" y="427" class="note">Field, Review and Yard</text>
 <text x="45" y="454" class="note">4 × 3 queries × views</text>
-<rect x="356" y="381" width="107" height="70" rx="9" fill="#e4f2ee"/>
-<text x="410" y="428" class="count" text-anchor="middle" style="fill:#095e60">5</text>
-<rect x="472" y="381" width="107" height="70" rx="9" fill="#fff0db"/>
-<text x="526" y="428" class="count" text-anchor="middle" style="fill:#7a470d">0</text>
-<rect x="588" y="381" width="107" height="70" rx="9" fill="#eaedf3"/>
-<text x="642" y="428" class="count" text-anchor="middle" style="fill:#43536c">2</text>
-<rect x="704" y="381" width="107" height="70" rx="9" fill="#eee9f5"/>
-<text x="758" y="428" class="count" text-anchor="middle" style="fill:#593c75">5</text>
+<rect x="356" y="381" width="107" height="70" rx="9" fill="#efefef"/>
+<text x="410" y="428" class="count" text-anchor="middle" style="fill:#4c4c4c">5</text>
+<rect x="472" y="381" width="107" height="70" rx="9" fill="#f2f2f2"/>
+<text x="526" y="428" class="count" text-anchor="middle" style="fill:#4e4e4e">0</text>
+<rect x="588" y="381" width="107" height="70" rx="9" fill="#ededed"/>
+<text x="642" y="428" class="count" text-anchor="middle" style="fill:#515151">2</text>
+<rect x="704" y="381" width="107" height="70" rx="9" fill="#ebebeb"/>
+<text x="758" y="428" class="count" text-anchor="middle" style="fill:#464646">5</text>
 <text x="838" y="406" class="mono">JSON 7d6c1dd7e576</text>
 <text x="838" y="442" class="mono">PNG  9c40d4440e2c</text>
-<text x="410" y="493" class="column" text-anchor="middle" style="fill:#095e60">Typed</text>
-<text x="526" y="493" class="column" text-anchor="middle" style="fill:#7a470d">Registry only</text>
-<text x="642" y="493" class="column" text-anchor="middle" style="fill:#43536c">Absent</text>
-<text x="758" y="493" class="column" text-anchor="middle" style="fill:#593c75">Out of scope</text>
-<rect x="29" y="521" width="1062" height="58" rx="9" fill="#14354d"/>
+<text x="410" y="493" class="column" text-anchor="middle" style="fill:#4c4c4c">Typed</text>
+<text x="526" y="493" class="column" text-anchor="middle" style="fill:#4e4e4e">Registry only</text>
+<text x="642" y="493" class="column" text-anchor="middle" style="fill:#515151">Absent</text>
+<text x="758" y="493" class="column" text-anchor="middle" style="fill:#464646">Out of scope</text>
+<rect x="29" y="521" width="1062" height="58" rx="9" fill="#303030"/>
 <text x="48" y="558" class="inverse">The full receipt records all 64 hex digits for the input, JSON and PNG.</text>
 </svg>

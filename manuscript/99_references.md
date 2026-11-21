@@ -1,4 +1,4 @@
-# References
+# References `(REFERENCES)` {#references}
 
 ::: {#refs}
 :::

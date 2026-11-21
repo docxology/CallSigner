@@ -1,4 +1,4 @@
-# Scope and contribution
+# Compact codes for work handoffs and selected lookup `(SCOPE)` {#scope-and-contribution}
 
 People relay work references in messages, speech, printed checklists, and files passed between systems. A short title can recur across projects, and the recipient may hold only a subset of the records the sender has. CallSigner gives an application a compact reference it can carry through those handoffs and resolve offline against data that the recipient has selected. A work coordinator can send one task envelope and let the recipient recover the relevant checklist and team from an admitted project view.
 
@@ -11,6 +11,15 @@ A resolution request contains an envelope $c$ and a selected registry $S$. A gra
 :::
 
 The method composes four contracts. Injective framing gives each allowed context and UUID one byte message. Canonical surfaces give each scope, surface, and value one admitted envelope. A selected registry supplies at most one binding for a scoped value. The graph supplies at most one typed record per UUID and checks the kinds and project membership of relationship endpoints. [@def:resolution-request] makes data selection a caller input. The provenance of a trusted pin determines which file comparison the caller can rely on [@def:pin-authority]. Publisher identity, a live speaker's identity, exact document bytes, and application permissions each require evidence for that claim [@tbl:security-boundaries].
+
+Try the package on this paper. Copy the full LEAK envelope from the cover or from the heading index. It addresses the subsection on disclosure within INFO. First resolve the typed document under the full pinned pair. Then replay the same envelope across Full, Main graph, and Main paired. The second command returns a document, a registry binding only, and an in-scope miss, in that order. The HTML edition labels that subsection LEAK 08.04, followed by the first two symbols of its emoji payload. The catalog number gives the authored position, including the opening plates. Two symbols from an alphabet of size 16 can show only $16^2 = 256$ previews. ABSTRACT and CITING share a preview in this edition. The complete 32-symbol emoji payload carries the full 128-bit value. The linked index gives all three exact envelopes and an offline replay.
+
+~~~sh
+python examples/heading-index/replay.py resolve \
+  cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
+python examples/heading-index/reading_demo.py compare \
+  cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7
+~~~
 
 The fictional Harbor Access Survey demonstrates inspection and publication handoffs. The Field team inspects a landing using the Field checklist. The Review desk prepares an Access guide, which quotes the checklist's procedure. [@fig:graphical-case] relates the work records and [@tbl:harbor-citation-occurrence] traces the quoted passage to its source. The callsign `HARBOR` names the project record. The shorthand `harbor/7` identifies namespace `harbor` and epoch `7`, the scope shared by all seven records in [@tbl:project-catalog].
 

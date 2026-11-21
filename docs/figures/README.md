@@ -1,13 +1,13 @@
 # CallSigner manuscript figure sources
 
-The SVGs are editable vector figures with titles and text alternatives. The manuscript uses local PNG editions so that the PDF and offline HTML consume the same images. The captions and surrounding prose give the detailed interpretation.
+The SVGs are editable vector figures with titles and text alternatives. They use black, white, and gray with red for emphasis. The manuscript uses local PNG editions so that the PDF and offline HTML consume the same images. The captions and surrounding prose give the detailed interpretation.
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | Four uses for compact references carried between tools, followed by the portable portfolio outputs. |
-| Graphical abstract | Issuance and reader-side resolution, from the envelope to the canonical UUID and typed record. |
+| Cover | The navigation label LEAK 08.04 with drawings of its first two Emoji16 symbols, the exact INFO and LEAK envelopes, distinct heading UUIDs, and parent-child reading locations in the manuscript index. |
+| Graphical abstract | The exact LEAK envelope, decoded 128-bit value, resolved UUID, typed document, and indexed reading location. |
 | Harbor worked example | The fictional Harbor project and its six members, the guide citation, and the exact INSPECT fixture envelope. |
-| Portfolio comparison and export | The query and views used in a portfolio, three Harbor INSPECT outcomes, Equipment Yard as a separate scope, and the JSON-to-PNG digest binding. |
+| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views, with the exact exported PNG digest. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
@@ -17,12 +17,13 @@ The SVGs are editable vector figures with titles and text alternatives. The manu
 | Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
 | Portfolio outcomes | Five selected snapshot pairs and the stage reached by each of the seven Harbor callsigns, with binding, graph, edge, and envelope counts. |
 | Portfolio information | Exact flag partitions, mutual information, and average best one-guess success under a uniform seven-candidate model. |
+| Prior-sensitive disclosure | Exact one-guess probabilities and Shannon information for the same Harbor hit/miss classes under two specified priors. |
 | Supplement audit | The 31 outcomes tabulated from the three released JSON matrices, with paired full-receipt digest prefixes. |
 | Harbor citation audit | An installed fixture binds a PUBLISH dependency check, two exact text revisions, and a quoted sentence at the selected anchors. |
 
-The worked supplement has a separate generated PNG for each structured portfolio export. Run `python examples/supplement/replay.py --check` to verify the image bytes and corresponding metadata. Regenerate the supplement figures with `python examples/supplement/replay.py --emit NEW_DIRECTORY` and use each case directory’s `portfolio.png` for its manuscript figure. Preserve the corresponding JSON and rerun `--check` to compare the complete worked pair. [Supplement replay](../../examples/supplement/README.md) · [Package export profile](../portfolio-export.md)
+The worked supplement has a separate generated PNG for each structured portfolio export. The manuscript uses grayscale presentation copies. The canonical PNGs in `manuscript/figures/` retain the exact bytes for digest checks. Run `python examples/supplement/replay.py --check` to verify the image bytes and corresponding metadata. Regenerate the supplement figures with `python examples/supplement/replay.py --emit NEW_DIRECTORY` and use each case directory’s `portfolio.png` for its manuscript figure. Preserve the corresponding JSON and rerun `--check` to compare the complete worked pair. [Supplement replay](../../examples/supplement/README.md) · [Package export profile](../portfolio-export.md)
 
-Regenerate the four evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. The cover has the editable source `cover.svg`. Its PNG is selected in the manuscript configuration. The next three plates occupy PDF pages 2 through 4 in the same order as the manuscript frontmatter.
+Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. Run `python scripts/generate_cover.py` to regenerate all four opening SVGs from the checked heading, Harbor, and reading-comparison fixtures. Use `--check` to compare them with the checked-in sources. The cover PNG is selected in the manuscript configuration. The next three plates occupy PDF pages 2 through 4 in the same order as the manuscript frontmatter.
 
 ```sh
 for figure in docs/figures/*.svg; do

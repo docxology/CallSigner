@@ -1,6 +1,6 @@
-# Codec methods
+# Deterministic derivation and reversible envelope formats `(CODEC)` {#codec-methods}
 
-## Derivation message
+## Byte framing and truncated HMAC `(FRAME)` {#derivation-message}
 
 ::: {.definition #def:framed-message title="Byte serialization"}
 Let $n$ be the length of $N$ in ASCII octets, and let $\Vert$ denote concatenation. The fixed domain $D$ consists of exactly these 21 hexadecimal octets. The spaces delimit octets in the notation.
@@ -40,7 +40,7 @@ The reference delegates HMAC to Python's standard library. Published HMAC-SHA-25
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
-## Envelope and parsing
+## Envelope syntax and strict parsing `(PARSE)` {#envelope-and-parsing}
 
 ::: {.definition #def:envelope title="Canonical envelope"}
 Let $R_s(V)$ be the selected payload and $Q(N,E,s,V)$ the public checksum. The canonical envelope joins six nonempty fields with ASCII colons.
@@ -62,7 +62,7 @@ The strict decoder checks the envelope in [@def:envelope] in the following order
 
 This procedure returns one interpretation or an error. Fuzzy suggestions, if provided by another application, require a separate user decision followed by decoding of the complete selected string.
 
-## Reversible surfaces
+## Three reversible code formats `(ENCODE)` {#reversible-surfaces}
 
 [@tbl:codec-surfaces] lists the payload layouts. [@fig:surface-bits] shows how each groups the same bit stream into symbols.
 
@@ -100,7 +100,7 @@ Every string the decoder admits also equals the canonical encoding of its return
 
 **Argument.** The inverse of each surface reconstructs the original bit stream through its fixed widths and unique alphabet indices. This yields [@eq:envelope-round-trip] because the encoder emits the canonical context and checksum, passes both input bounds, and meets every exact decoder check. In the other direction, the parser enforces unique context spelling, payload re-rendering equality, and equality to the deterministic checksum. Therefore every component of an admitted string equals the corresponding encoded component. [@thm:frame-injective] establishes uniqueness of framed inputs. Finite-output collision probabilities are modeled in [@prop:collision-bound].
 
-## Checksum construction
+## Polymod checksum over scope and value `(POLYMOD)` {#checksum-construction}
 
 ::: {.definition #def:context-checksum title="Public context checksum"}
 Let $h$ be the ASCII prefix containing the version, namespace, epoch, and surface. Let $F(h)$ concatenate the ASCII octets shifted right by five, one zero, and each octet's low five bits, in order within each group. Let $B(V)$ be the 26 five-bit groups of the raw code bytes with the two zero padding bits. Compute the 30-bit remainder
