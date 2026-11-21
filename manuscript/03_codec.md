@@ -40,6 +40,10 @@ The reference delegates HMAC to Python's standard library. Published HMAC-SHA-25
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Envelope syntax and strict parsing `(PARSE/wua9)` {#envelope-and-parsing}
 
 ::: {.definition #def:envelope title="Canonical envelope"}
