@@ -198,7 +198,7 @@ def abstract_svg(index, surfaces, forms):
         text(55, 1022, "Registry   " + index["registry_sha256"][:16], size=20, mono=True, label="abstract-registry-pin"),
         text(561, 1022, "Graph   " + index["graph_sha256"][:16], size=20, mono=True, label="abstract-graph-pin"),
         text(55, 1063, "As of  " + index["at"], size=20, mono=True, label="abstract-time"),
-        text(55, 1111, "The index checks the complete digests and opens the subsection under INFO.",
+        text(55, 1111, "Replay with the full digests in the index, then open LEAK under INFO.",
              size=21, color=GRAY_TEXT),
     ]
     return svg(1171, title, "The Base32 and voice envelopes shown encode the actual LEAK value. The first "
