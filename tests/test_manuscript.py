@@ -51,32 +51,58 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     ]
 
 
-def test_harbor_plate_displays_the_published_inspection_envelope() -> None:
-    fixture = json.loads((ROOT / "examples/project/codes.json").read_text(encoding="utf-8"))
-    figure = ET.parse(ROOT / "docs/figures/graphical-case.svg")
-    label = figure.find(".//{http://www.w3.org/2000/svg}text[@id='inspect-envelope']")
-    assert label is not None
-    assert label.text == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+def test_opening_plates_show_exact_lookup_inputs_and_measurements() -> None:
+    def labels(name):
+        figure = ET.parse(ROOT / "docs/figures" / f"{name}.svg")
+        return {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
+
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+    citation = json.loads((ROOT / "examples/project/citation-evidence.json").read_bytes())["citation"]
+    harbor = labels("graphical-case")
+    assert harbor["inspect-envelope"] == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+    assert harbor["cited-envelope"] == citation["source"]["envelope"]
+    assert harbor["source-revision"] == "SHA-256  " + citation["source"]["sha256"]
+
+    envelopes = json.loads((ROOT / "examples/heading-index/reading-surfaces.json").read_bytes())["LEAK"]["envelopes"]
+    abstract = labels("graphical-abstract")
+    for surface, name in (("b", "base"), ("v", "voice"), ("e", "emoji")):
+        size = len(envelopes[surface].encode("utf-8"))
+        assert abstract[f"abstract-{name}-bytes"] == f"{size} UTF-8 bytes in this envelope"
+    assert abstract["abstract-envelope"] == envelopes["b"]
+    assert abstract["abstract-voice"] == envelopes["v"]
+
+    portfolio = json.loads((ROOT / "examples/heading-index/reading-portfolio.json").read_bytes())
+    matrix = labels("graphical-verification")
+    png = portfolio["png"]
+    assert matrix["reading-png-digest"] == "PNG SHA-256  " + png["sha256"]
+    assert matrix["matrix-size"] == f'{png["width"]} × {png["height"]} PNG'
 
 
-def test_cover_identifiers_match_the_executable_heading_index() -> None:
+def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     data = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())
-    info = data["headings"]["INFO"]
     leak = data["headings"]["LEAK"]
-    assert RENDER.cover_example(data) == {
-        "callsign": "LEAK", "anchor": leak["anchor"], "envelope": leak["envelope"], "parent": "INFO",
-    }
-    expected = {
-        "info-envelope": info["envelope"],
-        "info-uuid": info["canonical_id"],
-        "leak-envelope": leak["envelope"],
-        "leak-uuid": leak["canonical_id"],
-        "registry-prefix": "Registry  " + data["registry_sha256"][:16],
-        "graph-prefix": "Graph  " + data["graph_sha256"][:16],
-    }
+    example = {"callsign": "LEAK", "anchor": leak["anchor"], "envelope": leak["envelope"], "parent": "INFO"}
+    assert RENDER.cover_example(data) == example
+    links = RENDER.cover_example_html(example)
+    assert leak["envelope"] in links
+    for target in (
+        "assets/paper-cover.png", "#graphical-abstract",
+        "#worked-example-harbor-access-survey", "#portfolio-comparison-and-export",
+    ):
+        assert f'href="{target}"' in links
+
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())["codes"]
     figure = ET.parse(ROOT / "docs/figures/cover.svg")
     labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
-    assert {key: labels[key] for key in expected} == expected
+    assert labels["cover-task-envelope"] == fixture["INSPECT"]["surfaces"]["b"]
+    for callsign in ("INSPECT", "PUBLISH", "CHECKLIST", "GUIDE", "FIELD", "REVIEW"):
+        payload = fixture[callsign]["surfaces"]["b"].split(":")[4]
+        assert labels[f"cover-record-{callsign.lower()}"] == f"{callsign}/{payload[:4]}"
+    views = json.loads((ROOT / "examples/portfolios/results.json").read_bytes())["portfolios"]
+    states = {"typed": "Task with links", "registry-only": "UUID binding only", "absent": "Absent from registry"}
+    for view, packaging in (("full", "full"), ("review", "graph-only"), ("review", "paired")):
+        result = views[view]["bundles"][packaging]["outcomes"]["INSPECT"]
+        assert labels[f"cover-outcome-{packaging}"] == states[result]
 
 
 @pytest.mark.parametrize(("patch", "diagnostic"), [

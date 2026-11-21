@@ -62,6 +62,10 @@ The strict decoder checks the envelope in [@def:envelope] in the following order
 
 This procedure returns one interpretation or an error. Fuzzy suggestions, if provided by another application, require a separate user decision followed by decoding of the complete selected string.
 
+```{=latex}
+\clearpage
+```
+
 ## Three reversible code formats `(ENCODE/49hh)` {#reversible-surfaces}
 
 [@tbl:codec-surfaces] lists the payload layouts. [@fig:surface-bits] shows how each groups the same bit stream into symbols.

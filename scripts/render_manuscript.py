@@ -274,7 +274,7 @@ def cover_doi_html(publication: dict[str, str | None]) -> str:
 
 
 def cover_example(index: dict[str, Any]) -> dict[str, str]:
-    """Bind the visible cover probe to the published heading fixture."""
+    """Bind the opening reading link to the published heading fixture."""
     code = "LEAK"
     row = index["headings"][code]
     anchor, envelope, parent = (row[key] for key in ("anchor", "envelope", "parent"))
@@ -290,6 +290,11 @@ def cover_example_html(example: dict[str, str]) -> str:
         f'<a href="#{anchor}">Open {code}<code>{envelope}</code></a>'
         '<a href="reading-demo.html">Replay the lookup</a> · '
         '<a href="heading-index.html">Browse heading callsigns</a></p>'
+        '<p class="paper-cover-example" id="paper-opening-links">'
+        f'<a href="{COVER_WEB_PATH}">Enlarge cover</a> · '
+        '<a href="#graphical-abstract">Read a code</a> · '
+        '<a href="#worked-example-harbor-access-survey">Follow a task and citation</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare selected views</a></p>'
     )
 
 
