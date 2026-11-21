@@ -22,7 +22,7 @@ python examples/heading-index/replay.py resolve cs1:manuscript:1:b:whytob9idbxp7
 The second command resolves LEAK to the subsection on disclosure from lookup
 outcomes, with its exact UUID and HTML fragment. The registry and graph supply
 the document identity and title. The index supplies the parent INFO and reading
-location. Supply the complete envelope to the resolver. The HTML cover lets
+location. Supply the complete envelope to the resolver. The HTML links below the cover let
 you copy the same envelope or open the subsection. The full offline index
 groups subsections under their main headings and offers all four fixture files.
 There are 256 possible two-symbol previews and 53 distinct pairs in the checked
