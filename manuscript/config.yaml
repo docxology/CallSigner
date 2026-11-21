@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Find the reading label LEAK/whyt 08.04 and its two emoji symbols, then copy the full envelope and resolve it against selected snapshots. The cover prints real scoped envelopes, heading UUIDs, and digest prefixes from the manuscript fixture."
+      "alt": "CallSigner workflow from issuance to offline resolution and export. A fictional Harbor project links tasks, documents, a citation, and teams. The same INSPECT envelope yields three outcomes across selected registry and graph pairs."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
@@ -54,7 +54,7 @@
   "rendering": {
     "fail_on_latex_warnings": true,
     "section_breaks": false,
-    "cover_height_fraction": 0.59,
+    "cover_height_fraction": 0.68,
     "front_matter_figure_height_fraction": 0.72
   },
   "steganography": {
