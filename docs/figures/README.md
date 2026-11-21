@@ -5,9 +5,9 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 | Figure | Source and scope |
 | --- | --- |
 | Cover | The navigation label LEAK 08.04 with drawings of its first two Emoji16 symbols, the exact INFO and LEAK envelopes, distinct heading UUIDs, and parent-child reading locations in the manuscript index. |
-| Graphical abstract | The exact LEAK envelope, decoded 128-bit value, resolved UUID, typed document, and indexed reading location. |
-| Harbor worked example | The fictional Harbor project and its six members, the guide citation, and the exact INSPECT fixture envelope. |
-| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views, with the exact exported PNG digest. |
+| Graphical abstract | LEAK's exact Base32 and voice envelopes, its two-symbol emoji preview, the decoded value, typed record, and the selected registry, graph, and time. |
+| Harbor worked example | The fictional Harbor project and its six members, the guide citation with both document revision digests, and the exact INSPECT fixture envelope. |
+| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views, with the selected snapshot digest prefixes, evaluation time, and exact exported PNG digest. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |

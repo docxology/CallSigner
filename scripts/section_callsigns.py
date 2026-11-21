@@ -275,9 +275,20 @@ INDEX = "heading-index.html"
 LABEL_MARKER = 'id="heading-callsigns-link"'
 
 
-def display_heading(spec: Heading) -> str:
+def base32_preview(form: dict) -> str:
+    """Take four symbols from the actual payload for a compact reading label."""
+    return form["envelopes"]["b"].split(":")[4][:4]
+
+
+def heading_label(spec: Heading, form: dict) -> str:
+    if spec.level == 2:
+        return f"{spec.callsign}/{base32_preview(form)}"
+    return spec.callsign
+
+
+def display_heading(spec: Heading, label: str) -> str:
     title = spec.title or spec.previous
-    return f"{'#' * spec.level} {title} `({spec.callsign})` {{#{spec.anchor}}}"
+    return f"{'#' * spec.level} {title} `({label})` {{#{spec.anchor}}}"
 
 
 def _authored_subsections(lines: list[bytes]):
@@ -303,8 +314,10 @@ def _authored_subsections(lines: list[bytes]):
             yield index
 
 
-def reconcile_headings(project: Path, *, apply: bool = False) -> None:
-    """Admit the authored H1 and H2 headings and optionally migrate their lines."""
+def reconcile_headings(project: Path, *, apply: bool = False, forms: dict | None = None) -> None:
+    """Check the authored labels against the exact envelope fixture."""
+    if forms is None:
+        forms = json.loads((project / FIXTURE / "heading-forms.json").read_bytes())["headings"]
     pending = []
     for chapter in HEADINGS:
         path = project / "manuscript" / chapter.name
@@ -317,11 +330,13 @@ def reconcile_headings(project: Path, *, apply: bool = False) -> None:
         for index, spec in zip(authored, expected, strict=True):
             line = lines[index]
             text = line.rstrip(b"\r\n")
-            target = display_heading(spec).encode("utf-8")
+            label = heading_label(spec, forms[spec.callsign])
+            target = display_heading(spec, label).encode("utf-8")
             if text == target:
                 continue
             previous = f"{'#' * spec.level} {spec.previous}".encode()
-            if not apply or text != previous:
+            word_only = display_heading(spec, spec.callsign).encode("utf-8")
+            if not apply or text not in (previous, word_only):
                 raise ValueError(f"{spec.name} does not match heading callsign {spec.callsign}")
             lines[index] = target + line[len(text):]
             changed = True
@@ -360,13 +375,14 @@ def _link_heading_callsigns(source: str, forms: dict, specs: tuple[Heading, ...]
         spec = by_anchor.get(identifier[1]) if identifier else None
         if spec is None:
             return match[0]
-        code = f"<code>({spec.callsign})</code>"
+        form = forms[spec.callsign]
+        printable = heading_label(spec, form)
+        code = f"<code>({escape(printable)})</code>"
         if title.count(code) != 1:
             raise ValueError(f"native heading lacks its label: {spec.callsign}")
         destination = f"{INDEX}#heading-{spec.callsign.lower()}"
-        form = forms[spec.callsign]
         accessible_label = (
-            f"{spec.callsign} {form['number']}. Find the exact envelopes in the heading index"
+            f"{printable} {form['number']}. Find the exact envelopes in the heading index"
         )
         label = (
             f'<a class="heading-form" href="{destination}" aria-label="{escape(accessible_label, quote=True)}">'
@@ -393,6 +409,9 @@ def _index_html(manifest: dict, forms: dict) -> str:
         )
         form = forms[spec.callsign]
         voice, emoji = (escape(form["envelopes"][surface]) for surface in ("v", "e"))
+        preview = (
+            f'<code>{escape(base32_preview(form))}</code> ' if spec.level == 2 else ""
+        )
         parent_attribute = parent_link = ""
         if spec.parent:
             parent = manifest["headings"][spec.parent]
@@ -405,7 +424,7 @@ def _index_html(manifest: dict, forms: dict) -> str:
         rows.append(
             f'<tr id="heading-{spec.callsign.lower()}" data-callsign="{spec.callsign}" data-level="{spec.level}"{parent_attribute}>'
             f'<th scope="row">{spec.callsign}</th><td><a href="index.html#{anchor}">'
-            f'{title}</a>{parent_link}<small class="heading-forms-preview">{_form_badge(form)}</small></td>'
+            f'{title}</a>{parent_link}<small class="heading-forms-preview">{preview}{_form_badge(form)}</small></td>'
             f'<td><code>{envelope}</code><details><summary>Voice and emoji</summary>'
             f'<p>Voice <code data-surface="v">{voice}</code></p>'
             f'<p>Emoji <code data-surface="e">{emoji}</code></p></details></td></tr>'
@@ -459,7 +478,7 @@ tr[data-level="2"] th{padding-inline-start:1.2rem}
 <p><a href="index.html">CallSigner manuscript</a> · <a href="reading-demo.html">Replay a lookup</a></p>
 <h1>Manuscript heading callsigns</h1>
 <p>Each heading combines a callsign word, a catalog number, and a two-symbol
-emoji preview. <strong>LEAK 08.04 <span class="heading-emoji" aria-hidden="true">""" + escape(forms["LEAK"]["emoji_prefix"]) + """</span></strong>
+emoji preview. Subsections add four z-base-32 payload symbols after a slash. <strong>LEAK/whyt 08.04 <span class="heading-emoji" aria-hidden="true">""" + escape(forms["LEAK"]["emoji_prefix"]) + """</span></strong>
 names the fourth subsection of INFO, item 08 in the authored catalog.</p>
 <p>Two positions in the 16-symbol alphabet give 256 possible previews. This
 edition uses """ + str(distinct_pairs) + """ distinct pairs across """ + str(len(forms)) + """
