@@ -1,6 +1,6 @@
 # Registry membership, digests, and update rules `(REGISTRY)` {#registry-methods}
 
-## Snapshot structure and validation checks `(VALIDATE)` {#structure-and-validation-layers}
+## Snapshot structure and validation checks `(VALIDATE/ms8n)` {#structure-and-validation-layers}
 
 ::: {.definition #def:registry-snapshot title="Validated snapshot and bindings"}
 A validated snapshot $S$ has namespace $N_S$, epoch $E_S$, stable version $v_S$, generation time $g_S$, expiry time $x_S$, and records $R_S$. Each record $r=(U,L,V,T)$ contains a canonical UUID, a callsign label, a code value, and a sorted tuple of tags. The projections from $R_S$ to $U$, $L$, and $V$ are each injective. The timestamps are canonical whole-second UTC with $g_S<x_S$. The registry constructor stores records and lookup indexes with immutable values.
@@ -22,7 +22,7 @@ RFC 8259 recommends unique object member names and notes divergent receiver beha
 
 The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. A snapshot must satisfy both the entry-count and byte limits. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
 
-## Canonical bytes and digest-pinned lookup `(CANON)` {#canonical-content-identity}
+## Canonical bytes and digest-pinned lookup `(CANON/o6aw)` {#canonical-content-identity}
 
 ::: {.definition #def:canonical-snapshot title="Canonical bytes and snapshot identity"}
 For an admitted registry object $X$, let $A(X)$ normalize its entries by ascending canonical UUID, sort each tag list, and materialize missing tags as an empty list. Let $J$ serialize that normalized object to compact UTF-8 JSON with recursively sorted object keys, separators containing no extra whitespace, and no trailing newline. Define
@@ -53,7 +53,7 @@ Let $I_S(V)$ index the unique record having code value $V$ in the validated snap
 
 The tag $s_c$ affects decoding and its checksum. The index consumes only the recovered value in the admitted scope. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid scope and value select one record. The lookup consumes an immutable snapshot and can be reproduced using the same inputs. [@tbl:design-choices] states the distinct inputs needed for keyed comparison and application decisions.
 
-## Expiry and admissible snapshot updates `(FRESH)` {#time-and-transitions}
+## Expiry and admissible snapshot updates `(FRESH/g9zk)` {#time-and-transitions}
 
 ::: {.definition #def:registry-freshness title="Freshness at an explicit instant"}
 For an explicitly timezone-aware UTC instant $t$, the validity interval is left-closed and right-open.
