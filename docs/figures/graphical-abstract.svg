@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1171" viewBox="0 0 1120 1171" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1204" viewBox="0 0 1120 1204" role="img" aria-labelledby="title description">
 <title id="title">Follow one reference from text to record</title>
 <desc id="description">The Base32 and voice envelopes shown encode the actual LEAK value. The first two emoji symbols encode its first byte. The pinned registry returns the printed UUID and the bound graph supplies the document title. The local index supplies the reading location, the parent INFO, and the full pins for replay at the printed time.</desc>
 
-<rect x="0" y="0" width="1120" height="1171" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="1204" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">GRAPHICAL   /   EXECUTABLE LOOKUP</text>
 <text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow one reference from text to record</text>
 <text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Read the envelope, select the evidence, and open the exact record.</text>
@@ -42,5 +42,6 @@
 <text id="abstract-registry-pin" x="55" y="1022" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">Registry   b8b61bee318bbbf2</text>
 <text id="abstract-graph-pin" x="561" y="1022" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">Graph   8462f6c3ebd594ba</text>
 <text id="abstract-time" x="55" y="1063" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-20T12:00:00Z</text>
-<text x="55" y="1111" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Replay with the full digests in the index, then open LEAK under INFO.</text>
+<text x="55" y="1103" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Replay with the full digests in the index, then open LEAK under INFO.</text>
+<text x="37" y="1177" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="740">DECODING READS THE ENVELOPE. SELECTED LOOKUP CHECKS FILES AND FRESHNESS.</text>
 </svg>

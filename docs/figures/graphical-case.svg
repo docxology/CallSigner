@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1171" viewBox="0 0 1120 1171" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1204" viewBox="0 0 1120 1204" role="img" aria-labelledby="title description">
 <title id="title">Follow a task to the right checklist</title>
-<desc id="description">In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. The citation links the two printed section locations and checks the selected revisions by exact digest. The plate prints the actual INSPECT and CHECKLIST envelopes and the quoted checklist passage.</desc>
+<desc id="description">In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both documents and is assigned to REVIEW. The citation links the two printed section locations and checks the selected revisions by exact digest. The plate prints the actual INSPECT, GUIDE and CHECKLIST envelopes and the quoted checklist passage.</desc>
 
-<rect x="0" y="0" width="1120" height="1171" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="1204" rx="0" fill="#ffffff" stroke="none"/>
 <text x="34" y="37" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
 <text x="34" y="90" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="740">Follow a task to the right checklist</text>
 <text x="34" y="131" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Carry the INSPECT envelope from a handoff to its task, checklist, and assigned team.</text>
@@ -55,6 +55,9 @@
 <rect x="35" y="964" width="1050" height="101" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="55" y="1001" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">Source document   ·   CHECKLIST   ·   1. Landing procedure</text>
 <text id="source-revision" x="55" y="1039" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">SHA-256  907c30fbe967f274b6960838de23ac72e6ca346048c7848e61d5dde7aaeb701d</text>
-<text x="36" y="1101" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">SECOND LOOKUP   /   CITED SOURCE DOCUMENT</text>
-<text id="cited-envelope" x="36" y="1139" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e</text>
+<text x="36" y="1101" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">RESOLVE EITHER DOCUMENT IN THE SAME SCOPE</text>
+<text x="36" y="1139" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="740">Citing</text>
+<text id="citing-envelope" x="148" y="1139" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:harbor:7:b:eh3qy1fwbb47cu14ydqhb5pkuh:u2hauf</text>
+<text x="36" y="1176" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="740">Source</text>
+<text id="cited-envelope" x="148" y="1176" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e</text>
 </svg>

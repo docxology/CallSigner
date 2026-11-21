@@ -60,6 +60,7 @@ def test_opening_plates_show_exact_lookup_inputs_and_measurements() -> None:
     citation = json.loads((ROOT / "examples/project/citation-evidence.json").read_bytes())["citation"]
     harbor = labels("graphical-case")
     assert harbor["inspect-envelope"] == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+    assert harbor["citing-envelope"] == fixture["codes"][citation["citing"]["callsign"]]["surfaces"]["b"]
     assert harbor["cited-envelope"] == citation["source"]["envelope"]
     assert harbor["source-revision"] == "SHA-256  " + citation["source"]["sha256"]
 
@@ -88,6 +89,7 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     for target in (
         "assets/paper-cover.png", "#graphical-abstract",
         "#worked-example-harbor-access-survey", "#portfolio-comparison-and-export",
+        "#supplement-workshop", "#supplement-archive",
     ):
         assert f'href="{target}"' in links
 
@@ -103,6 +105,17 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     for view, packaging in (("full", "full"), ("review", "graph-only"), ("review", "paired")):
         result = views[view]["bundles"][packaging]["outcomes"]["INSPECT"]
         assert labels[f"cover-outcome-{packaging}"] == states[result]
+
+
+    for case in ("workshop", "archive"):
+        case_dir = ROOT / "examples/case_portfolios" / case
+        receipt = json.loads((case_dir / "receipt.json").read_bytes())
+        scope = receipt["scope"]
+        assert labels[f"case-{case}-label"] == receipt["project_label"]
+        assert labels[f"case-{case}-scope"] == f'{scope["namespace"]}/{scope["epoch"]}'
+        assert f'`({receipt["project_label"]})`' in (
+            ROOT / "manuscript" / f"08_supplement_{case}.md"
+        ).read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(("patch", "diagnostic"), [
