@@ -12,6 +12,7 @@ from callsigner import RegistryError, decode
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = runpy.run_path(str(ROOT / "scripts/section_callsigns.py"))
 FIXTURE = ROOT / "examples/heading-index"
+FORMS = json.loads((FIXTURE / "heading-forms.json").read_bytes())["headings"]
 REPLAY = runpy.run_path(str(FIXTURE / "replay.py"))
 
 
@@ -34,6 +35,7 @@ def test_all_authored_headings_and_exact_envelopes_match():
         form = forms["headings"][callsign]
         assert form["envelopes"]["b"] == entry["envelope"]
         assert form["emoji_prefix"] == form["envelopes"]["e"].split(":")[4][:2]
+        assert TOOLS["base32_preview"](form) == entry["envelope"].split(":")[4][:4]
         reference = decode(entry["envelope"])
         for surface, envelope in form["envelopes"].items():
             decoded = decode(envelope)
@@ -80,17 +82,20 @@ def test_apply_changes_only_authored_heading_lines(tmp_path):
     unwanted = manuscript / "03_information.md"
     unwanted.write_bytes(previous[unwanted] + b"## An undeclared authored subsection\n")
     with pytest.raises(ValueError, match="different authored heading inventory"):
-        TOOLS["reconcile_headings"](tmp_path, apply=True)
+        TOOLS["reconcile_headings"](tmp_path, apply=True, forms=FORMS)
     for path, text in previous.items():
         if path != unwanted:
             assert path.read_bytes() == text
     unwanted.write_bytes(previous[unwanted])
-    TOOLS["reconcile_headings"](tmp_path, apply=True)
-    TOOLS["reconcile_headings"](tmp_path)
+    TOOLS["reconcile_headings"](tmp_path, apply=True, forms=FORMS)
+    TOOLS["reconcile_headings"](tmp_path, forms=FORMS)
     for chapter in TOOLS["HEADINGS"]:
         path = manuscript / chapter.name
         specs = [spec for spec in TOOLS["CATALOG"] if spec.name == chapter.name]
-        expected = tail.join(TOOLS["display_heading"](spec).encode("utf-8") for spec in specs)
+        expected = tail.join(
+            TOOLS["display_heading"](spec, TOOLS["heading_label"](spec, FORMS[spec.callsign])).encode("utf-8")
+            for spec in specs
+        )
         assert path.read_bytes() == expected + tail
 
 
@@ -99,7 +104,8 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     edition = tmp_path / "index.html"
     start = '<html><body><nav id="TOC"></nav><main>'
     headings = [
-        f'<h{item.level} id="{item.anchor}">{item.previous} <code>({item.callsign})</code></h{item.level}>'
+        f'<h{item.level} id="{item.anchor}">{item.previous} '
+        f'<code>({TOOLS["heading_label"](item, FORMS[item.callsign])})</code></h{item.level}>'
         for item in TOOLS["CATALOG"]
     ]
     end = "</main></body></html>"
@@ -116,6 +122,7 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert 'href="heading-index.html"' in edition.read_text()
     assert 'href="heading-index.html#heading-leak"' in edition.read_text()
     assert edition.read_text().count('class="heading-form"') == 60
+    assert "<code>(LEAK/whyt)</code>" in edition.read_text()
     assert 'class="heading-reading-number">08.04</span>' in edition.read_text()
     assert 'class="heading-emoji" aria-hidden="true">🎈🌻</span>' in edition.read_text()
     assert summary["forms_sha256"] == sha256((FIXTURE / "heading-forms.json").read_bytes()).hexdigest()

@@ -10,7 +10,7 @@ The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit]
 
 ![Audit summary derived from the three checked structured exports. Field closure has nine typed cells and one absent cell. Review packaging has seven typed, one registry-only, and one absent. Harbor and Yard has five typed, two absent, and five out of scope. Each row shows the matrix shape and shortened identifiers for distinct JSON and PNG files. Full SHA-256 values are in the receipt.](../output/figures/supplement-audit.png){#fig:supplement-audit width=96%}
 
-## Read matrix outcomes and verify PNG bytes `(CELLS)` {#read-one-cell-and-bind-one-image}
+## Read matrix outcomes and verify PNG bytes `(CELLS/bx5z)` {#read-one-cell-and-bind-one-image}
 
 ::: {.definition #def:portfolio-matrix-export title="Ordered portfolio export"}
 Let $q_i=(a_i,c_i)$ denote a row with a display label and an envelope, and let $B_j=(S_j,G_j)$ denote a column with an admitted registry and graph at the fixed evaluation instant $t$. Decode $c_i$ and check its scope against column $j$ before looking up its value. The cell $M_{ij}$ records the first applicable outcome in [@tbl:portfolio-export-status]. The supplied row labels and column labels remain in input order and serve as display text.
@@ -37,7 +37,7 @@ Compute [@eq:portfolio-png-digest] as specified in [@fips1804]. Compare the comp
 \FloatBarrier
 ```
 
-## Field case with a dependency-closed roster `(FIELDSET)` {#field-dependency-closure}
+## Field case with a dependency-closed roster `(FIELDSET/1joq)` {#field-dependency-closure}
 
 A task handoff needs enough context for the recipient to follow its declared links. Start from the requested records, then include their outgoing targets and continue until no new record is needed. Keep the project record and its links to the retained members.
 
@@ -51,7 +51,7 @@ A task handoff needs enough context for the recipient to follow its declared lin
 \FloatBarrier
 ```
 
-## Review case across export packaging `(PACKAGES)` {#review-packaging-boundary}
+## Review case across export packaging `(PACKAGES/krqo)` {#review-packaging-boundary}
 
 An omitted graph record can still have a binding in the selected registry. Use the graph-only package when the recipient can receive the full set of enrolled identities. Use a paired registry and graph to select which bindings travel with the view. The export exposes the stage where each lookup stops.
 
@@ -65,7 +65,7 @@ An omitted graph record can still have a binding in the selected registry. Use t
 \FloatBarrier
 ```
 
-## Compare Harbor and Yard across scopes `(CROSSES)` {#joint-handoff-and-a-second-scope}
+## Compare Harbor and Yard across scopes `(CROSSES/4nun)` {#joint-handoff-and-a-second-scope}
 
 When separate projects reuse a task label, group the probes by their actual namespace and epoch. The envelope carries that scope. The display label can help a person read the comparison.
 
@@ -79,7 +79,7 @@ When separate projects reuse a task label, group the probes by their actual name
 \FloatBarrier
 ```
 
-## Replay all three pinned exports `(REPLAY)` {#replay-and-verify-the-three-exports}
+## Replay all three pinned exports `(REPLAY/nhqf)` {#replay-and-verify-the-three-exports}
 
 From a checkout with the package installed, replay the generated artifacts using the public examples. The first command checks their source pins, all 31 outcomes, image dimensions and byte digests.
 
