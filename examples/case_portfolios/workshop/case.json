@@ -1,0 +1,164 @@
+{
+  "at": "2026-11-21T12:00:00Z",
+  "citation": {
+    "assignee": "OPERATIONS",
+    "cited": {
+      "author": "LAB",
+      "locator": "reference-mass",
+      "path": "documents/certificate.md",
+      "record": "CERTIFICATE",
+      "sha256": "3d384526d31764312c13144c27e3dd3a704980ea5008c6fb3af9b52ce4cd0dbe"
+    },
+    "citing": {
+      "author": "OPERATIONS",
+      "locator": "release-basis",
+      "path": "documents/memo.md",
+      "record": "MEMO",
+      "sha256": "1c6106d5b2caebe18b8609df26bcbe6bd31ed1c291d59611d79c6a985b75d122"
+    },
+    "project": "WORKSHOP",
+    "quote": "The reference mass for the bench scale is 2.000 kg.",
+    "task": "RELEASE"
+  },
+  "expires": "2027-11-21T00:00:00Z",
+  "generated": "2026-11-21T00:00:00Z",
+  "public_seed": "e3466e1984f59fcff53f57417242dfe38adcbff0520ab37ba6492e89f5e534a5",
+  "records": {
+    "CALIBRATE": {
+      "id": "01a1fb67-1800-7edb-bb6a-0d45833e1e8f",
+      "kind": "task",
+      "relations": [
+        [
+          "assigned-to",
+          "LAB"
+        ],
+        [
+          "uses",
+          "CERTIFICATE"
+        ]
+      ],
+      "surface": "v",
+      "title": "Calibrate the bench scale"
+    },
+    "CERTIFICATE": {
+      "id": "01a1fb67-1800-70c9-89c4-89ad8996da05",
+      "kind": "document",
+      "relations": [
+        [
+          "authored-by",
+          "LAB"
+        ]
+      ],
+      "surface": "b",
+      "title": "Bench scale certificate"
+    },
+    "LAB": {
+      "id": "01a1fb67-1800-71df-819f-f898007694fd",
+      "kind": "entity",
+      "relations": [],
+      "surface": "e",
+      "title": "Calibration laboratory"
+    },
+    "MEMO": {
+      "id": "01a1fb67-1800-7db2-88a0-3ae64becff97",
+      "kind": "document",
+      "relations": [
+        [
+          "authored-by",
+          "OPERATIONS"
+        ]
+      ],
+      "surface": "v",
+      "title": "Scale release memo"
+    },
+    "OPERATIONS": {
+      "id": "01a1fb67-1800-756a-a495-d1c84ab389b6",
+      "kind": "entity",
+      "relations": [],
+      "surface": "e",
+      "title": "Workshop operations team"
+    },
+    "RELEASE": {
+      "id": "01a1fb67-1800-7bb6-a930-105b3bc5b17c",
+      "kind": "task",
+      "relations": [
+        [
+          "assigned-to",
+          "OPERATIONS"
+        ],
+        [
+          "uses",
+          "CERTIFICATE"
+        ],
+        [
+          "uses",
+          "MEMO"
+        ]
+      ],
+      "surface": "b",
+      "title": "Release the bench scale"
+    },
+    "WORKSHOP": {
+      "id": "01a1fb67-1800-7113-ab9a-ce2ae10cfffd",
+      "kind": "project",
+      "relations": [
+        [
+          "contains",
+          "CALIBRATE"
+        ],
+        [
+          "contains",
+          "RELEASE"
+        ],
+        [
+          "contains",
+          "CERTIFICATE"
+        ],
+        [
+          "contains",
+          "MEMO"
+        ],
+        [
+          "contains",
+          "LAB"
+        ],
+        [
+          "contains",
+          "OPERATIONS"
+        ]
+      ],
+      "surface": "b",
+      "title": "Workshop Calibration"
+    }
+  },
+  "row_order": [
+    "WORKSHOP",
+    "CALIBRATE",
+    "RELEASE",
+    "CERTIFICATE",
+    "MEMO",
+    "LAB",
+    "OPERATIONS"
+  ],
+  "scope": {
+    "epoch": 3,
+    "namespace": "workshop"
+  },
+  "title": "WORKSHOP CALIBRATION",
+  "views": [
+    {
+      "label": "FULL",
+      "mode": "full"
+    },
+    {
+      "label": "CALIBRATION",
+      "mode": "paired",
+      "task": "CALIBRATE"
+    },
+    {
+      "label": "RELEASE",
+      "mode": "paired",
+      "task": "RELEASE"
+    }
+  ]
+}

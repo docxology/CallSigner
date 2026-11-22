@@ -1,6 +1,6 @@
 # Manuscript heading callsigns
 
-The public fixture enrolls all 16 main sections and 44 subsections as document
+The public fixture enrolls 16 main sections and 44 subsections as document
 records in the MANUSCRIPT project. The HTML headings combine a callsign word,
 a catalog number, and two emoji payload symbols. Subsections also show the
 first four symbols of the z-base-32 payload. LEAK/whyt 08.04 🎈🌻 points to the
@@ -10,7 +10,8 @@ envelopes to the digest of the [heading index](heading-index.json). The index
 supplies the UUID, source path, and stable HTML fragment for each label. It also
 names the parent main section of each subsection. The selected
 [registry](registry.json) and [graph](graph.json) contain 61 records, including
-the project.
+the project. Workshop and Archive carry their own project callsign prefixes
+in their [standalone supplements](../case_portfolios/README.md).
 
 Install CallSigner, then run from the checkout or unpacked source distribution.
 
