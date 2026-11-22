@@ -1,0 +1,114 @@
+{
+  "at": "2026-11-21T12:00:00Z",
+  "citation": {
+    "assignee": "CURATORS",
+    "cited": {
+      "author": "ARCHIVISTS",
+      "locator": "station-clock",
+      "path": "documents/transcript.md",
+      "record": "TRANSCRIPT",
+      "sha256": "21c46a885cd39416f6681105044abb1a671fa46b94aba6a56379235885d0a045"
+    },
+    "citing": {
+      "author": "CURATORS",
+      "locator": "public-label",
+      "path": "documents/exhibit.md",
+      "record": "EXHIBIT",
+      "sha256": "25f5369b4f54d5bc635eabd7f9cc39c782f65bbcca1070f83e2b5c53e79981d2"
+    },
+    "project": "ARCHIVE",
+    "quote": "The old station clock chimed at noon.",
+    "task": "PUBLISH"
+  },
+  "columns": [
+    {
+      "bindings": 7,
+      "citation": {
+        "missing_typed": [],
+        "status": "verified"
+      },
+      "graph": "snapshots/1-graph.json",
+      "graph_sha256": "d2bf6288786b5944c45f69d68fd074dee88c65bb683be90ba6e3a98e16b96631",
+      "label": "FULL",
+      "mode": "full",
+      "registry": "snapshots/1-registry.json",
+      "registry_sha256": "4c23eddb0ab837bf86b219c991c9a8261b7e21f6a885fca8b9051fd715c4c6e1",
+      "retained": [
+        "ARCHIVE",
+        "ARCHIVISTS",
+        "CURATE",
+        "CURATORS",
+        "EXHIBIT",
+        "PUBLISH",
+        "TRANSCRIPT"
+      ]
+    },
+    {
+      "bindings": 7,
+      "citation": {
+        "missing_typed": [
+          "CURATORS",
+          "EXHIBIT",
+          "PUBLISH"
+        ],
+        "status": "unavailable"
+      },
+      "graph": "snapshots/2-graph.json",
+      "graph_sha256": "624bd975056aee8fef722bc22536656335796cf613bb3a72ca245b99f54bdf7e",
+      "label": "CURATE GRAPH",
+      "mode": "graph-only",
+      "registry": "snapshots/2-registry.json",
+      "registry_sha256": "4c23eddb0ab837bf86b219c991c9a8261b7e21f6a885fca8b9051fd715c4c6e1",
+      "retained": [
+        "ARCHIVE",
+        "ARCHIVISTS",
+        "CURATE",
+        "TRANSCRIPT"
+      ]
+    },
+    {
+      "bindings": 4,
+      "citation": {
+        "missing_typed": [
+          "CURATORS",
+          "EXHIBIT",
+          "PUBLISH"
+        ],
+        "status": "unavailable"
+      },
+      "graph": "snapshots/3-graph.json",
+      "graph_sha256": "5134edc0a0219eb45c9b634488e67e9dc246a36224f3dc0d439b7c2d5e2067c9",
+      "label": "CURATE PAIRED",
+      "mode": "paired",
+      "registry": "snapshots/3-registry.json",
+      "registry_sha256": "7805df6b32a1a1a68311c90f8f5b63ffc7b26b497e34e2e8faf7fb010b4d3ed9",
+      "retained": [
+        "ARCHIVE",
+        "ARCHIVISTS",
+        "CURATE",
+        "TRANSCRIPT"
+      ]
+    }
+  ],
+  "format": "callsigner-standalone-example-v1",
+  "project_label": "ARCHIVE/amje",
+  "scope": {
+    "epoch": 4,
+    "namespace": "archive"
+  },
+  "sha256": {
+    "case.json": "f627fefb777bdfe08f05a13494f9097c7c5664cc27a20b9fc91782eb0de30681",
+    "documents/exhibit.md": "25f5369b4f54d5bc635eabd7f9cc39c782f65bbcca1070f83e2b5c53e79981d2",
+    "documents/transcript.md": "21c46a885cd39416f6681105044abb1a671fa46b94aba6a56379235885d0a045",
+    "portfolio.input.json": "214250c5a62f763bc34daa4931ced92e4eeb1a97aeb317915d8a6f8900c1151c",
+    "portfolio.json": "fdeb4b0543af64ddcb30faa9d4cefaf075b81e43cd792c26c5ee4ac77a5c6143",
+    "portfolio.png": "fd2e376594f6b7460365e04c70c8d04cfb04a8db350bf99a9ab764d623e31a85",
+    "snapshots/1-graph.json": "d2bf6288786b5944c45f69d68fd074dee88c65bb683be90ba6e3a98e16b96631",
+    "snapshots/1-registry.json": "4c23eddb0ab837bf86b219c991c9a8261b7e21f6a885fca8b9051fd715c4c6e1",
+    "snapshots/2-graph.json": "624bd975056aee8fef722bc22536656335796cf613bb3a72ca245b99f54bdf7e",
+    "snapshots/2-registry.json": "4c23eddb0ab837bf86b219c991c9a8261b7e21f6a885fca8b9051fd715c4c6e1",
+    "snapshots/3-graph.json": "5134edc0a0219eb45c9b634488e67e9dc246a36224f3dc0d439b7c2d5e2067c9",
+    "snapshots/3-registry.json": "7805df6b32a1a1a68311c90f8f5b63ffc7b26b497e34e2e8faf7fb010b4d3ed9"
+  },
+  "title": "COMMUNITY ARCHIVE RELEASE"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the four opening SVGs using the checked manuscript and Harbor fixtures."""
+"""Regenerate the four opening SVGs using checked manuscript and example data."""
 
 from __future__ import annotations
 
@@ -99,7 +99,29 @@ def emoji_preview(x, y, pair):
     )
 
 
-def overview_svg(codes, graph, citation_evidence, portfolios):
+def case_cards(y, cards, *, dark=False):
+    """Display independent scope, exact coverage, and citation findings."""
+    parts = []
+    for x, (key, case) in zip((40, 569), cards.items(), strict=True):
+        scope = case["scope"]
+        pins = f'{scope["namespace"]}/{scope["epoch"]}'
+        typed = "/".join(str(len(column["retained"])) for column in case["columns"])
+        checked = sum(column["citation"]["status"] == "verified" for column in case["columns"])
+        parts.extend([
+            box(x, y, 511, 104, "#333333" if dark else PAPER, stroke="#797979" if dark else LINE),
+            text(x + 16, y + 27, case["project_label"], size=19, mono=True,
+                 color=ACCENT_ON_DARK if dark else ACCENT, weight=740, label=f"case-{key}-label"),
+            text(x + 361, y + 27, pins, size=17, mono=True,
+                 color=LIGHT_TEXT if dark else GRAY_TEXT, label=f"case-{key}-scope"),
+            text(x + 16, y + 57, case["lesson"], size=19, weight=720,
+                 color=WHITE if dark else INK),
+            text(x + 16, y + 84, f"Typed rows {typed} · Citation verified in {checked} of 3 views",
+                 size=17, color=LIGHT_TEXT if dark else GRAY_TEXT, label=f"case-{key}-result"),
+        ])
+    return parts
+
+
+def overview_svg(codes, graph, citation_evidence, portfolios, cases):
     title = "Carry a reference across the work"
     codes_by_name = codes["codes"]
     names = {row["canonical_id"]: name for name, row in codes_by_name.items()}
@@ -191,19 +213,19 @@ def overview_svg(codes, graph, citation_evidence, portfolios):
             text(x + 15, 822, description, size=17, color=LIGHT_TEXT),
         ])
     parts.extend([
-        box(40, 863, 1040, 83, "#252525", stroke="#797979"),
-        text(55, 896, "COMPARE & EXPORT", size=18, color=ACCENT_ON_DARK, weight=740),
-        text(271, 896, "Retain dependencies in each view. Export ordered results as JSON and PNG.",
+        text(42, 884, "REPLAY IN TWO MORE SCOPES   /   ORDERED LOOKUPS AND CITATION CHECKS",
+             size=18, color=ACCENT_ON_DARK, weight=740),
+        *case_cards(907, cases, dark=True),
+        text(42, 1045, "Export ordered outcomes and snapshot pins as JSON and a hashable PNG.",
              size=19, color=WHITE),
-        text(55, 926, "Select trusted digest pins and a time. Publisher authentication needs separate evidence.",
-             size=18, color=LIGHT_TEXT),
-        text(42, 978, "PLANNED PUBLIC SOURCE   docxology/CallSigner",
+        text(42, 1075, "PLANNED PUBLIC SOURCE   docxology/CallSigner",
              size=17, color=LIGHT_TEXT, weight=650, label="cover-source"),
     ])
-    return svg(1000, title, "Issue and carry a scoped reference, resolve it locally with selected pins, "
-               "follow links between tasks, documents, and teams, and compare outcomes. In the fictional "
-               "Harbor project, the same INSPECT envelope returns a typed task, a registry binding, or an "
-               "in-scope miss. The worked citation links two selected document revisions.", parts, dark=True)
+    return svg(1100, title, "Issue and carry a scoped reference, resolve it locally with selected pins, "
+               "follow links between tasks, documents, and teams, and compare outcomes. Harbor illustrates "
+               "three outcomes for the same task. Workshop compares paired task handoffs that share a "
+               "certificate. Community Archive shows which bindings remain in a custody handoff.",
+               parts, dark=True)
 
 
 def abstract_svg(index, surfaces, forms):
@@ -257,10 +279,12 @@ def abstract_svg(index, surfaces, forms):
         text(55, 1022, "Registry   " + index["registry_sha256"][:16], size=20, mono=True, label="abstract-registry-pin"),
         text(561, 1022, "Graph   " + index["graph_sha256"][:16], size=20, mono=True, label="abstract-graph-pin"),
         text(55, 1063, "As of  " + index["at"], size=20, mono=True, label="abstract-time"),
-        text(55, 1111, "Replay with the full digests in the index, then open LEAK under INFO.",
+        text(55, 1103, "Replay with the full digests in the index, then open LEAK under INFO.",
              size=21, color=GRAY_TEXT),
+        text(37, 1177, "DECODING READS THE ENVELOPE. SELECTED LOOKUP CHECKS FILES AND FRESHNESS.",
+             size=17, color=ACCENT, weight=740),
     ]
-    return svg(1171, title, "The Base32 and voice envelopes shown encode the actual LEAK value. The first "
+    return svg(1204, title, "The Base32 and voice envelopes shown encode the actual LEAK value. The first "
                "two emoji symbols encode its first byte. The pinned registry returns the printed UUID and "
                "the bound graph supplies the document title. The local index supplies the reading location, "
                "the parent INFO, and the full pins for replay at the printed time.", content)
@@ -318,16 +342,20 @@ def harbor_svg(codes, evidence):
             text(55, y + 75, "SHA-256  " + item["sha256"], size=18, mono=True, label=identifier),
         ]
     content += [
-        text(36, 1101, "SECOND LOOKUP   /   CITED SOURCE DOCUMENT", size=18, color=ACCENT, weight=740),
-        text(36, 1139, citation["source"]["envelope"], size=22, mono=True, label="cited-envelope"),
+        text(36, 1101, "RESOLVE EITHER DOCUMENT IN THE SAME SCOPE", size=18, color=ACCENT, weight=740),
+        text(36, 1139, "Citing", size=19, color=GRAY_TEXT, weight=740),
+        text(148, 1139, codes["codes"][citation["citing"]["callsign"]]["surfaces"]["b"],
+             size=21, mono=True, label="citing-envelope"),
+        text(36, 1176, "Source", size=19, color=GRAY_TEXT, weight=740),
+        text(148, 1176, citation["source"]["envelope"], size=21, mono=True, label="cited-envelope"),
     ]
-    return svg(1171, title, "In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. "
+    return svg(1204, title, "In fictional Harbor, INSPECT uses CHECKLIST and is assigned to FIELD. "
                "PUBLISH uses both documents and is assigned to REVIEW. The citation links the two printed "
                "section locations and checks the selected revisions by exact digest. The plate prints the "
-               "actual INSPECT and CHECKLIST envelopes and the quoted checklist passage.", content)
+               "actual INSPECT, GUIDE and CHECKLIST envelopes and the quoted checklist passage.", content)
 
 
-def portfolio_svg(report):
+def portfolio_svg(report, cases):
     title = "Change the selected data, keep the code"
     parts = opening("MATRIX   /   REPRODUCIBLE READING VIEWS", title,
                     "Replay the same three envelopes across three pinned registry and graph pairs.")
@@ -377,17 +405,22 @@ def portfolio_svg(report):
              size=19, color=GRAY_TEXT),
         text(53, 913, "Harbor is outside manuscript/1. Scope rejection occurs before a registry membership check.",
              size=19, color=GRAY_TEXT),
-        box(35, 948, 1050, 190, "#303030", stroke="none"),
-        text(54, 990, "EXACT PACKAGE EXPORT", size=18, color=ACCENT_ON_DARK, weight=740),
-        text(54, 1029, "As of  " + report["at"], size=20, mono=True, color=WHITE, label="matrix-time"),
-        text(773, 1029, f'{report["png"]["width"]} × {report["png"]["height"]} PNG',
+        box(35, 945, 1050, 117, "#303030", stroke="none"),
+        text(54, 974, "EXACT PACKAGE EXPORT   /   CANONICAL JSON AND PNG", size=18,
+             color=ACCENT_ON_DARK, weight=740),
+        text(54, 1007, "As of  " + report["at"], size=20, mono=True, color=WHITE, label="matrix-time"),
+        text(773, 1007, f'{report["png"]["width"]} × {report["png"]["height"]} PNG',
              size=20, mono=True, color=WHITE, label="matrix-size"),
-        text(54, 1067, "PNG SHA-256  " + report["png"]["sha256"], size=18, mono=True, color=WHITE, label="reading-png-digest"),
-        text(54, 1107, "Canonical JSON records the full pins and the outcome of every cell.", size=20, color=LIGHT_TEXT),
+        text(54, 1038, "PNG SHA-256  " + report["png"]["sha256"], size=18, mono=True,
+             color=WHITE, label="reading-png-digest"),
+        text(36, 1094, "APPLY THE SAME EXPORT TO TWO INDEPENDENT PROJECTS",
+             size=18, color=ACCENT, weight=740),
+        *case_cards(1107, cases),
     ]
-    return svg(1171, title, "INFO is a typed document in all three pinned views. LEAK is typed, registry only, and "
-               "absent across those views. A Harbor inspection envelope lies outside all three scopes. The figure "
-               "shows the digest of the package-produced PNG for these exact cells.", parts)
+    return svg(1231, title, "INFO is typed in all three pinned views. LEAK is typed, registry only, and "
+               "absent across those views. Harbor INSPECT lies outside the manuscript scope. The plate "
+               "gives the exact PNG digest for the comparison and summarizes two independent replay cases.",
+               parts)
 
 
 def main() -> int:
@@ -405,11 +438,18 @@ def main() -> int:
     graph = read("examples/project/graph.json")
     citation = read("examples/project/citation-evidence.json")
     portfolios = read("examples/portfolios/results.json")
+    cases = {
+        case: {**read(f"examples/case_portfolios/{case}/receipt.json"), "lesson": lesson}
+        for case, lesson in (
+            ("workshop", "One certificate across two task handoffs"),
+            ("archive", "One custody graph, two binding policies"),
+        )
+    }
     figures = {
-        "cover": overview_svg(codes, graph, citation, portfolios),
+        "cover": overview_svg(codes, graph, citation, portfolios, cases),
         "graphical-abstract": abstract_svg(index, read(source / "reading-surfaces.json"), forms),
         "graphical-case": harbor_svg(codes, citation),
-        "graphical-verification": portfolio_svg(read(source / "reading-portfolio.json")),
+        "graphical-verification": portfolio_svg(read(source / "reading-portfolio.json"), cases),
     }
     for name, expected in figures.items():
         path = FIGURE.with_name(name + ".svg")
