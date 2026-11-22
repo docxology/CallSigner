@@ -1,0 +1,164 @@
+{
+  "at": "2026-11-21T12:00:00Z",
+  "citation": {
+    "assignee": "CURATORS",
+    "cited": {
+      "author": "ARCHIVISTS",
+      "locator": "station-clock",
+      "path": "documents/transcript.md",
+      "record": "TRANSCRIPT",
+      "sha256": "21c46a885cd39416f6681105044abb1a671fa46b94aba6a56379235885d0a045"
+    },
+    "citing": {
+      "author": "CURATORS",
+      "locator": "public-label",
+      "path": "documents/exhibit.md",
+      "record": "EXHIBIT",
+      "sha256": "25f5369b4f54d5bc635eabd7f9cc39c782f65bbcca1070f83e2b5c53e79981d2"
+    },
+    "project": "ARCHIVE",
+    "quote": "The old station clock chimed at noon.",
+    "task": "PUBLISH"
+  },
+  "expires": "2027-11-21T00:00:00Z",
+  "generated": "2026-11-21T00:00:00Z",
+  "public_seed": "bded55812445d2dc8f9bbe3dc895cfac43baf4463d30720dc8a8a8f70e8ecffd",
+  "records": {
+    "ARCHIVE": {
+      "id": "01a1fb67-1800-7c72-8e18-173f255087f0",
+      "kind": "project",
+      "relations": [
+        [
+          "contains",
+          "CURATE"
+        ],
+        [
+          "contains",
+          "PUBLISH"
+        ],
+        [
+          "contains",
+          "TRANSCRIPT"
+        ],
+        [
+          "contains",
+          "EXHIBIT"
+        ],
+        [
+          "contains",
+          "ARCHIVISTS"
+        ],
+        [
+          "contains",
+          "CURATORS"
+        ]
+      ],
+      "surface": "b",
+      "title": "Community Archive Release"
+    },
+    "ARCHIVISTS": {
+      "id": "01a1fb67-1800-7459-89b8-451bf22a8db9",
+      "kind": "entity",
+      "relations": [],
+      "surface": "e",
+      "title": "Archive custody team"
+    },
+    "CURATE": {
+      "id": "01a1fb67-1800-737b-9c28-1d74615a180c",
+      "kind": "task",
+      "relations": [
+        [
+          "assigned-to",
+          "ARCHIVISTS"
+        ],
+        [
+          "uses",
+          "TRANSCRIPT"
+        ]
+      ],
+      "surface": "v",
+      "title": "Curate an oral history excerpt"
+    },
+    "CURATORS": {
+      "id": "01a1fb67-1800-75d8-95e4-3a0867707f3e",
+      "kind": "entity",
+      "relations": [],
+      "surface": "e",
+      "title": "Exhibit curators"
+    },
+    "EXHIBIT": {
+      "id": "01a1fb67-1800-776f-9e9f-fc26d8b6c691",
+      "kind": "document",
+      "relations": [
+        [
+          "authored-by",
+          "CURATORS"
+        ]
+      ],
+      "surface": "v",
+      "title": "Station clock exhibit label"
+    },
+    "PUBLISH": {
+      "id": "01a1fb67-1800-7ae3-b0e5-9ab971819b2b",
+      "kind": "task",
+      "relations": [
+        [
+          "assigned-to",
+          "CURATORS"
+        ],
+        [
+          "uses",
+          "EXHIBIT"
+        ],
+        [
+          "uses",
+          "TRANSCRIPT"
+        ]
+      ],
+      "surface": "b",
+      "title": "Publish an exhibit label"
+    },
+    "TRANSCRIPT": {
+      "id": "01a1fb67-1800-7f45-a29d-a088a0d74a6e",
+      "kind": "document",
+      "relations": [
+        [
+          "authored-by",
+          "ARCHIVISTS"
+        ]
+      ],
+      "surface": "b",
+      "title": "Fictional railway oral history transcript"
+    }
+  },
+  "row_order": [
+    "ARCHIVE",
+    "CURATE",
+    "PUBLISH",
+    "TRANSCRIPT",
+    "EXHIBIT",
+    "ARCHIVISTS",
+    "CURATORS"
+  ],
+  "scope": {
+    "epoch": 4,
+    "namespace": "archive"
+  },
+  "title": "COMMUNITY ARCHIVE RELEASE",
+  "views": [
+    {
+      "label": "FULL",
+      "mode": "full"
+    },
+    {
+      "label": "CURATE GRAPH",
+      "mode": "graph-only",
+      "task": "CURATE"
+    },
+    {
+      "label": "CURATE PAIRED",
+      "mode": "paired",
+      "task": "CURATE"
+    }
+  ]
+}

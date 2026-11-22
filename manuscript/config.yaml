@@ -6,7 +6,7 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "CallSigner workflow from issuance to offline resolution and export. A fictional Harbor project links tasks, documents, a citation, and teams. The same INSPECT envelope yields three outcomes across selected registry and graph pairs."
+      "alt": "CallSigner workflow from issuance to offline lookup and export. Harbor links tasks, documents, teams, and a citation. Workshop compares paired task views. Community Archive compares two packaging choices for the same typed records."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
