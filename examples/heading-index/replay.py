@@ -11,11 +11,14 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
 
-from callsigner import decode, derive, derive_value, encode
-from callsigner.project import ProjectGraph
-from callsigner.registry import Registry
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
+
+from _common.projection import graph_from_records  # noqa: E402
+from callsigner import decode, derive, derive_value, encode  # noqa: E402
+from callsigner.project import ProjectGraph  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
 ROOT = HERE.parents[1]
 NAMESPACE = "manuscript"
 EPOCH = 1
@@ -87,10 +90,7 @@ def build_fixture() -> dict[str, bytes]:
         "entries": sorted(entries, key=lambda item: item["canonical_id"]),
     })
     registry.check_freshness(datetime.fromisoformat(AT))
-    graph = ProjectGraph.from_json(json_bytes({
-        "format": "callsigner-project-graph", "schema_version": "1.0.0",
-        "registry_sha256": registry.sha256, "records": records,
-    }), registry=registry)
+    graph = graph_from_records(registry, records)
     manifest = {
         "format": "callsigner-manuscript-heading-index", "namespace": NAMESPACE, "epoch": EPOCH,
         "at": AT, "registry_sha256": registry.sha256, "graph_sha256": graph.sha256,

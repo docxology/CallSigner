@@ -21,6 +21,10 @@ REPLAY = runpy.run_path(str(CASES / "replay.py"))
         "archive", "PUBLISH", ["typed", "registry-only", "absent"],
         ["verified", "unavailable", "unavailable"], [7, 4, 4],
     ),
+    (
+        "seedbank", "PROTOCOL1", ["typed", "absent", "absent"],
+        ["verified", "unavailable", "verified"], [8, 4, 6],
+    ),
 ])
 def test_standalone_portfolio(case, probe, statuses, citation_statuses, typed_counts):
     artifacts = REPLAY["reproduce"](CASES / case)

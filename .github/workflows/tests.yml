@@ -29,7 +29,12 @@ jobs:
       - run: python examples/portfolios/replay.py --check
       - run: python scripts/generate_portfolio_figures.py --check
       - run: python examples/supplement/replay.py --check
-      - run: python -m ruff check src tests scripts examples
+      - run: python examples/case_portfolios/replay.py workshop --check
+      - run: python examples/case_portfolios/replay.py archive --check
+      - run: python examples/case_portfolios/replay.py seedbank --check
+      - run: python examples/heading-index/replay.py check
+      - run: python scripts/generate_lookup_evidence.py --check
+      - run: python -m ruff check src tests scripts examples experiments
       - run: python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
       - run: python scripts/render_manuscript.py --check
       - run: python -m build
@@ -47,3 +52,5 @@ jobs:
             --at 2026-11-17T12:00:00Z > /dev/null
           python "$GITHUB_WORKSPACE/examples/project/citation_evidence.py" --check
           python "$GITHUB_WORKSPACE/examples/supplement/replay.py" --check
+          python "$GITHUB_WORKSPACE/examples/case_portfolios/replay.py" seedbank --check
+          python -c "import callsigner, sys; from callsigner import limits; from callsigner.registry import Registry; assert hasattr(Registry, 'expand_decoded'); assert 'experiments' not in sys.modules"

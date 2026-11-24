@@ -1,0 +1,156 @@
+# Lookup structure, measured cost, and the decision to keep the dictionary {#supplement-lookup}
+
+A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at commit `{{source_commit}}` on CPython {{python}}.
+
+## Rank, window, and exact membership {#lookup-formalisms}
+
+Write a code value as an unsigned integer $x$ with $0 < x < 2^{128}-1$. The two excluded values are reserved by the codec.
+
+::: {.definition #def:key-order title="Key order and empirical rank"}
+Let a validated snapshot $S$ in scope $(N_S,E_S)$ hold $n$ distinct values. Sort them as integers, $k_0 < k_1 < \cdots < k_{n-1}$. The empirical rank of any value $x$ is $r_S(x)=|\{i : k_i < x\}|$, so $r_S(k_i)=i$ and $0 \le r_S(x) \le n$.
+:::
+
+::: {.definition #def:exact-membership title="Exact scoped membership"}
+A decoded envelope $c=(N_c,E_c,s_c,x_c)$ is a member of $S$ when $(N_c,E_c)=(N_S,E_S)$ and $x_c=k_i$ for some $i$, with equality on all 128 bits. The exact lookup $L_S(c)$ returns the record bound to $k_i$ in that case. It returns a scope error when the scopes differ and a miss when the scopes agree and no $k_i$ equals $x_c$. The scope test comes first.
+:::
+
+::: {.definition #def:rank-approximation title="Rank predictor and proven error"}
+A rank predictor for $S$ is a function $p$ from values to integers, computed in integer arithmetic with floor rounding and clamped to $[0,n]$. Its proven error is the largest deviation over the members,
+$$
+\varepsilon_S(p)=\max_{0\le i<n}\,|p(k_i)-i| .
+$$ {#eq:proven-error}
+The maximum is evaluated over every member after the predictor is built. A declared target used during construction is a design parameter. Only the evaluated maximum is used for search.
+:::
+
+::: {.definition #def:candidate-window title="Validated candidate window"}
+For a predictor $p$ with proven error $\varepsilon=\varepsilon_S(p)$, the candidate window of $x$ is the inclusive index range
+$$
+W_S(x)=\bigl[\max(0,\,p(x)-\varepsilon),\ \min(n-1,\,p(x)+\varepsilon)\bigr].
+$$ {#eq:candidate-window}
+It contains at most $2\varepsilon+1$ positions. A windowed lookup searches the sorted values at those positions for equality with $x$.
+:::
+
+::: {.proposition #prop:window-coverage title="A window search is exact for hits and misses"}
+For every member, $i \in W_S(k_i)$. Consequently a windowed lookup finds every member, and a window that holds no value equal to $x$ proves that $x$ is not in $S$.
+:::
+
+**Argument.** By [@eq:proven-error], $|p(k_i)-i|\le\varepsilon$, so $i$ lies between $p(k_i)-\varepsilon$ and $p(k_i)+\varepsilon$, and $0\le i\le n-1$ keeps it inside the clamped range of [@eq:candidate-window]. If $x$ were a member $k_j$ then $j\in W_S(x)$ and the search would find it. The contrapositive is the negative claim. No assumption about the distribution of keys or queries is used: the guarantee comes from evaluating the error on the complete member set. A statistical model of the keys can predict how large $\varepsilon$ will be. It cannot replace the evaluation.
+
+::: {.proposition #prop:fallback-equivalence title="An optional index cannot change a result"}
+Let a resolver hold a validated snapshot $S$ and optionally a sidecar. If the sidecar passes admission against $S$, the resolver's answer for every decoded envelope equals $L_S(c)$. If the sidecar is absent or fails admission, the resolver calls $L_S$ directly. In both cases results and errors equal those of [@def:exact-membership].
+:::
+
+**Argument.** Admission recomputes, from $S$ itself, that the sidecar's values are strictly increasing, that its references are a permutation of the entries, that each value equals the value of the entry it references, and that the stored error is at least the evaluated error. The first three make the sidecar's table equal to the sorted values of [@def:key-order] with correct record references. The fourth gives [@prop:window-coverage]. The resolver applies the same scope test before searching. A digest over the sidecar bytes plays no part in this argument. The Seed Library replay in the preceding supplement checks the statement on a fixture, including a sidecar that admission refuses.
+
+::: {.proposition #prop:uniform-residual title="Expected error of a single uniform line"}
+Assume the $n$ values are independent and uniform on the value space, the ideal-output model for HMAC-derived values. For the predictor $p(x)=\lfloor xn/2^{128}\rfloor$, the proven error grows as $\sqrt{n}$, with expectation approaching $\sqrt{\pi/2}\,\ln 2\,\sqrt{n}\approx 0.87\sqrt{n}$.
+:::
+
+**Argument.** The error at $k_i$ is $n$ times the gap between the uniform distribution function and the empirical one at that point, up to rounding. Its maximum over members is $\sqrt{n}$ times the Kolmogorov statistic, whose limiting distribution has mean $\sqrt{\pi/2}\ln 2$ [@marsaglia2003kolmogorov]. This is a statement about a prior. Assigned values need not satisfy it, and [@tbl:lookup-geometry] shows populations for which a single line is useless. It is also not a security statement: nothing in the guarantee of [@prop:window-coverage] depends on it.
+
+::: {.definition #def:lookup-amortization title="Break-even lookup count"}
+Let $B$ be the time to build a sidecar for one snapshot, $A$ the time to admit it in one process, $e$ the exact lookup time and $a$ the lookup time through the sidecar, all in seconds, with $a$ including the window search and final equality test. If $P$ processes load the sidecar during the snapshot's lifetime, the sidecar repays its cost after
+$$
+M^{*}=\frac{B+P\,A}{e-a}\quad\text{lookups when } e>a,
+$$ {#eq:break-even}
+and never when $e\le a$.
+:::
+
+## What each step costs {#lookup-measurements}
+
+[@tbl:lookup-phases] and [@fig:lookup-phases] separate the steps. The timings are medians from one machine. Each sub-microsecond row has {{runs}} independent runs of {{samples}} probes, each probe's result is asserted against the dictionary, and the clock resolves {{clock_resolution}} ns, so values near that size are quantized. The full report gives p95, p99, and the spread across runs.
+
+{{table_phases}}
+
+: Median cost of each step, measured. A new process pays interpreter start, imports, and snapshot validation before its first lookup. {#tbl:lookup-phases}
+
+![Measured median time per operation on a logarithmic axis, from the receipt at commit {{source_commit}}. The exact lookup of a decoded value is the red bar. Decoding one envelope and validating a snapshot are black. Sample counts per bar are in the preceding table. One machine and one interpreter; no service-level claim.](../output/figures/lookup-phases.png){#fig:lookup-phases width=92%}
+
+Three results stand out. The exact lookup of a decoded value takes {{exact_hit}}. Decoding the envelope first takes {{decode}}, about {{decode_over_lookup}} times as long, because the checksum and canonical-form checks run in interpreted code. And a new process spends most of its time admitting the snapshot: loading a registry at the byte limit takes {{load_at_capacity}}, of which JSON Schema validation is {{schema_share}}%.
+
+{{table_capacity}}
+
+: Largest admitted population by entry shape, measured by loading one entry more and one entry fewer. The 5 MiB canonical-byte limit binds before the {{entry_ceiling}}-entry ceiling in every row. {#tbl:lookup-capacity}
+
+The entry ceiling is therefore not the working limit. With realistic labels and tags a registry holds between {{capacity_min}} and {{capacity_max}} entries. At that size one dictionary lookup is a vanishing share of the admission that precedes it.
+
+## Where the keys sit {#lookup-geometry}
+
+A learned index is a model of key geometry. [@tbl:lookup-geometry] measures that geometry for four populations: HMAC-derived values, a dense counter, sixteen clustered issuers, and timestamp-shaped values. The first is what CallSigner issues. The others are assigned values a registry would also accept.
+
+{{table_geometry}}
+
+: Largest rank residual of the single uniform line of [@prop:uniform-residual], and the fraction of empty buckets in a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
+
+![Largest rank error of the uniform predictor against population size, on logarithmic axes. Points are measured populations. The dashed line is the theoretical expectation $0.87\sqrt{n}$ for independent uniform values, an analytic model. The pale line $n$ marks a predictor that carries no information. Each point is one deterministic population, so there is no sampling interval to show.](../output/figures/lookup-residuals.png){#fig:lookup-residuals width=88%}
+
+Derived values follow the uniform model: at {{research_size}} keys the measured maximum is {{derived_residual}} against an expected {{derived_expected}}. Clustered assigned values miss by {{clustered_residual}} positions at the same size. Key geometry and query popularity are separate. The traces draw popularity from a fixed shuffle, so the most requested member is unrelated to the smallest value, and a skewed trace changes cache behaviour without changing where keys sit. Human labels are a third population. They have prefixes and suffixes by design, but no lookup uses them: a label is read after a value resolves.
+
+## Exact and learned structures against the dictionary {#lookup-structures}
+
+Each structure below is built on the same sorted keys and checked against the dictionary on every probe, including both ends of the range and values adjacent to members. The rank models are a greedy piecewise-linear fit with exact integer slope bounds, a recursive index over those segments in the manner of the PGM-index [@ferragina2020pgm], and an error-bounded spline behind a radix table in the manner of RadixSpline [@kipf2020radixspline]. The declared error of eight positions is the setting Bourbon reports using [@dai2020bourbon]. These are pure-Python implementations compared with CPython's built-in dictionary and binary search, which run in C. The comparison is the one that matters for this package and says nothing about native implementations.
+
+{{table_backends}}
+
+: Structures on {{registry_size}} derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
+
+{{table_research}}
+
+: The same structures on an isolated array of {{research_size}} derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
+
+![Serialized bytes per key against p99 lookup time for each structure, measured in the receipt's run, at two population sizes. Dictionaries are red. Rank models use a declared error of eight positions. Points are medians of {{runs}} runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=92%}
+
+At registry size the hexadecimal dictionary answers in {{dict_hex_p50}} and a dictionary keyed by the integer value in {{dict_int_p50}}. Binary search over the sorted table takes {{sorted_p50}} and the piecewise-linear model {{linear_p50}}. The model needs only {{linear_segments}} segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from {{dict_hex_bytes}} to {{sorted_bytes}}. That saving is small beside the rest of the snapshot: loading the same registry adds {{rss_registry_size}} of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save {{dict_key_saving}} per lookup, which is {{dict_key_saving_share}}% of one decode, so the shipped key stays. At {{research_size}} keys the models keep their error bound with one segment per {{research_keys_per_segment}} keys. In {{replicates}} full runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, {{research_order}}.
+
+A filter in front of the lookup fares no better.
+
+{{table_filters}}
+
+: Membership filters at ten bits per key, measured on held-out negatives. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
+
+A Bloom filter [@bloom1970] probe takes {{bloom_probe}} and the dictionary miss it would avoid takes {{dict_miss}}. In front of a memory-mapped sorted file the filter does save time, {{bloom_mapped_miss}} against {{mapped_miss}}, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of {{auc_derived}}: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is {{auc_clustered_uniform}} and the false-positive rate falls to {{learned_fpr_uniform}}%. Against negatives adjacent to members the AUC is {{auc_clustered_near}} and the rate is {{learned_fpr_near}}%, no better than the plain filter's {{bloom_fpr_clustered}}%. The gain depends on the query distribution, which a registry does not control.
+
+{{table_sidecar}}
+
+: Sidecars on {{registry_size}} derived entries, measured through the resolver, with the break-even of [@eq:break-even] for one process. {#tbl:lookup-sidecar}
+
+By [@def:lookup-amortization] the sidecar never repays its cost here, because the lookup through it is slower than the exact lookup.
+
+## Decision {#lookup-decision}
+
+![Authority and fallback for one lookup. This diagram describes the experimental design, not a shipped feature. The validated registry snapshot is the only authority. An optional sidecar bound to the registry digest may narrow the search. When it is stale, damaged, over budget, or absent, a reason code is recorded and the exact path answers.](../output/figures/lookup-authority.png){#fig:lookup-authority width=88%}
+
+| Track | Outcome | Measured basis |
+| --- | --- | --- |
+| Compact sorted table | Closed, negative result | Never faster than the integer-keyed dictionary at registry size; median {{sorted_p50}} against {{dict_hex_p50}} for the shipped dictionary; the index bytes it saves are small beside the resident records |
+| Integer-keyed dictionary | Not adopted | Saves {{dict_key_saving}} per lookup, {{dict_key_saving_share}}% of one decode |
+| Prefix directory | Closed, negative result | No faster than binary search at registry size |
+| Piecewise-linear, recursive, and spline rank models | Closed, negative result | Correct under [@prop:window-coverage]; none beats the integer-keyed dictionary on median or p99 at registry size in any run |
+| Verifiable sidecar and its cache | Kept as an experiment | Admission and fallback behave as [@prop:fallback-equivalence] states; break-even is never reached |
+| Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
+| Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
+| Envelope decoding | Improved in the package | The checksum fold is tabulated; decoding remains the largest per-lookup cost |
+| Snapshot admission | Open, the limiting phase | Schema validation is {{schema_share}}% of load time at capacity |
+| Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes {{load_at_capacity}} |
+
+: Adoption decisions for the immutable offline snapshot, under the promotion rule that a candidate must match the oracle exactly, stay within its budgets, and improve a named workload end to end on a held-out trace. {#tbl:lookup-decision}
+
+The package keeps its dictionary. The two phases worth engineering are decoding and admission, and neither is a lookup structure. Retaining the exact baseline is the outcome the promotion rule produces. The decision for a prospective mutable registry is separate and deferred until a workload exists.
+
+## Related work on learned lookup {#lookup-related-work}
+
+**Learned indexes over immutable sorted data.** Kraska et al. proposed replacing index structures with models of the key distribution and introduced the learned Bloom filter [@kraska2018case]. The PGM-index gives an $\varepsilon$-approximate position with an exact search inside $\pm\varepsilon$, built from an optimal streaming piecewise-linear approximation, with worst-case space and time bounds [@ferragina2020pgm]. RadixSpline builds an error-bounded spline in one pass with two parameters, evaluated on 64-bit keys [@kipf2020radixspline]. Marcus et al. benchmark learned indexes against tuned traditional baselines on real datasets and report size-against-latency sweeps [@marcus2020benchmarking]. The structures measured here follow these designs at the level of their published descriptions. They use greedy segmentation and 128-bit integer arithmetic, so their segment counts are upper bounds on what the optimal constructions would need.
+
+**Log-structured storage.** The LSM-tree trades read cost for sequential writes [@oneil1996lsm], and WiscKey separates keys from values to keep the sorted structure small [@lu2016wisckey]. Bourbon adds a piecewise-linear model per file with an error bound of eight positions and a cost-benefit analyzer that decides whether a file will live long enough to repay training. It reports lookups 1.23 to 1.78 times faster than WiscKey on read-only in-memory workloads with 16-byte keys [@dai2020bourbon]. DobLIX [@heidari2025doblix] and Zhao et al. [@zhao2026wildturkey] revisit the integration; the latter argues for tuning the learned index and compaction together. The EDBT 2026 benchmark reports that gains shrink for small position boundaries and larger memory budgets, that rebuild cost is significant for small entries, and that some learned indexes exceed fence-pointer memory for short keys [@liu2026evaluating]. All of these measure a store of tens of millions of pairs under churn, on a native engine. A CallSigner snapshot is immutable, three orders of magnitude smaller, and read by an interpreter. The idea that transfers is Bourbon's cost-benefit rule, stated for one snapshot in [@eq:break-even].
+
+**Two populations.** These systems learn from keys that have structure: timestamps, identifiers, coordinates. HMAC-derived values have none by construction, and [@prop:uniform-residual] with [@tbl:lookup-geometry] shows the consequence: one line already fits them as well as the square-root law allows, and more segments buy little. Human labels do have structure, but they are not lookup keys.
+
+**Approximate membership.** Bloom filters [@bloom1970] and Cuckoo filters [@fan2014cuckoo] answer membership with one-sided error. Learned variants add a classifier in front of a backup filter [@kraska2018case; @mitzenmacher2018model; @vaidya2021plbf]. Naor and Yogev analyse Bloom filters against an adversary who chooses queries adaptively [@naor2015bloom], and Almashaqbeh et al. extend that analysis to learned filters with constructions that keep secret keys the adversary cannot read [@almashaqbeh2025resilient]. Those guarantees concern a filter's false-positive rate when someone else can query it. A registry holder runs lookups locally and holds the whole set, so there is no such oracle to defend.
+
+**Adversarial keys.** Kornaropoulos et al. show that a party who chooses which keys enter a learned index can degrade it [@kornaropoulos2022poisoning]. CallSigner draws one design rule from that work: every model has hard limits on segments, bytes, and build time, and a build that reaches a limit gives up and the exact path answers.
+
+**Confidential deployment.** LETIndex places part of a learned index inside a trusted execution environment in a four-page demonstration paper [@cao2025letindex]. Du et al. build a learned index from a differentially private frequency curve in a preprint [@du2024dplearned], on the standard definition of Dwork et al. [@dwork2006calibrating]. Neither applies to an offline package that releases exact snapshots to parties who are meant to read them. `docs/research/conditional-tracks.md` records the requirements each would need before it became relevant, and `docs/research/claim-ledger.md` lists every cited source with its publication status and the scope of each claim. Preprints are marked as such in the bibliography.
+
+```{=latex}
+\FloatBarrier
+```
