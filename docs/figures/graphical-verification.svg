@@ -45,17 +45,17 @@
 <text x="51" y="699" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="740">Registry</text>
 <text x="51" y="767" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="740">Graph</text>
 <rect x="267" y="665" width="269" height="53" rx="14" fill="#eeeeee" stroke="#d8d8d8"/>
-<text id="selection-0-registry" x="282" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">b8b61bee318bbbf2</text>
+<text id="selection-0-registry" x="282" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">d64682c64782ffcb</text>
 <rect x="267" y="733" width="269" height="53" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text id="selection-0-graph" x="282" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">8462f6c3ebd594ba</text>
+<text id="selection-0-graph" x="282" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">9bc792b967e2d2f1</text>
 <rect x="545" y="665" width="269" height="53" rx="14" fill="#eeeeee" stroke="#d8d8d8"/>
-<text id="selection-1-registry" x="560" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">b8b61bee318bbbf2</text>
+<text id="selection-1-registry" x="560" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">d64682c64782ffcb</text>
 <rect x="545" y="733" width="269" height="53" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text id="selection-1-graph" x="560" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">800875fd812077bc</text>
+<text id="selection-1-graph" x="560" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">ffca0ed27451f675</text>
 <rect x="823" y="665" width="255" height="53" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text id="selection-2-registry" x="838" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">6666bfac3bd09714</text>
+<text id="selection-2-registry" x="838" y="698" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">eae0f40fffe3b0b3</text>
 <rect x="823" y="733" width="255" height="53" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text id="selection-2-graph" x="838" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">43f6cec6c480d7b3</text>
+<text id="selection-2-graph" x="838" y="766" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="500">6bed090dff3be1b9</text>
 <rect x="35" y="820" width="1050" height="111" rx="14" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="53" y="853" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="730">A binding can still disclose a UUID when the typed record is absent.</text>
 <text x="53" y="884" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Full and Main graph share a registry. Main paired binds the reduced graph to a different registry.</text>
