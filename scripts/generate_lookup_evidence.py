@@ -47,8 +47,11 @@ def number(value: float) -> str:
 
 
 def table(header: list[str], rows: list[list[str]], align: str | None = None) -> str:
-    marks = {"l": "---", "r": "---:"}
-    rule = [marks[a] for a in (align or "l" * len(header))]
+    # Pandoc sizes the columns of a wide pipe table from the dash counts, so each
+    # rule is as long as its column's longest cell.
+    widths = [max(3, len(header[i]), *(len(row[i]) for row in rows)) for i in range(len(header))]
+    rule = ["-" * width + (":" if a == "r" else "")
+            for width, a in zip(widths, align or "l" * len(header), strict=True)]
     lines = ["| " + " | ".join(header) + " |", "| " + " | ".join(rule) + " |"]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(lines)
@@ -316,7 +319,9 @@ class Evidence:
             if row.get("epsilon") not in (None, MODEL_EPSILON):
                 continue
             ns = row["nanoseconds"]
-            label = row["backend"] + (f", ε = {row['epsilon']}" if row.get("epsilon") else "")
+            # Spaces let a long structure name wrap inside its table cell.
+            label = row["backend"].replace("-", " ") + (
+                f", ε = {row['epsilon']}" if row.get("epsilon") else "")
             rows.append([label, duration(ns["uniform"]["p50"]), duration(ns["uniform"]["p99"]),
                          duration(ns["misses_only"]["p50"]), size(row["serialized_bytes"]),
                          "" if row["segments"] is None else number(row["segments"]),
@@ -340,8 +345,8 @@ class Evidence:
                  duration(row["bloom"]["probe_nanoseconds"]["p50"]),
                  duration(row["miss_nanoseconds"]["in_memory_dictionary"]["p50"])]
                 for row in self.d["filters"]["rows"] if row["bits_per_key"] == 10]
-        return table(["Population", "Negatives", "Score AUC", "Bloom false positives",
-                      "Prefix-score false positives", "Bloom probe", "Dictionary miss"],
+        return table(["Population", "Negatives", "AUC", "Bloom rate",
+                      "Prefix-score rate", "Bloom probe", "Dictionary miss"],
                      rows, "llrrrrr")
 
     def sidecar_table_compact(self) -> str:
@@ -351,8 +356,15 @@ class Evidence:
                  duration(row["exact_nanoseconds"]["p50"]),
                  "never" if row["break_even_lookups"] is None else number(row["break_even_lookups"])]
                 for row in self.d["sidecar"]["algorithms"]]
-        return table(["Sidecar", "Bytes", "Build", "Admit", "Through sidecar", "Exact",
+        return table(["Sidecar", "Bytes", "Build", "Admit", "Via sidecar", "Exact",
                       "Break-even"], rows, "lrrrrrr")
+
+    def capacity_table_compact(self) -> str:
+        rows = [[str(c["label_width"]), str(c["tags"]), str(c["canonical_bytes_per_entry"]),
+                 number(c["admitted_entries"]), c["binding_limit"],
+                 c["one_more_entry"]["observation"]] for c in self.d["capacity"]]
+        return table(["Label length", "Tags", "Bytes per entry", "Entries admitted",
+                      "Binding limit", "One more entry"], rows, "rrrrll")
 
     def epsilon_table(self) -> str:
         rows = []
@@ -494,7 +506,7 @@ def residuals_figure(e: Evidence) -> str:
              f'{sy(ends[1]):.1f}" stroke="{PALE}" stroke-width="3"/>\n')
     styles = {"derived": (RED, "circle"), "assigned-clustered": (INK, "square"),
               "assigned-dense": (RULE, "square"), "assigned-timestamped": (RULE, "circle")}
-    legend_x, legend_y = 560, top + 92  # the empty band between the two reference lines
+    legend_x, legend_y = left + 18, top + 20  # the empty region above the upper reference line
     for population, series in sorted(points.items()):
         color, shape = styles[population]
         for n, value in series:
@@ -707,7 +719,7 @@ Across {t['replicates']} full runs (`experiments/lookup/evidence/replicates.json
 
 def manuscript_section(e: Evidence) -> str:
     text = TEMPLATE.read_text(encoding="utf-8")
-    values = {**e.tokens(), "table_phases": e.phase_table(), "table_capacity": e.capacity_table(),
+    values = {**e.tokens(), "table_phases": e.phase_table(), "table_capacity": e.capacity_table_compact(),
               "table_geometry": e.geometry_table_compact(),
               "table_backends": e.backend_table_compact("derived", e.registry_size),
               "table_research": e.backend_table_compact("derived", e.research_size),
