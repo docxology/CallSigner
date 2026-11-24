@@ -45,7 +45,7 @@ COVER_WEB_MARKER = '<div id="paper-cover"'
 HEADING_INDEX = "examples/heading-index/heading-index.json"
 SUPPLEMENT_PREVIEWS = {
     "supplement-closure.png", "supplement-packaging.png", "supplement-composition.png",
-    "supplement-workshop.png", "supplement-archive.png",
+    "supplement-workshop.png", "supplement-archive.png", "supplement-seedbank.png",
 }
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
@@ -91,6 +91,8 @@ SECTIONS = (
     "08_supplement.md",
     "08_supplement_workshop.md",
     "08_supplement_archive.md",
+    "08_supplement_seedbank.md",
+    "08_supplement_lookup.md",
     "99_references.md",
 )
 MAX_SOURCE_BYTES = 2 * 1024 * 1024
@@ -1201,4 +1203,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-                                                            

@@ -1,0 +1,1589 @@
+{
+ "audited": "2026-11-24",
+ "format": "callsigner-claim-ledger-v1",
+ "method": "Each supplied link was fetched and compared with its label. Metadata is recorded only from a fetched primary page or a Crossref or arXiv record. Null means not verified.",
+ "sources": [
+  {
+   "authoritative_url": "https://doi.org/10.1007/978-981-95-5096-8_6",
+   "authors": [
+    "Ghada Almashaqbeh",
+    "Allison Bishop",
+    "Hayder Tirmazi"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Defines fully-adaptive, partially-adaptive, always-bet and bet-or-pass security notions for learned Bloom filters",
+     "pointer": "Sec. 1.1, Sec. 3.2-3.4",
+     "scope": "Games bound adversary to t queries to the query algorithm; goal is a previously unseen false positive"
+    },
+    {
+     "claim": "PRP-LBF: partitions set by learning-model score threshold tau; each partition stored in a backup Bloom filter after a keyed PRP (skA, skB)",
+     "pointer": "Sec. 4, Construction 1, Fig. 3",
+     "scope": "Needs two secret PRP keys (2 lambda bits); assumes keys not in adversary's view; security assumes one-way functions/PRPs exist"
+    },
+    {
+     "claim": "PRP-LBF secure under fully-adaptive and partially-adaptive models, assuming one-way functions",
+     "pointer": "Sec. 1.1 contributions; Theorems 11, 12 (FPR analysis under LFAGame/LPAGame)",
+     "scope": "Computational security against PPT adversary; guarantee is false-positive probability about epsilon + negl(lambda) for adaptive adversary (exact theorem statements only partly read)"
+    },
+    {
+     "claim": "Cuckoo-LBF: partitions as above, each side stored in a Naor-Oved-Yogev Cuckoo filter (two tables, fingerprints from keyed PRF skA, skB)",
+     "pointer": "Sec. 4, Construction 2, Fig. 4",
+     "scope": "Secure under bet-or-pass assuming one-way functions; PRF keys secret"
+    },
+    {
+     "claim": "Constructions need only O(n log(1/eps) + lambda) additional memory bits",
+     "pointer": "Sec. 1.1",
+     "scope": "n = set size, eps = target FPR, lambda = security parameter"
+    },
+    {
+     "claim": "LBFs can have lower FPR than classical Bloom filters at same memory budget in realistic workloads, with minimal overhead for adversarial resilience",
+     "pointer": "Sec. 1.1 (performance evaluation); Sec. 6 numerical example used Google Transparency Report setting (|S|=1.7M, 2 MB, c=0.25 taken from Kraska et al.); malicious-URL and a second dataset in Fig. 6c/6d",
+     "scope": "Analytical FPR plus use-case evaluation; datasets in Sec. 6 only partially read"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1007/978-981-95-5096-8_6",
+   "fetched_title": "Adversary Resilient Learned Bloom Filters",
+   "group": "filters-and-privacy",
+   "id": "almashaqbeh2025resilient",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "arXiv v6 (1 Sep 2025) lists journal ref ASIACRYPT 2025; Crossref record gives LNCS chapter, pp. 171-202, issued 2025-12-08. LNCS volume number not shown in the Crossref fetch (a search-result snippet said 16246; unverified). arXiv DOI 10.48550/arXiv.2409.06556.",
+   "pages": "171-202",
+   "resolved": true,
+   "setting": "Learned Bloom filters (learning model as pre-filter + backup classical Bloom filter) under adaptive adversaries who try to create new false positives. Adversary picks the set S, has oracle access to the construction/learning-model algorithms and query oracle (at most t queries), and sees the internal state except the PRP/PRF secret keys (Sec. 3.2-3.4, Sec. 4 text: 'we assume the internal state available to the adversary does not include the PRP secret keys'). Games: LFAGame (fully adaptive), LPAGame (fraction alpha of queries adversarial, rest uniform random), LABGame (always-bet), LBPGame (bet-or-pass).",
+   "status": "peer-reviewed",
+   "supplied_label": "Almashaqbeh et al., Adversary Resilient Learned Bloom Filters (ASIACRYPT)",
+   "supplied_url": "https://arxiv.org/abs/2409.06556v6",
+   "system_kind": null,
+   "venue": "ASIACRYPT 2025 (Advances in Cryptology, LNCS, Springer Nature Singapore)",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2606.22786",
+   "authors": [
+    "Yuval Banoun",
+    "Daniel Sadoc Menasche",
+    "Ori Rottenstreich"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "CBF counter values yield a certainty signal for positive indications that a classical Bloom filter cannot provide",
+     "pointer": "Abstract; Sec. 1-2",
+     "scope": "Counters ~4 bits each (memory overhead vs bit filter)"
+    },
+    {
+     "claim": "Proposes four architectures (Models 1-4) combining learned oracle with BF/CBF, analyzes false-positive rates and design tradeoffs",
+     "pointer": "Sec. 4, 4.6, Table 1",
+     "scope": "Analysis plus small simulations; assumes a prior membership probability P(x in S)"
+    },
+    {
+     "claim": "Reported memory savings / real datasets: not found in fetched text",
+     "pointer": "Sec. 4-5",
+     "scope": "Paper shows simulation vs theory curves only; no dataset memory-saving claims seen"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1145/3820441.3820478",
+   "fetched_title": "Learning Filters with Certainty",
+   "group": "filters-and-privacy",
+   "id": "banoun2026certainty",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "arXiv page gives journal-ref 'APNet'26' and related DOI 10.1145/3820441.3820478; ACM page itself not fetched, so the venue is per arXiv listing (requires verification against ACM DL). Workshop paper, 8 pages on arXiv.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Counting Bloom filters (CBF) whose counters give a posterior-probability/certainty estimate (building on a prior work cited as [12]) combined with learned membership models; not adversarial.",
+   "status": "peer-reviewed",
+   "supplied_label": "Learning Filters with Certainty",
+   "supplied_url": "https://arxiv.org/abs/2606.22786",
+   "system_kind": null,
+   "venue": "APNet 2026 (10th Asia-Pacific Workshop on Networking, Singapore, co-located with ACM SIGCOMM 2026); arXiv:2606.22786",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/362686.362692",
+   "authors": [
+    "Burton H. Bloom"
+   ],
+   "baselines": null,
+   "claims": [],
+   "datasets": null,
+   "doi": "10.1145/362686.362692",
+   "fetched_title": "Space/time trade-offs in hash coding with allowable errors",
+   "group": "filters-and-privacy",
+   "id": "bloom1970",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Metadata from Crossref record (fetched). Paper text not fetched.",
+   "pages": "422-426",
+   "resolved": true,
+   "setting": "Original Bloom filter: approximate set membership, no false negatives.",
+   "status": "peer-reviewed",
+   "supplied_label": "Bloom, Space/time trade-offs in hash coding with allowable errors (CACM 1970)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "Communications of the ACM 13(7)",
+   "year": 1970
+  },
+  {
+   "authoritative_url": "https://eprint.iacr.org/2016/086",
+   "authors": [
+    "Victor Costan",
+    "Srinivas Devadas"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Analysis of SGX security properties, with informed guesses about undocumented aspects",
+     "pointer": "Abstract",
+     "scope": "paraphrased"
+    }
+   ],
+   "datasets": null,
+   "doi": null,
+   "fetched_title": "Intel SGX Explained",
+   "group": "filters-and-privacy",
+   "id": "costan2016sgx",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "ePrint page fetched: received 31 Jan 2016, last revised 21 Feb 2017. Not peer-reviewed conference/journal.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Architectural and security analysis of Intel SGX.",
+   "status": "preprint",
+   "supplied_label": "Costan and Devadas, Intel SGX Explained (IACR ePrint 2016/086)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "IACR Cryptology ePrint Archive, Report 2016/086",
+   "year": 2016
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2410.21164",
+   "authors": [
+    "Jianzhang Du",
+    "Tilak Mudgal",
+    "Rutvi Rahul Gadre",
+    "Yukui Luo",
+    "Chenghong Wang"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Privacy notion: (epsilon, delta)-DP at tuple level; neighbors D, D' differ by one tuple (same sorted attribute, same key domain)",
+     "pointer": "Problem formulation, property P-1",
+     "scope": "Key privacy NOT considered: attacker may know whether a key is in the domain"
+    },
+    {
+     "claim": "Released object: a noisy cumulative frequency curve (CFC) from a Laplace range-tree mechanism, then an error-bounded piecewise-linear-regression model learned on it",
+     "pointer": "Sec. 3-4 (strawman DP-SGD training rejected for high sensitivity)",
+     "scope": "Static data only; private training + inference of learned index"
+    },
+    {
+     "claim": "Range-tree noisy CFC error bounded by O(eps^-1 (log N)^2)",
+     "pointer": "Theorem 1",
+     "scope": "Per-position error, with probability statements in proof"
+    },
+    {
+     "claim": "Index size drops from linear in key space to potentially constant; near-lossless lookup with bounded overhead (extra irrelevant tuples)",
+     "pointer": "Abstract; P-2, P-3",
+     "scope": "Tradeoff: smaller eps -> more noise -> more irrelevant tuples; filtered inside the TEE"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.48550/arXiv.2410.21164",
+   "fetched_title": "Differentially Private Learned Indexes",
+   "group": "filters-and-privacy",
+   "id": "du2024dplearned",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "v1 only (28 Oct 2024); no comments/journal-ref; a web search found no published venue.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Encrypted database in a TEE; untrusted service provider; side-channel/access-pattern leakage of indexes mitigated by DP. Predicate/range queries via noisy key-to-position mapping.",
+   "status": "preprint",
+   "supplied_label": "Differentially Private Learned Indexes",
+   "supplied_url": "https://arxiv.org/abs/2410.21164",
+   "system_kind": null,
+   "venue": "arXiv:2410.21164 [cs.DB]",
+   "year": 2024
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1007/11681878_14",
+   "authors": [
+    "Cynthia Dwork",
+    "Frank McSherry",
+    "Kobbi Nissim",
+    "Adam Smith"
+   ],
+   "baselines": null,
+   "claims": [],
+   "datasets": null,
+   "doi": "10.1007/11681878_14",
+   "fetched_title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+   "group": "filters-and-privacy",
+   "id": "dwork2006calibrating",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Crossref fetched; LNCS volume not in the record (left out).",
+   "pages": "265-284",
+   "resolved": true,
+   "setting": "Differential privacy with Laplace noise calibrated to sensitivity.",
+   "status": "peer-reviewed",
+   "supplied_label": "Dwork, McSherry, Nissim, Smith, Calibrating Noise to Sensitivity in Private Data Analysis (TCC 2006)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "Theory of Cryptography (TCC 2006), LNCS",
+   "year": 2006
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/2674005.2674994",
+   "authors": [
+    "Bin Fan",
+    "David G. Andersen",
+    "Michael Kaminsky",
+    "Michael D. Mitzenmacher"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Uses less space than Bloom filters in many practical applications when target FPR is below 3%",
+     "pointer": "Abstract (via search snippet)",
+     "scope": "requires verification in primary"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1145/2674005.2674994",
+   "fetched_title": "Cuckoo Filter: Practically Better Than Bloom",
+   "group": "filters-and-privacy",
+   "id": "fan2014cuckoo",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Crossref record gives short title 'Cuckoo Filter'; full title 'Cuckoo Filter: Practically Better Than Bloom' from CMU PDL/CS page seen in web-search results (not fetched directly). ACM page returned 403.",
+   "pages": "75-88",
+   "resolved": true,
+   "setting": "Approximate set membership with deletion.",
+   "status": "peer-reviewed",
+   "supplied_label": "Fan et al., Cuckoo Filter: Practically Better Than Bloom (CoNEXT 2014)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "CoNEXT 2014 (10th ACM Int. Conf. on emerging Networking Experiments and Technologies)",
+   "year": 2014
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1109/TC.2025.3604470",
+   "authors": [
+    "Mingyue Li",
+    "Chunfu Jia",
+    "Ruizhong Du",
+    "Guanxiong Ha"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Range vs equality and leakage profile: not found in fetched text (title indicates conjunctive geometric RANGE queries over encrypted spatial data using a learned index)",
+     "pointer": "n/a",
+     "scope": "requires verification against IEEE Xplore full text"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1109/TC.2025.3604470",
+   "fetched_title": "Efficient Conjunctive Geometric Range Query Over Encrypted Spatial Data With Learned Index",
+   "group": "filters-and-privacy",
+   "id": "li2025conjunctive",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "DOI redirects to ieeexplore.ieee.org/document/11146846; IEEE page and dblp blocked automated fetch (empty/403/Anubis). Title, authors, volume, issue, pages, year come from the Crossref record; dblp existence confirmed via search snippet. Abstract not seen.",
+   "pages": "3995-4009",
+   "resolved": true,
+   "setting": "requires verification (abstract/full text not fetched)",
+   "status": "peer-reviewed",
+   "supplied_label": "Conjunctive geometric range queries",
+   "supplied_url": "https://doi.org/10.1109/TC.2025.3604470",
+   "system_kind": null,
+   "venue": "IEEE Transactions on Computers 74(12)",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://papers.nips.cc/paper_files/paper/2018/hash/0f49c89d1e7298bb9930789c8ed59d48-Abstract.html",
+   "authors": [
+    "Michael Mitzenmacher"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Introduces sandwiching (Bloom filter before and after the learned function) and a model clarifying what guarantees LBFs can give",
+     "pointer": "Abstract",
+     "scope": "paraphrased from NeurIPS page"
+    }
+   ],
+   "datasets": null,
+   "doi": null,
+   "fetched_title": "A Model for Learned Bloom Filters and Optimizing by Sandwiching",
+   "group": "filters-and-privacy",
+   "id": "mitzenmacher2018model",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "NeurIPS proceedings abstract page fetched (hash URL was guessed from memory and it returned the correct paper). Pages and DOI not listed.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Formal model of learned Bloom filters; sandwiching.",
+   "status": "peer-reviewed",
+   "supplied_label": "Mitzenmacher, A Model for Learned Bloom Filters and Optimizing by Sandwiching (NeurIPS 2018)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "Advances in Neural Information Processing Systems 31 (NeurIPS 2018)",
+   "year": 2018
+  },
+  {
+   "authoritative_url": "https://eprint.iacr.org/2015/543",
+   "authors": [
+    "Moni Naor",
+    "Eylon Yogev"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Non-trivial adversary-resilient Bloom filters exist iff one-way functions exist",
+     "pointer": "Abstract (ePrint)",
+     "scope": "computationally bounded adversary"
+    },
+    {
+     "claim": "For t-query unbounded adversary, O(n log(1/eps) + t) bits suffice",
+     "pointer": "Abstract (ePrint)",
+     "scope": "information-theoretic, t queries"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1007/978-3-662-48000-7_28",
+   "fetched_title": "Bloom Filters in Adversarial Environments",
+   "group": "filters-and-privacy",
+   "id": "naor2015bloom",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Title, authors, volume and pages 565-584 confirmed in the Crossref record for DOI 10.1007/978-3-662-48000-7_28.",
+   "pages": "565-584",
+   "resolved": true,
+   "setting": "Adaptive adversary against Bloom filters; computationally bounded adversaries.",
+   "status": "peer-reviewed",
+   "supplied_label": "Naor and Yogev, Bloom Filters in Adversarial Environments (CRYPTO 2015)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "CRYPTO 2015, LNCS 9216 (Part II)",
+   "year": 2015
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2502.03696",
+   "authors": [
+    "Atsuki Sato",
+    "Yusuke Matsui"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "CLBF generalizes Sandwiched LBF and Partitioned LBF as a cascade of ML models and Bloom filters, optimized by dynamic programming over discretized parameters",
+     "pointer": "Abstract; Sec. 4-5",
+     "scope": "Optimizer assumes (Lemma 1 area) independence of false-positive events of distinct Bloom filters for non-key queries"
+    },
+    {
+     "claim": "Up to 17% lower memory than PLBF at same FPR (e.g. Ember, F=0.005)",
+     "pointer": "Abstract; Sec. 6 results (Fig. 5)",
+     "scope": "Fixed ML model family (gradient-boosted trees); datasets URL (malicious URLs, 20 lexical features), Ember (malicious files, 2,381 features), Higgs in main text; 14 datasets in appendix Sec. C"
+    },
+    {
+     "claim": "Up to 65x faster rejection than PLBF (14.6x in main-text Fig. 6)",
+     "pointer": "Abstract; Sec. 6",
+     "scope": "Two numbers appear: 65x in abstract (appendix-wide), 14.6x in main text; reconcile before quoting"
+    },
+    {
+     "claim": "Learned part helps when model scores separate keys from non-keys",
+     "pointer": "Sec. 2, Sec. 5",
+     "scope": "Data assumption: informative score distribution of keys vs non-keys; no worst-case guarantee"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.48550/arXiv.2502.03696",
+   "fetched_title": "Cascaded Learned Bloom Filter for Optimizing Model-Filter Size Balance and Fast Rejection",
+   "group": "filters-and-privacy",
+   "id": "sato2025clbf",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "v1 6 Feb 2025; v2 listed as revised 24 Aug 2026 on abs page. No comments or journal-ref shown; no peer-reviewed venue found.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Non-adversarial learned Bloom filter design: jointly choose ML model size and filter sizes; minimize memory and reject time (time to reject a non-key).",
+   "status": "preprint",
+   "supplied_label": "CLBF preprint v2 (cascaded learned Bloom filter)",
+   "supplied_url": "https://arxiv.org/abs/2502.03696v2",
+   "system_kind": null,
+   "venue": "arXiv:2502.03696 [cs.DS], v2",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://link.springer.com/article/10.1007/s00778-026-01011-4",
+   "authors": [
+    "Atsuki Sato",
+    "Yusuke Matsui"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "Reduces PLBF construction complexity to O(N^2 k), O(N k log N), O(N k log k) (fast PLBF, ++, #)",
+     "pointer": "Abstract (Springer page / Crossref)",
+     "scope": "Fast PLBF keeps PLBF memory efficiency exactly; ++ and # are proven equivalent to PLBF under ideal score distributions, with a bound for non-ideal ones"
+    },
+    {
+     "claim": "Construction speedups up to 58.7x, 74.5x, 75.7x at N=1000, k=5; up to 235x, 865x, 871x at k=50",
+     "pointer": "Abstract / experiments",
+     "scope": "Real datasets: URL, EMBER, DNA, NIDS (page lists these)"
+    },
+    {
+     "claim": "FPR of ++ and # at most 1.023x and 1.049x of PLBF over tested k",
+     "pointer": "Experiments section (page text)",
+     "scope": "Data assumption: memory benefit depends on the model score distribution of keys vs non-keys; memory savings vs classical Bloom filter NOT reported on this page"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.1007/s00778-026-01011-4",
+   "fetched_title": "Fast construction of partitioned learned Bloom filter with theoretical guarantees",
+   "group": "filters-and-privacy",
+   "id": "sato2026fastplbf",
+   "key_type": null,
+   "link_verdict": "mismatch",
+   "mismatch_note": "Label 'PLBF' implies the original Partitioned Learned Bloom Filter (Vaidya, Knorr, Mitzenmacher, Kraska; ICLR 2021). The URL is a different, follow-up paper by Sato and Matsui on FAST CONSTRUCTION of PLBF (fast PLBF, PLBF++, PLBF#). Cite both separately; use vaidya2021plbf for the original. Issue/date: Crossref says issue 6, issued 2026-10-16; Springer page says published 16 Oct 2026.",
+   "pages": "article number 60 (no page range shown)",
+   "resolved": true,
+   "setting": "Not adversarial; memory/construction-time tradeoff of partitioned learned Bloom filters. PLBF has O(N^3 k) construction (N score-region granularity, k partitions); this paper cuts it.",
+   "status": "peer-reviewed",
+   "supplied_label": "PLBF (partitioned learned Bloom filter)",
+   "supplied_url": "https://link.springer.com/article/10.1007/s00778-026-01011-4",
+   "system_kind": null,
+   "venue": "The VLDB Journal 35(6), article 60",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2006.03176",
+   "authors": [
+    "Kapil Vaidya",
+    "Eric Knorr",
+    "Tim Kraska",
+    "Michael Mitzenmacher"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "PLBF needs less space than prior LBFs at FPR 0.001 (prior designs 8.8x/3.3x/1.2x and 6x/2.5x/1.1x for synthetic, URLs, EMBER)",
+     "pointer": "From web-search snippet of the paper; not read in primary",
+     "scope": "requires verification"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.48550/arXiv.2006.03176",
+   "fetched_title": "Partitioned Learned Bloom Filter",
+   "group": "filters-and-privacy",
+   "id": "vaidya2021plbf",
+   "key_type": null,
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Title and author order taken from the arXiv record. An ICLR 2021 listing was seen only in a search snippet and is not relied on.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Partitions score space into regions with separate backup Bloom filters, optimized.",
+   "status": "preprint",
+   "supplied_label": "Vaidya et al., Partitioned Learned Bloom Filter (ICLR 2021)",
+   "supplied_url": null,
+   "system_kind": null,
+   "venue": "arXiv:2006.03176",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2512.03669",
+   "authors": [
+    "Zuan Wang",
+    "Juntao Lu",
+    "Jiazhuang Wu",
+    "Youliang Tian",
+    "Wei Song",
+    "Qiuxian Li",
+    "Duo Zhang"
+   ],
+   "baselines": null,
+   "claims": [
+    {
+     "claim": "RANGE queries (not equality) over encrypted spatial data via secure learned index (SLS-index: hierarchical predictors + noise-injected buckets), Paillier, permutation-based bucket prediction, secure point extraction",
+     "pointer": "Abstract; Sec. III-IV",
+     "scope": "Assumes Paillier semantic security and pseudo-random permutation/function"
+    },
+    {
+     "claim": "Leakage L_Build=(n,d,Psi sorted order of encoded points); L_Update=(position, bucket id, insert/delete); L_Query=(bucket bounds beta_low, beta_upp, result-set size |R|)",
+     "pointer": "Sec. V security analysis, Theorem 1",
+     "scope": "Admits volume pattern (result size) and scan bounds; claims dataset, query, result and access-pattern privacy otherwise"
+    },
+    {
+     "claim": "SLRQ significantly faster than existing solutions on real and synthetic datasets",
+     "pointer": "Abstract; Sec. VI",
+     "scope": "Datasets UNI, NOR, SKE (synthetic), CAR, GOW (real); numeric speedup not extracted"
+    }
+   ],
+   "datasets": null,
+   "doi": "10.48550/arXiv.2512.03669",
+   "fetched_title": "Towards Privacy-Preserving Range Queries with Secure Learned Spatial Index over Encrypted Data",
+   "group": "filters-and-privacy",
+   "id": "wang2025slsindex",
+   "key_type": null,
+   "link_verdict": "match",
+   "mismatch_note": "Match. It is NOT the same work as the IEEE TC conjunctive geometric range query paper (different authors). TrustCom acceptance is only the arXiv comment; proceedings page not fetched, so peer-review status requires verification.",
+   "pages": null,
+   "resolved": true,
+   "setting": "Two semi-honest non-colluding servers (data service provider DSP and assistant DAP); trusted data owner, authorized user, secure channel. Simulation-based security. Paillier-encrypted 2D spatial points.",
+   "status": "preprint",
+   "supplied_label": "SLS-index preprint / Secure learned spatial index preprint",
+   "supplied_url": "https://arxiv.org/abs/2512.03669",
+   "system_kind": null,
+   "venue": "IEEE TrustCom 2025 (per arXiv Comments field 'IEEE TrustCom-2025'); arXiv:2512.03669 [cs.CR]",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://doi.org/10.18637/jss.v008.i18",
+   "authors": [
+    "George Marsaglia",
+    "Wai Wan Tsang",
+    "Jingbo Wang"
+   ],
+   "claims": [
+    {
+     "claim": "Used for the limiting distribution of the Kolmogorov statistic; the mean of that limit is a standard closed form.",
+     "pointer": "whole paper",
+     "scope": "Independent identically distributed samples from a continuous distribution"
+    }
+   ],
+   "doi": "10.18637/jss.v008.i18",
+   "fetched_title": "Evaluating Kolmogorov's Distribution",
+   "group": "statistics",
+   "id": "marsaglia2003kolmogorov",
+   "link_verdict": "no-link-supplied",
+   "mismatch_note": "Metadata from the Crossref record.",
+   "pages": null,
+   "resolved": true,
+   "status": "peer-reviewed",
+   "supplied_label": null,
+   "supplied_url": null,
+   "venue": "Journal of Statistical Software 8(18)",
+   "year": 2003
+  },
+  {
+   "authoritative_url": "https://www.vldb.org/pvldb/vol18/p5403-li.pdf",
+   "authors": [
+    "Shuting Cao",
+    "Zeping Niu",
+    "Guoliang Li"
+   ],
+   "baselines": "B+Tree_ALL_Cache and B+Tree_Selected_Cache (B+tree TEE indexes with TEE and REE buffer pools)",
+   "claims": [
+    {
+     "claim": "Up to 22x higher throughput than B+tree-based TEE indexes on write-only and balanced workloads; more than 15% throughput gain on read-only.",
+     "pointer": "Sec 1 (Introduction); Sec 4 Evaluation",
+     "scope": "Intel SGX, 150M-record YCSB workloads, two B+tree baselines; 4-page demo-track evidence"
+    },
+    {
+     "claim": "Design: LSM-structured PGM indexes batch updates to cut REE-TEE context switches; adaptive prefetch reduces last-mile search block reads.",
+     "pointer": "Sec 2 (2.1-2.3)",
+     "scope": "Design description"
+    },
+    {
+     "claim": "Enclave holds the internal PGM nodes, a dynamic buffer of recently updated tuples, and access-history metadata; encrypted leaf nodes live in REE memory or disk",
+     "pointer": "Sec. 2.1, Fig. 1",
+     "scope": "LSM-structured Piecewise Geometric Model indexes; leaf blocks integrity-verified on read"
+    },
+    {
+     "claim": "Up to 22x higher throughput than B+tree-based TEE indexes on write-only and balanced workloads; more than 15% on read-only",
+     "pointer": "Sec. 1; Sec. 4 Fig. 4",
+     "scope": "YCSB/SOSD-style benchmark, 150M records"
+    },
+    {
+     "claim": "Adaptive prefetch improves throughput by about 20%",
+     "pointer": "Sec. 2.2, Sec. 4 Fig. 5",
+     "scope": "Uses history of predicted-vs-true positions"
+    },
+    {
+     "claim": "17% lower binary-join execution time; TPC-H Q7 multi-table join gains larger",
+     "pointer": "Sec. 3-4, Table 1",
+     "scope": "Demonstration scenarios; exact join numbers not extracted"
+    },
+    {
+     "claim": "Threat model / leakage: not found in fetched text",
+     "pointer": "n/a",
+     "scope": "Standard TEE assumption; side-channel and access-pattern leakage not discussed in the text read"
+    }
+   ],
+   "datasets": "SOSD benchmark with YCSB-generated write-only, read-only and balanced workloads of 150 million records; demo scenarios: binary join and multi-table join (TPC-H Query 7)",
+   "doi": "10.14778/3750601.3750682",
+   "fetched_title": "LETIndex: A Secure Learned Index with TEE",
+   "group": "systems",
+   "id": "cao2025letindex",
+   "key_type": "Not found in fetched text (keys are encrypted client-side; width not stated)",
+   "link_verdict": "match",
+   "mismatch_note": "Filename says 'li' because the PVLDB filename uses the corresponding/last author (Guoliang Li); first author is Shuting Cao, so the label is correct. It is a 4-page demonstration paper (sections: Overview, Demonstration, Evaluation), so evidence is thin. Artifact: https://github.com/chiiips/LETIndex (from paper).",
+   "pages": "5403-5406",
+   "resolved": true,
+   "setting": "Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per paper) with Gramine 1.81; intro also names AMD SEV. SGXv1 enclave memory 128 MB. Efficiency of indexes under limited enclave memory and costly enclave/REE context switches; no explicit leakage analysis seen.",
+   "status": "peer-reviewed",
+   "supplied_label": "Cao et al., LETIndex",
+   "supplied_url": "https://www.vldb.org/pvldb/vol18/p5403-li.pdf",
+   "system_kind": "Learned dynamic index inside a trusted execution environment (Intel SGX via Gramine) for encrypted databases; LSM-structured PGM indexes with adaptive prefetch",
+   "venue": "Proceedings of the VLDB Endowment (PVLDB) 18(12), demonstration paper (4 pages)",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://www.usenix.org/conference/osdi20/presentation/dai",
+   "authors": [
+    "Yifan Dai",
+    "Yien Xu",
+    "Aishwarya Ganesan",
+    "Ramnatthan Alagappan",
+    "Brian Kroth",
+    "Andrea C. Arpaci-Dusseau",
+    "Remzi H. Arpaci-Dusseau"
+   ],
+   "baselines": "WiscKey (primary baseline throughout Sec 5); Bourbon-offline and Bourbon-always variants for the cost-benefit ablation (Sec 5.4); YCSB and SOSD macrobenchmarks compare against WiscKey",
+   "claims": [
+    {
+     "claim": "Abstract: lookups 1.23x-1.78x faster than state-of-the-art production LSMs (abstract wording). Body text (Sec 5.2.1, Fig 9) reports 1.23x-1.78x versus WiscKey across the six datasets.",
+     "pointer": "Abstract; Sec 5.2.1 / Fig 9",
+     "scope": "Read-only lookups, data resident in memory, per-dataset range; baseline in the body is WiscKey, not a production system such as RocksDB"
+    },
+    {
+     "claim": "Position model: piecewise linear regression (PLR) trained with Greedy-PLR in linear time; each key is guaranteed within +/- delta of the predicted position; lookup finds the segment by binary search, then local search within the bound.",
+     "pointer": "Sec 4.1 (Learning the Data)",
+     "scope": "Bourbon sets the error bound delta = 8 (Sec 5 setup)"
+    },
+    {
+     "claim": "Error bound delta = 8 reported as optimal for the AR dataset and found optimal for other datasets too; larger delta gives fewer segments but longer in-segment search.",
+     "pointer": "Sec 5.8, Fig 17(a)",
+     "scope": "Latency tradeoff, AR dataset plotted; others stated in text only"
+    },
+    {
+     "claim": "Model space overhead reported per dataset, e.g. 0.02 MB (linear, 0.0%), 3.09 MB (AR, 0.08%), 153.6 MB (segmented-10%, 2.05%) as read from Fig 17(b) text extraction.",
+     "pointer": "Sec 5.8, Fig 17(b)",
+     "scope": "Percentages relative to data size; figure-extracted numbers, verify against the PDF figure before quoting"
+    },
+    {
+     "claim": "Cost-benefit analyzer: waits T_wait = 50 ms before learning a file (max file learn time about 40 ms); assumes C_model = T_build; estimates benefit B_model = (Tb - Tm) x N split into negative and positive internal lookups using statistics from dead files at the same level; learn only if benefit exceeds cost.",
+     "pointer": "Sec 4.4 (4.4.1 wait time, 4.4.2 learn decision)",
+     "scope": "Online decision per SSTable file"
+    },
+    {
+     "claim": "Always-learn at 50% writes spends about 134 s learning vs 13.9 s for cost-benefit analyzer (10x lower); always-learning total work exceeds WiscKey at high write rates.",
+     "pointer": "Sec 5.4, Fig 13",
+     "scope": "50M ops on AR with varying write percentage"
+    },
+    {
+     "claim": "Sec 4.2 'Supporting Variable-size Values': Bourbon requires fixed-size keys; variable-size values are supported by key-value separation (WiscKey-style value log), so predicted position times (key size + pointer size) gives the record offset.",
+     "pointer": "Sec 4.2",
+     "scope": "Design constraint"
+    },
+    {
+     "claim": "Sec 5.8 'Error Bound and Space Overheads' contents: the error-bound vs lookup latency tradeoff (Fig 17a) and per-dataset model space overheads (Fig 17b).",
+     "pointer": "Sec 5.8",
+     "scope": "Section content summary"
+    },
+    {
+     "claim": "Other speedups with conditions: 1.25x-1.28x on Optane SSD with sequentially loaded AR/OSM (Sec 5.6); 1.47x-1.61x for random vs sequential load order (around Fig 10, sec number not pinned); 1.90x vs 1.15x for range queries of short vs 100-item results (Sec 5.3).",
+     "pointer": "Sec 5.6; Sec 5.2 area; Sec 5.3",
+     "scope": "Read-only or read-dominant; section number for the load-order result not pinned from extracted text"
+    }
+   ],
+   "datasets": "Synthetic: linear, segmented-1%, segmented-10%, normal (64M KV pairs each); real: Amazon reviews (AR, 33.5M) and New York OpenStreetMaps (OSM, 21.9M); macrobenchmarks YCSB and SOSD (Sec 5.5)",
+   "doi": null,
+   "fetched_title": "From WiscKey to Bourbon: A Learned Index for Log-Structured Merge Trees",
+   "group": "systems",
+   "id": "dai2020bourbon",
+   "key_type": "Fixed-size keys required, values may vary (Sec 4.2, via key-value separation); experiments use 16-byte integer keys and 64-byte values (Sec 5 setup)",
+   "link_verdict": "match",
+   "mismatch_note": "Both URLs match. USENIX page lists the PDF at https://files.usenix.org/s3fs-public/cdn/osdi20-dai_0.pdf. The author-site PDF text begins with the same title (an author-hosted copy, not the publisher). USENIX does not issue a DOI (none seen on the page).",
+   "pages": "155-171",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Dai et al., \"From WiscKey to Bourbon\" (OSDI 2020)",
+   "supplied_url": "https://pages.cs.wisc.edu/~yifann/bourbon-osdi20.pdf ; https://www.usenix.org/conference/osdi20/presentation/dai",
+   "system_kind": "LSM-tree key-value store (LevelDB/WiscKey-based) with a learned index per SSTable file or level; data on SSD, tested mostly with data cached in memory",
+   "venue": "14th USENIX Symposium on Operating Systems Design and Implementation (OSDI '20)",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3318464.3389711",
+   "authors": [
+    "Jialin Ding",
+    "Umar Farooq Minhas",
+    "Jia Yu",
+    "Chi Wang",
+    "Jaeyoung Do",
+    "Yinan Li",
+    "Hantian Zhang",
+    "Badrish Chandramouli",
+    "Johannes Gehrke",
+    "Donald Kossmann",
+    "David Lomet",
+    "Tim Kraska"
+   ],
+   "baselines": null,
+   "claims": [],
+   "datasets": null,
+   "doi": "10.1145/3318464.3389711",
+   "fetched_title": "ALEX: An Updatable Adaptive Learned Index",
+   "group": "systems",
+   "id": "ding2020alex",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "Metadata from the Crossref record only (issued 2020-05-31); the Crossref record had no abstract and the ACM page was not fetched.",
+   "pages": "969-984",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Ding et al., ALEX: An Updatable Adaptive Learned Index (SIGMOD 2020) [no link supplied]",
+   "supplied_url": null,
+   "system_kind": "In-memory updatable learned index",
+   "venue": "Proceedings of the 2020 ACM SIGMOD International Conference on Management of Data (SIGMOD '20)",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://www.vldb.org/pvldb/vol13/p1162-ferragina.pdf",
+   "authors": [
+    "Paolo Ferragina",
+    "Giorgio Vinciguerra"
+   ],
+   "baselines": "CSS-tree, FITing-tree, B+-tree (128-byte pages); RMI-style baseline is also discussed",
+   "claims": [
+    {
+     "claim": "Epsilon guarantee: the PLA-model returns a position at most epsilon away from the true one in the sorted array A; exact position found by binary search in +/- epsilon, so time is logarithmic in epsilon independent of n.",
+     "pointer": "Sec 2 (model description before Lemma 1)",
+     "scope": "Static case"
+    },
+    {
+     "claim": "Optimal PLA: Lemma 1 gives a streaming linear-time, linear-space algorithm computing the minimum number of epsilon-approximate segments (cites [28]).",
+     "pointer": "Sec 2, Lemma 1",
+     "scope": "Optimal segment count for given epsilon"
+    },
+    {
+     "claim": "Theorem 1: the index uses Theta(m) space and answers rank/membership/predecessor in O(log m + log epsilon) time and O((log_c m) log(epsilon/B)) I/Os, m = minimum number of epsilon-approximate segments, fan-out c >= 2 epsilon; range queries add O(K) time and O(K/B) I/Os.",
+     "pointer": "Sec 2/3, Theorem 1 and Lemma 2",
+     "scope": "Worst case, static"
+    },
+    {
+     "claim": "Abstract: matches a cache-optimised static B+-tree within 83x less space; in dynamic setting improves B+-tree query/update time by up to 71% with 1140x less space.",
+     "pointer": "Abstract",
+     "scope": "Their datasets, machine and B+-tree configuration"
+    },
+    {
+     "claim": "Paper states Theorem 2 for dynamic updates (amortised I/O bound) and three variants: distribution-aware, compressed, multicriteria auto-tuned.",
+     "pointer": "Sec 4-6; Theorem 2",
+     "scope": "Dynamic setting; details not fully read"
+    }
+   ],
+   "datasets": "Real: Web logs (about 715M timestamps), Longitude (about 166M OpenStreetMap points of interest), IoT (about 26M timestamps); synthetic: Uniform, Zipf, Lognormal of 1 billion keys",
+   "doi": "10.14778/3389133.3389135",
+   "fetched_title": "The PGM-index: a fully-dynamic compressed learned index with provable worst-case bounds",
+   "group": "systems",
+   "id": "ferragina2020pgm",
+   "key_type": "Generic ordered keys from a universe U; experiments use 8-byte keys with 128-byte payload (Sec 7) and 10^9 unique 8-byte keys in the dynamic experiment",
+   "link_verdict": "match",
+   "mismatch_note": "Match. Code: github.com/gvinciguerra/PGM-index (from paper).",
+   "pages": "1162-1175",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Ferragina and Vinciguerra, The PGM-index",
+   "supplied_url": "https://www.vldb.org/pvldb/vol13/p1162-ferragina.pdf",
+   "system_kind": "In-memory/external-memory learned index (piecewise linear approximation, recursive); also analyzed in the I/O model",
+   "venue": "Proceedings of the VLDB Endowment (PVLDB) 13(8)",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3805687.3806257",
+   "authors": [
+    "Abrar Fuad",
+    "Shubham Vashisth",
+    "Oana Balmau",
+    "Bettina Kemme"
+   ],
+   "baselines": "PostgreSQL built-in B+-tree (and ALEX+ in isolation versus B+-tree)",
+   "claims": [
+    {
+     "claim": "Up to 1.5x speedup for point lookups and small range scans versus the built-in B+-tree under selected workloads; end-to-end benefit much lower than in isolation.",
+     "pointer": "Abstract",
+     "scope": "In-memory, read-only synthetic workloads, shared_buffers 16 GB"
+    },
+    {
+     "claim": "In-isolation ALEX+ reaches up to 2.8x and 2.3x throughput for point lookups and short scans; inside PostgreSQL, procedural speedup 1.27x-1.38x shrinks to about 3-10% in end-to-end (client-protocol) tests.",
+     "pointer": "Sec on ALEX+ vs B+-tree in isolation (Fig 2); multi-client scalability (Fig 5)",
+     "scope": "1-16 clients, pgbench, 4-core Xeon E5-2690, 128 GB"
+    }
+   ],
+   "datasets": "Synthetic relation R with id from 1 to 100M and two padding attributes; GRE benchmark on YCSB dataset for the isolated index comparison",
+   "doi": "10.1145/3805687.3806257",
+   "fetched_title": "PostLearn: Towards A Learned Index For PostgreSQL",
+   "group": "systems",
+   "id": "fuad2026postlearn",
+   "key_type": "Integer primary key id ranging uniformly 1 to 100 million (synthetic relation); exact SQL integer width not stated in the text I read",
+   "link_verdict": "match",
+   "mismatch_note": "The URL is under 'talks2026' but the PDF is a 6-page ACM-format workshop paper with a DOI and ISBN 979-8-4007-2604-0/26/04, labelled preliminary work. Treat it as a workshop paper, not a full conference/journal paper. DOI landing page not fetched.",
+   "pages": "6 pages (page range in ACM proceedings not seen)",
+   "resolved": true,
+   "setting": null,
+   "status": "workshop-talk",
+   "supplied_label": "PostLearn",
+   "supplied_url": "https://cheops-workshop.github.io/talks2026/cheops26-fuad.pdf",
+   "system_kind": "Database integration: ALEX+ learned index as a native PostgreSQL 18 index access method, in-memory, shared across backend processes",
+   "venue": "6th Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems (CHEOPS '26), Edinburgh, Scotland, April 27-30, 2026",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://www.vldb.org/pvldb/vol18/p3965-heidari.pdf",
+   "authors": [
+    "Alireza Heidari",
+    "Amirhossein Ahmadi",
+    "Wei Zhang"
+   ],
+   "baselines": "RocksDB default index, Bourbon (ported into RocksDB), TridentKV",
+   "claims": [
+    {
+     "claim": "Throughput improvements of 1.19x to 2.21x versus state-of-the-art methods within RocksDB.",
+     "pointer": "Abstract; Sec 1; Sec 4",
+     "scope": "Real-world SOSD datasets and listed workloads; baselines RocksDB, Bourbon, TridentKV"
+    },
+    {
+     "claim": "Second objective (data access optimization) added to learned-index training; an RL agent tunes parameters at runtime.",
+     "pointer": "Abstract",
+     "scope": "Design"
+    }
+   ],
+   "datasets": "SOSD WIKI, AMZN, FB, OSM plus synthetic LOGN (lognormal mu=0, sigma=2) and UNI (uniform 0 to 10^16); 64M KV pairs each; four workloads (RO, RH, BA, WH, 10M ops) and YCSB",
+   "doi": "10.14778/3749646.3749667",
+   "fetched_title": "DobLIX: A Dual-Objective Learned Index for Log-Structured Merge Trees",
+   "group": "systems",
+   "id": "heidari2025doblix",
+   "key_type": "Fixed 8-byte keys and 64-byte values in main experiments (matching baselines); other fixed and variable sizes also tested; string-key support discussed",
+   "link_verdict": "match",
+   "mismatch_note": "Match. A search result also listed an arXiv version (arxiv.org/html/2502.05369v1) that I did not fetch.",
+   "pages": "3965-3978",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Heidari et al., DobLIX",
+   "supplied_url": "https://www.vldb.org/pvldb/vol18/p3965-heidari.pdf",
+   "system_kind": "RocksDB-based LSM key-value store with learned index trained for index lookup plus data-access cost, with an RL tuning agent",
+   "venue": "Proceedings of the VLDB Endowment (PVLDB) 18(11)",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2604.24975",
+   "authors": [
+    "Allen Jue"
+   ],
+   "baselines": "Real-key insertion baseline / control workloads",
+   "claims": [
+    {
+     "claim": "Static poisoning during bulk load has little effect on lookup performance; dynamic algorithmic complexity attacks via inserts slow lookup throughput by up to 2x-2.8x.",
+     "pointer": "Abstract",
+     "scope": "Up to 200K adversarial inserts; effect depends heavily on dataset (dense distributions limit the attack); preprint"
+    }
+   ],
+   "datasets": "Several SOSD datasets with a real-key baseline; up to 200K adversarial inserts",
+   "doi": "10.48550/arXiv.2604.24975",
+   "fetched_title": "Poisoning Learned Index Structures: Static and Dynamic Adversarial Attacks on ALEX",
+   "group": "systems",
+   "id": "jue2026alexpoison",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "arXiv ID exists and is on-topic (adversarial attacks on ALEX). It is a single-author preprint submitted 27 Apr 2026, not the ALEX paper (Ding et al., SIGMOD 2020, listed separately). Match is by topic only since the label has no title.",
+   "pages": null,
+   "resolved": true,
+   "setting": null,
+   "status": "preprint",
+   "supplied_label": "ALEX preprint (security/poisoning context)",
+   "supplied_url": "https://arxiv.org/abs/2604.24975",
+   "system_kind": "Security analysis of ALEX (in-memory updatable learned index)",
+   "venue": "arXiv preprint 2604.24975",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2004.14541",
+   "authors": [
+    "Andreas Kipf",
+    "Ryan Marcus",
+    "Alexander van Renen",
+    "Mihail Stoian",
+    "Alfons Kemper",
+    "Tim Kraska",
+    "Thomas Neumann"
+   ],
+   "baselines": "ART, STX B+-tree (stride 32), binary search, and the public RMI implementation",
+   "claims": [
+    {
+     "claim": "Built in a single pass over sorted data: CDF, spline and radix table are built on the fly.",
+     "pointer": "Abstract; Sec 1; Sec 2 'Single Pass'",
+     "scope": "Requires sorted input"
+    },
+    {
+     "claim": "Only two hyperparameters: spline error and radix table size (number of radix bits r).",
+     "pointer": "Sec 1; Sec 2",
+     "scope": "Model: error-bounded spline via GreedySplineCorridor plus a radix table over key prefixes"
+    },
+    {
+     "claim": "Competitive with RMI in size and lookup latency across SOSD datasets while building faster.",
+     "pointer": "Abstract; Sec 3 (Evaluation, build times)",
+     "scope": "SOSD, c5.4xlarge AWS machine"
+    },
+    {
+     "claim": "Caveat: heavy skew can render the radix table ineffective; radix table may become less useful as dataset size grows or under large outliers.",
+     "pointer": "Sec 1; Conclusion",
+     "scope": "Stated limitation"
+    }
+   ],
+   "datasets": "SOSD datasets: amzn, face, logn, osmc, wiki (the text names five of the six datasets); 10M uniformly chosen lookups, single thread",
+   "doi": "10.48550/arXiv.2004.14541",
+   "fetched_title": "RadixSpline: A Single-Pass Learned Index",
+   "group": "systems",
+   "id": "kipf2020radixspline",
+   "key_type": "64-bit keys (six 64-bit datasets of 200M key/value pairs, 3.2 GiB)",
+   "link_verdict": "match",
+   "mismatch_note": "arXiv ID is correct. Publication form: workshop paper (aiDM 2020) per arXiv comments; no proceedings DOI or page range was fetched, so cite as arXiv preprint / aiDM workshop paper. Submitted 30 Apr 2020, revised 22 May 2020.",
+   "pages": null,
+   "resolved": true,
+   "setting": null,
+   "status": "workshop-talk",
+   "supplied_label": "RadixSpline",
+   "supplied_url": "https://arxiv.org/abs/2004.14541",
+   "system_kind": "In-memory learned index over sorted arrays (also motivated by LSM-tree use)",
+   "venue": "aiDM 2020 (Third International Workshop on Exploiting Artificial Intelligence Techniques for Data Management), per arXiv comments field; arXiv:2004.14541",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3514221.3517867",
+   "authors": [
+    "Evgenios M. Kornaropoulos",
+    "Silei Ren",
+    "Roberto Tamassia"
+   ],
+   "baselines": "Not applicable (attack paper); targets linear regression on CDF and RMI",
+   "claims": [
+    {
+     "claim": "First poisoning attacks on linear regression models trained on CDFs, generalized to two-stage RMI; RMI error increased by up to about 300x and second-stage model error up to about 3000x.",
+     "pointer": "Abstract (arXiv v2)",
+     "scope": "Their attack model and datasets; white-box poisoning of training data"
+    }
+   ],
+   "datasets": "Real and synthetic datasets (not named in the abstract I read)",
+   "doi": "10.1145/3514221.3517867",
+   "fetched_title": "The Price of Tailoring the Index to Your Data: Poisoning Attacks on Learned Index Structures",
+   "group": "systems",
+   "id": "kornaropoulos2022poisoning",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "arXiv ID is correct. The arXiv page lists a preliminary version in SIGMOD'22; Crossref confirms the SIGMOD 2022 record (pp. 1331-1344, issued 2022-06-10). Cite the SIGMOD version; the supplied link is the arXiv copy.",
+   "pages": "1331-1344",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Kornaropoulos et al. (poisoning learned indexes)",
+   "supplied_url": "https://arxiv.org/abs/2008.00297",
+   "system_kind": "Security analysis of in-memory learned indexes (linear regression on CDFs and two-stage RMI)",
+   "venue": "Proceedings of the 2022 ACM SIGMOD International Conference on Management of Data (SIGMOD '22); arXiv:2008.00297 (v2 Feb 2022)",
+   "year": 2022
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3183713.3196909",
+   "authors": [
+    "Tim Kraska",
+    "Alex Beutel",
+    "Ed H. Chi",
+    "Jeffrey Dean",
+    "Neoklis Polyzotis"
+   ],
+   "baselines": "Cache-optimized B-Trees (per arXiv abstract)",
+   "claims": [
+    {
+     "claim": "Neural-net indexes beat cache-optimized B-Trees by up to 70% in speed with about an order of magnitude less memory on several real-world datasets (initial results).",
+     "pointer": "arXiv abstract",
+     "scope": "Initial results as stated in the abstract"
+    },
+    {
+     "claim": "LBF with 2 MB budget has 0.25 of the FPR of a classical Bloom filter (Transparency Report URLs)",
+     "pointer": "Cited via Almashaqbeh et al. text, not verified in primary",
+     "scope": "requires verification in Kraska Sec. 5"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract: several real-world datasets)",
+   "doi": "10.1145/3183713.3196909",
+   "fetched_title": "The Case for Learned Index Structures",
+   "group": "systems",
+   "id": "kraska2018case",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "Metadata from Crossref (title, authors, pages, DOI, issued 2018-05-27) and the arXiv abstract page (1712.01208, v1 4 Dec 2017, v3 30 Apr 2018). The Crossref record has no abstract and the ACM page was not fetched.",
+   "pages": "489-504",
+   "resolved": true,
+   "setting": "Learned indexes; Sec. on existence indexes introduces learned Bloom filter.",
+   "status": "peer-reviewed",
+   "supplied_label": "Kraska et al., The Case for Learned Index Structures (SIGMOD 2018) [no link supplied]",
+   "supplied_url": null,
+   "system_kind": "In-memory index (RMI / learned B-tree, hash and Bloom-filter replacements)",
+   "venue": "Proceedings of the 2018 International Conference on Management of Data (SIGMOD '18)",
+   "year": 2018
+  },
+  {
+   "authoritative_url": "https://ieeexplore.ieee.org/document/11674354",
+   "authors": [
+    "Haodong Lin",
+    "Shengzhe Wang",
+    "Zihang Lin",
+    "Suzhen Wu",
+    "Hong Jiang",
+    "Jie Zhang"
+   ],
+   "baselines": "State-of-the-art page-level FTLs (not named in the abstract)",
+   "claims": [
+    {
+     "claim": "Throughput up to 71.6% higher and I/O latency 11.9% lower on average versus state-of-the-art page-level FTLs.",
+     "pointer": "Abstract",
+     "scope": "FEMU-based SSD prototype; abstract-level"
+    },
+    {
+     "claim": "Three techniques: in-place-update linear model with bitmap filter, virtual PPN representation, group-based allocation with training assisted by sequential writes and GC.",
+     "pointer": "Abstract",
+     "scope": "Design"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract only)",
+   "doi": "10.1109/TC.2026.3728873",
+   "fetched_title": "Adaptive Management With Learning-Based Page-Level FTL for Flash-Based SSDs",
+   "group": "systems",
+   "id": "lin2026learnedftlplus",
+   "key_type": "Logical page numbers (LPN) to virtual PPN (VPPN) mappings via in-place-update linear models with bitmap filter",
+   "link_verdict": "match",
+   "mismatch_note": "Match, with a naming caveat: the IEEE title is 'Adaptive Management With Learning-Based Page-Level FTL for Flash-Based SSDs'; 'LearnedFTL+' is the system name in the abstract. Do not cite the paper under the title 'LearnedFTL+'. It extends LearnedFTL (HPCA 2024, DOI 10.1109/HPCA57654.2024.00054 per a web search, not independently fetched). Issue date November 2026.",
+   "pages": "4040-4054",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "LearnedFTL+",
+   "supplied_url": "https://ieeexplore.ieee.org/abstract/document/11674354",
+   "system_kind": "SSD flash translation layer (firmware): demand-based page-level FTL with a cached mapping table plus a learned-index region under fixed DRAM budget; FEMU-based prototype",
+   "venue": "IEEE Transactions on Computers, vol. 75, no. 11",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://ieeexplore.ieee.org/document/10489837",
+   "authors": [
+    "Jiesong Liu",
+    "Feng Zhang",
+    "Lv Lu",
+    "Chang Qi",
+    "Xiaoguang Guo",
+    "Dong Deng",
+    "Guoliang Li",
+    "Huanchen Zhang",
+    "Jidong Zhai",
+    "Hechen Zhang",
+    "Yuxing Chen",
+    "Anqun Pan",
+    "Xiaoyong Du"
+   ],
+   "baselines": "ALEX, PGM-index (sequential), PGM parallel (OpenMP, authors' own), GpuBTree (state-of-the-art GPU B-tree)",
+   "claims": [
+    {
+     "claim": "Average 174x speedup over the PGM-index and 107x over its OpenMP parallel version.",
+     "pointer": "Abstract; Sec VI-B Performance (Throughput, Fig 7)",
+     "scope": "RTX 2080 Ti vs Intel i9-9900K CPU, 2^22 random lookup queries per dataset, batch 4096 KB, epsilon=128, average about 1.2e9 queries/s"
+    },
+    {
+     "claim": "2x less query time than the state-of-the-art GPU B-tree (GpuBTree); GpuBTree results only on the four small datasets because other datasets errored with illegal memory accesses.",
+     "pointer": "Abstract; Sec VI-B",
+     "scope": "GPU baseline limited to small datasets"
+    },
+    {
+     "claim": "Batch-size analysis varies batch size from 1 KB to 4096 KB; throughput increases with batch size, latency stays low until the batch becomes large.",
+     "pointer": "Sec VI batch size analysis",
+     "scope": "Batch sizes are given in KB in the paper's text, as extracted; default 4096 KB"
+    }
+   ],
+   "datasets": "SOSD-based, eight datasets: Books (200M), Facebook (200M), Street (800M OpenStreetMap S2 CellIds), Dict (341K words) and four synthetic datasets of 0.1M, 1M, 10M, 100M keys (uniform, normal, exponential, random)",
+   "doi": "10.1109/TPDS.2024.3381214",
+   "fetched_title": "G-Learned Index: Enabling Efficient Learned Index on GPU",
+   "group": "systems",
+   "id": "liu2024glearned",
+   "key_type": "Numeric keys in SOSD datasets, plus a string dataset (Dict, 341K English words) and spatial extensions; key width not pinned from the text I read",
+   "link_verdict": "match",
+   "mismatch_note": "Match (IEEE page metadata read in the browser pane; text read from an author-hosted PDF at fred1031.github.io whose header reads TPDS vol 35 no 6, June 2024). Code: github.com/Fred1031/G-Learned-Index (per paper/web search).",
+   "pages": "950-967",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "G-Learned Index",
+   "supplied_url": "https://ieeexplore.ieee.org/document/10489837",
+   "system_kind": "GPU-based learned index (PGM-index-derived), batch query processing, PCIe transfers included in timing",
+   "venue": "IEEE Transactions on Parallel and Distributed Systems, vol. 35, no. 6",
+   "year": 2024
+  },
+  {
+   "authoritative_url": "https://openproceedings.org/2026/conf/edbt/paper-111.pdf",
+   "authors": [
+    "Junfeng Liu",
+    "Jiarui Ye",
+    "Mengshi Chen",
+    "Meng Li",
+    "Siqiang Luo"
+   ],
+   "baselines": "Fence pointers (LevelDB default) versus learned indexes PGM, RadixSpline, PLEX, RMI, FITing-Tree, PLR, ALEX, LIPP, DILI, LITS",
+   "claims": [
+    {
+     "claim": "Data-clustered indexes (PGM, RadixSpline, RMI, PLEX) generally give better memory-performance tradeoffs and more natural range-lookup semantics than data-unclustered ones (ALEX, LIPP and similar).",
+     "pointer": "Abstract; Sec 1; Sec 6 Takeaways",
+     "scope": "LevelDB-based platform, listed datasets"
+    },
+    {
+     "claim": "Negative/limited results: lookup gains from larger memory budgets diminish, and shrinking the position boundary below 16 gives marginal gains.",
+     "pointer": "Abstract ('limited lookup gains from large memory budgets'); Observation 2; Sec 6 Takeaway 3",
+     "scope": "Disk-based LSM; I/O dominates when position boundary is large"
+    },
+    {
+     "claim": "Rebuild (model learning) is about 5% of compaction time for large entries but becomes significant with small entries (16 B), especially for updatability-oriented indexes that pay costly insertion/splitting.",
+     "pointer": "Sec 6 (Rebuilding cost, Observation 5)",
+     "scope": "Entry-size dependent"
+    },
+    {
+     "claim": "With 8-byte keys on real datasets PLR and FITing-Tree used more memory than fence pointers; only PGM, RMI, RS, PLEX beat fence pointers on all real datasets; LIPP and DILI failed on OSM due to excessive memory.",
+     "pointer": "Memory-efficiency results section (before Sec 6); Figure on point-lookup breakdown",
+     "scope": "Memory comparison at stated key sizes; section numbers not pinned"
+    },
+    {
+     "claim": "Guideline: use learned indexes when entries are large or key distributions skewed; prefer data-clustered indexes; larger SSTables reduce index memory.",
+     "pointer": "Sec 6 Takeaways 1-4",
+     "scope": "Authors' guidelines"
+    }
+   ],
+   "datasets": "YCSB-generated (uniform, Zipfian theta 0.9 and 0.99; over 100M entries, 100 GiB) plus Facebook ID (200M keys), OSM Cell ID (800M keys), Wikipedia Timestamp (200M keys)",
+   "doi": "10.48786/edbt.2026.16",
+   "fetched_title": "Evaluating Learned Indexes in LSM-tree Systems: Benchmarks, Insights and Design Choices",
+   "group": "systems",
+   "id": "liu2026evaluating",
+   "key_type": "YCSB-generated 24-byte keys with 1000-byte values; SOSD real datasets use integer keys, with 8-byte key experiments noted (Sec on memory efficiency)",
+   "link_verdict": "match",
+   "mismatch_note": "Title matches. Authors were not given in the supplied label: Liu, Ye, Chen, Li, Luo (NTU Singapore, Nanjing University). Internal inconsistency to avoid copying: abstract says 'eight learned indexes', the introduction says six representative indexes are compatible with LSM-trees, and the experiments evaluate 10 indexes. An arXiv version exists (2506.08671 per web search, not fetched).",
+   "pages": "183-195 (page numbers printed in the PDF footer; article page range not confirmed from a publisher record)",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Evaluating Learned Indexes in LSM-tree Systems (EDBT 2026)",
+   "supplied_url": "https://openproceedings.org/2026/conf/edbt/paper-111.pdf",
+   "system_kind": "Benchmark/evaluation of learned indexes inside LSM-tree key-value stores (LevelDB-based unified platform with a learned-index interface); disk-based",
+   "venue": "EDBT 2026 (29th International Conference on Extending Database Technology), Tampere, Finland, 24-27 March 2026",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://www.usenix.org/conference/fast16/technical-sessions/presentation/lu",
+   "authors": [
+    "Lanyue Lu",
+    "Thanumalayan Sankaranarayana Pillai",
+    "Andrea C. Arpaci-Dusseau",
+    "Remzi H. Arpaci-Dusseau"
+   ],
+   "baselines": "LevelDB and RocksDB (per abstract)",
+   "claims": [
+    {
+     "claim": "Loads databases 2.5x-111x faster than LevelDB and random lookups 1.6x-14x faster (microbenchmarks).",
+     "pointer": "Abstract (USENIX page)",
+     "scope": "Microbenchmarks versus LevelDB"
+    },
+    {
+     "claim": "Outperforms LevelDB and RocksDB on all six YCSB workloads.",
+     "pointer": "Abstract (USENIX page)",
+     "scope": "YCSB"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract mentions micro-benchmarks and YCSB)",
+   "doi": null,
+   "fetched_title": "WiscKey: Separating Keys from Values in SSD-conscious Storage",
+   "group": "systems",
+   "id": "lu2016wisckey",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "Match. Only the USENIX presentation page was fetched, not the paper PDF.",
+   "pages": "133-148",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Lu et al., WiscKey (FAST 2016)",
+   "supplied_url": "https://www.usenix.org/conference/fast16/technical-sessions/presentation/lu",
+   "system_kind": "LSM-tree key-value store with key-value separation for SSDs (LevelDB-based)",
+   "venue": "14th USENIX Conference on File and Storage Technologies (FAST '16), Santa Clara, CA",
+   "year": 2016
+  },
+  {
+   "authoritative_url": "https://ieeexplore.ieee.org/document/9563237",
+   "authors": [
+    "Kai Lu",
+    "Nannan Zhao",
+    "Jiguang Wan",
+    "Changhong Fei",
+    "Wei Zhao",
+    "Tongliang Deng"
+   ],
+   "baselines": "RocksDB (per abstract); Ceph metadata store comparison",
+   "claims": [
+    {
+     "claim": "Read performance improved 7x to 12x over RocksDB without loss of write performance.",
+     "pointer": "Abstract",
+     "scope": "Abstract-level; workload conditions not seen"
+    },
+    {
+     "claim": "Used for Ceph metadata storage, improving Ceph read performance by 20%-60%.",
+     "pointer": "Abstract",
+     "scope": "Abstract-level"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract only)",
+   "doi": "10.1109/TPDS.2021.3118599",
+   "fetched_title": "TridentKV: A Read-Optimized LSM-Tree Based KV Store via Adaptive Indexing and Space-Efficient Partitioning",
+   "group": "systems",
+   "id": "lu2022tridentkv",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "Match (IEEE page read in the browser pane; metadata taken from the page's own metadata object). Early-access 2021 (Oct), issue date 1 Aug 2022; cite as 2022 vol 33 no 8.",
+   "pages": "1953-1966",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Lu et al., TridentKV",
+   "supplied_url": "https://ieeexplore.ieee.org/document/9563237/",
+   "system_kind": "RocksDB-based LSM KV store with adaptive learned index for file lookup, partitioning for read-after-delete, SPDK/async reads; also used for Ceph metadata",
+   "venue": "IEEE Transactions on Parallel and Distributed Systems, vol. 33, no. 8",
+   "year": 2022
+  },
+  {
+   "authoritative_url": "https://www.vldb.org/pvldb/vol14/p1-marcus.pdf",
+   "authors": [
+    "Ryan Marcus",
+    "Andreas Kipf",
+    "Alexander van Renen",
+    "Mihail Stoian",
+    "Sanchit Misra",
+    "Alfons Kemper",
+    "Thomas Neumann",
+    "Tim Kraska"
+   ],
+   "baselines": "RMI (tuned with CDFShop), PGM, RadixSpline versus BTree (STX), IBTree, ART, FAST, FST, Wormhole, RobinHash, plus binary search (BS) and radix binary search (RBS)",
+   "claims": [
+    {
+     "claim": "Learned indexes provided Pareto-dominant performance/size behavior in read-only in-memory workloads over a dense array; dominance sometimes diminished but persisted across dataset size, key size, fences, cold caches, multithreading.",
+     "pointer": "Sec 6 Conclusion; Abstract",
+     "scope": "Read-only, in-memory, dense array, single machine; not updates"
+    },
+    {
+     "claim": "Fair-comparison practices the paper uses/argues for: tuned baselines (original authors' implementations), real-world datasets because synthetic data is 'surprisingly easy to learn', size-vs-lookup-time sweeps, tuning RMIs automatically with CDFShop, reporting build times (excluding tuning time).",
+     "pointer": "Sec 1 (motivation); Sec 4.1; Sec 4.6 build times",
+     "scope": "No explicit numbered checklist of what must be reported was found in the fetched text; this list is my synthesis of stated practices"
+    },
+    {
+     "claim": "Recommends that future researchers test index structures with memory fences to measure benefit from instruction reordering, and ideally evaluate within a specific application.",
+     "pointer": "Sec 4.4 (end), just before Sec 4.5",
+     "scope": "Explicit recommendation in text"
+    },
+    {
+     "claim": "Cache misses played the largest explanatory role but no single metric explains performance; RMIs had best performance/size but longest build; RS and PGM build faster with slightly slower lookups.",
+     "pointer": "Sec 6 Conclusion",
+     "scope": "Their hardware (Xeon Gold 6230, 256 GB)"
+    }
+   ],
+   "datasets": "Four real datasets of 200M 64-bit keys: amzn, face, osm, wiki; plus synthetic comparisons and scaled sizes",
+   "doi": "10.14778/3421424.3421425",
+   "fetched_title": "Benchmarking Learned Indexes",
+   "group": "systems",
+   "id": "marcus2020benchmarking",
+   "key_type": "Unsigned 64-bit integers (200M keys, 8-byte payloads) in the main study; a 32-bit amzn variant is also tested (Sec 4.2.2)",
+   "link_verdict": "match",
+   "mismatch_note": "PVLDB lists the paper as volume 14 (2021 reference year printed in the PDF: 'PVLDB, 14(1): 1-13, 2021'); the PDF metadata shows it was created September 2020 and it was presented at VLDB 2021. I record the printed reference year 2021 in BibTeX and note 2020 as the preprint year. Artifact: https://learned.systems/sosd.",
+   "pages": "1-13",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Marcus et al., Benchmarking Learned Indexes",
+   "supplied_url": "https://www.vldb.org/pvldb/vol14/p1-marcus.pdf",
+   "system_kind": "In-memory read-only index benchmark (SOSD) over a dense sorted array",
+   "venue": "Proceedings of the VLDB Endowment (PVLDB) 14(1)",
+   "year": 2020
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1007/s002360050048",
+   "authors": [
+    "Patrick O'Neil",
+    "Edward Cheng",
+    "Dieter Gawlick",
+    "Elizabeth O'Neil"
+   ],
+   "baselines": null,
+   "claims": [],
+   "datasets": null,
+   "doi": "10.1007/s002360050048",
+   "fetched_title": "The log-structured merge-tree (LSM-tree)",
+   "group": "systems",
+   "id": "oneil1996lsm",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "Metadata from the Crossref record only (volume 33, issue 4, issued June 1996); the Springer page was not fetched and no abstract was seen.",
+   "pages": "351-385",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "O'Neil et al., The Log-Structured Merge-Tree (Acta Informatica 1996) [no link supplied]",
+   "supplied_url": null,
+   "system_kind": "Disk-based index structure (LSM-tree)",
+   "venue": "Acta Informatica 33(4)",
+   "year": 1996
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2609.02328",
+   "authors": [
+    "Atsuki Sato",
+    "Martin Aumuller",
+    "Yusuke Matsui"
+   ],
+   "baselines": "Not applicable (attack paper); transfer to other PLA-based learned indexes",
+   "claims": [
+    {
+     "claim": "PGM-attack: poisoning 10% of keys can raise the segment count up to 120x; segment-count upper bound is within 1.92x of the attack result, so it reaches at least 52% of the optimum; index size inflates by up to 120x.",
+     "pointer": "Abstract",
+     "scope": "Abstract-level; datasets not seen; preprint, not peer-reviewed"
+    }
+   ],
+   "datasets": "Not found in fetched text",
+   "doi": "10.48550/arXiv.2609.02328",
+   "fetched_title": "Poisoning Attacks on the PGM-index",
+   "group": "systems",
+   "id": "sato2026pgmattack",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "arXiv ID exists and is on-topic (poisoning the PGM-index). It is a preprint submitted 2 Sep 2026, not the PGM-index paper itself; do not cite as the PGM source. The label gives no title or authors, so the match is by topic only.",
+   "pages": null,
+   "resolved": true,
+   "setting": null,
+   "status": "preprint",
+   "supplied_label": "PGM preprint (security/poisoning context)",
+   "supplied_url": "https://arxiv.org/abs/2609.02328",
+   "system_kind": "Security analysis of the PGM-index (in-memory learned index, optimal PLA)",
+   "venue": "arXiv preprint 2609.02328 (cs.DB; cs.CR; cs.LG)",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3575693.3575744",
+   "authors": [
+    "Jinghan Sun",
+    "Shaobo Li",
+    "Yunxin Sun",
+    "Chao Sun",
+    "Dejan Vucinic",
+    "Jian Huang"
+   ],
+   "baselines": "DFTL and SFTL",
+   "claims": [
+    {
+     "claim": "Reduces address-mapping-table memory by 2.9x and improves storage performance by 1.4x on average versus state-of-the-art FTL schemes.",
+     "pointer": "Abstract",
+     "scope": "Simulator plus open-channel SSD prototype; averages over workloads"
+    },
+    {
+     "claim": "Out-of-band metadata verification tolerates mispredictions; flash allocation and dynamic segment compaction support the learned segments.",
+     "pointer": "Abstract",
+     "scope": "Design"
+    }
+   ],
+   "datasets": "Storage workloads including MSR Cambridge and FIU traces (names visible in figures), plus prototype workloads",
+   "doi": "10.1145/3575693.3575744",
+   "fetched_title": "LeaFTL: A Learning-Based Flash Translation Layer for Solid-State Drives",
+   "group": "systems",
+   "id": "sun2023leaftl",
+   "key_type": "Logical page addresses (LPAs) mapped to physical page addresses; error parameter gamma controls segment tolerance",
+   "link_verdict": "match",
+   "mismatch_note": "Match. Author-hosted PDF; DOI and page range confirmed via Crossref.",
+   "pages": "442-456 (Crossref; the ACM reference line in the PDF says 15 pages)",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "LeaFTL (ASPLOS 2023)",
+   "supplied_url": "https://jianh.web.engr.illinois.edu/papers/leaftl-asplos2023.pdf",
+   "system_kind": "SSD flash translation layer (firmware) using learned linear segments for logical-to-physical mapping; validated simulator and a real 1 TB open-channel SSD board",
+   "venue": "ASPLOS '23 (28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2), Vancouver, BC, March 25-29, 2023",
+   "year": 2023
+  },
+  {
+   "authoritative_url": "https://arxiv.org/abs/2605.23815",
+   "authors": [
+    "Shubham Vashisth",
+    "Olivier Michaud",
+    "Bettina Kemme",
+    "Oana Balmau"
+   ],
+   "baselines": "Not found in fetched text ('state-of-the-art systems')",
+   "claims": [
+    {
+     "claim": "Up to 1.5x higher write throughput and 2.1x higher read throughput than state-of-the-art systems.",
+     "pointer": "Abstract",
+     "scope": "Abstract-level only; preprint"
+    },
+    {
+     "claim": "Frequent Memtable replacement stops models adapting; fixed by reusing structural knowledge across Memtable instances; read-only learned index made block-aware for worst-case single-I/O lookups.",
+     "pointer": "Abstract",
+     "scope": "Design"
+    }
+   ],
+   "datasets": "Not found in fetched text ('large-scale, varied workloads')",
+   "doi": "10.48550/arXiv.2605.23815",
+   "fetched_title": "A Pragmatic Approach to Learned Indexing in RocksDB: Targeted Optimizations with Minimal System Modification",
+   "group": "systems",
+   "id": "vashisth2026pragmatic",
+   "key_type": "Not found in fetched text (abstract only)",
+   "link_verdict": "match",
+   "mismatch_note": "arXiv ID exists and title matches the label. Submitted 22 May 2026 (v1); no journal reference listed.",
+   "pages": null,
+   "resolved": true,
+   "setting": null,
+   "status": "preprint",
+   "supplied_label": "A Pragmatic Approach to Learned Indexing in RocksDB (preprint)",
+   "supplied_url": "https://arxiv.org/abs/2605.23815",
+   "system_kind": "RocksDB extension (MountDB) with off-the-shelf learned indexes for Memtables and on-disk files",
+   "venue": "arXiv preprint 2605.23815 [cs.DB]",
+   "year": 2026
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1109/ICDE60146.2024.00010",
+   "authors": [
+    "Yi Wang",
+    "Jianan Yuan",
+    "Shangyu Wu",
+    "Huan Liu",
+    "Jiaxian Chen",
+    "Chenlin Ma",
+    "Jianbin Qin"
+   ],
+   "baselines": "Not found in fetched text (abstract says 'representative schemes')",
+   "claims": [
+    {
+     "claim": "Decoupled KV table avoids reading irrelevant data; learned index Leader combines precise and approximate models; redirect mechanism reduces misprediction cost; significant read gains reported.",
+     "pointer": "Abstract (CityU record)",
+     "scope": "Abstract-level only; no numbers seen"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract says several datasets and workloads)",
+   "doi": "10.1109/ICDE60146.2024.00010",
+   "fetched_title": "LeaderKV: Improving Read Performance of KV Stores via Learned Index and Decoupled KV Table",
+   "group": "systems",
+   "id": "wang2024leaderkv",
+   "key_type": "Not found in fetched text (DobLIX paper says LeaderKV, like TridentKV and Bourbon, is limited to fixed key sizes)",
+   "link_verdict": "match",
+   "mismatch_note": "Match, but the fetched page is a CityU institutional repository record, not the IEEE page; DOI and pages come from that record and were not cross-checked at IEEE Xplore.",
+   "pages": "29-41",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Wang et al., LeaderKV",
+   "supplied_url": "https://scholars.cityu.edu.hk/en/publications/leaderkv-improving-read-performance-of-kv-stores-via-learned-inde/",
+   "system_kind": "LSM-tree KV store with learned index (Leader) and decoupled KV table (DK-Table)",
+   "venue": "2024 IEEE 40th International Conference on Data Engineering (ICDE), Utrecht, Netherlands",
+   "year": 2024
+  },
+  {
+   "authoritative_url": "https://doi.org/10.1145/3769800",
+   "authors": [
+    "Hui Wang",
+    "Xin Wang",
+    "Jiake Ge",
+    "Yunpeng Chai",
+    "Lei Liang",
+    "Peng Yi"
+   ],
+   "baselines": "Not found in fetched text ('other state-of-the-art learned indexes')",
+   "claims": [
+    {
+     "claim": "Cost-minimization models give an updatable framework LIFT with the best time-space tradeoff across workloads and datasets in the authors' evaluation.",
+     "pointer": "Abstract (OpenAlex/Crossref)",
+     "scope": "Abstract-level only"
+    },
+    {
+     "claim": "Structural adjustment mechanisms counter existing poisoning attacks without additional cost.",
+     "pointer": "Abstract (OpenAlex/Crossref)",
+     "scope": "Abstract-level; attack set not seen"
+    }
+   ],
+   "datasets": "Not found in fetched text (abstract says 'various workloads and datasets')",
+   "doi": "10.1145/3769800",
+   "fetched_title": "High Performance or Low Memory? An Updatable Learned Index Framework for Time-Space Tradeoff (title from Crossref and OpenAlex; the ACM page itself returned HTTP 403 / Cloudflare challenge and was not read)",
+   "group": "systems",
+   "id": "wang2025lift",
+   "key_type": "Not found in fetched text",
+   "link_verdict": "match",
+   "mismatch_note": "DOI resolves in Crossref and OpenAlex to a paper whose abstract names LIFT, so the label matches. The ACM landing page could not be fetched (403), so metadata is second-hand: requires verification at the publisher. Note LIFT is an in-memory updatable learned index framework, NOT an LSM-tree system; it addresses poisoning robustness structurally.",
+   "pages": "1-26 (as given by Crossref/OpenAlex; ACM article number not confirmed)",
+   "resolved": false,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Wang et al., LIFT",
+   "supplied_url": "https://dl.acm.org/doi/10.1145/3769800",
+   "system_kind": "In-memory updatable learned index framework (time-space tradeoff, poisoning-resistant structural adjustments)",
+   "venue": "Proceedings of the ACM on Management of Data (PACMMOD) 3(6)",
+   "year": 2025
+  },
+  {
+   "authoritative_url": "https://www.vldb.org/pvldb/vol19/p3034-zhao.pdf",
+   "authors": [
+    "Guangxun Zhao",
+    "Yongjie Zhu",
+    "Charles Jaranilla",
+    "Seehwan Yoo",
+    "Jongmoo Choi"
+   ],
+   "baselines": "Vanilla RocksDB-style LSM-tree, WiscKey-style KV separation, and Bourbon. TridentKV and LeaderKV are discussed but not run (no public production-ready implementations, per the paper)",
+   "claims": [
+    {
+     "claim": "Two mismatches identified: learned indexes change the SSTable-sizing read/write tradeoff, and fixed error bounds cannot adapt to key-distribution shifts caused by compactions.",
+     "pointer": "Abstract; Sec 1",
+     "scope": "Analytical framing in the paper"
+    },
+    {
+     "claim": "Level-Aware Compaction (LAC) sizes SSTables per level (S_i = S_0 x D^i); Wild-Learning is an RL controller tuning LAC-degree and per-SSTable error bound.",
+     "pointer": "Abstract; Sec 5.6.5 for the sizing rule",
+     "scope": "Design"
+    },
+    {
+     "claim": "Headline: up to 2.01x write throughput, 1.52x read throughput, 36% less write stall time, 78.4% fewer compactions versus state-of-the-art learned-index/LSM integration (Bourbon).",
+     "pointer": "Abstract; Sec 1; Sec 5.1.1",
+     "scope": "SOSD datasets and YCSB; the 2.01x is write-only, 1.36x-1.52x is read-only over Bourbon (Sec 5.1.1)"
+    },
+    {
+     "claim": "Conclusion: scaling SSTable size per level (small at write-heavy upper levels, large at read-heavy deep levels) plus adaptive error bounds improves the read/write tradeoff; future work on joint or hierarchical RL.",
+     "pointer": "Sec 7 Conclusion",
+     "scope": "Author conclusion; it does not argue that learned indexes are unsuitable for LSM trees, it argues the two must be co-tuned"
+    }
+   ],
+   "datasets": "SOSD real-world datasets OSM, Fb, Wiki, Book (64M KV pairs in micro-benchmarks); YCSB A-F with 50M loaded pairs and 10M operations; several storage devices (SATA SSD default)",
+   "doi": "10.14778/3836663.3836671",
+   "fetched_title": "Rethinking Learned Index and LSM-tree Integration",
+   "group": "systems",
+   "id": "zhao2026wildturkey",
+   "key_type": "Micro-benchmarks use 16-byte keys and 100-byte values (Sec 5 setup); learned-index key domain follows SOSD 64-bit integer datasets (inferred from SOSD usage, not stated in the text I read)",
+   "link_verdict": "match",
+   "mismatch_note": "Title and first author match. 'Wild Turkey' is the name of the proposed system inside the paper, not the paper title. Crossref confirms vol 19 issue 11, pp. 3034-3047, issued 2026-07-01. Artifact: https://github.com/ErosBryant/WildTurkey (from the paper).",
+   "pages": "3034-3047",
+   "resolved": true,
+   "setting": null,
+   "status": "peer-reviewed",
+   "supplied_label": "Zhao et al., Rethinking Learned Index and LSM-tree Integration (a.k.a. Wild Turkey)",
+   "supplied_url": "https://www.vldb.org/pvldb/vol19/p3034-zhao.pdf",
+   "system_kind": "LSM-tree key-value store integrated with learned indexes (Bourbon-style), adding level-aware compaction and a reinforcement-learning controller; built on LevelDB-lineage code with KV separation",
+   "venue": "Proceedings of the VLDB Endowment (PVLDB) 19(11)",
+   "year": 2026
+  }
+ ]
+}

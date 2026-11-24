@@ -27,6 +27,7 @@ Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `di
 | `registry.to_json()` | Returns canonical UTF-8 bytes without a final newline. `registry.sha256` is the digest of these exact bytes. |
 | `registry.check_freshness(now)` | Requires a timezone-aware UTC `datetime` and the snapshot validity interval. Returns `None` or raises `RegistryError`. |
 | `registry.expand(code)` | Validates and resolves the exact envelope to a frozen `Identity`. Invalid envelopes, wrong scope and missing values raise `RegistryError`. |
+| `registry.expand_decoded(parsed)` | Resolves a `Code` that `decode` already returned, with the same scope test, result, and errors as `expand`. Use it to decode an envelope once and probe several snapshots. `Code` validates its own fields; only `decode` checks the transcription checksum. |
 | `registry.verify_mapping(canonical_id, code)` | Checks local binding equality. Returns false for a malformed, out-of-scope, or missing value or an identity mismatch. |
 | `diff_registries(old, new)` | Reports changes and both snapshots' identities. Requires matching namespaces. |
 | `validate_update(old, new)` | Enforces update policy on this pair. Returns `None` or raises `RegistryError`. |
@@ -34,7 +35,11 @@ Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `di
 
 `Registry.entries` is a UUID-ordered tuple. Each `Identity` exposes `canonical_id`, `callsign`, `code_value` in lowercase hexadecimal, and a sorted tuple of `tags`. Its `to_dict()` constructs a detached dictionary with a list of tags. Snapshots also expose `namespace`, `epoch`, `version`, `generated`, and `expires`. Membership checks take no clock by themselves. [Registry contract](registry-format.md)
 
+`callsigner.limits` defines every input ceiling once: registry bytes and entries, graph bytes, portfolio specification bytes, grid size, and seed length. The registry, graph, portfolio, and CLI modules import them. [The lookup invariants](lookup-invariants.md) give the decision table for hits, misses, wrong scope, malformed envelopes, and invalid or stale snapshots.
+
 ## Project graph
+
+`graph.resolve_decoded(parsed)` is the graph counterpart of `registry.expand_decoded`.
 
 Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_schema` from `callsigner.project`.
 
