@@ -20,6 +20,7 @@ RECEIPT = ROOT / "experiments/lookup/evidence/measurements.json"
 TEMPLATE = ROOT / "scripts/templates/08_supplement_lookup.md.in"
 LEDGER = ROOT / "docs/research/claim-ledger.json"
 REPLICATES = ROOT / "experiments/lookup/evidence/replicates.json"
+EXTENSIONS = ROOT / "experiments/lookup/evidence/extensions.json"
 INK, MUTED, RULE, GRID, RED, PALE = "#232323", "#4f4f4f", "#7a7a7a", "#e5e5e5", "#b3261e", "#cfcfcf"
 MODEL_EPSILON = 8
 
@@ -813,10 +814,123 @@ In-memory index results, I/O-bound store results, and firmware results are not c
 {chr(10).join(claims)}"""
 
 
+def extensions_document() -> str:
+    d = json.loads(EXTENSIONS.read_text(encoding="utf-8"))
+    disk = d["disk"]
+    cold = disk["cold_process_milliseconds"]
+    names = {"registry_json_validate_then_lookup": "Validate the registry JSON, then look up",
+             "compact_store_verified": "Open the compact store, check its trailer, look up",
+             "compact_store_unverified": "Open the compact store without the trailer check",
+             "sqlite": "Open the SQLite file and select"}
+    cold_table = table(["Cold process, one lookup", "Median", "Samples"],
+                       [[names[key], duration(cold[key]["p50"] * 1e6), str(cold[key]["samples_per_run"])]
+                        for key in names], "lrr")
+    layout_rows = []
+    for row in disk["layouts"]:
+        layout_rows.append([
+            row["layout"], size(row["payload_bytes"]) if row["payload_bytes"] else "entry only",
+            size(row["file_bytes"]), duration(row["lookup_nanoseconds"]["p50"]),
+            f"{row['bytes_read_per_lookup']:,.0f}" if "bytes_read_per_lookup" in row else "",
+            str(row.get("pages_touched_per_hit_median", "")),
+            number(row["key_scan_pages"]) if "key_scan_pages" in row else ""])
+    layout_table = table(["Layout", "Record padded to", "File", "Warm lookup p50",
+                          "Bytes read per lookup", "Pages per hit", "Pages for a key scan"],
+                         layout_rows, "llrrrrr")
+    rejection_table = table(["File offered", "Result"],
+                            [[key, f"`{value}`"] for key, value in sorted(disk["rejections"].items())])
+    labels = (("bloom", "Bloom"), ("partitioned", "Partitioned"), ("cascade", "Cascade"),
+              ("counting", "Counting"))
+    # The memos state these comparisons; refuse to render from a receipt that differs.
+    for row in d["filter_variants"]:
+        rate = {key: row["filters"][key]["false_positive_rate"] for key, _ in labels}
+        others = [rate[key] for key in ("partitioned", "cascade", "counting")]
+        if row["population"] == "derived" and min(others) <= rate["bloom"]:
+            raise ValueError("a filter variant beats the Bloom filter for derived values")
+        if (row["population"] != "derived" and row["negatives"] == "uniform"
+                and min(rate["partitioned"], rate["cascade"]) >= rate["bloom"]):
+            raise ValueError("the learned variants no longer win on clustered values")
+    if not (cold["registry_json_validate_then_lookup"]["p50"]
+            > 2 * cold["compact_store_verified"]["p50"]
+            and all(value != "admitted" for value in disk["rejections"].values())
+            and disk["interrupted_write_keeps_published_file"]):
+        raise ValueError("the receipt no longer supports the file-store text")
+    variant_rows = []
+    for row in d["filter_variants"]:
+        cells = [row["population"], row["negatives"], str(row["bits_per_key"])]
+        for key, _ in labels:
+            item = row["filters"][key]
+            cells.append(f"{100 * item['false_positive_rate']:.2f}% in {size(item['bytes'])}")
+        variant_rows.append(cells)
+    variant_table = table(["Population", "Negatives", "Bits per key",
+                           *(f"{title} false positives" for _, title in labels)], variant_rows,
+                          "llrrrrr")
+    certainty_rows = []
+    for row in d["filter_variants"]:
+        if row["bits_per_key"] != 16:
+            continue
+        levels = row["counting_certainty"]
+        certainty_rows.append([row["population"], row["negatives"],
+                               *(f"{100 * levels[k]['member_share']:.0f}% of {number(levels[k]['positives'])}"
+                                 if k in levels else "" for k in ("1", "2", "3+"))])
+    certainty_table = table(["Population", "Negatives", "Smallest counter 1", "Smallest counter 2",
+                             "Smallest counter 3 or more"], certainty_rows, "llrrr")
+    disclosure_rows = []
+    for row in d["disclosure"]:
+        status, skew, member = (row["status_uniform_prior"], row["status_skewed_prior"],
+                                row["membership_uniform_prior"])
+        disclosure_rows.append([
+            row["fixture"], row["selection"], str(row["candidates"]), str(status["classes"]),
+            f"{status['information_bits']:.3f} of {status['prior_entropy_bits']:.3f}",
+            f"{status['best_guess_before']:.3f} to {status['best_guess_after']:.3f}",
+            f"{member['information_bits']:.3f}",
+            f"{skew['information_bits']:.3f} of {skew['prior_entropy_bits']:.3f}"])
+    disclosure_table = table(["Fixture", "Columns seen", "Candidates", "Status classes",
+                              "Bits learned, uniform prior", "Best one guess, uniform prior",
+                              "Bits from membership alone", "Bits learned, 1/rank prior"],
+                             disclosure_rows, "llrrrrrr")
+    return f"""# Lookup follow-up measurements
+
+Generated by `scripts/generate_lookup_evidence.py` from `experiments/lookup/evidence/extensions.json`. Do not edit this file by hand.
+
+Source commit `{d['source_commit']}` (clean tree: {str(d['source_clean']).lower()}), CPython {d['python']}, {d['platform']}. Timings are unprofiled observations from one machine. The disclosure table is exact arithmetic over tracked fixtures, and the generator's `--check` recomputes it.
+
+## Disclosure from the status pattern of each fixture
+
+{disclosure_table}
+
+A recipient who knows the fixture's rows and sees one envelope's statuses across the named columns learns which class of rows it belongs to. "Bits learned" is the entropy of that class under the stated prior, out of the prior's entropy. "Best one guess" is the chance of naming the exact row before and after seeing the statuses. Membership alone reduces each cell to whether the registry bound the value, which is what a recipient without the graph sees. The 1/rank prior weights the i-th row by 1/i. A full view types every row, so its pattern separates nothing. These are properties of small fixtures under two stated priors and do not transfer to another population or prior.
+
+## File-resident store on {number(disk['entries'])} entries
+
+{cold_table}
+
+A new process that opens a locally built store instead of validating the registry JSON skips the admission cost, which is the difference between the first row and the others. The store is trustworthy only as a cache built locally from a snapshot that was admitted once: it is bound to the registry digest and its trailer detects damage, but it is not validated against the schema again.
+
+{layout_table}
+
+`separated` keeps the 16-byte keys together and reaches each value through an offset. `inline` stores each value in a fixed slot after its key. A page is {disk['page_bytes']} bytes. A point lookup reads about the same bytes either way. A scan over keys alone touches every value's pages in the inline layout and only the key block when values are separated, and the gap grows with record size. The SQLite table is declared `WITHOUT ROWID`, so a padded record spills to an overflow page and its file grows in page-size steps.
+
+{rejection_table}
+
+An interrupted write left a `.pending` file beside the published store and the published store still opened: {str(disk['interrupted_write_keeps_published_file']).lower()}.
+
+## Filter variants on {number(d['filter_variants'][0]['keys'])} keys
+
+{variant_table}
+
+Each cell is the observed false-positive rate on held-out negatives and the filter's size. The cascade is a pre-filter followed by the partitioned score filter, the smallest instance of the cascaded design, without its optimizer. The counting filter spends four bits per cell, so an equal byte budget buys a quarter of the cells.
+
+{certainty_table}
+
+The counting filter's smallest counter is a certainty signal. Each cell gives the share of positives at that counter value that were members, with members and negatives probed in equal numbers, at sixteen bits per key.
+"""
+
+
 def outputs() -> dict[Path, str]:
     e = Evidence(json.loads(RECEIPT.read_text(encoding="utf-8")))
     return {
         ROOT / "docs/research/claim-ledger.md": claim_ledger(),
+        ROOT / "docs/research/lookup-extensions.md": extensions_document(),
         ROOT / "docs/research/lookup-evidence.md": evidence_document(e),
         ROOT / "manuscript/08_supplement_lookup.md": manuscript_section(e),
         ROOT / "docs/figures/lookup-phases.svg": phases_figure(e),
@@ -831,6 +945,12 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true", help="compare the tracked outputs")
     arguments = parser.parse_args(argv)
     stale = []
+    if arguments.check:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from experiments.lookup.extra import disclosure
+        if disclosure() != json.loads(EXTENSIONS.read_text(encoding="utf-8"))["disclosure"]:
+            stale.append("experiments/lookup/evidence/extensions.json (disclosure)")
     for path, content in outputs().items():
         if arguments.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:

@@ -1,6 +1,6 @@
 # Proposal: a portable portfolio evidence manifest
 
-Status: proposal. Version 1 exports are unchanged. The worked examples already ship per-fixture receipts. This proposal names their common shape so that a bundle can be checked by one verifier.
+Status: implemented at example level. `examples/_common/evidence-manifest-v1.schema.json` is the schema and `examples/_common/manifest.py` builds a manifest from a standalone receipt and verifies one against a bundle directory. Version 1 exports are unchanged, and no package API is added.
 
 ## What a manifest is
 
@@ -27,7 +27,7 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 }
 ```
 
-This is the shape of the existing `callsigner-standalone-example-v1` receipts with a general name and an `inputs` block. Those receipts carry the same fields under their current format string. No schema file or converter is written yet: the three standalone cases in `examples/case_portfolios/` are the reference bundles a schema would be drawn from.
+This is the shape of the existing `callsigner-standalone-example-v1` receipts with a general name and an `inputs` block. `manifest.from_receipt` restates a receipt and its export in this form. The three standalone cases in `examples/case_portfolios/` are the reference bundles: emit one with `replay.py <case> --emit DIR`, and the files it writes verify against the manifest built from its receipt.
 
 ## Rules
 
@@ -54,7 +54,7 @@ A verifier therefore rechecks the last four for every view. The standalone cases
 
 ## Failure vectors
 
-A verifier for this manifest must reject each of the following. The existing example tests already cover the ones marked with their test module.
+`manifest.verify` rejects each of the following with a stable code. `tests/test_extensions.py` exercises every row on the Workshop bundle.
 
 | Vector | Covered today |
 | --- | --- |
@@ -64,7 +64,7 @@ A verifier for this manifest must reject each of the following. The existing exa
 | A graph bound to another registry | `tests/test_lookup_core.py` |
 | A missing typed record, reported as `unavailable` | `tests/test_case_portfolios.py` |
 | A missing edge between present records | `tests/test_example_citations.py` |
-| A path that escapes the bundle, a manifest over its size limit, more files than the limit | Not yet: these belong to the manifest verifier, which is not written |
+| A path with `..`, a leading `/`, or a dot segment; a symlink; a manifest over 64 KiB; more than 64 files; a manifest that lists itself; a non-canonical or duplicate-key manifest; a wrong format string; a scope that differs from a column's registry | `tests/test_extensions.py` |
 
 ## Relation to existing receipts
 
