@@ -1,4 +1,4 @@
-# Seed Library Exchange and one lookup answered four ways `(SEEDBANK/ib7j)` {#supplement-seedbank}
+# Seed Library Exchange and one lookup, four ways `(SEEDBANK/ib7j)` {#supplement-seedbank}
 
 A fictional seed library tests each lot for germination before listing it in a shared catalog. The grower circle owns the germination protocol, which has two revisions. The catalog stewards own the listing rules, which quote the current revision. This example asks two questions. Which records travel with each task? And does a lookup give the same answer when it runs through an optional index as when it runs through the registry's own dictionary?
 

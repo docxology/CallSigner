@@ -123,26 +123,26 @@ Each structure below is built on the same sorted keys and checked against the di
 
 | Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| dict-hex | 209 ns | 500 ns | 167 ns | 1.2 MiB |  |  |
-| dict-int | 84 ns | 167 ns | 83 ns | 991.0 KiB |  |  |
-| sorted-bisect | 208 ns | 417 ns | 208 ns | 156.2 KiB |  |  |
-| prefix-directory | 208 ns | 292 ns | 208 ns | 172.3 KiB |  |  |
-| uniform-interpolation | 291 ns | 417 ns | 292 ns | 156.3 KiB |  | 68 |
-| piecewise-linear, ε = 8 | 375 ns | 666 ns | 375 ns | 158.4 KiB | 50 | 8 |
-| recursive-linear, ε = 8 | 750 ns | 2.1 µs | 750 ns | 158.4 KiB | 50 | 8 |
-| radix-spline, ε = 8 | 500 ns | 750 ns | 500 ns | 174.6 KiB | 118 | 8 |
+| dict hex | 209 ns | 500 ns | 167 ns | 1.2 MiB |  |  |
+| dict int | 84 ns | 167 ns | 83 ns | 991.0 KiB |  |  |
+| sorted bisect | 208 ns | 417 ns | 208 ns | 156.2 KiB |  |  |
+| prefix directory | 208 ns | 292 ns | 208 ns | 172.3 KiB |  |  |
+| uniform interpolation | 291 ns | 417 ns | 292 ns | 156.3 KiB |  | 68 |
+| piecewise linear, ε = 8 | 375 ns | 666 ns | 375 ns | 158.4 KiB | 50 | 8 |
+| recursive linear, ε = 8 | 750 ns | 2.1 µs | 750 ns | 158.4 KiB | 50 | 8 |
+| radix spline, ε = 8 | 500 ns | 750 ns | 500 ns | 174.6 KiB | 118 | 8 |
 
 : Structures on 10,000 derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
 
 | Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| dict-int | 125 ns | 208 ns | 83 ns | 108.6 MiB |  |  |
-| sorted-bisect | 417 ns | 708 ns | 333 ns | 15.3 MiB |  |  |
-| prefix-directory | 209 ns | 458 ns | 208 ns | 16.3 MiB |  |  |
-| uniform-interpolation | 708 ns | 1.3 µs | 334 ns | 15.3 MiB |  | 1,135 |
-| piecewise-linear, ε = 8 | 542 ns | 958 ns | 459 ns | 15.5 MiB | 5,187 | 8 |
-| recursive-linear, ε = 8 | 917 ns | 1.3 µs | 792 ns | 15.5 MiB | 5,187 | 8 |
-| radix-spline, ε = 8 | 792 ns | 1.3 µs | 542 ns | 15.5 MiB | 11,559 | 8 |
+| dict int | 125 ns | 208 ns | 83 ns | 108.6 MiB |  |  |
+| sorted bisect | 417 ns | 708 ns | 333 ns | 15.3 MiB |  |  |
+| prefix directory | 209 ns | 458 ns | 208 ns | 16.3 MiB |  |  |
+| uniform interpolation | 708 ns | 1.3 µs | 334 ns | 15.3 MiB |  | 1,135 |
+| piecewise linear, ε = 8 | 542 ns | 958 ns | 459 ns | 15.5 MiB | 5,187 | 8 |
+| recursive linear, ε = 8 | 917 ns | 1.3 µs | 792 ns | 15.5 MiB | 5,187 | 8 |
+| radix spline, ε = 8 | 792 ns | 1.3 µs | 542 ns | 15.5 MiB | 11,559 | 8 |
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
