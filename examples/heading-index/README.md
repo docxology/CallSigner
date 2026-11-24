@@ -1,6 +1,6 @@
 # Manuscript heading callsigns
 
-The public fixture enrolls 16 main sections and 44 subsections as document
+The public fixture enrolls 17 main sections and 50 subsections as document
 records in the MANUSCRIPT project. The HTML headings combine a callsign word,
 a catalog number, and two emoji payload symbols. Subsections also show the
 first four symbols of the z-base-32 payload. LEAK/whyt 08.04 🎈🌻 points to the
@@ -9,7 +9,7 @@ fourth subsection of INFO, item 08 in the authored catalog. The
 envelopes to the digest of the [heading index](heading-index.json). The index
 supplies the UUID, source path, and stable HTML fragment for each label. It also
 names the parent main section of each subsection. The selected
-[registry](registry.json) and [graph](graph.json) contain 61 records, including
+[registry](registry.json) and [graph](graph.json) contain 68 records, including
 the project. Workshop and Archive carry their own project callsign prefixes
 in their [standalone supplements](../case_portfolios/README.md).
 
@@ -26,7 +26,7 @@ the document identity and title. The index supplies the parent INFO and reading
 location. Supply the complete envelope to the resolver. The HTML links below the cover let
 you copy the same envelope or open the subsection. The full offline index
 groups subsections under their main headings and offers all four fixture files.
-There are 256 possible two-symbol previews and 53 distinct pairs in the checked
+There are 256 possible two-symbol previews and 58 distinct pairs in the checked
 catalog. ABSTRACT and CITING both begin ⚓🔑. Use the whole envelope for resolution.
 
 ## Replay the same envelope across three views
