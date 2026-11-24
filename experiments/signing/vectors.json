@@ -1,0 +1,229 @@
+{
+ "anchors": {
+  "harbor": {
+   "55d2215d63ba0f40": "5d33568c19fa7bc092588cb1d744fd126157119d10ab5134932822ae168a6e40"
+  },
+  "yard": {
+   "4110efd0d35586dc": "db98ffdfa928a1be014a3c74e724e8e1135507452f5dcd50bd0dc3c80313f187"
+  }
+ },
+ "format": "callsigner-signed-manifest-vectors-v1",
+ "note": "Test keys derived from public labels. Signatures here authenticate nothing.",
+ "recomputed": {
+  "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+  "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+  "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b"
+ },
+ "signature_scheme": "Ed25519 (RFC 8032), over the canonical JSON of the statement",
+ "steps": [
+  {
+   "case": "valid signature by the namespace anchor",
+   "expected": "accepted",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "60746333cba70f0d451ce6daa00d33214dee265c80d77d7f7bbfa0da0ccb7182102ca47bce13ea871228e2af9bbdfa6f27011cd359eeb2f414c7ed21e0791802",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 12
+   }
+  },
+  {
+   "case": "replay of the same sequence number",
+   "expected": "rollback",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "60746333cba70f0d451ce6daa00d33214dee265c80d77d7f7bbfa0da0ccb7182102ca47bce13ea871228e2af9bbdfa6f27011cd359eeb2f414c7ed21e0791802",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 12
+   }
+  },
+  {
+   "case": "an anchor for another namespace signs for harbor",
+   "expected": "key-not-authorized-for-namespace",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "86bccfde699ba1f43e90e49d44a11d21a131dbcf1499a724124acd0a357ba218dfe01f52ea8b9c3267a1df41185dac627ef0295ed0291b0a7895640383a4b10f",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "4110efd0d35586dc",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 20
+   }
+  },
+  {
+   "case": "statement altered after signing",
+   "expected": "bad-signature",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "60746333cba70f0d451ce6daa00d33214dee265c80d77d7f7bbfa0da0ccb7182102ca47bce13ea871228e2af9bbdfa6f27011cd359eeb2f414c7ed21e0791802",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sequence": 12
+   }
+  },
+  {
+   "case": "correct key over digests the recipient did not compute",
+   "expected": "digest-mismatch",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "b64b7f94cabfcfd2f664427f3565feafc65f6e375550c6d0418253803bafa3e2538286731ae6a67acea50f6b9e8d69f3b32fe692cf613331b3bee4d03899f90b",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "sequence": 21
+   }
+  },
+  {
+   "case": "statement used after its expiry",
+   "expected": "expired",
+   "now": "2027-01-01T00:00:00Z",
+   "signature": "8a4ca3fcc6976698931c895feaf10ee3f2de217fb9a2f5df471f12708aa68135264ec35e962e03bf8cc32c98498880dbb9ed61932f5116c25304c755c03b7505",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 22
+   }
+  },
+  {
+   "case": "statement used before it was issued",
+   "expected": "not-yet-valid",
+   "now": "2026-11-01T00:00:00Z",
+   "signature": "d7f184e4e3636c44415d7cfec6dfe791e06666eb1c1abfd412066ef18fcff7f37394abd6ff7682f518af179b8af9700751bc390537571101b45bb2e7c552ef05",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 23
+   }
+  },
+  {
+   "case": "evidence manifest digest differs from the bundle",
+   "expected": "evidence-mismatch",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "4e5adb2b527616e8128684103716066f572b30c46315f41110d640691c9f7a4e22106c6fc2647c15f2d649d5c02f5d35329bf62110f735afc830cb3241c4e40d",
+   "statement": {
+    "evidence_manifest_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 24
+   }
+  },
+  {
+   "case": "rollover statement names the next key",
+   "expected": "accepted",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "a9395deb6ab8d5244b7d04481851ecd1f506a71f63912453fd07c2d64b039d2ff83f2599f4a04fb49be30ccf6ce9b4d474ebe0aeee864f2c44700c2addb99108",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "next_key": {
+     "from_sequence": 14,
+     "key_id": "7a74686a47e0ad12",
+     "public": "bc56a9dc8eaa47cf6f0c3115bf5aa4ff0c2708fd6caff9851a4a7dfb9925ae3a"
+    },
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 13
+   }
+  },
+  {
+   "case": "the new key signs from its starting sequence",
+   "expected": "accepted",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "3fdf86b8314d802f9dc010f825cc154bb2035ba756b1398eb25e3f8c3d1cee245089aaaf47377b8368000c6776f61a4a0b21b97b674cfc671fe92b8fbbf7810d",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "7a74686a47e0ad12",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 14
+   }
+  },
+  {
+   "case": "the retired key signs at or after the handover",
+   "expected": "retired-key",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "bacdf489fc9178736908e6f1e8f1e4a15cea13db4f9ae7fd1cf2418db5d38408eb355391fedbc1136ab52a3ee59ad2b7503970b43c060f2ef8e1825561a1af04",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "55d2215d63ba0f40",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 15
+   }
+  },
+  {
+   "case": "a lower sequence number after acceptance",
+   "expected": "rollback",
+   "now": "2026-11-25T00:00:00Z",
+   "signature": "5b62c09b2494f94f57f3281fea5710049761ee57bd1508471c8471fbec8379868c1c20f083ea7a9e3f5c54856597f9644b00cd1e65da36ba89ecbaba806a4e06",
+   "statement": {
+    "evidence_manifest_sha256": "a4cd9cac8e356254cadab445ea663392e94e65ccf0de0a8fb20fd80526ac714c",
+    "expires": "2026-12-24T00:00:00Z",
+    "format": "callsigner-signed-manifest-v1",
+    "graph_sha256": "3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756",
+    "issued": "2026-11-24T00:00:00Z",
+    "key_id": "7a74686a47e0ad12",
+    "namespace": "harbor",
+    "registry_sha256": "7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b",
+    "sequence": 13
+   }
+  }
+ ]
+}
