@@ -534,7 +534,11 @@ def source_binding() -> tuple[str, bool]:
     def git(*arguments):
         return subprocess.run(["git", "-C", str(ROOT), *arguments], stdin=subprocess.DEVNULL,
                               capture_output=True, text=True, check=True, timeout=30).stdout
-    return git("rev-parse", "HEAD").strip(), not git("status", "--porcelain").strip()
+    try:
+        return git("rev-parse", "HEAD").strip(), not git("status", "--porcelain").strip()
+    except (OSError, subprocess.SubprocessError):
+        # An unpacked source distribution has no commit to bind to.
+        return "not-a-git-checkout", False
 
 
 def main(argv=None) -> int:
