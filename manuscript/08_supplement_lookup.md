@@ -96,22 +96,22 @@ The entry ceiling is therefore not the working limit. With realistic labels and 
 
 A learned index is a model of key geometry. [@tbl:lookup-geometry] measures that geometry for four populations: HMAC-derived values, a dense counter, sixteen clustered issuers, and timestamp-shaped values. The first is what CallSigner issues. The others are assigned values a registry would also accept.
 
-| Population | Keys | Residual p50 | Residual max | Expected max, uniform model | Empty prefixes | Expected, uniform model | Largest prefix bucket |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| derived | 1,000 | 6 | 20 | 28 | 0.027 | 0.020 | 11 |
-| derived | 10,000 | 18 | 68 | 87 | 0.092 | 0.087 | 12 |
-| derived | 1,000,000 | 492 | 1,135 | 869 | 0.022 | 0.022 | 16 |
-| assigned-dense | 1,000 | 499 | 999 | 28 | 0.996 | 0.020 | 1,000 |
-| assigned-dense | 10,000 | 4,999 | 9,999 | 87 | 1.000 | 0.087 | 10,000 |
-| assigned-dense | 1,000,000 | 499,994 | 999,994 | 869 | 1.000 | 0.022 | 1,000,000 |
-| assigned-clustered | 1,000 | 159 | 333 | 28 | 0.938 | 0.020 | 85 |
-| assigned-clustered | 10,000 | 1,649 | 3,556 | 87 | 0.996 | 0.087 | 680 |
-| assigned-clustered | 1,000,000 | 164,927 | 359,702 | 869 | 1.000 | 0.022 | 62,906 |
-| assigned-timestamped | 1,000 | 494 | 994 | 28 | 0.996 | 0.020 | 1,000 |
-| assigned-timestamped | 10,000 | 4,940 | 9,940 | 87 | 1.000 | 0.087 | 10,000 |
-| assigned-timestamped | 1,000,000 | 494,000 | 993,998 | 869 | 1.000 | 0.022 | 816,651 |
+| Population | Keys | Residual max | Expected max | Empty prefixes | Expected empty |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| derived | 1,000 | 20 | 28 | 0.027 | 0.020 |
+| derived | 10,000 | 68 | 87 | 0.092 | 0.087 |
+| derived | 1,000,000 | 1,135 | 869 | 0.022 | 0.022 |
+| assigned-dense | 1,000 | 999 | 28 | 0.996 | 0.020 |
+| assigned-dense | 10,000 | 9,999 | 87 | 1.000 | 0.087 |
+| assigned-dense | 1,000,000 | 999,994 | 869 | 1.000 | 0.022 |
+| assigned-clustered | 1,000 | 333 | 28 | 0.938 | 0.020 |
+| assigned-clustered | 10,000 | 3,556 | 87 | 0.996 | 0.087 |
+| assigned-clustered | 1,000,000 | 359,702 | 869 | 1.000 | 0.022 |
+| assigned-timestamped | 1,000 | 994 | 28 | 0.996 | 0.020 |
+| assigned-timestamped | 10,000 | 9,940 | 87 | 1.000 | 0.087 |
+| assigned-timestamped | 1,000,000 | 993,998 | 869 | 1.000 | 0.022 |
 
-: Rank residual of the single uniform line of [@prop:uniform-residual], and occupancy of a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
+: Largest rank residual of the single uniform line of [@prop:uniform-residual], and the fraction of empty buckets in a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
 
 ![Largest rank error of the uniform predictor against population size, on logarithmic axes. Points are measured populations. The dashed line is the theoretical expectation $0.87\sqrt{n}$ for independent uniform values, an analytic model. The pale line $n$ marks a predictor that carries no information. Each point is one deterministic population, so there is no sampling interval to show.](../output/figures/lookup-residuals.png){#fig:lookup-residuals width=88%}
 
@@ -121,28 +121,28 @@ Derived values follow the uniform model: at 1,000,000 keys the measured maximum 
 
 Each structure below is built on the same sorted keys and checked against the dictionary on every probe, including both ends of the range and values adjacent to members. The rank models are a greedy piecewise-linear fit with exact integer slope bounds, a recursive index over those segments in the manner of the PGM-index [@ferragina2020pgm], and an error-bounded spline behind a radix table in the manner of RadixSpline [@kipf2020radixspline]. The declared error of eight positions is the setting Bourbon reports using [@dai2020bourbon]. These are pure-Python implementations compared with CPython's built-in dictionary and binary search, which run in C. The comparison is the one that matters for this package and says nothing about native implementations.
 
-| Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| dict-hex | 209 ns | 500 ns | 167 ns | 167 ns | 1.2 MiB | 1.2 MiB |  |  | 1.7 ms |
-| dict-int | 84 ns | 167 ns | 83 ns | 83 ns | 991.0 KiB | 991.0 KiB |  |  | 850.0 µs |
-| sorted-bisect | 208 ns | 417 ns | 167 ns | 208 ns | 507.7 KiB | 156.2 KiB |  |  | 350.0 µs |
-| prefix-directory | 208 ns | 292 ns | 208 ns | 208 ns | 523.8 KiB | 172.3 KiB |  |  | 1.2 ms |
-| uniform-interpolation | 291 ns | 417 ns | 250 ns | 292 ns | 507.7 KiB | 156.3 KiB |  | 68 | 1.0 ms |
-| piecewise-linear, ε = 8 | 375 ns | 666 ns | 333 ns | 375 ns | 514.2 KiB | 158.4 KiB | 50 | 8 | 4.8 ms |
-| recursive-linear, ε = 8 | 750 ns | 2.1 µs | 750 ns | 750 ns | 514.2 KiB | 158.4 KiB | 50 | 8 | 13.8 ms |
-| radix-spline, ε = 8 | 500 ns | 750 ns | 500 ns | 500 ns | 534.3 KiB | 174.6 KiB | 118 | 8 | 6.2 ms |
+| Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dict-hex | 209 ns | 500 ns | 167 ns | 1.2 MiB |  |  |
+| dict-int | 84 ns | 167 ns | 83 ns | 991.0 KiB |  |  |
+| sorted-bisect | 208 ns | 417 ns | 208 ns | 156.2 KiB |  |  |
+| prefix-directory | 208 ns | 292 ns | 208 ns | 172.3 KiB |  |  |
+| uniform-interpolation | 291 ns | 417 ns | 292 ns | 156.3 KiB |  | 68 |
+| piecewise-linear, ε = 8 | 375 ns | 666 ns | 375 ns | 158.4 KiB | 50 | 8 |
+| recursive-linear, ε = 8 | 750 ns | 2.1 µs | 750 ns | 158.4 KiB | 50 | 8 |
+| radix-spline, ε = 8 | 500 ns | 750 ns | 500 ns | 174.6 KiB | 118 | 8 |
 
-: Structures on 10,000 derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is repeated. {#tbl:lookup-backends}
+: Structures on 10,000 derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
 
-| Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| dict-int | 125 ns | 208 ns | 84 ns | 83 ns | 108.6 MiB | 108.6 MiB |  |  | 200.4 ms |
-| sorted-bisect | 417 ns | 708 ns | 333 ns | 333 ns | 49.6 MiB | 15.3 MiB |  |  | 100.6 ms |
-| prefix-directory | 209 ns | 458 ns | 208 ns | 208 ns | 50.6 MiB | 16.3 MiB |  |  | 242.7 ms |
-| uniform-interpolation | 708 ns | 1.3 µs | 542 ns | 334 ns | 49.6 MiB | 15.3 MiB |  | 1,135 | 244.7 ms |
-| piecewise-linear, ε = 8 | 542 ns | 958 ns | 417 ns | 459 ns | 50.2 MiB | 15.5 MiB | 5,187 | 8 | 711.4 ms |
-| recursive-linear, ε = 8 | 917 ns | 1.3 µs | 834 ns | 792 ns | 50.2 MiB | 15.5 MiB | 5,187 | 8 | 1.52 s |
-| radix-spline, ε = 8 | 792 ns | 1.3 µs | 542 ns | 542 ns | 50.6 MiB | 15.5 MiB | 11,559 | 8 | 830.8 ms |
+| Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dict-int | 125 ns | 208 ns | 83 ns | 108.6 MiB |  |  |
+| sorted-bisect | 417 ns | 708 ns | 333 ns | 15.3 MiB |  |  |
+| prefix-directory | 209 ns | 458 ns | 208 ns | 16.3 MiB |  |  |
+| uniform-interpolation | 708 ns | 1.3 µs | 334 ns | 15.3 MiB |  | 1,135 |
+| piecewise-linear, ε = 8 | 542 ns | 958 ns | 459 ns | 15.5 MiB | 5,187 | 8 |
+| recursive-linear, ε = 8 | 917 ns | 1.3 µs | 792 ns | 15.5 MiB | 5,187 | 8 |
+| radix-spline, ε = 8 | 792 ns | 1.3 µs | 542 ns | 15.5 MiB | 11,559 | 8 |
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
@@ -152,29 +152,21 @@ At registry size the hexadecimal dictionary answers in 209 ns and a dictionary k
 
 A filter in front of the lookup fares no better.
 
-| Population | Negatives | Bits per key | Score AUC | Bloom target | Bloom observed | Prefix-score observed | Bloom probe | Dictionary miss | Mapped-file miss | Bloom then mapped file |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| derived | uniform | 8 | 0.51 | 2.16% | 2.08% | 57.34% | 833 ns | 83 ns | 1.2 µs | 833 ns |
-| derived | uniform | 10 | 0.51 | 0.82% | 0.88% | 53.80% | 833 ns | 83 ns | 1.2 µs | 833 ns |
-| derived | uniform | 16 | 0.51 | 0.05% | 0.00% | 3.18% | 792 ns | 83 ns | 1.2 µs | 833 ns |
-| derived | near-member | 8 | 0.33 | 2.16% | 2.16% | 63.98% | 833 ns | 83 ns | 1.2 µs | 834 ns |
-| derived | near-member | 10 | 0.33 | 0.82% | 0.90% | 61.10% | 792 ns | 83 ns | 1.2 µs | 833 ns |
-| derived | near-member | 16 | 0.33 | 0.05% | 0.06% | 3.28% | 792 ns | 83 ns | 1.2 µs | 833 ns |
-| assigned-clustered | uniform | 8 | 1.00 | 2.16% | 2.64% | 0.02% | 791 ns | 83 ns | 1.2 µs | 833 ns |
-| assigned-clustered | uniform | 10 | 1.00 | 0.82% | 0.84% | 0.00% | 791 ns | 83 ns | 1.1 µs | 792 ns |
-| assigned-clustered | uniform | 16 | 1.00 | 0.05% | 0.02% | 0.00% | 791 ns | 83 ns | 1.1 µs | 792 ns |
-| assigned-clustered | near-member | 8 | 0.37 | 2.16% | 2.22% | 1.96% | 791 ns | 83 ns | 1.2 µs | 792 ns |
-| assigned-clustered | near-member | 10 | 0.37 | 0.82% | 0.62% | 0.88% | 791 ns | 83 ns | 1.2 µs | 792 ns |
-| assigned-clustered | near-member | 16 | 0.37 | 0.05% | 0.10% | 0.00% | 792 ns | 83 ns | 1.2 µs | 792 ns |
+| Population | Negatives | Score AUC | Bloom false positives | Prefix-score false positives | Bloom probe | Dictionary miss |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| derived | uniform | 0.51 | 0.88% | 53.80% | 833 ns | 83 ns |
+| derived | near-member | 0.33 | 0.90% | 61.10% | 792 ns | 83 ns |
+| assigned-clustered | uniform | 1.00 | 0.84% | 0.00% | 791 ns | 83 ns |
+| assigned-clustered | near-member | 0.37 | 0.62% | 0.88% | 791 ns | 83 ns |
 
-: Membership filters, measured on held-out negatives. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
+: Membership filters at ten bits per key, measured on held-out negatives. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
 
 A Bloom filter [@bloom1970] probe takes 833 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.2 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
 
-| Sidecar | Bytes | Segments | Proven error | Build | Admit | Lookup through sidecar | Exact lookup | Break-even lookups |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| sorted | 195.4 KiB | 0 | 0 | 4.3 ms | 3.6 ms | 500 ns | 167 ns | never |
-| piecewise-linear | 197.6 KiB | 50 | 8 | 8.4 ms | 5.6 ms | 625 ns | 167 ns | never |
+| Sidecar | Bytes | Build | Admit | Through sidecar | Exact | Break-even |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| sorted | 195.4 KiB | 4.3 ms | 3.6 ms | 500 ns | 167 ns | never |
+| piecewise-linear | 197.6 KiB | 8.4 ms | 5.6 ms | 625 ns | 167 ns | never |
 
 : Sidecars on 10,000 derived entries, measured through the resolver, with the break-even of [@eq:break-even] for one process. {#tbl:lookup-sidecar}
 
