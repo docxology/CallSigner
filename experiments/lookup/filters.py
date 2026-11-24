@@ -123,3 +123,61 @@ def prefix_signal(keys, negatives, prefix_bits: int = 12) -> float:
         ties = bisect_right(negative, score) - below
         wins += below + ties / 2
     return wins / (len(positive) * len(negative))
+
+
+class SandwichCascade:
+    """The smallest cascade: a pre-filter, then the score model and its backups.
+
+    The cascaded design chains models and filters and optimizes their sizes
+    jointly. This is its two-stage instance with a fixed split of the byte
+    budget, so it bounds what a cascade can do here without the optimizer.
+    A value must pass the pre-filter and then the partitioned score filter.
+    """
+
+    def __init__(self, keys, total_bits_per_key: float, pre_share: float = 0.3):
+        self.pre = Bloom(keys, max(1.0, total_bits_per_key * pre_share))
+        self.rest = PrefixScoreFilter(keys, max(1.0, total_bits_per_key * (1 - pre_share)))
+        if not all(key in self for key in keys):
+            raise AssertionError("filter does not admit every member")
+
+    def __contains__(self, key: int) -> bool:
+        return key in self.pre and key in self.rest
+
+    @property
+    def nbytes(self) -> int:
+        return self.pre.nbytes + self.rest.nbytes
+
+
+class CountingBloom:
+    """A counting Bloom filter with four-bit saturating counters.
+
+    The smallest counter among a value's cells is a certainty signal that a
+    plain bit filter cannot give: a member raises every one of its cells, so a
+    larger minimum is likelier to be a true member. Each cell costs four bits,
+    so at an equal byte budget it has a quarter of the cells.
+    """
+
+    def __init__(self, keys, bits_per_key: float):
+        self.cells = max(8, math.ceil(len(keys) * bits_per_key / 4))
+        self.hashes = max(1, round(bits_per_key / 4 * math.log(2)))
+        self.table = bytearray(self.cells)
+        for key in keys:
+            first, step = _hashes(key)
+            for i in range(self.hashes):
+                cell = (first + i * step) % self.cells
+                if self.table[cell] < 15:
+                    self.table[cell] += 1
+        if not all(key in self for key in keys):
+            raise AssertionError("filter does not admit every member")
+
+    def certainty(self, key: int) -> int:
+        """Smallest counter over the value's cells; zero proves absence."""
+        first, step = _hashes(key)
+        return min(self.table[(first + i * step) % self.cells] for i in range(self.hashes))
+
+    def __contains__(self, key: int) -> bool:
+        return self.certainty(key) > 0
+
+    @property
+    def nbytes(self) -> int:
+        return (self.cells + 1) // 2
