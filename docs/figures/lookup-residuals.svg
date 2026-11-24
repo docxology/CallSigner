@@ -27,26 +27,26 @@
     <rect x="178.0" y="360.5" width="14" height="14" fill="#232323"/>
     <rect x="394.7" y="293.1" width="14" height="14" fill="#232323"/>
     <rect x="828.0" y="161.7" width="14" height="14" fill="#232323"/>
-    <rect x="141" y="125" width="14" height="14" fill="#232323"/>
-    <text x="166.0" y="138.0" font-size="18" fill="#232323" text-anchor="start">assigned-clustered (measured)</text>
+    <rect x="565" y="199" width="14" height="14" fill="#232323"/>
+    <text x="590.0" y="212.0" font-size="16" fill="#232323" text-anchor="start">assigned-clustered (measured)</text>
     <rect x="178.0" y="329.2" width="14" height="14" fill="#7a7a7a"/>
     <rect x="394.7" y="263.7" width="14" height="14" fill="#7a7a7a"/>
     <rect x="828.0" y="132.7" width="14" height="14" fill="#7a7a7a"/>
-    <rect x="141" y="151" width="14" height="14" fill="#7a7a7a"/>
-    <text x="166.0" y="164.0" font-size="18" fill="#232323" text-anchor="start">assigned-dense (measured)</text>
+    <rect x="565" y="221" width="14" height="14" fill="#7a7a7a"/>
+    <text x="590.0" y="234.0" font-size="16" fill="#232323" text-anchor="start">assigned-dense (measured)</text>
     <circle cx="185.0" cy="336.4" r="8" fill="#7a7a7a"/>
     <circle cx="401.7" cy="270.9" r="8" fill="#7a7a7a"/>
     <circle cx="835.0" cy="139.8" r="8" fill="#7a7a7a"/>
-    <circle cx="148" cy="184" r="7" fill="#7a7a7a"/>
-    <text x="166.0" y="190.0" font-size="18" fill="#232323" text-anchor="start">assigned-timestamped (measured)</text>
+    <circle cx="572" cy="250" r="7" fill="#7a7a7a"/>
+    <text x="590.0" y="256.0" font-size="16" fill="#232323" text-anchor="start">assigned-timestamped (measured)</text>
     <circle cx="185.0" cy="447.5" r="8" fill="#b3261e"/>
     <circle cx="401.7" cy="412.7" r="8" fill="#b3261e"/>
     <circle cx="835.0" cy="332.6" r="8" fill="#b3261e"/>
-    <circle cx="148" cy="210" r="7" fill="#b3261e"/>
-    <text x="166.0" y="216.0" font-size="18" fill="#232323" text-anchor="start">derived (measured)</text>
-    <path d="M136 236 h26" stroke="#b3261e" stroke-width="3" stroke-dasharray="10 7"/>
-    <text x="166.0" y="242.0" font-size="18" fill="#232323" text-anchor="start">0.87 √n: expected under the uniform model (theory)</text>
-    <path d="M136 262 h26" stroke="#cfcfcf" stroke-width="3"/>
-    <text x="166.0" y="268.0" font-size="18" fill="#232323" text-anchor="start">n: a guess that carries no information</text>
+    <circle cx="572" cy="272" r="7" fill="#b3261e"/>
+    <text x="590.0" y="278.0" font-size="16" fill="#232323" text-anchor="start">derived (measured)</text>
+    <path d="M560 294 h24" stroke="#b3261e" stroke-width="3" stroke-dasharray="10 7"/>
+    <text x="590.0" y="300.0" font-size="16" fill="#232323" text-anchor="start">0.87 √n: uniform model (theory)</text>
+    <path d="M560 316 h24" stroke="#cfcfcf" stroke-width="3"/>
+    <text x="590.0" y="322.0" font-size="16" fill="#232323" text-anchor="start">n: no information</text>
   </g>
 </svg>

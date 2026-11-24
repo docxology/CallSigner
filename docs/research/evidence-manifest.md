@@ -27,7 +27,7 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 }
 ```
 
-This is the shape of the existing `callsigner-standalone-example-v1` receipts with a general name. The three standalone cases are valid bundles today: `examples/case_portfolios/{workshop,archive,seedbank}/receipt.json` with the files `replay.py --emit` writes.
+This is the shape of the existing `callsigner-standalone-example-v1` receipts with a general name and an `inputs` block. Those receipts carry the same fields under their current format string. No schema file or converter is written yet: the three standalone cases in `examples/case_portfolios/` are the reference bundles a schema would be drawn from.
 
 ## Rules
 
@@ -54,7 +54,17 @@ A verifier therefore rechecks the last four for every view. The standalone cases
 
 ## Failure vectors
 
-`tests/test_case_portfolios.py` and `tests/test_example_citations.py` exercise these on the checked bundles: a changed document byte, a locator that names no heading, a quotation absent from the cited section, a link that points elsewhere, a registry pin that does not match, a graph bound to another registry, a missing typed record (reported as `unavailable`), a missing edge between present records (a fixture error), and an emitted directory that differs from the checked one by one byte.
+A verifier for this manifest must reject each of the following. The existing example tests already cover the ones marked with their test module.
+
+| Vector | Covered today |
+| --- | --- |
+| A changed document byte | `tests/test_case_portfolios.py` |
+| A locator that names no heading, a quotation absent from the cited section, a link that points elsewhere | `tests/test_example_citations.py` |
+| A registry or graph pin that does not match | `tests/test_lookup_core.py` |
+| A graph bound to another registry | `tests/test_lookup_core.py` |
+| A missing typed record, reported as `unavailable` | `tests/test_case_portfolios.py` |
+| A missing edge between present records | `tests/test_example_citations.py` |
+| A path that escapes the bundle, a manifest over its size limit, more files than the limit | Not yet: these belong to the manifest verifier, which is not written |
 
 ## Relation to existing receipts
 

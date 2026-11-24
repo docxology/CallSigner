@@ -62,7 +62,7 @@ The table lists what each artifact reveals to someone who holds it. "Membership"
 | Portfolio JSON | Those that resolved | Those that resolved | The row envelopes | For the rows, per column | For typed cells | No | No |
 | Portfolio PNG | None | Row and column labels, callsigns | None | The status pattern | Kinds, as glyphs | No | No |
 | Diagnostics and counters | None | None | None | None | None | No | No |
-| Lookup timing | None | None | None | Hit and miss can differ by tens of nanoseconds in process; see [the phase table](lookup-evidence.md#phases) | None | Weakly | No |
+| Lookup timing | None | None | None | A hit and a miss differ measurably in process, because a miss raises an error; see [the phase table](lookup-evidence.md#phases) | None | Weakly | No |
 | Stored query trace | None | None | The probed values | What was asked, and when | None | No | Query popularity |
 
 Three observations follow.
@@ -86,7 +86,7 @@ The portfolio fixtures give exact numbers under a stated prior. For Harbor, [the
 5. Measurement reports name workloads by digest and use the public fixture seed. They contain no private registry content.
 6. Query traces are not written by any package or experiment code path.
 
-`tests/test_lookup_experiments.py` checks items 1, 3, and 4 by asserting that no entry value appears in any diagnostic and that the counters hold the expected integers.
+`tests/test_lookup_experiments.py` checks items 3 and 4 by asserting that no entry value appears in any diagnostic and that the counters hold the expected integers. Item 1 follows from the byte layout in [the sidecar format](sidecar-format.md), which has no field for a UUID, label, tag, or title.
 
 ## A prospective shared service
 
