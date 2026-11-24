@@ -6,7 +6,7 @@ Each track below was scoped against a workload or threat model that would justif
 | --- | --- | --- |
 | Keyed resilient membership filters | Close: not relevant to the offline package | A service exposes membership answers to parties who do not hold the registry |
 | Human-label discovery | Scoped and prototyped; not adopted | A workflow needs prefix search over labels |
-| Disk-resident snapshots and value separation | Defer | A snapshot population or record size exceeds what one validated load can serve |
+| Disk-resident snapshots and value separation | Measured; defer adoption | A workload of many short-lived processes over one large registry, or key scans over large records |
 | Mutable registry service and LSM tree | Defer | A workload with concurrent writers and published snapshots exists |
 | File-level learning and compaction | Close as literature | The mutable service proceeds and shows read-path cost in index lookup |
 | Fixed, cost-based, and learned tuning policy | Close as literature | The same |
@@ -45,9 +45,13 @@ The guarantee concerns a filter's false-positive rate under adaptive probing. It
 
 WiscKey (FAST 2016) separates keys from values so that the sorted structure stays small when values are large. LeaderKV (ICDE 2024) and TridentKV (TPDS 2022) are later read-optimized designs. Their setting is a store of millions of pairs on flash, with values much larger than keys.
 
-A CallSigner entry is a UUID, a short label, a value, and a few tags. [The capacity table](lookup-evidence.md#capacity) gives the canonical bytes per entry. Records that small leave nothing for value separation to save. The measured cost of opening a snapshot is validation, and [the construction table](lookup-evidence.md#registry-construction) shows which phase dominates it. A memory-mapped table of fixed-width keys does avoid parsing, and [the filter table](lookup-evidence.md#filters) includes its lookup cost. It also skips validation, which is the property the registry format exists to provide. An unvalidated local table is acceptable only as a cache that is rebuilt from an admitted snapshot, which is what the [sidecar](sidecar-format.md) already is.
+A CallSigner entry is a UUID, a short label, a value, and a few tags. [The capacity table](lookup-evidence.md#capacity) gives the canonical bytes per entry. Records that small leave nothing for value separation to save. The measured cost of opening a snapshot is validation, and [the construction table](lookup-evidence.md#registry-construction) shows which phase dominates it. `experiments/lookup/diskstore.py` builds a compact immutable file for one admitted snapshot in two layouts, with values inline after each key or separated behind an offset, and an SQLite table as the conventional embedded baseline. [The measurements](lookup-extensions.md#file-resident-store-on-10000-entries) report each layout's file size, bytes and pages read per lookup, pages touched by a scan over keys, warm lookup time, and the time of one lookup in a new process. Every lookup is checked against the registry. A truncated file, a damaged file, and a file built for another snapshot are each refused by name, and an interrupted write leaves the published file intact.
 
-Decision: defer. The lever for load time is the validation phase, addressed in [the decision record](decision-record.md). Crash-safe installation is already covered by write, sync, and rename in the sidecar cache and the portfolio exporter.
+Two results matter. A new process that opens the local store instead of validating the registry JSON skips admission, which is most of a cold lookup on a large registry. And value separation changes little for a point lookup but a great deal for a scan over keys when records are large, which is the WiscKey observation at small scale. The package does no key scans.
+
+The store skips validation, which is the property the registry format exists to provide. It is acceptable only as a cache that is built locally from a snapshot admitted once, bound to that snapshot's digest, and rebuilt when damaged, which is the same trust position as the [sidecar](sidecar-format.md).
+
+Decision: defer adoption. The measured gain is the admission cost, so the first thing to try is making admission cheaper or remembering that a given file was already admitted, not adding a second storage format. Crash-safe installation is covered by write, sync, and rename.
 
 ## Mutable registry service and LSM tree
 
