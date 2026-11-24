@@ -1,6 +1,6 @@
 # Proposal: authenticated distribution of snapshots and evidence
 
-Status: proposal, deferred. No signature code or cryptographic dependency is added. A deployment that needs publisher authority decides first; the dependency follows that decision.
+Status: proposal with executable vectors; adoption deferred. The package gains no signature code and no cryptographic dependency. `experiments/signing/` holds the acceptance logic and a vector file so the proposal can be checked, using a plain-arithmetic Ed25519 that is for vectors only. A deployment that needs publisher authority decides first, and chooses a vetted implementation then.
 
 ## The gap this would close
 
@@ -36,12 +36,24 @@ A publisher signs a small statement and distributes it beside the files.
 | Threshold and roles | Out of scope for version 1. The Update Framework separates root, targets, snapshot, and timestamp roles; a deployment that needs them should use it directly. |
 | Digest checks | Unchanged. The signature covers digests, and the package still recomputes every digest it uses. |
 
-## Vectors to write when a deployment proceeds
+## Vectors
 
-Valid signature; valid signature by a key that is not an anchor for the namespace; correct key over different digests; expired statement; sequence number lower than one already accepted; rollover statement accepted, then a statement by the retired key refused; a statement whose `evidence_manifest_sha256` does not match the bundle.
+`experiments/signing/vectors.json` is a sequence of statements replayed in order through one recipient. `python -m experiments.signing.vectors --check` regenerates and replays it.
 
-These need a signature scheme. The Python standard library has none, and the package's only dependency is `jsonschema`. Choosing a scheme and a vetted implementation is the deployment decision this proposal waits for.
+| Case | Outcome |
+| --- | --- |
+| Valid signature by the namespace's anchor | `accepted` |
+| The same sequence number again | `rollback` |
+| A key that is an anchor for another namespace | `key-not-authorized-for-namespace` |
+| A statement altered after signing | `bad-signature` |
+| The right key over digests the recipient did not compute | `digest-mismatch` |
+| A statement after its expiry, and one before its issue time | `expired`, `not-yet-valid` |
+| An evidence manifest digest that differs from the bundle | `evidence-mismatch` |
+| A rollover statement naming the next key, then that key signing | `accepted` twice |
+| The retired key signing at or after the handover | `retired-key` |
+
+The scheme is Ed25519 over the canonical JSON of the statement. The implementation in `experiments/signing/ed25519.py` follows RFC 8032 in plain integer arithmetic and reproduces two of its published test vectors. It is variable-time and unreviewed. The vector keys are derived from public labels, so the signatures authenticate nothing. A refused statement never changes the recipient's rollback state.
 
 ## Decision
 
-Deferred. The current users select pins by hand from reviewed sources, and no workflow in this repository has a publisher that recipients cannot reach out of band.
+Adoption is deferred. The current users select pins by hand from reviewed sources, and no workflow in this repository has a publisher that recipients cannot reach out of band.

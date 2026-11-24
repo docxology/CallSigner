@@ -34,6 +34,7 @@ jobs:
       - run: python examples/case_portfolios/replay.py seedbank --check
       - run: python examples/heading-index/replay.py check
       - run: python scripts/generate_lookup_evidence.py --check
+      - run: python -m experiments.signing.vectors --check
       - run: python -m ruff check src tests scripts examples experiments
       - run: python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
       - run: python scripts/render_manuscript.py --check
