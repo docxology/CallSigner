@@ -7,6 +7,7 @@ The [protocol](protocol.md) defines the codec. The [registry contract](registry-
 | Derivation | Length-prefix the namespace and encode the epoch and UUID in network order. Compute and truncate HMAC-SHA-256. Reject reserved values. | A 32-byte seed, canonical UUIDv7, namespace, and epoch. |
 | Representation | Use one of three reversible alphabets and a metadata-bound public checksum. Require canonical spelling. | A surface choice or a complete envelope to decode. |
 | Lookup | Resolve the decoded value through one immutable registry. Treat freshness and update policy as separate checks. | A selected snapshot, trusted digest, and policy time. |
+| Lookup structure | Keep the hash map. Exact sorted tables, bounded rank models, and filters were measured against it and none improved a workload. [Decision record](research/decision-record.md) | Nothing. An optional index stays experimental and can never change a result. |
 | Work context | Join the resolved UUID to a typed graph with its own digest and a registry binding. | A selected graph and its trusted digest. |
 | Portfolio comparison | Record lookup stages across chosen snapshot pairs. Render selected rows and columns with a deterministic profile and record the PNG byte digest in structured metadata. | Ordered snapshot columns, envelope rows, and one explicit evaluation time. [Export contract](portfolio-export.md) |
 | Verification | Recompute the derivation for an explicit identity and context when the seed is available. | The claimed identity, envelope, seed, namespace, and epoch. |
