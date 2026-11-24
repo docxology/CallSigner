@@ -316,7 +316,9 @@ class Evidence:
             if row.get("epsilon") not in (None, MODEL_EPSILON):
                 continue
             ns = row["nanoseconds"]
-            label = row["backend"] + (f", ε = {row['epsilon']}" if row.get("epsilon") else "")
+            # Spaces let a long structure name wrap inside its table cell.
+            label = row["backend"].replace("-", " ") + (
+                f", ε = {row['epsilon']}" if row.get("epsilon") else "")
             rows.append([label, duration(ns["uniform"]["p50"]), duration(ns["uniform"]["p99"]),
                          duration(ns["misses_only"]["p50"]), size(row["serialized_bytes"]),
                          "" if row["segments"] is None else number(row["segments"]),
