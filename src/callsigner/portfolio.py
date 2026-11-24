@@ -11,13 +11,13 @@ import hmac
 from ._portfolio_png import FONT, PROFILE, render_png
 from .codec import Code, decode
 from .errors import CallSignerError, ProjectGraphError, RegistryError
+from .limits import MAX_PORTFOLIO_COLUMNS as MAX_COLUMNS
+from .limits import MAX_PORTFOLIO_ROWS as MAX_ROWS
 from .project import ProjectGraph
 from .registry import Registry, _canonical_bytes
 
 INPUT_FORMAT = "callsigner-portfolio-export-input-v1"
 EXPORT_FORMAT = "callsigner-portfolio-export-v1"
-MAX_COLUMNS = 8
-MAX_ROWS = 24
 MAX_TITLE_LENGTH = 42
 MAX_ROW_LABEL_LENGTH = 20
 MAX_COLUMN_LABEL_LENGTH = 16
@@ -82,12 +82,13 @@ def _column(column: ExportColumn, at: datetime) -> dict[str, object]:
     }
 
 
-def _cell(row: ExportRow, parsed: Code, column: ExportColumn) -> dict[str, object]:
+def _cell(parsed: Code, column: ExportColumn) -> dict[str, object]:
     registry, graph = column.registry, column.graph
     if (parsed.namespace, parsed.epoch) != (registry.namespace, registry.epoch):
         return {"status": "out-of-scope"}
     try:
-        identity = registry.expand(row.code)
+        # The row envelope was decoded once; every column reuses that value.
+        identity = registry.expand_decoded(parsed)
     except RegistryError:
         return {"status": "absent"}
     try:
@@ -119,9 +120,9 @@ def build_export(
     if not isinstance(at, datetime) or at.utcoffset() != timedelta(0) or at.microsecond:
         raise CallSignerError("Portfolio freshness time must be UTC at exact second precision")
     if not isinstance(columns, Sequence) or not 1 <= len(columns) <= MAX_COLUMNS:
-        raise CallSignerError("Portfolio requires 1–8 columns")
+        raise CallSignerError(f"Portfolio requires 1–{MAX_COLUMNS} columns")
     if not isinstance(rows, Sequence) or not 1 <= len(rows) <= MAX_ROWS:
-        raise CallSignerError("Portfolio requires 1–24 rows")
+        raise CallSignerError(f"Portfolio requires 1–{MAX_ROWS} rows")
     columns = tuple(columns)
     rows = tuple(rows)
     column_data = [_column(column, at) for column in columns]
@@ -138,7 +139,7 @@ def build_export(
             raise CallSignerError("Portfolio row labels must be distinct")
         row_labels.add(row.label)
         parsed = decode(row.code)
-        cells = [_cell(row, parsed, column) for column in columns]
+        cells = [_cell(parsed, column) for column in columns]
         row_data.append({
             "label": row.label,
             "code": row.code,
