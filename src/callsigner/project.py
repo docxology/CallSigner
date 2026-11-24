@@ -16,10 +16,11 @@ from typing import Any
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
 
+from .codec import Code
 from .errors import ProjectGraphError
+from .limits import MAX_PROJECT_GRAPH_BYTES
 from .registry import Registry, _canonical_bytes, _duplicate_free_object
 
-MAX_PROJECT_GRAPH_BYTES = 2 * 1024 * 1024
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _EDGE_KINDS = {
     "contains": {("project", "task"), ("project", "document"), ("project", "entity")},
@@ -205,6 +206,10 @@ class ProjectGraph:
     def resolve(self, code: str) -> ProjectRecord:
         """Resolve registry membership, then find the record in this exact graph."""
         return self.record(self._registry.expand(code).canonical_id)
+
+    def resolve_decoded(self, parsed: Code) -> ProjectRecord:
+        """Resolve an already decoded envelope through the same exact lookup."""
+        return self.record(self._registry.expand_decoded(parsed).canonical_id)
 
     def members(self, project_id: str) -> tuple[ProjectRecord, ...]:
         """Return a project's directly contained records in canonical UUID order."""
