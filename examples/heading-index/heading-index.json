@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "8462f6c3ebd594bab893aeba33014a19dfee0a25fd70240e133eaa4d9c95d17f",
+  "graph_sha256": "9bc792b967e2d2f1b55e7febdda4046c16e83c4e0635f6d8ce59ea07da630540",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -21,6 +21,15 @@
       "parent": "TRUST",
       "source": "manuscript/05_security.md",
       "title": "Publisher attestation and live proof"
+    },
+    "BACKENDS": {
+      "anchor": "lookup-structures",
+      "canonical_id": "01a1f640-bc00-711c-9128-d2101c0bfa78",
+      "envelope": "cs1:manuscript:1:b:druq1rh4txdtbwmebgtcskh7cy:f3jdff",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Exact and learned structures against the dictionary"
     },
     "BUDGET": {
       "anchor": "collision-reserve-and-guessing-experiments",
@@ -130,6 +139,15 @@
       "source": "manuscript/06_evaluation.md",
       "title": "Conformance claims and test evidence"
     },
+    "COSTS": {
+      "anchor": "lookup-measurements",
+      "canonical_id": "01a1f640-bc00-7171-b6ff-7d11b08e1f1f",
+      "envelope": "cs1:manuscript:1:b:xsypgcmthfrwew6y8jsejcx4ma:su37jq",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "What each step costs"
+    },
     "CROSSES": {
       "anchor": "joint-handoff-and-a-second-scope",
       "canonical_id": "01a1f640-bc00-7719-a7d9-6f1bc3e34625",
@@ -138,6 +156,15 @@
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
       "title": "Compare Harbor and Yard across scopes"
+    },
+    "DECISION": {
+      "anchor": "lookup-decision",
+      "canonical_id": "01a1f640-bc00-7115-850a-87ef5fc5b391",
+      "envelope": "cs1:manuscript:1:b:z6w6g1dj84bkmam4azez6w6ifc:5cw2tt",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Decision"
     },
     "DEPLOY": {
       "anchor": "interpretation-and-deployment",
@@ -238,6 +265,15 @@
       "source": "manuscript/04_registry.md",
       "title": "Expiry and admissible snapshot updates"
     },
+    "GEOMETRY": {
+      "anchor": "lookup-geometry",
+      "canonical_id": "01a1f640-bc00-72c1-9b04-0bb8ed097067",
+      "envelope": "cs1:manuscript:1:b:p9h4trp96phg98mkbxysxxtqmc:8j06gf",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Where the keys sit"
+    },
     "GRAPHICAL": {
       "anchor": "graphical-abstract",
       "canonical_id": "01a1f640-bc00-7e5b-82c3-502b52717d1b",
@@ -318,6 +354,15 @@
       "parent": "TRUST",
       "source": "manuscript/05_security.md",
       "title": "Keyed derivation and observable linkage"
+    },
+    "LOOKUP": {
+      "anchor": "supplement-lookup",
+      "canonical_id": "01a1f640-bc00-76e9-8cb0-73f641b7c062",
+      "envelope": "cs1:manuscript:1:b:f67hzfikeqfb3q71fh7n1a7cba:2k9fqs",
+      "level": 1,
+      "parent": null,
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Lookup structure, measured cost, and the decision to keep the dictionary"
     },
     "MATRIX": {
       "anchor": "portfolio-comparison-and-export",
@@ -409,6 +454,15 @@
       "source": "manuscript/04_project_case.md",
       "title": "Verify exact revisions and quoted text"
     },
+    "RANK": {
+      "anchor": "lookup-formalisms",
+      "canonical_id": "01a1f640-bc00-7705-b480-a53f3988ddf1",
+      "envelope": "cs1:manuscript:1:b:exib6ace7kbtdng8tdfik9stjo:h3g4hu",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Rank, window, and exact membership"
+    },
     "RECORDS": {
       "anchor": "resolve-the-project-and-its-individual-records",
       "canonical_id": "01a1f640-bc00-7250-937a-078660c9bb41",
@@ -435,6 +489,15 @@
       "parent": null,
       "source": "manuscript/04_registry.md",
       "title": "Registry membership, digests, and update rules"
+    },
+    "RELATED": {
+      "anchor": "lookup-related-work",
+      "canonical_id": "01a1f640-bc00-77bc-aaaa-23592f5920ca",
+      "envelope": "cs1:manuscript:1:b:6zdr59frabpz3n3tfb11m4zgye:mpdf3p",
+      "level": 2,
+      "parent": "LOOKUP",
+      "source": "manuscript/08_supplement_lookup.md",
+      "title": "Related work on learned lookup"
     },
     "REPLAY": {
       "anchor": "replay-and-verify-the-three-exports",
@@ -553,5 +616,5 @@
     "title": "CallSigner manuscript"
   },
   "public_seed_hex": "19a7ab7290c9a4c9bdb8ebf045c34e198fea1c4506ea73b44f316c5f255b24e4",
-  "registry_sha256": "b8b61bee318bbbf2a4a3ef9f49e740903d09f8c4be8342b512ff648e7fe06f51"
+  "registry_sha256": "d64682c64782ffcbf6ab06d960ebe2d8d47cdbf5047e20ee758bbfc2f63eb5da"
 }
