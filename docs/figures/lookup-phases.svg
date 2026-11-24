@@ -1,64 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="670" viewBox="0 0 960 670" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="696" viewBox="0 0 960 696" role="img" aria-labelledby="title desc">
   <title id="title">Median cost of each step from envelope to result</title>
-  <desc id="desc">Horizontal bars on a logarithmic time axis. Exact lookup, decoded hit: 167 ns; Wrong-scope rejection: 250 ns; Exact lookup, decoded miss: 417 ns; Decode one envelope: 13.6 µs; Graph resolve from an envelope: 14.4 µs; CLI lookup, process reused: 1.1 ms; Export 7 by 3 with PNG: 19.8 ms; CLI lookup, new process, 7 entries: 173.6 ms; Export 24 by 8 with PNG: 104.0 ms; Validate a 10,000-entry registry: 427.5 ms; CLI lookup, new process, 10,000 entries: 584.4 ms; Validate a 37,717-entry registry: 1.60 s.</desc>
-  <rect width="960" height="670" fill="#ffffff"/>
+  <desc id="desc">Horizontal bars on a logarithmic time axis. Exact lookup, decoded hit: 166 ns; Wrong-scope rejection: 250 ns; Exact lookup, decoded miss: 417 ns; Decode one envelope: 13.6 µs; Graph resolve from an envelope: 14.2 µs; CLI lookup, process reused: 1.2 ms; Export 7 by 3 with PNG: 20.4 ms; CLI lookup, new process, 7 entries: 102.2 ms; Export 24 by 8 with PNG: 110.1 ms; Validate a 10,000-entry registry: 430.6 ms; CLI lookup, new process, 10,000 entries: 635.1 ms; Validate a 37,717-entry registry: 1.63 s.</desc>
+  <rect width="960" height="696" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <text x="24.0" y="46.0" font-size="31" fill="#232323" text-anchor="start" font-weight="700">Lookup is the smallest cost from envelope to result</text>
     <text x="24.0" y="82.0" font-size="22" fill="#4f4f4f" text-anchor="start">Median time per operation · log scale · one machine, CPython 3.15.2</text>
     <path d="M470.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="470.0" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">100 ns</text>
-    <path d="M527.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="527.5" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">1.0 µs</text>
-    <path d="M585.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="585.0" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">10.0 µs</text>
-    <path d="M642.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="642.5" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">100.0 µs</text>
-    <path d="M700.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="700.0" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">1.0 ms</text>
-    <path d="M757.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="757.5" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">10.0 ms</text>
-    <path d="M815.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="815.0" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">100.0 ms</text>
-    <path d="M872.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="872.5" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">1.00 s</text>
-    <path d="M930.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
-    <text x="930.0" y="628.0" font-size="18" fill="#4f4f4f" text-anchor="middle">10.00 s</text>
+    <text x="470.0" y="628.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 ns</text>
+    <path d="M523.8 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="523.8" y="648.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 µs</text>
+    <path d="M577.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="577.5" y="628.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 µs</text>
+    <path d="M631.2 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="631.2" y="648.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 µs</text>
+    <path d="M685.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="685.0" y="628.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 ms</text>
+    <path d="M738.8 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="738.8" y="648.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 ms</text>
+    <path d="M792.5 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="792.5" y="628.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 ms</text>
+    <path d="M846.2 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="846.2" y="648.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 s</text>
+    <path d="M900.0 112 V600" stroke="#e5e5e5" stroke-width="2"/>
+    <text x="900.0" y="628.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 s</text>
     <text x="456.0" y="141.0" font-size="20" fill="#232323" text-anchor="end">Exact lookup, decoded hit</text>
-    <rect x="470" y="124" width="12.8" height="24" fill="#b3261e"/>
-    <text x="490.8" y="142.0" font-size="18" fill="#4f4f4f" text-anchor="start">167 ns</text>
+    <rect x="470" y="124" width="11.8" height="24" fill="#b3261e"/>
+    <text x="489.8" y="142.0" font-size="18" fill="#4f4f4f" text-anchor="start">166 ns</text>
     <text x="456.0" y="181.0" font-size="20" fill="#232323" text-anchor="end">Wrong-scope rejection</text>
-    <rect x="470" y="164" width="22.9" height="24" fill="#7a7a7a"/>
-    <text x="500.9" y="182.0" font-size="18" fill="#4f4f4f" text-anchor="start">250 ns</text>
+    <rect x="470" y="164" width="21.4" height="24" fill="#7a7a7a"/>
+    <text x="499.4" y="182.0" font-size="18" fill="#4f4f4f" text-anchor="start">250 ns</text>
     <text x="456.0" y="221.0" font-size="20" fill="#232323" text-anchor="end">Exact lookup, decoded miss</text>
-    <rect x="470" y="204" width="35.7" height="24" fill="#7a7a7a"/>
-    <text x="513.7" y="222.0" font-size="18" fill="#4f4f4f" text-anchor="start">417 ns</text>
+    <rect x="470" y="204" width="33.3" height="24" fill="#7a7a7a"/>
+    <text x="511.3" y="222.0" font-size="18" fill="#4f4f4f" text-anchor="start">417 ns</text>
     <text x="456.0" y="261.0" font-size="20" fill="#232323" text-anchor="end">Decode one envelope</text>
-    <rect x="470" y="244" width="122.6" height="24" fill="#232323"/>
-    <text x="600.6" y="262.0" font-size="18" fill="#4f4f4f" text-anchor="start">13.6 µs</text>
+    <rect x="470" y="244" width="114.6" height="24" fill="#232323"/>
+    <text x="592.6" y="262.0" font-size="18" fill="#4f4f4f" text-anchor="start">13.6 µs</text>
     <text x="456.0" y="301.0" font-size="20" fill="#232323" text-anchor="end">Graph resolve from an envelope</text>
-    <rect x="470" y="284" width="124.1" height="24" fill="#7a7a7a"/>
-    <text x="602.1" y="302.0" font-size="18" fill="#4f4f4f" text-anchor="start">14.4 µs</text>
+    <rect x="470" y="284" width="115.8" height="24" fill="#7a7a7a"/>
+    <text x="593.8" y="302.0" font-size="18" fill="#4f4f4f" text-anchor="start">14.2 µs</text>
     <text x="456.0" y="341.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, process reused</text>
-    <rect x="470" y="324" width="232.6" height="24" fill="#7a7a7a"/>
-    <text x="710.6" y="342.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.1 ms</text>
+    <rect x="470" y="324" width="218.7" height="24" fill="#7a7a7a"/>
+    <text x="696.7" y="342.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.2 ms</text>
     <text x="456.0" y="381.0" font-size="20" fill="#232323" text-anchor="end">Export 7 by 3 with PNG</text>
-    <rect x="470" y="364" width="304.6" height="24" fill="#7a7a7a"/>
-    <text x="782.6" y="382.0" font-size="18" fill="#4f4f4f" text-anchor="start">19.8 ms</text>
+    <rect x="470" y="364" width="285.4" height="24" fill="#7a7a7a"/>
+    <text x="763.4" y="382.0" font-size="18" fill="#4f4f4f" text-anchor="start">20.4 ms</text>
     <text x="456.0" y="421.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, new process, 7 entries</text>
-    <rect x="470" y="404" width="358.8" height="24" fill="#7a7a7a"/>
-    <text x="836.8" y="422.0" font-size="18" fill="#4f4f4f" text-anchor="start">173.6 ms</text>
+    <rect x="470" y="404" width="323.0" height="24" fill="#7a7a7a"/>
+    <text x="801.0" y="422.0" font-size="18" fill="#4f4f4f" text-anchor="start">102.2 ms</text>
     <text x="456.0" y="461.0" font-size="20" fill="#232323" text-anchor="end">Export 24 by 8 with PNG</text>
-    <rect x="470" y="444" width="346.0" height="24" fill="#7a7a7a"/>
-    <text x="824.0" y="462.0" font-size="18" fill="#4f4f4f" text-anchor="start">104.0 ms</text>
+    <rect x="470" y="444" width="324.7" height="24" fill="#7a7a7a"/>
+    <text x="802.7" y="462.0" font-size="18" fill="#4f4f4f" text-anchor="start">110.1 ms</text>
     <text x="456.0" y="501.0" font-size="20" fill="#232323" text-anchor="end">Validate a 10,000-entry registry</text>
-    <rect x="470" y="484" width="381.3" height="24" fill="#232323"/>
-    <text x="859.3" y="502.0" font-size="18" fill="#4f4f4f" text-anchor="start">427.5 ms</text>
+    <rect x="470" y="484" width="356.6" height="24" fill="#232323"/>
+    <text x="834.6" y="502.0" font-size="18" fill="#4f4f4f" text-anchor="start">430.6 ms</text>
     <text x="456.0" y="541.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, new process, 10,000 entries</text>
-    <rect x="470" y="524" width="389.1" height="24" fill="#7a7a7a"/>
-    <text x="867.1" y="542.0" font-size="18" fill="#4f4f4f" text-anchor="start">584.4 ms</text>
+    <rect x="470" y="524" width="365.7" height="24" fill="#7a7a7a"/>
+    <text x="843.7" y="542.0" font-size="18" fill="#4f4f4f" text-anchor="start">635.1 ms</text>
     <text x="456.0" y="581.0" font-size="20" fill="#232323" text-anchor="end">Validate a 37,717-entry registry</text>
-    <rect x="470" y="564" width="414.2" height="24" fill="#232323"/>
-    <text x="892.2" y="582.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.60 s</text>
-    <text x="24.0" y="656.0" font-size="18" fill="#4f4f4f" text-anchor="start">Red: the exact dictionary lookup. Black: decoding and snapshot validation, the two limiting phases.</text>
+    <rect x="470" y="564" width="387.6" height="24" fill="#232323"/>
+    <text x="865.6" y="582.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.63 s</text>
+    <text x="24.0" y="692.0" font-size="18" fill="#4f4f4f" text-anchor="start">Red: the exact dictionary lookup. Black: decoding and snapshot validation, the two limiting phases.</text>
   </g>
 </svg>

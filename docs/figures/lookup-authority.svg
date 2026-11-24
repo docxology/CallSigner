@@ -35,7 +35,7 @@
     <path d="M790 214 V288" fill="none" stroke="#b3261e" stroke-width="2.5" marker-end="url(#head-red)"/>
     <path d="M580 330 H648" fill="none" stroke="#7a7a7a" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#head-gray)"/>
     <path d="M580 372 H648" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#head-red)"/>
-    <text x="614.0" y="322.0" font-size="15" fill="#4f4f4f" text-anchor="middle">narrowed</text>
+    <text x="614.0" y="316.0" font-size="15" fill="#4f4f4f" text-anchor="middle">narrowed</text>
     <text x="614.0" y="392.0" font-size="15" fill="#b3261e" text-anchor="middle">fallback</text>
     <path d="M790 400 V468" fill="none" stroke="#b3261e" stroke-width="2.5" marker-end="url(#head-red)"/>
     <path d="M650 512 H582" fill="none" stroke="#7a7a7a" stroke-width="2.5" marker-end="url(#head-gray)"/>

@@ -98,9 +98,9 @@ Each structure below is built on the same sorted keys and checked against the di
 
 : The same structures on an isolated array of {{research_size}} derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
-![Serialized bytes per key against p99 lookup time for each structure, measured, at two population sizes. Dictionaries are red. Rank models use a declared error of eight positions. Points are medians of {{runs}} runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=92%}
+![Serialized bytes per key against p99 lookup time for each structure, measured in the receipt's run, at two population sizes. Dictionaries are red. Rank models use a declared error of eight positions. Points are medians of {{runs}} runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=92%}
 
-At registry size the hexadecimal dictionary answers in {{dict_hex_p50}} and a dictionary keyed by the integer value in {{dict_int_p50}}. Binary search over the sorted table takes {{sorted_p50}} and the piecewise-linear model {{linear_p50}}. The model needs only {{linear_segments}} segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from {{dict_hex_bytes}} to {{sorted_bytes}}. That saving is small beside the rest of the snapshot: loading the same registry adds {{rss_registry_size}} of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save {{dict_key_saving}} per lookup, which is {{dict_key_saving_share}}% of one decode, so the shipped key stays. At {{research_size}} keys the models keep their error bound with one segment per {{research_keys_per_segment}} keys. No structure beats the integer-keyed dictionary on median or p99 latency for any population or size measured.
+At registry size the hexadecimal dictionary answers in {{dict_hex_p50}} and a dictionary keyed by the integer value in {{dict_int_p50}}. Binary search over the sorted table takes {{sorted_p50}} and the piecewise-linear model {{linear_p50}}. The model needs only {{linear_segments}} segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from {{dict_hex_bytes}} to {{sorted_bytes}}. That saving is small beside the rest of the snapshot: loading the same registry adds {{rss_registry_size}} of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save {{dict_key_saving}} per lookup, which is {{dict_key_saving_share}}% of one decode, so the shipped key stays. At {{research_size}} keys the models keep their error bound with one segment per {{research_keys_per_segment}} keys. In {{replicates}} full runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, {{research_order}}.
 
 A filter in front of the lookup fares no better.
 
@@ -122,10 +122,10 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 
 | Track | Outcome | Measured basis |
 | --- | --- | --- |
-| Compact sorted table | Closed, negative result | Never faster than the integer-keyed dictionary; within a clock tick of the shipped dictionary at registry size; the index bytes it saves are small beside the resident records |
+| Compact sorted table | Closed, negative result | Never faster than the integer-keyed dictionary at registry size; median {{sorted_p50}} against {{dict_hex_p50}} for the shipped dictionary; the index bytes it saves are small beside the resident records |
 | Integer-keyed dictionary | Not adopted | Saves {{dict_key_saving}} per lookup, {{dict_key_saving_share}}% of one decode |
 | Prefix directory | Closed, negative result | No faster than binary search at registry size |
-| Piecewise-linear, recursive, and spline rank models | Closed, negative result | Correct under [@prop:window-coverage]; none beats the integer-keyed dictionary on median or p99 for any population or size |
+| Piecewise-linear, recursive, and spline rank models | Closed, negative result | Correct under [@prop:window-coverage]; none beats the integer-keyed dictionary on median or p99 at registry size in any run |
 | Verifiable sidecar and its cache | Kept as an experiment | Admission and fallback behave as [@prop:fallback-equivalence] states; break-even is never reached |
 | Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
 | Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
