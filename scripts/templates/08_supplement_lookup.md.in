@@ -80,7 +80,7 @@ A learned index is a model of key geometry. [@tbl:lookup-geometry] measures that
 
 {{table_geometry}}
 
-: Rank residual of the single uniform line of [@prop:uniform-residual], and occupancy of a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
+: Largest rank residual of the single uniform line of [@prop:uniform-residual], and the fraction of empty buckets in a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
 
 ![Largest rank error of the uniform predictor against population size, on logarithmic axes. Points are measured populations. The dashed line is the theoretical expectation $0.87\sqrt{n}$ for independent uniform values, an analytic model. The pale line $n$ marks a predictor that carries no information. Each point is one deterministic population, so there is no sampling interval to show.](../output/figures/lookup-residuals.png){#fig:lookup-residuals width=88%}
 
@@ -92,7 +92,7 @@ Each structure below is built on the same sorted keys and checked against the di
 
 {{table_backends}}
 
-: Structures on {{registry_size}} derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is repeated. {#tbl:lookup-backends}
+: Structures on {{registry_size}} derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
 
 {{table_research}}
 
@@ -106,7 +106,7 @@ A filter in front of the lookup fares no better.
 
 {{table_filters}}
 
-: Membership filters, measured on held-out negatives. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
+: Membership filters at ten bits per key, measured on held-out negatives. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
 
 A Bloom filter [@bloom1970] probe takes {{bloom_probe}} and the dictionary miss it would avoid takes {{dict_miss}}. In front of a memory-mapped sorted file the filter does save time, {{bloom_mapped_miss}} against {{mapped_miss}}, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of {{auc_derived}}: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is {{auc_clustered_uniform}} and the false-positive rate falls to {{learned_fpr_uniform}}%. Against negatives adjacent to members the AUC is {{auc_clustered_near}} and the rate is {{learned_fpr_near}}%, no better than the plain filter's {{bloom_fpr_clustered}}%. The gain depends on the query distribution, which a registry does not control.
 
