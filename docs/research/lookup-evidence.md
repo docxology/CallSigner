@@ -16,7 +16,7 @@ These are unprofiled observations from one machine and one interpreter. Each tim
 ## Workloads
 
 | Population | Keys | Class | Key digest | Held-out skewed trace digest | Members / misses |
-| --- | ---: | --- | --- | --- | --- |
+| -------------------- | ---------: | -------- | ------------ | ---------------------------- | ---------------- |
 | derived | 1,000 | registry | c6b3658a873f | 2a2eb54f0c51 | 3991 / 1009 |
 | derived | 10,000 | registry | 46c94dced4bf | 586736ad8c90 | 4003 / 997 |
 | assigned-dense | 1,000 | registry | 6efac800535f | b9424716e480 | 4446 / 554 |
@@ -32,7 +32,7 @@ Keys and traces come from SHA-256 counter streams under the public fixture seed.
 ## Capacity
 
 | Label characters | Tags | Canonical bytes per entry | Entries admitted | Limit that binds | One more entry |
-| ---: | ---: | ---: | ---: | --- | --- |
+| ----------------: | ----: | -------------------------: | ----------------: | ---------------- | -------------- |
 | 5 | 0 | 134 | 39,124 | bytes | rejected |
 | 11 | 0 | 139 | 37,717 | bytes | rejected |
 | 32 | 2 | 177 | 29,619 | bytes | rejected |
@@ -43,7 +43,7 @@ The byte limit binds before the 100,000-entry ceiling for every entry shape meas
 ## Registry construction
 
 | Entries | Label | Tags | Input | Parse | Copy | Schema | Uniqueness | Digest | Whole load | Peak memory added |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| -------: | -----: | ----: | ---------: | --------: | --------: | --------: | ----------: | --------: | ----------: | -----------------: |
 | 1,000 | 5 | 0 | 121.3 KiB | 327.0 µs | 789.0 µs | 40.5 ms | 1.2 ms | 49.0 µs | 43.9 ms | 1.3 MiB |
 | 1,000 | 11 | 0 | 126.2 KiB | 382.0 µs | 1.0 ms | 64.1 ms | 2.5 ms | 49.0 µs | 73.6 ms | 1.3 MiB |
 | 1,000 | 32 | 8 | 225.8 KiB | 522.0 µs | 2.2 ms | 130.0 ms | 1.3 ms | 82.0 µs | 136.2 ms | 2.4 MiB |
@@ -55,7 +55,7 @@ Columns are medians over repeated loads of the same bytes. "Peak memory added" i
 ## Phases
 
 | Operation | Median | Samples |
-| --- | ---: | --- |
+| --------------------------------------- | --------: | --------------- |
 | Exact lookup, decoded hit | 166 ns | 7 runs of 4,017 |
 | Wrong-scope rejection | 250 ns | 7 runs of 500 |
 | Exact lookup, decoded miss | 417 ns | 7 runs of 983 |
@@ -70,7 +70,7 @@ Columns are medians over repeated loads of the same bytes. "Peak memory added" i
 | Validate a 37,717-entry registry | 1.63 s | 3 loads |
 
 | Surface | Envelope bytes | Decode p50 | p95 | p99 | p50 across runs | Decode and look up, p50 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ------- | --------------: | ----------: | -------: | -------: | ------------------: | -----------------------: |
 | Voice | 68 | 12.0 µs | 14.2 µs | 20.2 µs | 12.0 µs to 12.3 µs | 12.7 µs |
 | Base32 | 47 | 13.6 µs | 15.2 µs | 21.1 µs | 13.4 µs to 13.8 µs | 14.1 µs |
 | Emoji | 148 | 11.1 µs | 12.6 µs | 15.8 µs | 10.8 µs to 11.2 µs | 11.6 µs |
@@ -80,7 +80,7 @@ Removing the repeated decode per column saves 0.9% of a 7 by 3 export and 2.5% o
 ## Key geometry
 
 | Population | Keys | Residual p50 | Residual max | Expected max, uniform model | Empty prefixes | Expected, uniform model | Largest prefix bucket |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| -------------------- | ---------: | ------------: | ------------: | ---------------------------: | --------------: | -----------------------: | ---------------------: |
 | derived | 1,000 | 6 | 20 | 28 | 0.027 | 0.020 | 11 |
 | derived | 10,000 | 18 | 68 | 87 | 0.092 | 0.087 | 12 |
 | derived | 1,000,000 | 492 | 1,135 | 869 | 0.022 | 0.022 | 16 |
@@ -103,7 +103,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ### Derived values
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
 | dict-hex | 209 ns | 500 ns | 167 ns | 167 ns | 1.2 MiB | 1.2 MiB |  |  | 1.7 ms |
 | dict-int | 84 ns | 167 ns | 83 ns | 83 ns | 991.0 KiB | 991.0 KiB |  |  | 850.0 µs |
 | sorted-bisect | 208 ns | 417 ns | 167 ns | 208 ns | 507.7 KiB | 156.2 KiB |  |  | 350.0 µs |
@@ -116,7 +116,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ### Clustered assigned values
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
 | dict-hex | 208 ns | 334 ns | 167 ns | 167 ns | 1.2 MiB | 1.2 MiB |  |  | 1.6 ms |
 | dict-int | 84 ns | 167 ns | 83 ns | 167 ns | 991.2 KiB | 991.2 KiB |  |  | 890.0 µs |
 | sorted-bisect | 209 ns | 500 ns | 167 ns | 167 ns | 507.9 KiB | 156.2 KiB |  |  | 460.0 µs |
@@ -131,7 +131,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ### Derived values
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
 | dict-int | 125 ns | 208 ns | 84 ns | 83 ns | 108.6 MiB | 108.6 MiB |  |  | 200.4 ms |
 | sorted-bisect | 417 ns | 708 ns | 333 ns | 333 ns | 49.6 MiB | 15.3 MiB |  |  | 100.6 ms |
 | prefix-directory | 209 ns | 458 ns | 208 ns | 208 ns | 50.6 MiB | 16.3 MiB |  |  | 242.7 ms |
@@ -143,7 +143,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ### Timestamp-shaped assigned values
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
 | dict-int | 208 ns | 542 ns | 84 ns | 84 ns | 108.7 MiB | 108.7 MiB |  |  | 103.7 ms |
 | sorted-bisect | 500 ns | 1.1 µs | 250 ns | 250 ns | 49.6 MiB | 15.3 MiB |  |  | 43.1 ms |
 | prefix-directory | 625 ns | 1.3 µs | 334 ns | 292 ns | 50.6 MiB | 16.3 MiB |  |  | 113.6 ms |
@@ -155,7 +155,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ## Declared error against segments
 
 | Population | Keys | Declared ε | Segments | Proven error | Largest window | p50 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| -------------------- | ---------: | ----------: | --------: | ------------: | --------------: | ------: |
 | assigned-clustered | 1,000 | 4 | 31 | 5 | 11 | 292 ns |
 | assigned-clustered | 1,000 | 8 | 17 | 8 | 17 | 292 ns |
 | assigned-clustered | 1,000 | 32 | 16 | 11 | 23 | 292 ns |
@@ -200,7 +200,7 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ## Filters
 
 | Population | Negatives | Bits per key | Score AUC | Bloom target | Bloom observed | Prefix-score observed | Bloom probe | Dictionary miss | Mapped-file miss | Bloom then mapped file |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ------------------ | ----------- | ------------: | ---------: | ------------: | --------------: | ---------------------: | -----------: | ---------------: | ----------------: | ----------------------: |
 | derived | uniform | 8 | 0.51 | 2.16% | 2.08% | 57.34% | 833 ns | 83 ns | 1.2 µs | 833 ns |
 | derived | uniform | 10 | 0.51 | 0.82% | 0.88% | 53.80% | 833 ns | 83 ns | 1.2 µs | 833 ns |
 | derived | uniform | 16 | 0.51 | 0.05% | 0.00% | 3.18% | 792 ns | 83 ns | 1.2 µs | 833 ns |
@@ -219,12 +219,12 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ## Sidecar
 
 | Sidecar | Bytes | Segments | Proven error | Build | Admit | Lookup through sidecar | Exact lookup | Break-even lookups |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ---------------- | ---------: | --------: | ------------: | ------: | ------: | ----------------------: | ------------: | ------------------: |
 | sorted | 195.4 KiB | 0 | 0 | 4.3 ms | 3.6 ms | 500 ns | 167 ns | never |
 | piecewise-linear | 197.6 KiB | 50 | 8 | 8.4 ms | 5.6 ms | 625 ns | 167 ns | never |
 
 | Step | Observed |
-| --- | --- |
+| ---------------------------------------------- | --------------------------------------------- |
 | second load of the same digest | built 1, rejected 0, reused 1 |
 | new version and new epoch each build their own | built 3, files 3, rejected 0, reused 1 |
 | first snapshot's sidecar offered to the second | diagnostic stale-parent, fallback lookups 200 |
@@ -234,5 +234,5 @@ Across three full runs (`experiments/lookup/evidence/replicates.json`), no struc
 ## Label discovery
 
 | Labels per scope | Scopes | Labels in both scopes | Sorted search p50 | Linear scan p50 |
-| ---: | ---: | ---: | ---: | ---: |
+| ----------------: | ------: | ---------------------: | -----------------: | ---------------: |
 | 5,000 | 2 | 5,000 | 5.2 µs | 268.8 µs |
