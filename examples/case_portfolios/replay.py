@@ -20,7 +20,8 @@ from callsigner.portfolio import ExportColumn, ExportRow, build_export  # noqa: 
 from callsigner.registry import Registry  # noqa: E402
 
 FIGURES = HERE.parent.parent / "manuscript" / "figures"
-CASES = ("workshop", "archive")
+CASES = ("workshop", "archive", "seedbank")
+COMPARISON = "lookup-comparison.json"
 
 
 def snapshot(config, selected, registry_members):
@@ -153,6 +154,8 @@ def reproduce(case_dir):
         "rows": [{"label": row.label, "code": row.code} for row in rows],
     })
     artifacts["portfolio.json"] = result.metadata
+    if config.get("lookup_comparison"):
+        artifacts[COMPARISON] = lookup_comparison(columns, rows)
     artifacts["portfolio.png"] = result.png
     receipt = {
         "format": "callsigner-standalone-example-v1", "title": config["title"],
@@ -164,6 +167,61 @@ def reproduce(case_dir):
     return artifacts
 
 
+def lookup_comparison(columns, rows):
+    """Resolve every row through the exact path and through optional sidecars.
+
+    The experimental sidecars live outside the installed package. Each column's
+    pinned registry is resolved four ways: the exact lookup, a sorted-table
+    sidecar, a piecewise-linear sidecar, and a sidecar that is deliberately
+    unusable for that registry. All four must give the same result or error.
+    """
+    from callsigner.codec import decode
+    from callsigner.errors import RegistryError
+
+    sys.path.insert(0, str(HERE.parent.parent))  # repository root, for experiments/
+    from experiments.lookup import sidecar
+
+    def outcome(resolver, parsed):
+        try:
+            return {"status": "member", "canonical_id": resolver.expand_decoded(parsed).canonical_id}
+        except RegistryError as error:
+            return {"status": "scope" if "does not match" in str(error) else "absent"}
+
+    parsed = [(row.label, decode(row.code)) for row in rows]
+    report = []
+    for index, column in enumerate(columns):
+        registry = column.registry
+        other = columns[(index + 1) % len(columns)].registry
+        offered = {
+            "sorted-table": sidecar.build(registry, algorithm=sidecar.ALGORITHM_SORTED),
+            "piecewise-linear": sidecar.build(registry, algorithm=sidecar.ALGORITHM_PIECEWISE),
+            # Built for a different pinned snapshot, or cut short when the
+            # neighbouring column pins the same registry bytes.
+            "unavailable": sidecar.build(other) if other.sha256 != registry.sha256
+            else sidecar.build(registry)[:-9],
+        }
+        exact = [outcome(registry, item) for _, item in parsed]
+        paths = {}
+        for name, payload in offered.items():
+            resolver = sidecar.Resolver(registry, payload, audit=True)
+            if [outcome(resolver, item) for _, item in parsed] != exact:
+                raise ValueError(f"{column.label}: {name} lookup differs from the exact lookup")
+            if resolver.counts["mismatch"]:
+                raise ValueError(f"{column.label}: {name} audit found a mismatch")
+            paths[name] = {"admitted": resolver.sidecar is not None,
+                           "diagnostic": resolver.unavailable,
+                           "accelerated_lookups": resolver.counts["accelerated"],
+                           "exact_fallback_lookups": resolver.counts["fallback"]}
+        if paths["unavailable"]["admitted"] or not paths["sorted-table"]["admitted"]:
+            raise ValueError(f"{column.label}: sidecar admission is not as designed")
+        report.append({"label": column.label, "registry_sha256": registry.sha256,
+                       "bindings": len(registry.entries), "paths": paths,
+                       "results": [{"row": label, **result}
+                                   for (label, _), result in zip(parsed, exact, strict=True)]})
+    return json_bytes({"format": "callsigner-lookup-comparison-v1",
+                       "oracle": "Registry.expand_decoded", "columns": report})
+
+
 def compare_files(expected, destination):
     for path, data in expected.items():
         candidate = destination / path
@@ -172,7 +230,8 @@ def compare_files(expected, destination):
 
 
 def check_published(case, artifacts):
-    compare_files({name: artifacts[name] for name in ("receipt.json", "portfolio.json")}, HERE / case)
+    published = ("receipt.json", "portfolio.json", COMPARISON)
+    compare_files({name: artifacts[name] for name in published if name in artifacts}, HERE / case)
     compare_files({f"supplement-{case}.png": artifacts["portfolio.png"]}, FIGURES)
 
 
