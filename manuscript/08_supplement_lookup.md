@@ -164,14 +164,14 @@ At registry size the hexadecimal dictionary answers in 209 ns and a dictionary k
 
 A filter in front of the lookup fares no better.
 
-| Population | Negatives | Score AUC | Bloom rate | Prefix-score rate | Bloom probe | Dictionary miss |
-| ------------------ | ----------- | ---------: | ----------: | -----------------: | -----------: | ---------------: |
+| Population | Negatives | AUC | Bloom rate | Prefix-score rate | Bloom probe | Dictionary miss |
+| ------------------ | ----------- | ----: | ----------: | -----------------: | -----------: | ---------------: |
 | derived | uniform | 0.51 | 0.88% | 53.80% | 833 ns | 83 ns |
 | derived | near-member | 0.33 | 0.90% | 61.10% | 792 ns | 83 ns |
 | assigned-clustered | uniform | 1.00 | 0.84% | 0.00% | 791 ns | 83 ns |
 | assigned-clustered | near-member | 0.37 | 0.62% | 0.88% | 791 ns | 83 ns |
 
-: Membership filters at ten bits per key, measured on held-out negatives. The two rate columns are observed false-positive rates. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
+: Membership filters at ten bits per key, measured on held-out negatives. AUC is the score AUC. The two rate columns are observed false-positive rates. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
 
 A Bloom filter [@bloom1970] probe takes 833 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.2 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
 
@@ -185,12 +185,6 @@ A Bloom filter [@bloom1970] probe takes 833 ns and the dictionary miss it would 
 By [@def:lookup-amortization] the sidecar never repays its cost here, because the lookup through it is slower than the exact lookup.
 
 ## Decision `(DECISION/z6w6)` {#lookup-decision}
-
-![Authority and fallback for one lookup. This diagram describes the experimental design, not a shipped feature. The validated registry snapshot is the only authority. An optional sidecar bound to the registry digest may narrow the search. When it is stale, damaged, over budget, or absent, a reason code is recorded and the exact path answers.](../output/figures/lookup-authority.png){#fig:lookup-authority width=88%}
-
-```{=latex}
-\FloatBarrier
-```
 
 | Track | Outcome | Measured basis |
 | --- | --- | --- |
@@ -208,6 +202,12 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 : Adoption decisions for the immutable offline snapshot, under the promotion rule that a candidate must match the oracle exactly, stay within its budgets, and improve a named workload end to end on a held-out trace. {#tbl:lookup-decision}
 
 The package keeps its dictionary. The two phases worth engineering are decoding and admission, and neither is a lookup structure. Retaining the exact baseline is the outcome the promotion rule produces. The decision for a prospective mutable registry is separate and deferred until a workload exists.
+
+![Authority and fallback for one lookup. This diagram describes the experimental design, not a shipped feature. The validated registry snapshot is the only authority. An optional sidecar bound to the registry digest may narrow the search. When it is stale, damaged, over budget, or absent, a reason code is recorded and the exact path answers.](../output/figures/lookup-authority.png){#fig:lookup-authority width=88%}
+
+```{=latex}
+\FloatBarrier
+```
 
 ## Related work on learned lookup `(RELATED/6zdr)` {#lookup-related-work}
 

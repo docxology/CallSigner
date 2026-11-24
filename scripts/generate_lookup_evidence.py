@@ -345,7 +345,7 @@ class Evidence:
                  duration(row["bloom"]["probe_nanoseconds"]["p50"]),
                  duration(row["miss_nanoseconds"]["in_memory_dictionary"]["p50"])]
                 for row in self.d["filters"]["rows"] if row["bits_per_key"] == 10]
-        return table(["Population", "Negatives", "Score AUC", "Bloom rate",
+        return table(["Population", "Negatives", "AUC", "Bloom rate",
                       "Prefix-score rate", "Bloom probe", "Dictionary miss"],
                      rows, "llrrrrr")
 
