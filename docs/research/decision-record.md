@@ -4,7 +4,7 @@ This record states what was measured, what was decided, and what ships. Numbers 
 
 ## Promotion protocol
 
-The protocol was fixed before any learned structure was timed.
+The rule is the one the project's issue backlog set before any structure was built: exact parity, bounded resources, and an end-to-end improvement in a named workload. The table below states it in the form the measurements used. The tolerance was set from the spread of repeated runs, after exploratory runs showed how large that spread is.
 
 | Item | Rule |
 | --- | --- |
@@ -40,10 +40,10 @@ In no workload is the dictionary lookup the limiting phase.
 
 | Track | Decision | Basis |
 | --- | --- | --- |
-| Compact exact sorted table | Close with a negative result | Never faster than the integer-keyed dictionary. Its byte saving is small beside the resident records |
-| Prefix directory | Close with a negative result | No faster than plain binary search at registry size |
+| Compact exact sorted table | Close with a negative result | Never faster than the integer-keyed dictionary at registry size. Its byte saving is small beside the resident records |
+| Prefix directory | Close with a negative result | No faster than plain binary search at registry size. It beat the dictionary in one of three runs on the one-million-key research array, a size outside the registry limits |
 | Bounded piecewise-linear rank model | Close with a negative result | Exact under the proven-error window, at every declared error. Slower than both dictionaries at registry sizes |
-| Recursive (PGM-style) and spline (RadixSpline-style) models | Close with a negative result | Routing overhead exceeds the comparisons saved, at registry size and at one million keys |
+| Recursive (PGM-style) and spline (RadixSpline-style) models | Close with a negative result | Routing overhead exceeds the comparisons saved at registry size. At one million keys, which no registry can hold, the ordering among structures varied between repeated runs and nothing is claimed |
 | Integer or raw-byte dictionary key | Not adopted | The measured saving per lookup is a small fraction of one decode. The hexadecimal key matches the wire format and the canonical JSON |
 | Verifiable sidecar, admission, and cache lifecycle | Keep as an experiment | The format and its checks work and are tested. The break-even count is never reached |
 | Bloom filter ahead of the lookup | Close with a negative result | A probe costs more than the dictionary miss it avoids |

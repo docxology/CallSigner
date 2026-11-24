@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECEIPT = ROOT / "experiments/lookup/evidence/measurements.json"
 TEMPLATE = ROOT / "scripts/templates/08_supplement_lookup.md.in"
 LEDGER = ROOT / "docs/research/claim-ledger.json"
+REPLICATES = ROOT / "experiments/lookup/evidence/replicates.json"
 INK, MUTED, RULE, GRID, RED, PALE = "#232323", "#4f4f4f", "#7a7a7a", "#e5e5e5", "#b3261e", "#cfcfcf"
 MODEL_EPSILON = 8
 
@@ -98,13 +99,27 @@ class Evidence:
         export = p["export"]
         grid = max(export, key=lambda key: export[key]["png_bytes"])
         # The prose states these comparisons; refuse to render it from a receipt that differs.
-        for group in d["comparison"]:
-            rows = group["backends"]
-            best = {q: min(r["nanoseconds"]["uniform"][q] for r in rows
-                           if r["backend"] == "dict-int") for q in ("p50", "p99")}
-            if any(r["nanoseconds"]["uniform"][q] < best[q] for r in rows
-                   if not r["backend"].startswith("dict") for q in best):
-                raise ValueError("a structure beats the integer-keyed dictionary; revise the text")
+        replicates = json.loads(REPLICATES.read_text(encoding="utf-8"))["runs"]
+        if replicates[-1]["source_commit"] != d["source_commit"]:
+            raise ValueError("the last replicate must be the receipt")
+        varied = set()
+        for run in replicates:
+            for group in run["comparison"]:
+                rows = group["backends"]
+                best = {q: min(r[q] for r in rows if r["backend"] == "dict-int")
+                        for q in ("p50", "p99")}
+                faster = {r["backend"] for r in rows if not r["backend"].startswith("dict")
+                          and any(r[q] < best[q] for q in best)}
+                if faster and group["corpus_class"] == "registry":
+                    raise ValueError("a structure beats the integer-keyed dictionary at "
+                                     "registry size in a replicate; revise the text")
+                varied |= faster
+        research_order = (
+            "the integer-keyed dictionary was also fastest in every run" if not varied else
+            "the ordering was not stable: in one of the runs the "
+            + " and the ".join(sorted(name.replace("-", " ") for name in varied))
+            + " beat the integer-keyed dictionary on median or tail latency, so no ordering "
+              "is claimed at that size")
         if not (filters["miss_nanoseconds"]["bloom_then_mapped_file"]["p50"]
                 < filters["miss_nanoseconds"]["mapped_file_sorted"]["p50"]
                 and filters["bloom"]["probe_nanoseconds"]["p50"]
@@ -146,6 +161,8 @@ class Evidence:
             "sorted_p50": duration(ordered["nanoseconds"]["uniform"]["p50"]),
             "linear_p50": duration(linear["nanoseconds"]["uniform"]["p50"]),
             "dict_hex_bytes": size(dictionary["resident_bytes"]),
+            "replicates": {2: "two", 3: "three", 4: "four"}.get(len(replicates), str(len(replicates))),
+            "research_order": research_order,
             "dict_key_saving": duration(key_saving),
             "dict_key_saving_share": f"{100 * key_saving / decode:.1f}",
             "rss_registry_size": size(self.construction[(self.registry_size, 11, 0)]
@@ -374,17 +391,20 @@ def _text(x, y, value, px=22, fill=INK, anchor="start", weight=None) -> str:
 
 def phases_figure(e: Evidence) -> str:
     rows = e.phase_rows()
-    left, right, top, step = 470, 930, 120, 40
+    left, right, top, step = 470, 900, 120, 40
+    ticks = {2: "100 ns", 3: "1 µs", 4: "10 µs", 5: "100 µs", 6: "1 ms", 7: "10 ms",
+             8: "100 ms", 9: "1 s", 10: "10 s"}
     low, high = 2.0, 10.0  # log10 nanoseconds: 100 ns to 10 s
     scale = lambda ns: left + (math.log10(ns) - low) / (high - low) * (right - left)  # noqa: E731
-    height = top + step * len(rows) + 70
+    height = top + step * len(rows) + 96
     body = _text(24, 46, "Lookup is the smallest cost from envelope to result", 31, weight=700)
     body += _text(24, 82, "Median time per operation · log scale · one machine, CPython "
                   + e.d["python"], 22, MUTED)
     for power in range(2, 11):
         x = scale(10 ** power)
         body += f'    <path d="M{x:.1f} {top - 8} V{top + step * len(rows)}" stroke="{GRID}" stroke-width="2"/>\n'
-        body += _text(x, top + step * len(rows) + 28, duration(10 ** power), 18, MUTED, "middle")
+        body += _text(x, top + step * len(rows) + 28 + 20 * (power % 2), ticks[power], 16, MUTED,
+                      "middle")
     for index, (label, value, _) in enumerate(rows):
         y = top + step * index
         color = RED if index == 0 else (INK if "Decode" in label or "Validate" in label else RULE)
@@ -392,7 +412,7 @@ def phases_figure(e: Evidence) -> str:
         body += (f'    <rect x="{left}" y="{y + 4}" width="{max(2.0, scale(value) - left):.1f}" '
                  f'height="24" fill="{color}"/>\n')
         body += _text(scale(value) + 8, y + 22, duration(value), 18, MUTED)
-    body += _text(24, height - 14, "Red: the exact dictionary lookup. Black: decoding and "
+    body += _text(24, height - 4, "Red: the exact dictionary lookup. Black: decoding and "
                   "snapshot validation, the two limiting phases.", 18, MUTED)
     return _svg(960, height, "Median cost of each step from envelope to result",
                 "Horizontal bars on a logarithmic time axis. " + "; ".join(
@@ -428,7 +448,7 @@ def residuals_figure(e: Evidence) -> str:
              f'{sy(ends[1]):.1f}" stroke="{PALE}" stroke-width="3"/>\n')
     styles = {"derived": (RED, "circle"), "assigned-clustered": (INK, "square"),
               "assigned-dense": (RULE, "square"), "assigned-timestamped": (RULE, "circle")}
-    legend_y = top + 18
+    legend_x, legend_y = 560, top + 92  # the empty band between the two reference lines
     for population, series in sorted(points.items()):
         color, shape = styles[population]
         for n, value in series:
@@ -438,15 +458,15 @@ def residuals_figure(e: Evidence) -> str:
             else:
                 body += f'    <rect x="{x - 7:.1f}" y="{y - 7:.1f}" width="14" height="14" fill="{color}"/>\n'
         if shape == "circle":
-            body += f'    <circle cx="{left + 28}" cy="{legend_y - 6}" r="7" fill="{color}"/>\n'
+            body += f'    <circle cx="{legend_x + 12}" cy="{legend_y - 6}" r="7" fill="{color}"/>\n'
         else:
-            body += f'    <rect x="{left + 21}" y="{legend_y - 13}" width="14" height="14" fill="{color}"/>\n'
-        body += _text(left + 46, legend_y, population + " (measured)", 18, INK)
-        legend_y += 26
-    body += f'    <path d="M{left + 16} {legend_y - 6} h26" stroke="{RED}" stroke-width="3" stroke-dasharray="10 7"/>\n'
-    body += _text(left + 46, legend_y, "0.87 √n: expected under the uniform model (theory)", 18, INK)
-    body += f'    <path d="M{left + 16} {legend_y + 20} h26" stroke="{PALE}" stroke-width="3"/>\n'
-    body += _text(left + 46, legend_y + 26, "n: a guess that carries no information", 18, INK)
+            body += f'    <rect x="{legend_x + 5}" y="{legend_y - 13}" width="14" height="14" fill="{color}"/>\n'
+        body += _text(legend_x + 30, legend_y, population + " (measured)", 16, INK)
+        legend_y += 22
+    body += f'    <path d="M{legend_x} {legend_y - 6} h24" stroke="{RED}" stroke-width="3" stroke-dasharray="10 7"/>\n'
+    body += _text(legend_x + 30, legend_y, "0.87 √n: uniform model (theory)", 16, INK)
+    body += f'    <path d="M{legend_x} {legend_y + 16} h24" stroke="{PALE}" stroke-width="3"/>\n'
+    body += _text(legend_x + 30, legend_y + 22, "n: no information", 16, INK)
     listing = "; ".join(f"{population} " + ", ".join(f"n {number(n)} error {number(v)}"
                                                     for n, v in series)
                         for population, series in sorted(points.items()))
@@ -458,12 +478,12 @@ def residuals_figure(e: Evidence) -> str:
 
 def tradeoff_figure(e: Evidence) -> str:
     panels = [("derived", e.registry_size), ("derived", e.research_size)]
-    body = _text(24, 46, "No structure beats the dictionary on tail latency", 31, weight=700)
+    body = _text(24, 46, "Compact structures save bytes, not time", 31, weight=700)
     body += _text(24, 82, "Serialized bytes per key against p99 lookup time · held-out uniform trace",
                   22, MUTED)
-    width, top, bottom = 400, 130, 470
+    width, top, bottom = 360, 130, 470
     for index, (population, keys) in enumerate(panels):
-        left = 90 + index * 470
+        left = 100 + index * 460
         rows = [row for row in e.comparison[(population, keys)]["backends"]
                 if row.get("epsilon") in (None, MODEL_EPSILON)]
         xs = [row["serialized_bytes"] / keys for row in rows]
@@ -528,7 +548,7 @@ def authority_figure() -> str:
     body += arrow("M380 214 V288", RULE, True) + arrow("M790 214 V288", RED)
     body += arrow("M580 330 H648", RULE, True)
     body += arrow("M580 372 H648", RED, True)
-    body += _text(614, 322, "narrowed", 15, MUTED, "middle")
+    body += _text(614, 316, "narrowed", 15, MUTED, "middle")
     body += _text(614, 392, "fallback", 15, RED, "middle")
     body += arrow("M790 400 V468", RED) + arrow("M650 512 H582")
     body += _text(30, 300, "Stale, damaged, over", 17, MUTED)
@@ -596,6 +616,8 @@ Removing the repeated decode per column saves {t['redecode_share_small']}% of a 
 The residual is the distance between a key's true rank and `floor(key * n / 2^128)`. The expected maximum under the uniform model is `sqrt(pi/2) * ln 2 * sqrt(n)`.
 
 ## Structures on {t['registry_size']} keys
+
+Across {t['replicates']} full runs (`experiments/lookup/evidence/replicates.json`), no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. At {t['research_size']} keys {t['research_order']}. The tables below are the last run.
 
 ### Derived values
 
