@@ -570,6 +570,8 @@ def main(argv=None) -> int:
             "cache_policy": "warm: structures built and one full pass made before timing; "
                             "cold: new interpreter per sample with the file cache left as found",
             "timer_overhead_nanoseconds": timer_overhead(runs),
+            "clock_resolution_nanoseconds": round(
+                time.get_clock_info("perf_counter").resolution * 1e9, 2),
             "limits": {"registry_bytes": limits.MAX_REGISTRY_BYTES,
                        "registry_entries": limits.MAX_REGISTRY_ENTRIES,
                        "graph_bytes": limits.MAX_PROJECT_GRAPH_BYTES},
