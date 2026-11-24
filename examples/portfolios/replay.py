@@ -4,17 +4,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from datetime import datetime
 from math import log2
 from pathlib import Path
 
-from callsigner import ProjectGraphError, RegistryError
-from callsigner.project import ProjectGraph
-from callsigner.registry import Registry
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
 
-PROJECT = Path(__file__).resolve().parents[1] / "project"
-RESULTS = Path(__file__).with_name("results.json")
+from _common.projection import closure_in_project, json_bytes, project_view, registry_subset  # noqa: E402
+from callsigner import ProjectGraphError, RegistryError  # noqa: E402
+from callsigner.project import ProjectGraph  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
+PROJECT = HERE.parent / "project"
+RESULTS = HERE / "results.json"
 OWNER = "HARBOR"
 REQUESTS = {
     "full": ("INSPECT", "PUBLISH", "CHECKLIST", "GUIDE", "FIELD", "REVIEW"),
@@ -22,41 +27,6 @@ REQUESTS = {
     "review": ("PUBLISH",),
 }
 SURFACES = ("v", "b", "e")
-
-
-def json_bytes(data: object) -> bytes:
-    """Produce stable, readable demonstration JSON."""
-    return (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def dependency_closure(requested, records):
-    """Collect the non-owner dependencies of the requested records."""
-    selected = set(requested)
-    pending = list(requested)
-    while pending:
-        for edge in records[pending.pop()].relations:
-            if edge.target not in selected:
-                selected.add(edge.target)
-                pending.append(edge.target)
-    return selected
-
-
-def project_view(full_graph, registry, owner, members):
-    records = [record.to_dict() for record in full_graph.records if record.canonical_id in members]
-    root = full_graph.record(owner).to_dict()
-    root["relations"] = [edge for edge in root["relations"] if edge["target"] in members]
-    return ProjectGraph.from_json(json_bytes({
-        "format": "callsigner-project-graph",
-        "schema_version": "1.0.0",
-        "registry_sha256": registry.sha256,
-        "records": [root, *records],
-    }), registry=registry)
-
-
-def selected_registry(full_registry, selected):
-    view = json.loads(full_registry.to_json())
-    view["entries"] = [entry for entry in view["entries"] if entry["canonical_id"] in selected]
-    return Registry.from_dict(view)
 
 
 def classify(code, identity, registry, graph):
@@ -124,7 +94,6 @@ def build_portfolios():
         raise ValueError("full fixture must resolve all published codes")
 
     owner = cases[OWNER]["canonical_id"]
-    member_records = {record.canonical_id: record for record in graph.members(owner)}
     summary = {
         "format": "callsigner-portfolio-replay-v1",
         "namespace": registry.namespace,
@@ -139,7 +108,7 @@ def build_portfolios():
     observations = {}
     for name, requested in REQUESTS.items():
         requested_ids = {cases[callsign]["canonical_id"] for callsign in requested}
-        members = dependency_closure(requested_ids, member_records)
+        members = closure_in_project(graph, owner, requested_ids)
         current = project_view(graph, registry, owner, members)
         if name == "full" and current.sha256 != graph.sha256:
             raise ValueError("project selection changed the full graph")
@@ -156,7 +125,7 @@ def build_portfolios():
         }
         bundles = {"full": (registry, current)} if name == "full" else {"graph-only": (registry, current)}
         if name != "full":
-            subset = selected_registry(registry, members | {owner})
+            subset = registry_subset(registry, members | {owner})
             subset.check_freshness(now)
             paired = project_view(graph, subset, owner, members)
             bundles["paired"] = subset, paired

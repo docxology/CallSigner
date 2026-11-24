@@ -1,0 +1,114 @@
+{
+  "at": "2026-11-24T12:00:00Z",
+  "citation": {
+    "assignee": "STEWARDS",
+    "cited": {
+      "author": "GROWERS",
+      "locator": "viability-threshold",
+      "path": "documents/protocol.md",
+      "record": "PROTOCOL2",
+      "sha256": "85b96a375a492182745c40d86ba3234997e860f9da0e9171571f8f54fbce9d30"
+    },
+    "citing": {
+      "author": "STEWARDS",
+      "locator": "listing-basis",
+      "path": "documents/listing.md",
+      "record": "LISTING",
+      "sha256": "86538281e59dc07af6f52a96b1ddd3c14137088ccc6db8ed7a8d8552d1a69d22"
+    },
+    "project": "SEEDBANK",
+    "quote": "A lot is listed only when at least 80 of 100 sampled seeds germinate.",
+    "task": "CATALOG"
+  },
+  "columns": [
+    {
+      "bindings": 8,
+      "citation": {
+        "missing_typed": [],
+        "status": "verified"
+      },
+      "graph": "snapshots/1-graph.json",
+      "graph_sha256": "00888366e8d69537e9c2c1f4b845ba6807dc772b963b4718b736751cde844eed",
+      "label": "FULL",
+      "mode": "full",
+      "registry": "snapshots/1-registry.json",
+      "registry_sha256": "e76a1cc052a78bd7552e319a1f83334eb99c7c6cd799664553b1764c55fcb161",
+      "retained": [
+        "CATALOG",
+        "GERMINATE",
+        "GROWERS",
+        "LISTING",
+        "PROTOCOL1",
+        "PROTOCOL2",
+        "SEEDBANK",
+        "STEWARDS"
+      ]
+    },
+    {
+      "bindings": 4,
+      "citation": {
+        "missing_typed": [
+          "CATALOG",
+          "LISTING",
+          "STEWARDS"
+        ],
+        "status": "unavailable"
+      },
+      "graph": "snapshots/2-graph.json",
+      "graph_sha256": "430d7b15ff5308caf3e82b285287a61c90193ef750301abb96f6e624cb02891f",
+      "label": "GERMINATION",
+      "mode": "paired",
+      "registry": "snapshots/2-registry.json",
+      "registry_sha256": "49995bce6ba8ab21be66d1fb0ecbc782191629185f7f4fe2f81414e229f8588e",
+      "retained": [
+        "GERMINATE",
+        "GROWERS",
+        "PROTOCOL2",
+        "SEEDBANK"
+      ]
+    },
+    {
+      "bindings": 6,
+      "citation": {
+        "missing_typed": [],
+        "status": "verified"
+      },
+      "graph": "snapshots/3-graph.json",
+      "graph_sha256": "47b9506940740ba3010b45ba7ab57c36e1909ad2a9dcd3953a04fe244cb75fe5",
+      "label": "CATALOG",
+      "mode": "paired",
+      "registry": "snapshots/3-registry.json",
+      "registry_sha256": "b649b006a34c28b9bcb74cc4f2c453216730affc0aac1bed43ac9f77dc67b5b8",
+      "retained": [
+        "CATALOG",
+        "GROWERS",
+        "LISTING",
+        "PROTOCOL2",
+        "SEEDBANK",
+        "STEWARDS"
+      ]
+    }
+  ],
+  "format": "callsigner-standalone-example-v1",
+  "project_label": "SEEDBANK/ib7j",
+  "scope": {
+    "epoch": 2,
+    "namespace": "seedbank"
+  },
+  "sha256": {
+    "case.json": "d7c2cd6bd085a1acb02fbfe26a664cd04e41cb913953e69cc6f1fe79192f7329",
+    "documents/listing.md": "86538281e59dc07af6f52a96b1ddd3c14137088ccc6db8ed7a8d8552d1a69d22",
+    "documents/protocol.md": "85b96a375a492182745c40d86ba3234997e860f9da0e9171571f8f54fbce9d30",
+    "lookup-comparison.json": "d56814cdc91e3daba4ca86a01b57d7498a44be05b39ed98beb1ca5aa0964e6c9",
+    "portfolio.input.json": "1d791b9637c697c818f4683edcfd3d894803aa95930ba8922a0cedeb741a4ab5",
+    "portfolio.json": "69b89358dfbaf1a00ae60b6e3eeffa19d047bba5150157a55d5634dc6c6c569a",
+    "portfolio.png": "1f1e2436a16e51ce8a081b63a81a8e58ba833cc31a8575f8b933120ff02158b8",
+    "snapshots/1-graph.json": "00888366e8d69537e9c2c1f4b845ba6807dc772b963b4718b736751cde844eed",
+    "snapshots/1-registry.json": "e76a1cc052a78bd7552e319a1f83334eb99c7c6cd799664553b1764c55fcb161",
+    "snapshots/2-graph.json": "430d7b15ff5308caf3e82b285287a61c90193ef750301abb96f6e624cb02891f",
+    "snapshots/2-registry.json": "49995bce6ba8ab21be66d1fb0ecbc782191629185f7f4fe2f81414e229f8588e",
+    "snapshots/3-graph.json": "47b9506940740ba3010b45ba7ab57c36e1909ad2a9dcd3953a04fe244cb75fe5",
+    "snapshots/3-registry.json": "b649b006a34c28b9bcb74cc4f2c453216730affc0aac1bed43ac9f77dc67b5b8"
+  },
+  "title": "SEED LIBRARY EXCHANGE"
+}

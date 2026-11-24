@@ -9,11 +9,14 @@ from pathlib import Path
 import runpy
 import sys
 
-from callsigner import CallSignerError, decode, encode
-from callsigner.portfolio import ExportColumn, ExportRow, build_export
-from callsigner.registry import Registry
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
+
+from _common.projection import closure_in_project, project_view, registry_subset  # noqa: E402
+from callsigner import CallSignerError, decode, encode  # noqa: E402
+from callsigner.portfolio import ExportColumn, ExportRow, build_export  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
 TITLE = "READING THE CALLSIGNER MANUSCRIPT"
 PORTFOLIO_JSON = "reading-portfolio.json"
 PORTFOLIO_PNG = "reading-portfolio.png"
@@ -27,11 +30,10 @@ def selections():
     full_registry = Registry.from_json(
         (HERE / "registry.json").read_bytes(), expected_sha256=manifest["registry_sha256"],
     )
-    helpers = runpy.run_path(str(HERE.parent / "portfolios/replay.py"))
-    members = {item["canonical_id"] for item in manifest["headings"].values() if item["level"] == 1}
     owner = manifest["project"]["canonical_id"]
-    main_registry = helpers["selected_registry"](full_registry, members | {owner})
-    project_view = helpers["project_view"]
+    roots = {item["canonical_id"] for item in manifest["headings"].values() if item["level"] == 1}
+    members = closure_in_project(full_graph, owner, roots)  # headings have no dependencies
+    main_registry = registry_subset(full_registry, members | {owner})
     return manifest, (
         ExportColumn("FULL", full_registry, full_graph),
         ExportColumn("MAIN GRAPH", full_registry, project_view(full_graph, full_registry, owner, members)),

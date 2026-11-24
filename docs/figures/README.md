@@ -19,6 +19,10 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 | Portfolio information | Exact flag partitions, mutual information, and average best one-guess success under a uniform seven-candidate model. |
 | Prior-sensitive disclosure | Exact one-guess probabilities and Shannon information for the same Harbor hit/miss classes under two specified priors. |
 | Supplement audit | The 31 outcomes tabulated from the three released JSON matrices, with paired full-receipt digest prefixes. |
+| Lookup phases | Measured median time of each step from envelope to result, on a logarithmic axis, from the lookup receipt. |
+| Lookup residuals | Measured largest rank error of a uniform predictor for four key populations, with the theoretical square-root expectation for uniform values. |
+| Lookup tradeoff | Measured serialized bytes per key against p99 lookup time for each exact structure at two sizes. |
+| Lookup authority | The experimental design: the validated registry is the only authority, an optional sidecar may narrow the search, and the exact path is the fallback. |
 | Harbor citation audit | An installed fixture binds a PUBLISH dependency check, two exact text revisions, and a quoted sentence at the selected anchors. |
 
 The supplements have a separate generated PNG for each structured portfolio export. The [standalone case replays](../../examples/case_portfolios/README.md) verify the Workshop and Archive PNGs, their JSON exports, and document citation receipts. The manuscript uses grayscale presentation copies. The canonical PNGs in `manuscript/figures/` retain the exact bytes for digest checks. Run `python examples/supplement/replay.py --check` to verify the image bytes and corresponding metadata. Regenerate the supplement figures with `python examples/supplement/replay.py --emit NEW_DIRECTORY` and use each case directory’s `portfolio.png` for its manuscript figure. Preserve the corresponding JSON and rerun `--check` to compare the complete worked pair. [Supplement replay](../../examples/supplement/README.md) · [Package export profile](../portfolio-export.md)
@@ -33,3 +37,5 @@ done
 ```
 
 The SVG-derived PNGs were produced with librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+
+Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.

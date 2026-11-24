@@ -10,49 +10,37 @@ from importlib.resources import files
 import json
 import os
 from pathlib import Path
-import stat
 import sys
 from typing import TYPE_CHECKING
 
 from . import __version__
+from ._files import read_regular as _read_regular
 from .codec import decode, derive, verify
 from .errors import CallSignerError
+from .limits import MAX_PORTFOLIO_SPEC_BYTES, MAX_REGISTRY_BYTES, SEED_BYTES
 
 if TYPE_CHECKING:
     from .portfolio import PortfolioExport
     from .project import ProjectRecord
 
-MAX_REGISTRY_BYTES = 5 * 1024 * 1024
+__all__ = ["MAX_REGISTRY_BYTES", "main", "parser"]
 
 
 def _json(value: object) -> None:
     print(json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False))
 
 
-def _read_regular(path: Path, maximum: int, label: str) -> bytes:
-    try:
-        # O_NONBLOCK avoids waiting on a FIFO before fstat can reject it.
-        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
-        with os.fdopen(descriptor, "rb") as stream:
-            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-                raise CallSignerError(f"{label} must be a regular file")
-            return stream.read(maximum)
-    except OSError as exc:
-        raise CallSignerError(f"Cannot read {label.lower()}") from exc
-
-
 def _seed(path: Path) -> bytes:
-    value = _read_regular(path, 33, "Seed file")
-    if len(value) != 32:
+    value = _read_regular(path, SEED_BYTES + 1, "Seed file")
+    if len(value) != SEED_BYTES:
         raise CallSignerError("Seed file must contain exactly 32 raw bytes")
     return value
 
 
 def _snapshot(path: Path, pin: str | None = None):
-    from .registry import Registry
+    from ._loading import load_registry
 
-    payload = _read_regular(path, MAX_REGISTRY_BYTES + 1, "Registry file")
-    return Registry.from_json(payload, expected_sha256=pin)
+    return load_registry(path, pin)
 
 
 def _instant(value: str | None) -> datetime:
@@ -72,15 +60,15 @@ def _project_record(record: ProjectRecord) -> dict[str, object]:
 
 
 def _project(args: argparse.Namespace) -> None:
-    from .project import MAX_PROJECT_GRAPH_BYTES, ProjectGraph, project_graph_schema
+    from ._loading import load_graph
+    from .project import project_graph_schema
 
     if args.operation == "schema":
         _json(project_graph_schema())
         return
     snapshot = _snapshot(args.registry, args.sha256)
     snapshot.check_freshness(_instant(args.at))
-    payload = _read_regular(args.graph, MAX_PROJECT_GRAPH_BYTES + 1, "Project graph file")
-    graph = ProjectGraph.from_json(payload, registry=snapshot, expected_sha256=args.graph_sha256)
+    graph = load_graph(args.graph, snapshot, args.graph_sha256)
     result = {
         "namespace": snapshot.namespace,
         "epoch": snapshot.epoch,
@@ -110,7 +98,7 @@ def _portfolio_input(path: Path) -> dict:
     from .portfolio import INPUT_FORMAT, MAX_COLUMNS, MAX_ROWS
     from .registry import _duplicate_free_object
 
-    limit = 64 * 1024
+    limit = MAX_PORTFOLIO_SPEC_BYTES
     raw = _read_regular(path, limit + 1, "Portfolio specification")
     if len(raw) > limit:
         raise CallSignerError("Portfolio specification exceeds the 64 KiB input limit")
@@ -173,19 +161,19 @@ def _write_portfolio(output: Path, artifact: PortfolioExport) -> None:
 
 
 def _portfolio(args: argparse.Namespace) -> None:
+    from ._loading import SnapshotLoader
     from .portfolio import ExportColumn, ExportRow, build_export
-    from .project import MAX_PROJECT_GRAPH_BYTES, ProjectGraph
 
     document = _portfolio_input(args.spec)
     at = _instant(document["at"])
     base = args.spec.parent
     columns = []
+    # Columns that name identical bytes under identical pins share one validated
+    # snapshot. Each file is still read per column and each pin is still checked.
+    loader = SnapshotLoader()
     for column in document["columns"]:
-        registry = _snapshot(base / column["registry"], column["registry_sha256"])
-        payload = _read_regular(base / column["graph"], MAX_PROJECT_GRAPH_BYTES + 1,
-                                "Project graph file")
-        graph = ProjectGraph.from_json(payload, registry=registry,
-                                       expected_sha256=column["graph_sha256"])
+        registry = loader.registry(base / column["registry"], column["registry_sha256"])
+        graph = loader.graph(base / column["graph"], registry, column["graph_sha256"])
         columns.append(ExportColumn(column["label"], registry, graph))
     rows = [ExportRow(**row) for row in document["rows"]]
     artifact = build_export(title=document["title"], at=at, columns=columns, rows=rows)
