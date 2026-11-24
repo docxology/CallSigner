@@ -7,7 +7,7 @@ Audited 2026-11-24. Each supplied link was fetched and compared with its label. 
 ## Sources
 
 | Key | Source | Venue and year | Status | Supplied link | Authoritative record |
-| --- | --- | --- | --- | --- | --- |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
 | `almashaqbeh2025resilient` | Almashaqbeh et al., *Adversary Resilient Learned Bloom Filters* | ASIACRYPT 2025 (Advances in Cryptology, LNCS, Springer Nature Singapore), 2025 | Peer-reviewed | match | [doi:10.1007/978-981-95-5096-8_6](https://doi.org/10.1007/978-981-95-5096-8_6) |
 | `banoun2026certainty` | Banoun et al., *Learning Filters with Certainty* | APNet 2026 (10th Asia-Pacific Workshop on Networking, Singapore, co-located with ACM SIGCOMM 2026); arXiv:2606.22786, 2026 | Peer-reviewed | match | [doi:10.1145/3820441.3820478](https://doi.org/10.1145/3820441.3820478) |
 | `bloom1970` | Bloom, *Space/time trade-offs in hash coding with allowable errors* | Communications of the ACM 13(7), 1970 | Peer-reviewed | no-link-supplied | [doi:10.1145/362686.362692](https://doi.org/10.1145/362686.362692) |
@@ -96,7 +96,7 @@ Audited 2026-11-24. Each supplied link was fetched and compared with its label. 
 ## Comparability of the systems papers
 
 | Key | System | Keys | Workloads | Baselines |
-| --- | --- | --- | --- | --- |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cao2025letindex` | Learned dynamic index inside a trusted execution environment (Intel SGX via Gramine) for encrypted databases; LSM-structured PGM indexes with adaptive prefetch | Not found in fetched text (keys are encrypted client-side; width not stated) | SOSD benchmark with YCSB-generated write-only, read-only and balanced workloads of 150 million records; demo scenarios: binary join and multi-table join (TPC-H Query 7) | B+Tree_ALL_Cache and B+Tree_Selected_Cache (B+tree TEE indexes with TEE and REE buffer pools) |
 | `dai2020bourbon` | LSM-tree key-value store (LevelDB/WiscKey-based) with a learned index per SSTable file or level; data on SSD, tested mostly with data cached in memory | Fixed-size keys required, values may vary (Sec 4.2, via key-value separation); experiments use 16-byte integer keys and 64-byte values (Sec 5 setup) | Synthetic: linear, segmented-1%, segmented-10%, normal (64M KV pairs each); real: Amazon reviews (AR, 33.5M) and New York OpenStreetMaps (OSM, 21.9M); macrobenchmarks YCSB and SOSD (Sec 5.5) | WiscKey (primary baseline throughout Sec 5); Bourbon-offline and Bourbon-always variants for the cost-benefit ablation (Sec 5.4); YCSB and SOSD macrobenchmarks compare against WiscKey |
 | `ding2020alex` | In-memory updatable learned index | Not found in fetched text |  |  |
@@ -130,7 +130,7 @@ In-memory index results, I/O-bound store results, and firmware results are not c
 Setting: Learned Bloom filters (learning model as pre-filter + backup classical Bloom filter) under adaptive adversaries who try to create new false positives. Adversary picks the set S, has oracle access to the construction/learning-model algorithms and query oracle (at most t queries), and sees the internal state except the PRP/PRF secret keys (Sec. 3.2-3.4, Sec. 4 text: 'we assume the internal state available to the adversary does not include the PRP secret keys'). Games: LFAGame (fully adaptive), LPAGame (fraction alpha of queries adversarial, rest uniform random), LABGame (always-bet), LBPGame (bet-or-pass).
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Defines fully-adaptive, partially-adaptive, always-bet and bet-or-pass security notions for learned Bloom filters | Sec. 1.1, Sec. 3.2-3.4 | Games bound adversary to t queries to the query algorithm; goal is a previously unseen false positive |
 | PRP-LBF: partitions set by learning-model score threshold tau; each partition stored in a backup Bloom filter after a keyed PRP (skA, skB) | Sec. 4, Construction 1, Fig. 3 | Needs two secret PRP keys (2 lambda bits); assumes keys not in adversary's view; security assumes one-way functions/PRPs exist |
 | PRP-LBF secure under fully-adaptive and partially-adaptive models, assuming one-way functions | Sec. 1.1 contributions; Theorems 11, 12 (FPR analysis under LFAGame/LPAGame) | Computational security against PPT adversary; guarantee is false-positive probability about epsilon + negl(lambda) for adaptive adversary (exact theorem statements only partly read) |
@@ -143,7 +143,7 @@ Setting: Learned Bloom filters (learning model as pre-filter + backup classical 
 Setting: Counting Bloom filters (CBF) whose counters give a posterior-probability/certainty estimate (building on a prior work cited as [12]) combined with learned membership models; not adversarial.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------- |
 | CBF counter values yield a certainty signal for positive indications that a classical Bloom filter cannot provide | Abstract; Sec. 1-2 | Counters ~4 bits each (memory overhead vs bit filter) |
 | Proposes four architectures (Models 1-4) combining learned oracle with BF/CBF, analyzes false-positive rates and design tradeoffs | Sec. 4, 4.6, Table 1 | Analysis plus small simulations; assumes a prior membership probability P(x in S) |
 | Reported memory savings / real datasets: not found in fetched text | Sec. 4-5 | Paper shows simulation vs theory curves only; no dataset memory-saving claims seen |
@@ -153,7 +153,7 @@ Setting: Counting Bloom filters (CBF) whose counters give a posterior-probabilit
 Setting: Architectural and security analysis of Intel SGX.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------- | -------- | ---------------- |
 | Analysis of SGX security properties, with informed guesses about undocumented aspects | Abstract | paraphrased |
 
 ### `du2024dplearned`
@@ -161,7 +161,7 @@ Setting: Architectural and security analysis of Intel SGX.
 Setting: Encrypted database in a TEE; untrusted service provider; side-channel/access-pattern leakage of indexes mitigated by DP. Predicate/range queries via noisy key-to-position mapping.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Privacy notion: (epsilon, delta)-DP at tuple level; neighbors D, D' differ by one tuple (same sorted attribute, same key domain) | Problem formulation, property P-1 | Key privacy NOT considered: attacker may know whether a key is in the domain |
 | Released object: a noisy cumulative frequency curve (CFC) from a Laplace range-tree mechanism, then an error-bounded piecewise-linear-regression model learned on it | Sec. 3-4 (strawman DP-SGD training rejected for high sensitivity) | Static data only; private training + inference of learned index |
 | Range-tree noisy CFC error bounded by O(eps^-1 (log N)^2) | Theorem 1 | Per-position error, with probability statements in proof |
@@ -172,7 +172,7 @@ Setting: Encrypted database in a TEE; untrusted service provider; side-channel/a
 Setting: Approximate set membership with deletion.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------- |
 | Uses less space than Bloom filters in many practical applications when target FPR is below 3% | Abstract (via search snippet) | requires verification in primary |
 
 ### `li2025conjunctive`
@@ -180,7 +180,7 @@ Setting: Approximate set membership with deletion.
 Setting: requires verification (abstract/full text not fetched)
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | --------------------------------------------------- |
 | Range vs equality and leakage profile: not found in fetched text (title indicates conjunctive geometric RANGE queries over encrypted spatial data using a learned index) | n/a | requires verification against IEEE Xplore full text |
 
 ### `mitzenmacher2018model`
@@ -188,7 +188,7 @@ Setting: requires verification (abstract/full text not fetched)
 Setting: Formal model of learned Bloom filters; sandwiching.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------- |
 | Introduces sandwiching (Bloom filter before and after the learned function) and a model clarifying what guarantees LBFs can give | Abstract | paraphrased from NeurIPS page |
 
 ### `naor2015bloom`
@@ -196,7 +196,7 @@ Setting: Formal model of learned Bloom filters; sandwiching.
 Setting: Adaptive adversary against Bloom filters; computationally bounded adversaries.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------- | ----------------- | --------------------------------- |
 | Non-trivial adversary-resilient Bloom filters exist iff one-way functions exist | Abstract (ePrint) | computationally bounded adversary |
 | For t-query unbounded adversary, O(n log(1/eps) + t) bits suffice | Abstract (ePrint) | information-theoretic, t queries |
 
@@ -205,7 +205,7 @@ Setting: Adaptive adversary against Bloom filters; computationally bounded adver
 Setting: Non-adversarial learned Bloom filter design: jointly choose ML model size and filter sizes; minimize memory and reject time (time to reject a non-key).
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CLBF generalizes Sandwiched LBF and Partitioned LBF as a cascade of ML models and Bloom filters, optimized by dynamic programming over discretized parameters | Abstract; Sec. 4-5 | Optimizer assumes (Lemma 1 area) independence of false-positive events of distinct Bloom filters for non-key queries |
 | Up to 17% lower memory than PLBF at same FPR (e.g. Ember, F=0.005) | Abstract; Sec. 6 results (Fig. 5) | Fixed ML model family (gradient-boosted trees); datasets URL (malicious URLs, 20 lexical features), Ember (malicious files, 2,381 features), Higgs in main text; 14 datasets in appendix Sec. C |
 | Up to 65x faster rejection than PLBF (14.6x in main-text Fig. 6) | Abstract; Sec. 6 | Two numbers appear: 65x in abstract (appendix-wide), 14.6x in main text; reconcile before quoting |
@@ -216,7 +216,7 @@ Setting: Non-adversarial learned Bloom filter design: jointly choose ML model si
 Setting: Not adversarial; memory/construction-time tradeoff of partitioned learned Bloom filters. PLBF has O(N^3 k) construction (N score-region granularity, k partitions); this paper cuts it.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Reduces PLBF construction complexity to O(N^2 k), O(N k log N), O(N k log k) (fast PLBF, ++, #) | Abstract (Springer page / Crossref) | Fast PLBF keeps PLBF memory efficiency exactly; ++ and # are proven equivalent to PLBF under ideal score distributions, with a bound for non-ideal ones |
 | Construction speedups up to 58.7x, 74.5x, 75.7x at N=1000, k=5; up to 235x, 865x, 871x at k=50 | Abstract / experiments | Real datasets: URL, EMBER, DNA, NIDS (page lists these) |
 | FPR of ++ and # at most 1.023x and 1.049x of PLBF over tested k | Experiments section (page text) | Data assumption: memory benefit depends on the model score distribution of keys vs non-keys; memory savings vs classical Bloom filter NOT reported on this page |
@@ -226,7 +226,7 @@ Setting: Not adversarial; memory/construction-time tradeoff of partitioned learn
 Setting: Partitions score space into regions with separate backup Bloom filters, optimized.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------- |
 | PLBF needs less space than prior LBFs at FPR 0.001 (prior designs 8.8x/3.3x/1.2x and 6x/2.5x/1.1x for synthetic, URLs, EMBER) | From web-search snippet of the paper; not read in primary | requires verification |
 
 ### `wang2025slsindex`
@@ -234,7 +234,7 @@ Setting: Partitions score space into regions with separate backup Bloom filters,
 Setting: Two semi-honest non-colluding servers (data service provider DSP and assistant DAP); trusted data owner, authorized user, secure channel. Simulation-based security. Paillier-encrypted 2D spatial points.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | RANGE queries (not equality) over encrypted spatial data via secure learned index (SLS-index: hierarchical predictors + noise-injected buckets), Paillier, permutation-based bucket prediction, secure point extraction | Abstract; Sec. III-IV | Assumes Paillier semantic security and pseudo-random permutation/function |
 | Leakage L_Build=(n,d,Psi sorted order of encoded points); L_Update=(position, bucket id, insert/delete); L_Query=(bucket bounds beta_low, beta_upp, result-set size /R/) | Sec. V security analysis, Theorem 1 | Admits volume pattern (result size) and scan bounds; claims dataset, query, result and access-pattern privacy otherwise |
 | SLRQ significantly faster than existing solutions on real and synthetic datasets | Abstract; Sec. VI | Datasets UNI, NOR, SKE (synthetic), CAR, GOW (real); numeric speedup not extracted |
@@ -242,7 +242,7 @@ Setting: Two semi-honest non-colluding servers (data service provider DSP and as
 ### `marsaglia2003kolmogorov`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------- |
 | Used for the limiting distribution of the Kolmogorov statistic; the mean of that limit is a standard closed form. | whole paper | Independent identically distributed samples from a continuous distribution |
 
 ### `cao2025letindex`
@@ -250,7 +250,7 @@ Setting: Two semi-honest non-colluding servers (data service provider DSP and as
 Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per paper) with Gramine 1.81; intro also names AMD SEV. SGXv1 enclave memory 128 MB. Efficiency of indexes under limited enclave memory and costly enclave/REE context switches; no explicit leakage analysis seen.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Up to 22x higher throughput than B+tree-based TEE indexes on write-only and balanced workloads; more than 15% throughput gain on read-only. | Sec 1 (Introduction); Sec 4 Evaluation | Intel SGX, 150M-record YCSB workloads, two B+tree baselines; 4-page demo-track evidence |
 | Design: LSM-structured PGM indexes batch updates to cut REE-TEE context switches; adaptive prefetch reduces last-mile search block reads. | Sec 2 (2.1-2.3) | Design description |
 | Enclave holds the internal PGM nodes, a dynamic buffer of recently updated tuples, and access-history metadata; encrypted leaf nodes live in REE memory or disk | Sec. 2.1, Fig. 1 | LSM-structured Piecewise Geometric Model indexes; leaf blocks integrity-verified on read |
@@ -262,7 +262,7 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 ### `dai2020bourbon`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Abstract: lookups 1.23x-1.78x faster than state-of-the-art production LSMs (abstract wording). Body text (Sec 5.2.1, Fig 9) reports 1.23x-1.78x versus WiscKey across the six datasets. | Abstract; Sec 5.2.1 / Fig 9 | Read-only lookups, data resident in memory, per-dataset range; baseline in the body is WiscKey, not a production system such as RocksDB |
 | Position model: piecewise linear regression (PLR) trained with Greedy-PLR in linear time; each key is guaranteed within +/- delta of the predicted position; lookup finds the segment by binary search, then local search within the bound. | Sec 4.1 (Learning the Data) | Bourbon sets the error bound delta = 8 (Sec 5 setup) |
 | Error bound delta = 8 reported as optimal for the AR dataset and found optimal for other datasets too; larger delta gives fewer segments but longer in-segment search. | Sec 5.8, Fig 17(a) | Latency tradeoff, AR dataset plotted; others stated in text only |
@@ -276,7 +276,7 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 ### `ferragina2020pgm`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- | ------------------------------------------------- |
 | Epsilon guarantee: the PLA-model returns a position at most epsilon away from the true one in the sorted array A; exact position found by binary search in +/- epsilon, so time is logarithmic in epsilon independent of n. | Sec 2 (model description before Lemma 1) | Static case |
 | Optimal PLA: Lemma 1 gives a streaming linear-time, linear-space algorithm computing the minimum number of epsilon-approximate segments (cites [28]). | Sec 2, Lemma 1 | Optimal segment count for given epsilon |
 | Theorem 1: the index uses Theta(m) space and answers rank/membership/predecessor in O(log m + log epsilon) time and O((log_c m) log(epsilon/B)) I/Os, m = minimum number of epsilon-approximate segments, fan-out c >= 2 epsilon; range queries add O(K) time and O(K/B) I/Os. | Sec 2/3, Theorem 1 and Lemma 2 | Worst case, static |
@@ -286,27 +286,27 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 ### `fuad2026postlearn`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
 | Up to 1.5x speedup for point lookups and small range scans versus the built-in B+-tree under selected workloads; end-to-end benefit much lower than in isolation. | Abstract | In-memory, read-only synthetic workloads, shared_buffers 16 GB |
 | In-isolation ALEX+ reaches up to 2.8x and 2.3x throughput for point lookups and short scans; inside PostgreSQL, procedural speedup 1.27x-1.38x shrinks to about 3-10% in end-to-end (client-protocol) tests. | Sec on ALEX+ vs B+-tree in isolation (Fig 2); multi-client scalability (Fig 5) | 1-16 clients, pgbench, 4-core Xeon E5-2690, 128 GB |
 
 ### `heidari2025doblix`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------ |
 | Throughput improvements of 1.19x to 2.21x versus state-of-the-art methods within RocksDB. | Abstract; Sec 1; Sec 4 | Real-world SOSD datasets and listed workloads; baselines RocksDB, Bourbon, TridentKV |
 | Second objective (data access optimization) added to learned-index training; an RL agent tunes parameters at runtime. | Abstract | Design |
 
 ### `jue2026alexpoison`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
 | Static poisoning during bulk load has little effect on lookup performance; dynamic algorithmic complexity attacks via inserts slow lookup throughput by up to 2x-2.8x. | Abstract | Up to 200K adversarial inserts; effect depends heavily on dataset (dense distributions limit the attack); preprint |
 
 ### `kipf2020radixspline`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Built in a single pass over sorted data: CDF, spline and radix table are built on the fly. | Abstract; Sec 1; Sec 2 'Single Pass' | Requires sorted input |
 | Only two hyperparameters: spline error and radix table size (number of radix bits r). | Sec 1; Sec 2 | Model: error-bounded spline via GreedySplineCorridor plus a radix table over key prefixes |
 | Competitive with RMI in size and lookup latency across SOSD datasets while building faster. | Abstract; Sec 3 (Evaluation, build times) | SOSD, c5.4xlarge AWS machine |
@@ -315,7 +315,7 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 ### `kornaropoulos2022poisoning`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------- |
 | First poisoning attacks on linear regression models trained on CDFs, generalized to two-stage RMI; RMI error increased by up to about 300x and second-stage model error up to about 3000x. | Abstract (arXiv v2) | Their attack model and datasets; white-box poisoning of training data |
 
 ### `kraska2018case`
@@ -323,21 +323,21 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 Setting: Learned indexes; Sec. on existence indexes introduces learned Bloom filter.
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------- |
 | Neural-net indexes beat cache-optimized B-Trees by up to 70% in speed with about an order of magnitude less memory on several real-world datasets (initial results). | arXiv abstract | Initial results as stated in the abstract |
 | LBF with 2 MB budget has 0.25 of the FPR of a classical Bloom filter (Transparency Report URLs) | Cited via Almashaqbeh et al. text, not verified in primary | requires verification in Kraska Sec. 5 |
 
 ### `lin2026learnedftlplus`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------- |
 | Throughput up to 71.6% higher and I/O latency 11.9% lower on average versus state-of-the-art page-level FTLs. | Abstract | FEMU-based SSD prototype; abstract-level |
 | Three techniques: in-place-update linear model with bitmap filter, virtual PPN representation, group-based allocation with training assisted by sequential writes and GC. | Abstract | Design |
 
 ### `liu2024glearned`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Average 174x speedup over the PGM-index and 107x over its OpenMP parallel version. | Abstract; Sec VI-B Performance (Throughput, Fig 7) | RTX 2080 Ti vs Intel i9-9900K CPU, 2^22 random lookup queries per dataset, batch 4096 KB, epsilon=128, average about 1.2e9 queries/s |
 | 2x less query time than the state-of-the-art GPU B-tree (GpuBTree); GpuBTree results only on the four small datasets because other datasets errored with illegal memory accesses. | Abstract; Sec VI-B | GPU baseline limited to small datasets |
 | Batch-size analysis varies batch size from 1 KB to 4096 KB; throughput increases with batch size, latency stays low until the batch becomes large. | Sec VI batch size analysis | Batch sizes are given in KB in the paper's text, as extracted; default 4096 KB |
@@ -345,7 +345,7 @@ Setting: Learned indexes; Sec. on existence indexes introduces learned Bloom fil
 ### `liu2026evaluating`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Data-clustered indexes (PGM, RadixSpline, RMI, PLEX) generally give better memory-performance tradeoffs and more natural range-lookup semantics than data-unclustered ones (ALEX, LIPP and similar). | Abstract; Sec 1; Sec 6 Takeaways | LevelDB-based platform, listed datasets |
 | Negative/limited results: lookup gains from larger memory budgets diminish, and shrinking the position boundary below 16 gives marginal gains. | Abstract ('limited lookup gains from large memory budgets'); Observation 2; Sec 6 Takeaway 3 | Disk-based LSM; I/O dominates when position boundary is large |
 | Rebuild (model learning) is about 5% of compaction time for large entries but becomes significant with small entries (16 B), especially for updatability-oriented indexes that pay costly insertion/splitting. | Sec 6 (Rebuilding cost, Observation 5) | Entry-size dependent |
@@ -355,21 +355,21 @@ Setting: Learned indexes; Sec. on existence indexes introduces learned Bloom fil
 ### `lu2016wisckey`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------ |
 | Loads databases 2.5x-111x faster than LevelDB and random lookups 1.6x-14x faster (microbenchmarks). | Abstract (USENIX page) | Microbenchmarks versus LevelDB |
 | Outperforms LevelDB and RocksDB on all six YCSB workloads. | Abstract (USENIX page) | YCSB |
 
 ### `lu2022tridentkv`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------- | -------- | -------------------------------------------- |
 | Read performance improved 7x to 12x over RocksDB without loss of write performance. | Abstract | Abstract-level; workload conditions not seen |
 | Used for Ceph metadata storage, improving Ceph read performance by 20%-60%. | Abstract | Abstract-level |
 
 ### `marcus2020benchmarking`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Learned indexes provided Pareto-dominant performance/size behavior in read-only in-memory workloads over a dense array; dominance sometimes diminished but persisted across dataset size, key size, fences, cold caches, multithreading. | Sec 6 Conclusion; Abstract | Read-only, in-memory, dense array, single machine; not updates |
 | Fair-comparison practices the paper uses/argues for: tuned baselines (original authors' implementations), real-world datasets because synthetic data is 'surprisingly easy to learn', size-vs-lookup-time sweeps, tuning RMIs automatically with CDFShop, reporting build times (excluding tuning time). | Sec 1 (motivation); Sec 4.1; Sec 4.6 build times | No explicit numbered checklist of what must be reported was found in the fetched text; this list is my synthesis of stated practices |
 | Recommends that future researchers test index structures with memory fences to measure benefit from instruction reordering, and ideally evaluate within a specific application. | Sec 4.4 (end), just before Sec 4.5 | Explicit recommendation in text |
@@ -378,40 +378,40 @@ Setting: Learned indexes; Sec. on existence indexes introduces learned Bloom fil
 ### `sato2026pgmattack`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
 | PGM-attack: poisoning 10% of keys can raise the segment count up to 120x; segment-count upper bound is within 1.92x of the attack result, so it reaches at least 52% of the optimum; index size inflates by up to 120x. | Abstract | Abstract-level; datasets not seen; preprint, not peer-reviewed |
 
 ### `sun2023leaftl`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
 | Reduces address-mapping-table memory by 2.9x and improves storage performance by 1.4x on average versus state-of-the-art FTL schemes. | Abstract | Simulator plus open-channel SSD prototype; averages over workloads |
 | Out-of-band metadata verification tolerates mispredictions; flash allocation and dynamic segment compaction support the learned segments. | Abstract | Design |
 
 ### `vashisth2026pragmatic`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------- |
 | Up to 1.5x higher write throughput and 2.1x higher read throughput than state-of-the-art systems. | Abstract | Abstract-level only; preprint |
 | Frequent Memtable replacement stops models adapting; fixed by reusing structural knowledge across Memtable instances; read-only learned index made block-aware for worst-case single-I/O lookups. | Abstract | Design |
 
 ### `wang2024leaderkv`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ------------------------------------ |
 | Decoupled KV table avoids reading irrelevant data; learned index Leader combines precise and approximate models; redirect mechanism reduces misprediction cost; significant read gains reported. | Abstract (CityU record) | Abstract-level only; no numbers seen |
 
 ### `wang2025lift`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------------------------------- |
 | Cost-minimization models give an updatable framework LIFT with the best time-space tradeoff across workloads and datasets in the authors' evaluation. | Abstract (OpenAlex/Crossref) | Abstract-level only |
 | Structural adjustment mechanisms counter existing poisoning attacks without additional cost. | Abstract (OpenAlex/Crossref) | Abstract-level; attack set not seen |
 
 ### `zhao2026wildturkey`
 
 | Claim as the source supports it | Where | Scope and limits |
-| --- | --- | --- |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Two mismatches identified: learned indexes change the SSTable-sizing read/write tradeoff, and fixed error bounds cannot adapt to key-distribution shifts caused by compactions. | Abstract; Sec 1 | Analytical framing in the paper |
 | Level-Aware Compaction (LAC) sizes SSTables per level (S_i = S_0 x D^i); Wild-Learning is an RL controller tuning LAC-degree and per-SSTable error bound. | Abstract; Sec 5.6.5 for the sizing rule | Design |
 | Headline: up to 2.01x write throughput, 1.52x read throughput, 36% less write stall time, 78.4% fewer compactions versus state-of-the-art learned-index/LSM integration (Bourbon). | Abstract; Sec 1; Sec 5.1.1 | SOSD datasets and YCSB; the 2.01x is write-only, 1.36x-1.52x is read-only over Bourbon (Sec 5.1.1) |
