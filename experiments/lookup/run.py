@@ -82,7 +82,8 @@ def construction(count: int, label_width: int, tags: int, runs: int, directory: 
     """Time each validation phase and observe peak memory in a fresh process."""
     document = corpus.registry_document(corpus.keys("derived", count),
                                         label_width=label_width, tags=tags)
-    raw = json.dumps(document, indent=1).encode()
+    # Compact input: indentation alone can push a near-capacity registry past the raw limit.
+    raw = json.dumps(document, separators=(",", ":")).encode()
     path = directory / f"registry-{count}-{label_width}-{tags}.json"
     path.write_bytes(raw)
     phases: dict[str, list[int]] = {}
