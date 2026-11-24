@@ -47,7 +47,8 @@ In no workload is the dictionary lookup the limiting phase.
 | Integer or raw-byte dictionary key | Not adopted | The measured saving per lookup is a small fraction of one decode. The hexadecimal key matches the wire format and the canonical JSON |
 | Verifiable sidecar, admission, and cache lifecycle | Keep as an experiment | The format and its checks work and are tested. The break-even count is never reached |
 | Bloom filter ahead of the lookup | Close with a negative result | A probe costs more than the dictionary miss it avoids |
-| Learned, partitioned, cascaded, and counting-assisted filters | Close with a null result | No classifier signal in derived values. The partitioned variant was built and measured. Cascaded and counting-assisted variants refine a model that has nothing to learn here, so they were not built |
+| Learned, partitioned, cascaded, and counting-assisted filters | Close with a null result | No classifier signal in derived values. The partitioned filter, a two-stage cascade, and a counting filter were each measured against a plain Bloom filter at the same bit budget, and none beat it for derived values. On clustered values the learned variants win only against negatives drawn far from the members. The counting filter's counters do rank positives by certainty, at four times the bits per cell. [Filter variants](lookup-extensions.md#filter-variants-on-10000-keys) |
+| File-resident store, value separation, embedded SQLite baseline | Measured; not adopted | A locally built store lets a new process skip admission, which is most of a cold lookup on a large registry. That is a cache of an already admitted snapshot, with the trust limits of a cache. Value separation matters only for key scans over large records, which the package does not do. [File-resident store](lookup-extensions.md#file-resident-store-on-10000-entries) |
 | Envelope decoding | Improved and shipped | The checksum's generator fold is tabulated. Vectors and the independent oracle are unchanged |
 | Repeated decoding and snapshot loads in an export | Improved and shipped | Each row is decoded once. Identical bytes under identical pins are validated once per export. The measured share of export time is small and is reported |
 | Snapshot admission cost | Open | The limiting phase. A faster validator would need a differential test against the JSON Schema on every fixture and malformed vector before it could replace it |
@@ -69,7 +70,9 @@ Deferred. No workload exists. The contract makes a registry an immutable snapsho
 | Shared projection and citation helpers for the examples | Shipped with the source distribution | `examples/_common/` |
 | Seed Library Exchange example with the four-path lookup comparison | Shipped with the source distribution | `examples/case_portfolios/seedbank/` |
 | Corpora, baselines, rank models, filters, sidecar, cache, label discovery, measurement runner | Experimental; in the source distribution, absent from the wheel | `experiments/lookup/` |
-| Signed distribution, evidence manifest | Proposals only | `signed-distribution.md`, `evidence-manifest.md` |
+| Evidence manifest schema and verifier | Shipped with the source distribution, example level | `examples/_common/manifest.py`, `evidence-manifest-v1.schema.json` |
+| Signed distribution statements and their vectors | Experimental; test keys only | `experiments/signing/` |
+| Filter variants, file-resident store, fixture disclosure arithmetic | Experimental | `experiments/lookup/extra.py`, [follow-up measurements](lookup-extensions.md) |
 
 ## Reproduce
 
@@ -78,10 +81,12 @@ python -m pip install '.[dev]'
 python -m pytest
 python scripts/generate_lookup_evidence.py --check
 python examples/case_portfolios/replay.py seedbank --check
+python -m experiments.signing.vectors --check
 python -m experiments.lookup.run --profile full --output build/experiments/lookup
+python -m experiments.lookup.extra --output build/experiments/extensions
 ```
 
-The last command needs a clean committed tree and writes a new `measurements.json` bound to that commit. Copy it over the tracked receipt and run `python scripts/generate_lookup_evidence.py` to regenerate the tables, figures, and manuscript section. A different machine or interpreter will give different timings. The generator refuses to render the manuscript text if a comparison the text states no longer holds in the receipt.
+The last two commands need a clean committed tree. The first writes a new `measurements.json` bound to that commit and the second writes `extensions.json`. Copy each over its tracked receipt and run `python scripts/generate_lookup_evidence.py` to regenerate the tables, figures, and manuscript section. A different machine or interpreter will give different timings. The generator refuses to render the manuscript text if a comparison the text states no longer holds in the receipt.
 
 ## Claims and their sources
 
