@@ -51,9 +51,9 @@ EPSILONS = (4, 8, 32, 128)
 
 
 def canonical_size(count: int, **shape) -> int:
+    """Bytes of the normalized snapshot, which is what the canonical limit bounds."""
     document = corpus.registry_document(corpus.keys("assigned-dense", count), **shape)
-    return len(json.dumps(document, sort_keys=True, separators=(",", ":"),
-                          ensure_ascii=False).encode())
+    return len(Registry.from_dict(document).to_json())
 
 
 def capacity(label_width: int, tags: int) -> dict:
