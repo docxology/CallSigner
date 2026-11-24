@@ -7,22 +7,20 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
-
-from callsigner import ProjectGraphError, RegistryError, derive
-from callsigner.codec import derive_value
-from callsigner.portfolio import ExportColumn, ExportRow, build_export
-from callsigner.project import ProjectGraph
-from callsigner.registry import Registry
-
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
+
+from _common import citations  # noqa: E402
+from _common.projection import dependency_closure, graph_from_records, json_bytes, restrict_project  # noqa: E402
+from callsigner import derive  # noqa: E402
+from callsigner.codec import derive_value  # noqa: E402
+from callsigner.portfolio import ExportColumn, ExportRow, build_export  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
 FIGURES = HERE.parent.parent / "manuscript" / "figures"
 CASES = ("workshop", "archive")
-
-
-def json_bytes(data):
-    return (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
 def snapshot(config, selected, registry_members):
@@ -39,19 +37,16 @@ def snapshot(config, selected, registry_members):
             for name, item in records.items() if name in registry_members
         ],
     })
-    graph = ProjectGraph.from_json(json_bytes({
-        "format": "callsigner-project-graph", "schema_version": "1.0.0",
-        "registry_sha256": registry.sha256,
-        "records": [
+    project = records[config["citation"]["project"]]["id"]
+    graph = graph_from_records(registry, restrict_project(
+        [
             {"canonical_id": item["id"], "kind": item["kind"], "title": item["title"],
-             "relations": [
-                 {"relation": relation, "target": records[target]["id"]}
-                 for relation, target in item["relations"]
-                 if relation != "contains" or target in selected
-             ]}
-            for name, item in records.items() if name in selected
+             "relations": [{"relation": relation, "target": records[target]["id"]}
+                           for relation, target in item["relations"]]}
+            for item in records.values()
         ],
-    }), registry=registry)
+        project, {item["id"] for name, item in records.items() if name in selected},
+    ))
     return registry, graph
 
 
@@ -60,81 +55,55 @@ def task_closure(config, task):
     records = config["records"]
     if records[task]["kind"] != "task":
         raise ValueError(f"{task} is not a task root")
-    retained = {config["citation"]["project"]}
-    pending = [task]
-    while pending:
-        name = pending.pop()
-        if name not in retained:
-            retained.add(name)
-            pending.extend(target for _, target in records[name]["relations"])
-    return retained
-
-
-def section_text(data, locator):
-    """Select one fixture heading with a portable ASCII slug."""
-    text = data.decode("utf-8")
-    headings = list(re.finditer(r"^## ([A-Za-z ]+)$", text, re.MULTILINE))
-    sections = [
-        text[heading.end():end]
-        for heading, end in zip(headings, [*(item.start() for item in headings[1:]), len(text)], strict=False)
-        if heading.group(1).lower().replace(" ", "-") == locator
-    ]
-    if len(sections) != 1:
-        raise ValueError(f"expected one document heading for {locator}")
-    return sections[0].splitlines()
+    project = config["citation"]["project"]  # the project's own edges are narrowed, not followed
+    return dependency_closure({task}, lambda name: () if name == project else [
+        target for _, target in records[name]["relations"]
+    ]) | {project}
 
 
 def verify_document_bytes(citation, artifacts):
+    """Case conventions: ASCII-slug `##` locators, a unique quotation, and one link-only line."""
     for role in ("citing", "cited"):
         document = citation[role]
-        data = artifacts[document["path"]]
-        if sha256(data).hexdigest() != document["sha256"]:
-            raise ValueError(f"document digest differs for {document['path']}")
+        citations.bind_document(artifacts[document["path"]], document["path"], document["sha256"])
     citing, cited = citation["citing"], citation["cited"]
-    quote = citation["quote"]
-    source = section_text(artifacts[cited["path"]], cited["locator"])
-    occurrence = section_text(artifacts[citing["path"]], citing["locator"])
-    link = f"]({Path(cited['path']).name}#{cited['locator']})"
-    if source.count(quote) != 1 or occurrence.count(f"> {quote}") != 1:
-        raise ValueError("exact quotation is missing or ambiguous at the pinned locators")
-    if sum(line.startswith("[") and line.endswith(link) for line in occurrence) != 1:
-        raise ValueError("citing passage lacks the exact source link")
+    sections = {
+        role: citations.section_lines(
+            artifacts[document["path"]], document["locator"], heading=r"## ([A-Za-z ]+)",
+            matches=lambda text, locator: text.lower().replace(" ", "-") == locator,
+        )
+        for role, document in (("citing", citing), ("cited", cited))
+    }
+    citations.check_quotation(sections["cited"], sections["citing"], citation["quote"], unique=True)
+    citations.check_link(
+        sections["citing"], f"]({Path(cited['path']).name}#{cited['locator']})",
+        lambda line, link: line.startswith("[") and line.endswith(link), unique=True,
+    )
 
 
-def citation_result(citation, graph, codes):
-    """Check the separate citation claim under one selected typed view."""
-    expected_kinds = {
+def citation_result(citation, registry, graph, codes, view):
+    """Check the separate citation claim under one named, pinned typed view."""
+    kinds = {
         citation["project"]: "project", citation["task"]: "task",
         **{citation[role]["record"]: "document" for role in ("citing", "cited")},
         **{citation[role]["author"]: "entity" for role in ("citing", "cited")},
         citation["assignee"]: "entity",
     }
-    resolved, missing = {}, []
-    for name, kind in expected_kinds.items():
-        try:
-            record = graph.resolve(codes[name])
-        except (RegistryError, ProjectGraphError):
-            missing.append(name)
-            continue
-        if record.callsign != name or record.kind != kind:
-            raise ValueError(f"wrong identity or kind for {name}")
-        resolved[name] = record
-    if missing:
-        return {"status": "unavailable", "missing_typed": sorted(missing)}
-
-    def require_edge(source, relation, target):
-        edges = {(edge.relation, edge.target) for edge in resolved[source].relations}
-        if (relation, resolved[target].canonical_id) not in edges:
-            raise ValueError(f"missing {relation} edge from {source} to {target}")
-
     project, task = citation["project"], citation["task"]
-    for member in resolved.keys() - {project}:
-        require_edge(project, "contains", member)
-    require_edge(task, "assigned-to", citation["assignee"])
+    edges = [(project, "contains", member) for member in kinds.keys() - {project}]
+    edges.append((task, "assigned-to", citation["assignee"]))
     for role in ("citing", "cited"):
         document = citation[role]
-        require_edge(task, "uses", document["record"])
-        require_edge(document["record"], "authored-by", document["author"])
+        edges += [(task, "uses", document["record"]), (document["record"], "authored-by", document["author"])]
+    try:
+        citations.check_endpoints(
+            citations.Selection(view, registry.sha256, graph.sha256), registry, graph,
+            {name: (kind, codes[name]) for name, kind in kinds.items()}, edges,
+        )
+    except citations.TypedEvidenceMissing as absent:
+        if not absent.missing_records:  # an absent edge between present records is a fixture error
+            raise
+        return {"status": "unavailable", "missing_typed": absent.missing_records}
     return {"status": "verified", "missing_typed": []}
 
 
@@ -171,7 +140,7 @@ def reproduce(case_dir):
         })
         checks.append({
             **specs[-1], "mode": mode, "retained": sorted(selected),
-            "bindings": len(registry.entries), "citation": citation_result(citation, graph, codes),
+            "bindings": len(registry.entries), "citation": citation_result(citation, registry, graph, codes, label),
         })
     rows = [ExportRow(name, codes[name]) for name in config["row_order"]]
     result = build_export(

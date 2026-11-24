@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime
-from hashlib import sha256
 from pathlib import Path
 
-from callsigner.project import ProjectGraph, ProjectRecord
-from callsigner.registry import Registry
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
+
+from _common import citations  # noqa: E402
+from callsigner.project import ProjectGraph, ProjectRecord  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
 RECEIPT = "citation-evidence.json"
 QUOTE = "Record the tide stage before inspecting the landing."
 CITING_PATH = "documents/access-guide.md"
@@ -26,29 +29,11 @@ def identify(record: ProjectRecord) -> dict:
     return {"canonical_id": record.canonical_id, "callsign": record.callsign, "kind": record.kind}
 
 
-def lookup(graph: ProjectGraph, codes: dict, callsign: str, kind: str) -> ProjectRecord:
-    fixture = codes[callsign]
-    record = graph.resolve(fixture["surfaces"]["b"])
-    if identify(record) != {
-        "canonical_id": fixture["canonical_id"], "callsign": callsign, "kind": kind,
-    }:
-        raise ValueError(f"{callsign} does not select the expected Harbor record")
-    return record
-
-
 def read_document(root: Path, relative: str, heading: str) -> tuple[dict, list[str]]:
     """Bind exact file bytes and read the named level-two section in this fixture."""
     data = (root / relative).read_bytes()
-    lines = data.decode("utf-8").splitlines()
-    starts = [index for index, line in enumerate(lines) if line == f"## {heading}"]
-    if len(starts) != 1:
-        raise ValueError(f"{relative} needs exactly one section headed {heading}")
-    start = starts[0] + 1
-    end = next(
-        (index for index in range(start, len(lines)) if lines[index].startswith("## ")),
-        len(lines),
-    )
-    return {"path": relative, "heading": heading, "sha256": sha256(data).hexdigest()}, lines[start:end]
+    section = citations.section_lines(data, heading)  # exact "## <heading>" convention
+    return {"path": relative, "heading": heading, "sha256": citations.bind_document(data, relative)}, section
 
 
 def build_evidence(root: Path = HERE) -> bytes:
@@ -61,34 +46,28 @@ def build_evidence(root: Path = HERE) -> bytes:
         (root / "graph.json").read_bytes(), registry=registry, expected_sha256=fixture["graph_sha256"],
     )
     codes = fixture["codes"]
-    owner = lookup(graph, codes, "HARBOR", "project")
-    task = lookup(graph, codes, "PUBLISH", "task")
-    citing = lookup(graph, codes, "GUIDE", "document")
-    source = lookup(graph, codes, "CHECKLIST", "document")
-    reviewer = lookup(graph, codes, "REVIEW", "entity")
-    field_team = lookup(graph, codes, "FIELD", "entity")
-
-    if task not in graph.members(owner.canonical_id):
-        raise ValueError("HARBOR does not contain the PUBLISH task")
-    links = {(edge.relation, edge.target) for edge in task.relations}
-    if not {
-        ("uses", citing.canonical_id), ("uses", source.canonical_id),
-        ("assigned-to", reviewer.canonical_id),
-    }.issubset(links):
-        raise ValueError("PUBLISH is missing an expected document dependency or assignee")
-    for doc, author in ((citing, reviewer), (source, field_team)):
-        if not any(
-            edge.relation == "authored-by" and edge.target == author.canonical_id
-            for edge in doc.relations
-        ):
-            raise ValueError(f"{doc.callsign} is missing its expected recorded author")
+    harbor = citations.Selection("harbor-full", fixture["registry_sha256"], fixture["graph_sha256"])
+    kinds = {
+        "HARBOR": "project", "PUBLISH": "task", "GUIDE": "document", "CHECKLIST": "document",
+        "REVIEW": "entity", "FIELD": "entity",
+    }
+    roles = {
+        name: (kind, codes[name]["surfaces"]["b"], codes[name]["canonical_id"])
+        for name, kind in kinds.items()
+    }
+    found = citations.check_endpoints(harbor, registry, graph, roles, (
+        ("HARBOR", "contains", "PUBLISH"),
+        ("PUBLISH", "uses", "GUIDE"), ("PUBLISH", "uses", "CHECKLIST"),
+        ("PUBLISH", "assigned-to", "REVIEW"),
+        ("GUIDE", "authored-by", "REVIEW"), ("CHECKLIST", "authored-by", "FIELD"),
+    ))
+    owner, task, citing, source = (found[n] for n in ("HARBOR", "PUBLISH", "GUIDE", "CHECKLIST"))
+    reviewer, field_team = found["REVIEW"], found["FIELD"]
 
     citing_revision, citing_section = read_document(root, CITING_PATH, CITING_HEADING)
     source_revision, source_section = read_document(root, SOURCE_PATH, SOURCE_HEADING)
-    if QUOTE not in source_section or f"> {QUOTE}" not in citing_section:
-        raise ValueError("exact quotation differs at the selected checklist or guide section")
-    if not any(f"]({SOURCE_LINK})" in line for line in citing_section):
-        raise ValueError("the guide section does not link to the selected checklist locator")
+    citations.check_quotation(source_section, citing_section, QUOTE)
+    citations.check_link(citing_section, f"]({SOURCE_LINK})", lambda line, link: link in line)
 
     evidence = {
         "format": "callsigner-harbor-citation-evidence",
