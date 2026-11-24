@@ -44,3 +44,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# The measurement runner times closures immediately inside the loop that defines them.
+"experiments/lookup/run.py" = ["B023"]

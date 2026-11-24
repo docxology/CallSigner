@@ -1,0 +1,201 @@
+{
+  "columns": [
+    {
+      "bindings": 8,
+      "label": "FULL",
+      "paths": {
+        "piecewise-linear": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "sorted-table": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "unavailable": {
+          "accelerated_lookups": 0,
+          "admitted": false,
+          "diagnostic": "stale-parent",
+          "exact_fallback_lookups": 8
+        }
+      },
+      "registry_sha256": "e76a1cc052a78bd7552e319a1f83334eb99c7c6cd799664553b1764c55fcb161",
+      "results": [
+        {
+          "canonical_id": "01a20f2c-4000-71e2-81fe-eae17fe3d92d",
+          "row": "SEEDBANK",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7456-afb9-a3127fce546c",
+          "row": "GERMINATE",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-78f3-a980-741c9e641906",
+          "row": "CATALOG",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7311-a5bc-b7a0793c8c14",
+          "row": "PROTOCOL1",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-740d-aac3-dbd25397ccec",
+          "row": "PROTOCOL2",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-767a-b729-2a6382a40436",
+          "row": "LISTING",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7bad-9801-5fc57f1ae0b7",
+          "row": "GROWERS",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7629-bed7-e757c6e46bc9",
+          "row": "STEWARDS",
+          "status": "member"
+        }
+      ]
+    },
+    {
+      "bindings": 4,
+      "label": "GERMINATION",
+      "paths": {
+        "piecewise-linear": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "sorted-table": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "unavailable": {
+          "accelerated_lookups": 0,
+          "admitted": false,
+          "diagnostic": "stale-parent",
+          "exact_fallback_lookups": 8
+        }
+      },
+      "registry_sha256": "49995bce6ba8ab21be66d1fb0ecbc782191629185f7f4fe2f81414e229f8588e",
+      "results": [
+        {
+          "canonical_id": "01a20f2c-4000-71e2-81fe-eae17fe3d92d",
+          "row": "SEEDBANK",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7456-afb9-a3127fce546c",
+          "row": "GERMINATE",
+          "status": "member"
+        },
+        {
+          "row": "CATALOG",
+          "status": "absent"
+        },
+        {
+          "row": "PROTOCOL1",
+          "status": "absent"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-740d-aac3-dbd25397ccec",
+          "row": "PROTOCOL2",
+          "status": "member"
+        },
+        {
+          "row": "LISTING",
+          "status": "absent"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7bad-9801-5fc57f1ae0b7",
+          "row": "GROWERS",
+          "status": "member"
+        },
+        {
+          "row": "STEWARDS",
+          "status": "absent"
+        }
+      ]
+    },
+    {
+      "bindings": 6,
+      "label": "CATALOG",
+      "paths": {
+        "piecewise-linear": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "sorted-table": {
+          "accelerated_lookups": 8,
+          "admitted": true,
+          "diagnostic": null,
+          "exact_fallback_lookups": 0
+        },
+        "unavailable": {
+          "accelerated_lookups": 0,
+          "admitted": false,
+          "diagnostic": "stale-parent",
+          "exact_fallback_lookups": 8
+        }
+      },
+      "registry_sha256": "b649b006a34c28b9bcb74cc4f2c453216730affc0aac1bed43ac9f77dc67b5b8",
+      "results": [
+        {
+          "canonical_id": "01a20f2c-4000-71e2-81fe-eae17fe3d92d",
+          "row": "SEEDBANK",
+          "status": "member"
+        },
+        {
+          "row": "GERMINATE",
+          "status": "absent"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-78f3-a980-741c9e641906",
+          "row": "CATALOG",
+          "status": "member"
+        },
+        {
+          "row": "PROTOCOL1",
+          "status": "absent"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-740d-aac3-dbd25397ccec",
+          "row": "PROTOCOL2",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-767a-b729-2a6382a40436",
+          "row": "LISTING",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7bad-9801-5fc57f1ae0b7",
+          "row": "GROWERS",
+          "status": "member"
+        },
+        {
+          "canonical_id": "01a20f2c-4000-7629-bed7-e757c6e46bc9",
+          "row": "STEWARDS",
+          "status": "member"
+        }
+      ]
+    }
+  ],
+  "format": "callsigner-lookup-comparison-v1",
+  "oracle": "Registry.expand_decoded"
+}

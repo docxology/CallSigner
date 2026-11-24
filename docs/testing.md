@@ -9,7 +9,12 @@ python examples/project/citation_evidence.py --check
 python examples/portfolios/replay.py --check
 python examples/supplement/replay.py --check
 python scripts/generate_portfolio_figures.py --check
-python -m ruff check src tests scripts examples
+python examples/case_portfolios/replay.py workshop --check
+python examples/case_portfolios/replay.py archive --check
+python examples/case_portfolios/replay.py seedbank --check
+python examples/heading-index/replay.py check
+python scripts/generate_lookup_evidence.py --check
+python -m ruff check src tests scripts examples experiments
 python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
 python scripts/render_manuscript.py --check
 python -m build
@@ -29,9 +34,26 @@ The manuscript build binds its sources, template commit, runtime/tools, validati
 
 The Harbor fixture has complete matching registry and graph pins. Its deterministic generator derives all 21 fixture envelopes independently of the package. Graph tests exercise kind constraints, missing and duplicate identities, dangling relations, project closure, digest pins, and CLI projection. The hosted matrix installs the wheel and resolves the Harbor project outside the checkout using the fixture's explicit as-of time. The [portfolio replay](../examples/portfolios/README.md) checks every published envelope against five selected bundles and confirms that the three representations agree. Its frozen results drive the portfolio comparison and information diagrams. The [Harbor example](../examples/project/README.md) also checks the editor-owned citation sidecar against the pinned graph, the exact source revisions, and the quoted sentence. Both evidence diagrams derive their labels and short digest values from tracked receipts. The [supplement replay](../examples/supplement/README.md) checks the selected pins, structured output, and exact PNG bytes of three worked exports. Run the same replay and the Harbor citation check from an unpacked source distribution to verify that their scripts, fixtures, and document revisions are present.
 
+## Lookup conformance and measurements
+
+One exact lookup decides every result, and [the lookup invariants](lookup-invariants.md) give its decision table. Three test modules hold alternatives to it.
+
+- `tests/test_lookup_core.py` checks the shared decoded lookup on all three surfaces, the rejection order (envelope, then scope, then membership), that each resource limit has one definition, that raw and canonical byte limits apply independently, that equivalent JSON has one canonical identity, that an export decodes each row once, and that snapshot reuse within an export requires identical bytes and an identical pin.
+- `tests/test_conformance.py` is the backend conformance and byte-parity suite. For every checked fixture view (Harbor, the manuscript heading index, and each column of the three standalone cases) it compares each candidate with the oracle on every member, on values adjacent to members, at both ends of the sorted range, and in foreign scopes. It compares the Python API, the CLI's output and exit status, and the export cells, and checks that the CLI export bytes equal the library's. It also covers a same-epoch addition and an epoch transition.
+- `tests/test_lookup_experiments.py` checks the experimental structures in `experiments/lookup/`: deterministic corpora and traces, every structure against the dictionary on four key populations and several sizes including empty and single-entry tables, the sidecar's failure vectors with their reason codes, build budgets, the cache lifecycle, filters, and label discovery.
+
+`experiments/` is research code. It ships in the source distribution and is absent from the wheel. Nothing in `callsigner` imports it.
+
+```sh
+python -m experiments.lookup.run --profile full --output build/experiments/lookup
+python scripts/generate_lookup_evidence.py
+```
+
+The first command needs a clean committed tree. It writes `measurements.json`, bound to the commit, interpreter, and platform, with every probe asserted against the dictionary while it is timed. Copy that file to `experiments/lookup/evidence/measurements.json` and run the second command to regenerate [the measurement tables](research/lookup-evidence.md), [the claim ledger](research/claim-ledger.md), the four lookup figures, and the manuscript's lookup supplement. Regenerate the figure PNGs with librsvg as described in [the figure guide](figures/README.md). The generator's `--check` mode is a source gate: a table, figure, or manuscript number that differs from the receipt fails. A timing cannot be re-measured by a check, so the receipt records where it came from. [The decision record](research/decision-record.md) states what the measurements decided.
+
 ## Distribution contents and smoke check
 
-`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive additionally carries the documentation, examples, source gates, and manuscript source assets. Install the wheel's runtime dependencies before an offline smoke check. Select one exact built wheel when several builds share the directory.
+`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive additionally carries the documentation, examples, experiments, source gates, and manuscript source assets. Install the wheel's runtime dependencies before an offline smoke check. Select one exact built wheel when several builds share the directory.
 
 ~~~sh
 python -m pip install --force-reinstall --no-deps dist/callsigner-0.1.0-py3-none-any.whl

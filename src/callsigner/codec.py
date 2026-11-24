@@ -174,17 +174,29 @@ def _convert_bits(values: Iterable[int], from_bits: int, to_bits: int, *, pad: b
     return output
 
 
+_POLYMOD_GENERATORS = (0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3)
+
+
+def _polymod_fold(high: int) -> int:
+    """XOR of the generators selected by the five bits shifted out of the state."""
+    result = 0
+    for bit, generator in enumerate(_POLYMOD_GENERATORS):
+        if high & (1 << bit):
+            result ^= generator
+    return result
+
+
+# The fold depends only on five bits, so all 32 outcomes are tabulated once.
+_POLYMOD_FOLD = tuple(_polymod_fold(high) for high in range(32))
+
+
 def _polymod(values: Iterable[int]) -> int:
     # Bech32m's polynomial operation, independently expressed from BIP350's
     # mathematical description. The six checksum symbols are not a signature.
-    generators = (0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3)
     state = 1
+    fold = _POLYMOD_FOLD
     for value in values:
-        high = state >> 25
-        state = ((state & 0x1FFFFFF) << 5) ^ value
-        for bit, generator in enumerate(generators):
-            if high & (1 << bit):
-                state ^= generator
+        state = (((state & 0x1FFFFFF) << 5) ^ value) ^ fold[state >> 25]
     return state
 
 

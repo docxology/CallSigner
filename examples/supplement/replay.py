@@ -11,13 +11,15 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from callsigner import derive
-from callsigner.codec import derive_value
-from callsigner.project import ProjectGraph
-from callsigner.registry import Registry
-
-ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # examples/, so the shared helpers import from any directory
+
+from _common.projection import graph_from_records  # noqa: E402
+from callsigner import derive  # noqa: E402
+from callsigner.codec import derive_value  # noqa: E402
+from callsigner.registry import Registry  # noqa: E402
+
+ROOT = HERE.parents[1]
 HARBOR = ROOT / "examples/project"
 PORTFOLIOS = ROOT / "examples/portfolios"
 AS_OF = "2026-11-17T12:00:00Z"
@@ -103,21 +105,17 @@ def yard_fixture():
             for name, identity in YARD_IDS.items()
         ],
     })
-    graph = ProjectGraph.from_json(json_bytes({
-        "format": "callsigner-project-graph", "schema_version": "1.0.0",
-        "registry_sha256": registry.sha256,
-        "records": [
-            {
-                "canonical_id": YARD_IDS[name], "kind": kind, "title": title,
-                "relations": [{"relation": relation, "target": YARD_IDS[target]} for relation, target in edges],
-            }
-            for name, kind, title, edges in (
-                ("YARD", "project", "Equipment Yard", (("contains", "INSPECT"), ("contains", "CREW"))),
-                ("INSPECT", "task", "Inspect the gantry", (("assigned-to", "CREW"),)),
-                ("CREW", "entity", "Yard crew", ()),
-            )
-        ],
-    }), registry=registry)
+    graph = graph_from_records(registry, [
+        {
+            "canonical_id": YARD_IDS[name], "kind": kind, "title": title,
+            "relations": [{"relation": relation, "target": YARD_IDS[target]} for relation, target in edges],
+        }
+        for name, kind, title, edges in (
+            ("YARD", "project", "Equipment Yard", (("contains", "INSPECT"), ("contains", "CREW"))),
+            ("INSPECT", "task", "Inspect the gantry", (("assigned-to", "CREW"),)),
+            ("CREW", "entity", "Yard crew", ()),
+        )
+    ])
     return registry, graph, derive(seed, YARD_IDS["INSPECT"], surface="b", **context)
 
 

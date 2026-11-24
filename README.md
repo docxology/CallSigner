@@ -17,7 +17,7 @@ The fictional Harbor Access Survey shows a project with two tasks, two documents
 
 The Field view starts from the inspection task, and the Review view starts from publication. Both retain the checklist and the Field team because publication also uses the checklist. The supplements compare these views, show what a registry binding can reveal when the graph omits its record, and use a separate Equipment Yard project to demonstrate a scope mismatch.
 
-[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Standalone Workshop and Archive portfolios](examples/case_portfolios/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns and lookup replay](examples/heading-index/README.md)
+[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Standalone Workshop, Archive, and Seed Library portfolios](examples/case_portfolios/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns and lookup replay](examples/heading-index/README.md)
 
 ## Install and try
 
@@ -43,6 +43,12 @@ The decode command above parses the HARBOR project envelope. The Harbor walkthro
 | Project graph | `project schema`, `project validate`, `project resolve` | Typed records and relationships under registry and graph pins. [Project graphs](docs/project-graph.md) |
 | Portfolio export | `portfolio export` | Ordered rows and columns, structured results, deterministic PNG, and SHA-256. [Export contract](docs/portfolio-export.md) |
 | Reference | Console command and Python package | [Command reference](docs/cli.md) · [Python API](docs/python-api.md) |
+| Lookup | `Registry.expand_decoded` behind every resolver | One exact lookup, its rejection order, and where an optional index may take part. [Lookup invariants](docs/lookup-invariants.md) |
 | Development | Tests, independent oracles, packaging, and rendering | [Validation and packaging](docs/testing.md) · [Manuscript build](docs/manuscript-build.md) |
+| Research | `experiments/lookup/`, outside the installed package | [Decision record](docs/research/decision-record.md) · [Measurements](docs/research/lookup-evidence.md) · [Claim ledger](docs/research/claim-ledger.md) · [Trust and disclosure](docs/research/trust-and-disclosure.md) · [Conditional tracks](docs/research/conditional-tracks.md) |
 
 The codec derives a 128-bit value from a UUIDv7 and a secret seed in a named namespace and epoch. It uses Python's standard library and renders the value as proquints, z-base-32, or a fixed experimental emoji alphabet. Registry and graph validation use bundled JSON Schemas through `jsonschema`. Export uses the same offline lookup pipeline. A checksum supports transcription checks. Keyed derivation checks a static match with the supplied seed. Registry and graph lookups establish membership in selected local data. Static envelopes are replayable. The application chooses the pins, controls access, and authenticates counterparties. [Design and assurance](docs/design-decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Lookup stays a dictionary
+
+The registry resolves a value with a hash map. Sorted tables, learned rank models, and membership filters were built and measured against it in `experiments/lookup/`. None improved a real workload: the lookup is already the smallest cost between an envelope and a result, and decoding and snapshot validation dominate. The [decision record](docs/research/decision-record.md) gives the measurements and the reasoning.

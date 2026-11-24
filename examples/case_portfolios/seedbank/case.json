@@ -1,0 +1,182 @@
+{
+ "at": "2026-11-24T12:00:00Z",
+ "citation": {
+  "assignee": "STEWARDS",
+  "cited": {
+   "author": "GROWERS",
+   "locator": "viability-threshold",
+   "path": "documents/protocol.md",
+   "record": "PROTOCOL2",
+   "sha256": "85b96a375a492182745c40d86ba3234997e860f9da0e9171571f8f54fbce9d30"
+  },
+  "citing": {
+   "author": "STEWARDS",
+   "locator": "listing-basis",
+   "path": "documents/listing.md",
+   "record": "LISTING",
+   "sha256": "86538281e59dc07af6f52a96b1ddd3c14137088ccc6db8ed7a8d8552d1a69d22"
+  },
+  "project": "SEEDBANK",
+  "quote": "A lot is listed only when at least 80 of 100 sampled seeds germinate.",
+  "task": "CATALOG"
+ },
+ "expires": "2027-11-24T00:00:00Z",
+ "generated": "2026-11-24T00:00:00Z",
+ "lookup_comparison": true,
+ "public_seed": "c32476c2db1a9f4218fc8543d5a33bd92c366bf4f904a40659a26a7754a0f523",
+ "records": {
+  "CATALOG": {
+   "id": "01a20f2c-4000-78f3-a980-741c9e641906",
+   "kind": "task",
+   "relations": [
+    [
+     "assigned-to",
+     "STEWARDS"
+    ],
+    [
+     "uses",
+     "PROTOCOL2"
+    ],
+    [
+     "uses",
+     "LISTING"
+    ]
+   ],
+   "surface": "b",
+   "title": "Publish the catalog entry"
+  },
+  "GERMINATE": {
+   "id": "01a20f2c-4000-7456-afb9-a3127fce546c",
+   "kind": "task",
+   "relations": [
+    [
+     "assigned-to",
+     "GROWERS"
+    ],
+    [
+     "uses",
+     "PROTOCOL2"
+    ]
+   ],
+   "surface": "v",
+   "title": "Test germination of a lot"
+  },
+  "GROWERS": {
+   "id": "01a20f2c-4000-7bad-9801-5fc57f1ae0b7",
+   "kind": "entity",
+   "relations": [],
+   "surface": "e",
+   "title": "Grower circle"
+  },
+  "LISTING": {
+   "id": "01a20f2c-4000-767a-b729-2a6382a40436",
+   "kind": "document",
+   "relations": [
+    [
+     "authored-by",
+     "STEWARDS"
+    ]
+   ],
+   "surface": "v",
+   "title": "Catalog listing rules"
+  },
+  "PROTOCOL1": {
+   "id": "01a20f2c-4000-7311-a5bc-b7a0793c8c14",
+   "kind": "document",
+   "relations": [
+    [
+     "authored-by",
+     "GROWERS"
+    ]
+   ],
+   "surface": "e",
+   "title": "Germination protocol, revision 1"
+  },
+  "PROTOCOL2": {
+   "id": "01a20f2c-4000-740d-aac3-dbd25397ccec",
+   "kind": "document",
+   "relations": [
+    [
+     "authored-by",
+     "GROWERS"
+    ]
+   ],
+   "surface": "b",
+   "title": "Germination protocol, revision 2"
+  },
+  "SEEDBANK": {
+   "id": "01a20f2c-4000-71e2-81fe-eae17fe3d92d",
+   "kind": "project",
+   "relations": [
+    [
+     "contains",
+     "GERMINATE"
+    ],
+    [
+     "contains",
+     "CATALOG"
+    ],
+    [
+     "contains",
+     "PROTOCOL1"
+    ],
+    [
+     "contains",
+     "PROTOCOL2"
+    ],
+    [
+     "contains",
+     "LISTING"
+    ],
+    [
+     "contains",
+     "GROWERS"
+    ],
+    [
+     "contains",
+     "STEWARDS"
+    ]
+   ],
+   "surface": "b",
+   "title": "Seed Library Exchange"
+  },
+  "STEWARDS": {
+   "id": "01a20f2c-4000-7629-bed7-e757c6e46bc9",
+   "kind": "entity",
+   "relations": [],
+   "surface": "b",
+   "title": "Catalog stewards"
+  }
+ },
+ "row_order": [
+  "SEEDBANK",
+  "GERMINATE",
+  "CATALOG",
+  "PROTOCOL1",
+  "PROTOCOL2",
+  "LISTING",
+  "GROWERS",
+  "STEWARDS"
+ ],
+ "scope": {
+  "epoch": 2,
+  "namespace": "seedbank"
+ },
+ "title": "SEED LIBRARY EXCHANGE",
+ "views": [
+  {
+   "label": "FULL",
+   "mode": "full"
+  },
+  {
+   "label": "GERMINATION",
+   "mode": "paired",
+   "task": "GERMINATE"
+  },
+  {
+   "label": "CATALOG",
+   "mode": "paired",
+   "task": "CATALOG"
+  }
+ ]
+}

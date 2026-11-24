@@ -22,13 +22,11 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
 
-from .codec import decode, validate_epoch, validate_identity, validate_namespace
+from .codec import Code, decode, validate_epoch, validate_identity, validate_namespace
 from .errors import CallSignerError, CollisionError, RegistryError
+from .limits import MAX_JSON_DEPTH, MAX_REGISTRY_BYTES
+from .limits import MAX_REGISTRY_ENTRIES as MAX_ENTRIES
 
-
-MAX_REGISTRY_BYTES = 5 * 1024 * 1024
-MAX_ENTRIES = 100_000
-MAX_JSON_DEPTH = 16
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
@@ -299,6 +297,19 @@ class Registry:
             parsed = decode(code)
         except (CallSignerError, TypeError, ValueError) as exc:
             raise RegistryError("code is not a valid canonical CallSigner envelope") from exc
+        return self.expand_decoded(parsed)
+
+    def expand_decoded(self, parsed: Code) -> Identity:
+        """Resolve a value that :func:`callsigner.decode` already admitted.
+
+        This is the single exact lookup behind :meth:`expand`, graph resolution
+        and portfolio cells. Scope is compared before membership, so a value
+        held by a registry in another namespace or epoch cannot resolve here.
+        ``Code`` validates its own scope and value fields. Only a ``Code``
+        returned by ``decode`` has also passed the transcription checksum.
+        """
+        if type(parsed) is not Code:
+            raise RegistryError("exact lookup requires a decoded CallSigner envelope")
         if parsed.namespace != self.namespace or parsed.epoch != self.epoch:
             raise RegistryError("code namespace or epoch does not match this registry")
         try:

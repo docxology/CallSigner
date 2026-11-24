@@ -1,0 +1,29 @@
+"""Resource ceilings for untrusted inputs. Each cap is defined once, here.
+
+Raw limits bound the bytes read from a caller-supplied file or string before
+parsing. Canonical limits bound the normalized bytes whose SHA-256 is the
+snapshot identifier. A snapshot must satisfy both: whitespace or key order can
+make raw input larger than its canonical form, and neither bound implies the
+other for arbitrary caller-built mappings.
+"""
+
+MAX_REGISTRY_BYTES = 5 * 1024 * 1024
+"""Raw and canonical byte ceiling for one registry snapshot."""
+
+MAX_REGISTRY_ENTRIES = 100_000
+"""Entry ceiling for one registry snapshot, independent of the byte ceiling."""
+
+MAX_JSON_DEPTH = 16
+"""Nesting ceiling for caller-built registry mappings."""
+
+MAX_PROJECT_GRAPH_BYTES = 2 * 1024 * 1024
+"""Raw and canonical byte ceiling for one project graph."""
+
+MAX_PORTFOLIO_SPEC_BYTES = 64 * 1024
+"""Raw byte ceiling for one portfolio export specification."""
+
+MAX_PORTFOLIO_COLUMNS = 8
+MAX_PORTFOLIO_ROWS = 24
+
+SEED_BYTES = 32
+"""Exact length of a namespace seed file."""
