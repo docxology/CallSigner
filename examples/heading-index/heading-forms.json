@@ -1,6 +1,6 @@
 {
   "format": "callsigner-heading-forms-v1",
-  "heading_index_sha256": "6a641fed19f148e79f659e68f7201828157e642ce6e2ef2694b1cc9a3aec91dd",
+  "heading_index_sha256": "09e2ba22d44e9d94e1fdb7556eef14a68086929ce4aeb75d63711a6cda937d1f",
   "headings": {
     "ABSTRACT": {
       "emoji_prefix": "⚓🔑",
@@ -19,6 +19,15 @@
         "v": "cs1:manuscript:1:v:mukal-zatav-duzuf-mutup-zutup-jutab-sahav-zubid:m7h7x4"
       },
       "number": "12.03"
+    },
+    "BACKENDS": {
+      "emoji_prefix": "🐢🍋",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:druq1rh4txdtbwmebgtcskh7cy:f3jdff",
+        "e": "cs1:manuscript:1:e:🐢🍋🐬🌵🔑🍋🐢🦊🍋🎈🍎🎲🚀🌻🐢🐝⚓🐢🌵🍎🐝🍋🎈🐬🚀🎲🐬🎲🍋⚓🌵🐝:r22rjx",
+        "v": "cs1:manuscript:1:v:dohok-vohig-nopar-sisib-tajom-bokof-sosor-nujob:m8rvlj"
+      },
+      "number": "16.04"
     },
     "BUDGET": {
       "emoji_prefix": "🐝🎈",
@@ -128,6 +137,15 @@
       },
       "number": "13.01"
     },
+    "COSTS": {
+      "emoji_prefix": "🌻⚓",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:xsypgcmthfrwew6y8jsejcx4ma:su37jq",
+        "e": "cs1:manuscript:1:e:🌻⚓🍎🐝⚓🦊🦊🐢🌻🐢🔑🐢🐙🍋🐙🐙🦉🦊🚀🐝🦊🎈🌵🚀🍎🐙🎲🐢💡🎈🦉🔑:68fsf0",
+        "v": "cs1:manuscript:1:v:lukab-tasud-lalod-hojah-jazab-gonos-mifud-zoniv:z2qlym"
+      },
+      "number": "16.02"
+    },
     "CROSSES": {
       "emoji_prefix": "⚓🐝",
       "envelopes": {
@@ -136,6 +154,15 @@
         "v": "cs1:manuscript:1:v:tafok-fosat-sosoz-sujaf-rizaj-dasut-zamat-fabog:ysatg9"
       },
       "number": "15.04"
+    },
+    "DECISION": {
+      "emoji_prefix": "🎲💡",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:z6w6g1dj84bkmam4azez6w6ifc:5cw2tt",
+        "e": "cs1:manuscript:1:e:🎲💡🎈🍋🔑🦊🐙🍎🌵🍋🦊🔑🍎🐬🎈🦉🔑🐢🌻🎈🚀🦉⚓🐢🌻💡🦉🦊⚓🦉🐬🎲:7rkysy",
+        "v": "cs1:manuscript:1:v:ruvon-vatam-kohuv-mapoj-vajup-silid-lutig-tihor:xwltas"
+      },
+      "number": "16.05"
     },
     "DEPLOY": {
       "emoji_prefix": "🍋🐢",
@@ -236,6 +263,15 @@
       },
       "number": "09.03"
     },
+    "GEOMETRY": {
+      "emoji_prefix": "🌵💡",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:p9h4trp96phg98mkbxysxxtqmc:8j06gf",
+        "e": "cs1:manuscript:1:e:🌵💡💡🍋🎈🍎🍋🐢🎲💡💡🦊🌻🍎🌵💡🍋⚓🌵🎈🐝🎲🚀🐢🌵🌻🎲🔑🐬🔑🦉🎲:dfh5nx",
+        "v": "cs1:manuscript:1:v:kuzun-pofid-ruzug-lodoz-nujop-bozad-kivuv-funir:4y7m7j"
+      },
+      "number": "16.03"
+    },
     "GRAPHICAL": {
       "emoji_prefix": "🐬🦊",
       "envelopes": {
@@ -316,6 +352,15 @@
         "v": "cs1:manuscript:1:v:sudik-sijad-madoz-limon-zilit-duful-vunov-rubah:7k4nyn"
       },
       "number": "12.01"
+    },
+    "LOOKUP": {
+      "emoji_prefix": "🐬💡",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:f67hzfikeqfb3q71fh7n1a7cba:2k9fqs",
+        "e": "cs1:manuscript:1:e:🐬💡🎲🎲🚀🎲🍋🌵🎈🎈🐙🦊🍎🎈🐢🚀🎲🎲🎲🐬🐬💡🦊🎈🐬🍋🌵🦊🎈🚀🐝🔑:qda8ml",
+        "v": "cs1:manuscript:1:v:fuvur-sovik-ponag-momis-rovuf-fusup-fojog-pubav:cq5gkt"
+      },
+      "number": "16"
     },
     "MATRIX": {
       "emoji_prefix": "🎲🐬",
@@ -407,6 +452,15 @@
       },
       "number": "10.05"
     },
+    "RANK": {
+      "emoji_prefix": "🐙🦊",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:exib6ace7kbtdng8tdfik9stjo:h3g4hu",
+        "e": "cs1:manuscript:1:e:🐙🦊🔑🎈🐢💡🌵🐢🍎🍎🔑🎈🍎🦊🐢🐢🍎🍎🚀🌻🍎🍎🚀🎲🦉🦉🌻🔑⚓🐢🐙🚀:a2smvn",
+        "v": "cs1:manuscript:1:v:hazop-dutod-mogop-masid-mogal-mogar-jijuv-tajas:98e5p8"
+      },
+      "number": "16.01"
+    },
     "RECORDS": {
       "emoji_prefix": "🍎🔑",
       "envelopes": {
@@ -423,7 +477,7 @@
         "e": "cs1:manuscript:1:e:🐢🌻🎲🦊⚓🚀🐝🌵🐬🐢🚀🍋🍋⚓🎈🍎🎈🐬🚀🐬🔑🐢🐙🦊🐙🐙💡🎈🚀🍎🚀🔑:vuwn8x",
         "v": "cs1:manuscript:1:v:divug-tubak-falan-nukom-paraf-vajag-higup-sogav:538u2j"
       },
-      "number": "16"
+      "number": "17"
     },
     "REGISTRY": {
       "emoji_prefix": "🌻🐝",
@@ -433,6 +487,15 @@
         "v": "cs1:manuscript:1:v:ladim-juril-rukuk-paviv-zimik-kutab-vumoj-gapok:jz08ej"
       },
       "number": "09"
+    },
+    "RELATED": {
+      "emoji_prefix": "💡🦉",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:6zdr59frabpz3n3tfb11m4zgye:mpdf3p",
+        "e": "cs1:manuscript:1:e:💡🦉🚀🌵🐙⚓💡🚀🎈🐙🚀🐝🦉🎲🌻🚀🍎🎲🦊🐢🐬🍎🌵🦉🐬🦉🔑🎈🔑🌵🐝🐬:36482w",
+        "v": "cs1:manuscript:1:v:zilak-hulus-pigab-jotus-mosud-fodoj-filop-vimaf:fhug86"
+      },
+      "number": "16.06"
     },
     "REPLAY": {
       "emoji_prefix": "🐢🌻",
