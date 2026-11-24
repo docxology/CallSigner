@@ -308,6 +308,52 @@ class Evidence:
                       "Resident", "Serialized", "Segments", "Proven error", "Build"],
                      rows, "lrrrrrrrrr")
 
+    # Narrow variants for the manuscript page. The full tables are in lookup-evidence.md.
+
+    def backend_table_compact(self, population: str, keys: int) -> str:
+        rows = []
+        for row in self.comparison[(population, keys)]["backends"]:
+            if row.get("epsilon") not in (None, MODEL_EPSILON):
+                continue
+            ns = row["nanoseconds"]
+            label = row["backend"] + (f", ε = {row['epsilon']}" if row.get("epsilon") else "")
+            rows.append([label, duration(ns["uniform"]["p50"]), duration(ns["uniform"]["p99"]),
+                         duration(ns["misses_only"]["p50"]), size(row["serialized_bytes"]),
+                         "" if row["segments"] is None else number(row["segments"]),
+                         "" if row["proven_error"] is None else number(row["proven_error"])])
+        return table(["Structure", "p50", "p99", "p50 miss", "Serialized", "Segments",
+                      "Proven error"], rows, "lrrrrrr")
+
+    def geometry_table_compact(self) -> str:
+        rows = [[g["population"], number(g["keys"]), number(g["uniform_rank_residual"]["max"]),
+                 number(g["uniform_model_expected_max_residual"]),
+                 f"{g['prefix_buckets_empty_fraction']:.3f}",
+                 f"{g['uniform_model_empty_fraction']:.3f}"] for g in self.d["geometry"]]
+        return table(["Population", "Keys", "Residual max", "Expected max", "Empty prefixes",
+                      "Expected empty"], rows, "lrrrrr")
+
+    def filter_table_compact(self) -> str:
+        rows = [[row["population"], row["negatives"],
+                 f"{row['prefix_score_auc_on_training_negatives']:.2f}",
+                 f"{100 * row['bloom']['observed_false_positive_rate']:.2f}%",
+                 f"{100 * row['prefix_score_filter']['observed_false_positive_rate']:.2f}%",
+                 duration(row["bloom"]["probe_nanoseconds"]["p50"]),
+                 duration(row["miss_nanoseconds"]["in_memory_dictionary"]["p50"])]
+                for row in self.d["filters"]["rows"] if row["bits_per_key"] == 10]
+        return table(["Population", "Negatives", "Score AUC", "Bloom false positives",
+                      "Prefix-score false positives", "Bloom probe", "Dictionary miss"],
+                     rows, "llrrrrr")
+
+    def sidecar_table_compact(self) -> str:
+        rows = [[row["algorithm"], size(row["sidecar_bytes"]),
+                 duration(row["build_milliseconds"] * 1e6), duration(row["admit_milliseconds"] * 1e6),
+                 duration(row["accelerated_nanoseconds"]["p50"]),
+                 duration(row["exact_nanoseconds"]["p50"]),
+                 "never" if row["break_even_lookups"] is None else number(row["break_even_lookups"])]
+                for row in self.d["sidecar"]["algorithms"]]
+        return table(["Sidecar", "Bytes", "Build", "Admit", "Through sidecar", "Exact",
+                      "Break-even"], rows, "lrrrrrr")
+
     def epsilon_table(self) -> str:
         rows = []
         for population, keys in sorted(self.comparison, key=lambda key: (key[1], key[0])):
@@ -662,10 +708,10 @@ Across {t['replicates']} full runs (`experiments/lookup/evidence/replicates.json
 def manuscript_section(e: Evidence) -> str:
     text = TEMPLATE.read_text(encoding="utf-8")
     values = {**e.tokens(), "table_phases": e.phase_table(), "table_capacity": e.capacity_table(),
-              "table_geometry": e.geometry_table(),
-              "table_backends": e.backend_table("derived", e.registry_size),
-              "table_research": e.backend_table("derived", e.research_size),
-              "table_filters": e.filter_table(), "table_sidecar": e.sidecar_table()}
+              "table_geometry": e.geometry_table_compact(),
+              "table_backends": e.backend_table_compact("derived", e.registry_size),
+              "table_research": e.backend_table_compact("derived", e.research_size),
+              "table_filters": e.filter_table_compact(), "table_sidecar": e.sidecar_table_compact()}
 
     def fill(match):
         return values[match.group(1)]
