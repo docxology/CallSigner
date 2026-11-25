@@ -8,6 +8,7 @@ authenticate a live sender. No registry, clock, storage, or network is consulted
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 import hmac
 import re
 from typing import Iterable
@@ -38,8 +39,23 @@ _UUID7 = re.compile(
 )
 _SURFACES = frozenset(("v", "b", "e"))
 _RESERVED_VALUES = frozenset((bytes(16), b"\xff" * 16))
-_ZBASE32_VALUES = {char: index for index, char in enumerate(ZBASE32_ALPHABET)}
-_EMOJI16_VALUES = {char: index for index, char in enumerate(EMOJI16_ALPHABET)}
+_BECH32_SYMBOLS = frozenset(BECH32_ALPHABET)
+
+# Lookup tables for the three surfaces. Each is built from the alphabets above
+# and covers every symbol group exactly once, so a table lookup accepts the
+# same spellings as a symbol-by-symbol walk and nothing else.
+# A proquint word is consonant-vowel, consonant-vowel, consonant: 6 + 6 + 4 bits.
+_PROQUINT_PAIRS = tuple(consonant + vowel for consonant in CONSONANTS for vowel in VOWELS)
+_PROQUINT_PAIR_VALUES = {pair: index for index, pair in enumerate(_PROQUINT_PAIRS)}
+_CONSONANT_VALUES = {char: index for index, char in enumerate(CONSONANTS)}
+# Two z-base-32 symbols carry ten bits; a 16-byte value is thirteen such pairs.
+_ZBASE32_PAIRS = tuple(high + low for high in ZBASE32_ALPHABET for low in ZBASE32_ALPHABET)
+_ZBASE32_PAIR_VALUES = {pair: index for index, pair in enumerate(_ZBASE32_PAIRS)}
+# Two emoji16-v1 symbols carry one byte.
+_EMOJI16_BYTES = tuple(high + low for high in EMOJI16_ALPHABET for low in EMOJI16_ALPHABET)
+_EMOJI16_BYTE_VALUES = {pair: index for index, pair in enumerate(_EMOJI16_BYTES)}
+_WORD_SHIFTS = tuple(range(112, -1, -16))
+_TEN_BIT_SHIFTS = tuple(range(120, -1, -10))
 
 
 def validate_namespace(namespace: str) -> str:
@@ -131,11 +147,7 @@ def derive_value(seed: bytes, canonical_id: str, *, namespace: str, epoch: int) 
 def _encode_quintet(word: int) -> str:
     if type(word) is not int or not 0 <= word <= 0xFFFF:
         raise CodeFormatError("a proquint word must be an unsigned 16-bit integer")
-    return "".join((
-        CONSONANTS[(word >> 12) & 15], VOWELS[(word >> 10) & 3],
-        CONSONANTS[(word >> 6) & 15], VOWELS[(word >> 4) & 3],
-        CONSONANTS[word & 15],
-    ))
+    return _PROQUINT_PAIRS[word >> 10] + _PROQUINT_PAIRS[(word >> 4) & 63] + CONSONANTS[word & 15]
 
 
 def _decode_quintet(word: str) -> int:
@@ -143,11 +155,10 @@ def _decode_quintet(word: str) -> int:
         raise CodeFormatError("proquints must contain canonical CVCVC words")
     try:
         return (
-            CONSONANTS.index(word[0]) << 12 | VOWELS.index(word[1]) << 10
-            | CONSONANTS.index(word[2]) << 6 | VOWELS.index(word[3]) << 4
-            | CONSONANTS.index(word[4])
+            _PROQUINT_PAIR_VALUES[word[:2]] << 10 | _PROQUINT_PAIR_VALUES[word[2:4]] << 4
+            | _CONSONANT_VALUES[word[4]]
         )
-    except ValueError as error:
+    except KeyError as error:
         raise CodeFormatError("proquints must contain canonical CVCVC words") from error
 
 
@@ -190,14 +201,27 @@ def _polymod_fold(high: int) -> int:
 _POLYMOD_FOLD = tuple(_polymod_fold(high) for high in range(32))
 
 
-def _polymod(values: Iterable[int]) -> int:
+def _polymod(values: Iterable[int], state: int = 1) -> int:
     # Bech32m's polynomial operation, independently expressed from BIP350's
     # mathematical description. The six checksum symbols are not a signature.
-    state = 1
+    # The state after a prefix is a function of that prefix alone, so a caller
+    # may pass it back in and continue over the remaining symbols.
     fold = _POLYMOD_FOLD
     for value in values:
         state = (((state & 0x1FFFFFF) << 5) ^ value) ^ fold[state >> 25]
     return state
+
+
+def _polymod_step(state: int) -> int:
+    """One step of ``_polymod`` with a zero symbol."""
+    return ((state & 0x1FFFFFF) << 5) ^ _POLYMOD_FOLD[state >> 25]
+
+
+# Two steps at once. The step is linear over GF(2), so for symbols a then b the
+# state becomes (low 20 bits << 10) ^ (a << 5 | b) ^ the two-step image of the
+# high ten bits. That image depends on ten bits only and is tabulated here.
+_POLYMOD_FOLD_PAIR = tuple(_polymod_step(_polymod_step(high << 20)) for high in range(1024))
+_PAIR_SHIFTS = tuple(range(150, -1, -10))
 
 
 def _hrp_expand(hrp: str) -> list[int]:
@@ -209,18 +233,41 @@ def _bech32m_checksum(hrp: str, data: Iterable[int]) -> str:
     return "".join(BECH32_ALPHABET[(remainder >> shift) & 31] for shift in (25, 20, 15, 10, 5, 0))
 
 
+@lru_cache(maxsize=256)
+def _prefix_state(hrp: str) -> int:
+    """Checksum state after the expanded prefix; small, bounded, and public data only."""
+    return _polymod(_hrp_expand(hrp))
+
+
 def _checksum(value: bytes, *, namespace: str, epoch: int, surface: str) -> str:
-    hrp = f"cs1:{namespace}:{epoch}:{surface}"
-    return _bech32m_checksum(hrp, _convert_bits(value, 8, 5, pad=True))
+    """``_bech32m_checksum`` of the envelope prefix and value, with the prefix state reused."""
+    state = _prefix_state(f"cs1:{namespace}:{epoch}:{surface}")
+    # 26 value symbols and six zero placeholders are sixteen ten-bit pairs.
+    number = int.from_bytes(value, "big") << 32
+    fold = _POLYMOD_FOLD_PAIR
+    for shift in _PAIR_SHIFTS:
+        state = ((state & 0xFFFFF) << 10) ^ ((number >> shift) & 1023) ^ fold[state >> 20]
+    remainder = state ^ BECH32M_CONSTANT
+    alphabet = BECH32_ALPHABET
+    return (
+        alphabet[remainder >> 25 & 31] + alphabet[remainder >> 20 & 31] + alphabet[remainder >> 15 & 31]
+        + alphabet[remainder >> 10 & 31] + alphabet[remainder >> 5 & 31] + alphabet[remainder & 31]
+    )
 
 
 def _render(value: bytes, surface: str) -> str:
     if surface == "v":
-        return "-".join(_encode_quintet(int.from_bytes(value[start:start + 2], "big"))
-                        for start in range(0, 16, 2))
+        number = int.from_bytes(value, "big")
+        pairs = _PROQUINT_PAIRS
+        return "-".join([
+            pairs[word >> 10] + pairs[(word >> 4) & 63] + CONSONANTS[word & 15]
+            for word in [(number >> shift) & 0xFFFF for shift in _WORD_SHIFTS]
+        ])
     if surface == "b":
-        return "".join(ZBASE32_ALPHABET[index] for index in _convert_bits(value, 8, 5, pad=True))
-    return "".join(EMOJI16_ALPHABET[nibble] for byte in value for nibble in (byte >> 4, byte & 15))
+        # 128 bits and two zero padding bits are thirteen ten-bit pairs.
+        number = int.from_bytes(value, "big") << 2
+        return "".join([_ZBASE32_PAIRS[(number >> shift) & 1023] for shift in _TEN_BIT_SHIFTS])
+    return "".join(map(_EMOJI16_BYTES.__getitem__, value))
 
 
 def _unrender(payload: str, surface: str) -> bytes:
@@ -230,22 +277,35 @@ def _unrender(payload: str, surface: str) -> bytes:
         words = payload.split("-")
         if len(words) != 8:
             raise CodeFormatError("a proquint payload must contain eight quintets")
-        return b"".join(_decode_quintet(word).to_bytes(2, "big") for word in words)
+        number = 0
+        pairs = _PROQUINT_PAIR_VALUES
+        try:
+            for word in words:
+                # The last lookup takes the whole tail, so only five-letter words pass.
+                number = (number << 16 | pairs[word[:2]] << 10 | pairs[word[2:4]] << 4
+                          | _CONSONANT_VALUES[word[4:]])
+        except KeyError as error:
+            raise CodeFormatError("proquints must contain canonical CVCVC words") from error
+        return number.to_bytes(16, "big")
     if surface == "b":
         if len(payload) != 26:
             raise CodeFormatError("a z-base-32 payload must contain 26 symbols")
+        number = 0
         try:
-            symbols = [_ZBASE32_VALUES[char] for char in payload]
+            for start in range(0, 26, 2):
+                number = number << 10 | _ZBASE32_PAIR_VALUES[payload[start:start + 2]]
         except KeyError as error:
             raise CodeFormatError("invalid z-base-32 symbol") from error
-        return bytes(_convert_bits(symbols, 5, 8, pad=False))
+        # 26 symbols are 130 bits; the last two pad the 128-bit value and must be zero.
+        if number & 3:
+            raise CodeFormatError("noncanonical base32 padding")
+        return (number >> 2).to_bytes(16, "big")
     if len(payload) != 32:
         raise CodeFormatError("an emoji16-v1 payload must contain 32 code points")
     try:
-        nibbles = [_EMOJI16_VALUES[char] for char in payload]
+        return bytes([_EMOJI16_BYTE_VALUES[payload[start:start + 2]] for start in range(0, 32, 2)])
     except KeyError as error:
         raise CodeFormatError("invalid emoji16-v1 symbol") from error
-    return bytes((nibbles[index] << 4) | nibbles[index + 1] for index in range(0, 32, 2))
 
 
 def encode(value: bytes, *, namespace: str, epoch: int, surface: str) -> str:
@@ -277,7 +337,7 @@ def decode(code: str) -> Code:
         raise CodeFormatError("epoch must have canonical positive decimal spelling")
     epoch = validate_epoch(int(epoch_text))
     _validate_surface(surface)
-    if len(supplied_checksum) != 6 or any(char not in BECH32_ALPHABET for char in supplied_checksum):
+    if len(supplied_checksum) != 6 or not _BECH32_SYMBOLS.issuperset(supplied_checksum):
         raise CodeFormatError("checksum must contain six lowercase Bech32m symbols")
     value = _validate_value(_unrender(payload, surface))
     expected_checksum = _checksum(value, namespace=namespace, epoch=epoch, surface=surface)
