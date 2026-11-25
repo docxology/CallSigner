@@ -85,6 +85,7 @@ class Evidence:
         surface = p["surfaces"]["b"]
         hit = surface["exact_lookup_decoded_hit"]["p50"]
         decode = surface["decode"]["p50"]
+        walk = surface["decode_symbol_walk"]["p50"]
         dictionary = self.backend("derived", self.registry_size, "dict-hex")
         integer = self.backend("derived", self.registry_size, "dict-int")
         ordered = self.backend("derived", self.registry_size, "sorted-bisect")
@@ -137,6 +138,9 @@ class Evidence:
         if not (ms["schema_fast_acceptance"]["median"] * 2 < ms["schema_validation"]["median"]
                 and ms["whole_from_json"]["median"] < ms["schema_validation"]["median"]):
             raise ValueError("the receipt no longer supports the admission text; revise it")
+        if not all(item["decode"]["p50"] * 1.5 < item["decode_symbol_walk"]["p50"]
+                   for item in p["surfaces"].values()):
+            raise ValueError("the receipt no longer supports the decoding text; revise it")
         key_saving = (dictionary["nanoseconds"]["uniform"]["p50"]
                       - integer["nanoseconds"]["uniform"]["p50"])
         return {
@@ -155,6 +159,7 @@ class Evidence:
             "admission_ratio": f"{ms['schema_validation']['median'] / ms['schema_fast_acceptance']['median']:.0f}",
             "rss_at_capacity": size(top["peak_rss_bytes"]["load_increment"]),
             "decode": duration(decode), "exact_hit": duration(hit),
+            "decode_reference": duration(walk), "decode_speedup": f"{walk / decode:.1f}",
             "exact_miss": duration(surface["exact_lookup_decoded_miss"]["p50"]),
             "decode_over_lookup": f"{decode / hit:.0f}",
             "cold_harbor": duration(p["cli_cold_process_harbor"]["p50"] * 1e6),
@@ -170,7 +175,7 @@ class Evidence:
             "sorted_p50": duration(ordered["nanoseconds"]["uniform"]["p50"]),
             "linear_p50": duration(linear["nanoseconds"]["uniform"]["p50"]),
             "dict_hex_bytes": size(dictionary["resident_bytes"]),
-            "replicates": {2: "two", 3: "three", 4: "four"}.get(len(replicates), str(len(replicates))),
+            "replicates": {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(replicates), str(len(replicates))),
             "research_order": research_order,
             "dict_key_saving": duration(key_saving),
             "dict_key_saving_share": f"{100 * key_saving / decode:.1f}",
@@ -266,9 +271,11 @@ class Evidence:
                          duration(item["decode"]["p95"]), duration(item["decode"]["p99"]),
                          f"{duration(item['decode']['p50_run_min'])} to "
                          f"{duration(item['decode']['p50_run_max'])}",
+                         duration(item["decode_symbol_walk"]["p50"]),
                          duration(item["envelope_lookup_mixed"]["p50"])])
         return table(["Surface", "Envelope bytes", "Decode p50", "p95", "p99",
-                      "p50 across runs", "Decode and look up, p50"], rows, "lrrrrrr")
+                      "p50 across runs", "Symbol by symbol, p50", "Decode and look up, p50"],
+                     rows, "lrrrrrrr")
 
     def capacity_table(self) -> str:
         rows = [[str(c["label_width"]), str(c["tags"]), str(c["canonical_bytes_per_entry"]),

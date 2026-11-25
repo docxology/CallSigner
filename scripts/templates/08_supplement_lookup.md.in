@@ -82,6 +82,14 @@ Let $V(d)$ be the full validator's verdict on data $d$ and $F(d)$ the compiled c
 
 On the registry at the byte limit the compiled check takes {{fast_acceptance_at_capacity}}, about one part in {{admission_ratio}} of the full validation, and the whole load now takes {{load_at_capacity}}.
 
+Decoding was the next cost in line, and it is lighter as well. The package parses each surface through tables built once from the public alphabets, keeps the checksum state of an envelope prefix it has already seen, and advances the checksum two symbols at a step. The same decoding stated one symbol at a time, with the checksum recomputed from the prefix, takes {{decode_reference}} on the same envelopes, {{decode_speedup}} times the {{decode}} of the shipped decoder. Every measured envelope shares one scope, so the prefix state is always the kept one, as it is for a resolver bound to a single registry. The two decoders return the same result, or the same error, on every envelope and every edited envelope the tests compare.
+
+::: {.proposition #prop:pair-fold title="The checksum may advance two symbols at a step"}
+Let $T(s)=2^{5}(s \bmod 2^{25})\oplus G(\lfloor s/2^{25}\rfloor)$ be one checksum step on a 30-bit state with a zero symbol, where $G$ combines the generators selected by its five-bit argument, and let a step with symbol $a<2^{5}$ be $T(s)\oplus a$. Write $s=2^{20}h+l$ with $l<2^{20}$. After symbols $a$ and then $b$ the state is $2^{10}l\oplus(2^{5}a\oplus b)\oplus T(T(2^{20}h))$.
+:::
+
+**Argument.** A shift, a mask, and an exclusive-or of generators chosen bit by bit are each linear over the two-element field, so $T$ is linear and $T(T(s)\oplus a)\oplus b=T(T(2^{20}h))\oplus T(T(l))\oplus T(a)\oplus b$. Both $a$ and $2^{5}l$ are below $2^{25}$, so no generator is selected for them: $T(a)=2^{5}a$ and $T(T(l))=2^{10}l$. The remaining term depends on the ten bits of $h$ alone, so the package tabulates it, and the tests compare all 1,024 entries with two single steps.
+
 {{table_capacity}}
 
 : Largest admitted population by entry shape, with label length in characters and canonical bytes per entry, measured by loading one entry more and one entry fewer. The 5 MiB canonical-byte limit binds before the {{entry_ceiling}}-entry ceiling in every row. {#tbl:lookup-capacity}
@@ -149,7 +157,7 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 | Verifiable sidecar and its cache | Kept as an experiment | Admission and fallback behave as [@prop:fallback-equivalence] states; break-even is never reached |
 | Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
 | Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
-| Envelope decoding | Improved in the package | The checksum fold is tabulated; decoding remains the largest per-lookup cost |
+| Envelope decoding | Improved in the package | Table lookups and a two-symbol checksum step decode in {{decode}}, against {{decode_reference}} one symbol at a time, with the same results and errors |
 | Snapshot admission | Improved in the package | A check compiled from the bundled schema confirms clearly valid input in {{fast_acceptance_at_capacity}} at capacity, against {{full_validation_at_capacity}} for the full validator, which still decides everything else |
 | Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes {{load_at_capacity}} |
 
