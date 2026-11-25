@@ -101,7 +101,11 @@ def construction(count: int, label_width: int, tags: int, runs: int, directory: 
             parse_constant=registry_module._reject_constant))
         data = lap("plain_json_copy", lambda: registry_module._plain_json(parsed))
         lap("input_canonical_size", lambda: len(registry_module._canonical_bytes(data)))
+        # The package first tries its fast acceptance check and runs the full
+        # validator only when that check does not confirm the data. Both are
+        # timed on the same data in the same pass.
         lap("schema_validation", lambda: registry_module._validator().validate(data))
+        assert lap("schema_fast_acceptance", lambda: registry_module._acceptor()(data))
 
         def unique():
             ids, values, names = set(), set(), set()

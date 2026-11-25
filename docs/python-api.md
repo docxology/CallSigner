@@ -35,6 +35,8 @@ Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `di
 
 `Registry.entries` is a UUID-ordered tuple. Each `Identity` exposes `canonical_id`, `callsign`, `code_value` in lowercase hexadecimal, and a sorted tuple of `tags`. Its `to_dict()` constructs a detached dictionary with a list of tags. Snapshots also expose `namespace`, `epoch`, `version`, `generated`, and `expires`. Membership checks take no clock by themselves. [Registry contract](registry-format.md)
 
+Admission first runs a check compiled from the bundled schema that can only confirm clearly valid data. Anything it does not confirm goes to `jsonschema`, which issues every rejection, so error classes and messages are unchanged.
+
 `callsigner.limits` defines every input ceiling once: registry bytes and entries, graph bytes, portfolio specification bytes, grid size, and seed length. The registry, graph, portfolio, and CLI modules import them. [The lookup invariants](lookup-invariants.md) give the decision table for hits, misses, wrong scope, malformed envelopes, and invalid or stale snapshots.
 
 ## Project graph
