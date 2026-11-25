@@ -22,6 +22,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
 
+from ._fastschema import UnsupportedSchema, compile_acceptor
 from .codec import Code, decode, validate_epoch, validate_identity, validate_namespace
 from .errors import CallSignerError, CollisionError, RegistryError
 from .limits import MAX_JSON_DEPTH, MAX_REGISTRY_BYTES
@@ -101,6 +102,37 @@ def _validator() -> Draft202012Validator:
     except SchemaError as exc:
         raise RegistryError("the packaged registry schema is invalid") from exc
     return Draft202012Validator(schema, format_checker=registry_format_checker())
+
+
+def _format_names(node: Any) -> set[str]:
+    names: set[str] = set()
+    if isinstance(node, dict):
+        if isinstance(node.get("format"), str):
+            names.add(node["format"])
+        for value in node.values():
+            names |= _format_names(value)
+    elif isinstance(node, list):
+        for value in node:
+            names |= _format_names(value)
+    return names
+
+
+@lru_cache(maxsize=1)
+def _acceptor():
+    """Fast acceptance compiled from the packaged schema, or ``None`` to always validate fully.
+
+    It can only confirm that data is clearly valid. Anything else, including
+    every invalid registry, goes to the full validator, which decides.
+    """
+    schema = registry_schema()
+    checker = registry_format_checker()
+    # Each format is judged by the same checker object the full validator uses.
+    formats = {name: (lambda value, name=name: checker.conforms(value, name))
+               for name in _format_names(schema)}
+    try:
+        return compile_acceptor(schema, formats)
+    except UnsupportedSchema:
+        return None
 
 
 def registry_format_checker() -> FormatChecker:
@@ -226,12 +258,14 @@ class Registry:
                 raise RegistryError("registry has more than 100000 entries")
             if len(_canonical_bytes(data)) > MAX_REGISTRY_BYTES:
                 raise RegistryError("registry exceeds the 5 MiB canonical-data limit")
-            try:
-                _validator().validate(data)
-            except ValidationError as exc:
-                # Never interpolate arbitrary registry strings, object keys or
-                # values into diagnostics; they may be secret-bearing or hostile.
-                raise RegistryError("registry does not conform to registry-v1 schema") from exc
+            accept = _acceptor()
+            if accept is None or not accept(data):
+                try:
+                    _validator().validate(data)
+                except ValidationError as exc:
+                    # Never interpolate arbitrary registry strings, object keys or
+                    # values into diagnostics; they may be secret-bearing or hostile.
+                    raise RegistryError("registry does not conform to registry-v1 schema") from exc
             validate_namespace(data["namespace"])
             validate_epoch(data["epoch"])
             generated = _timestamp(data["generated"])

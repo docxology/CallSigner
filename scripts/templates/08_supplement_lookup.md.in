@@ -70,7 +70,17 @@ The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The ti
 \FloatBarrier
 ```
 
-Three results stand out. The exact lookup of a decoded value takes {{exact_hit}}. Decoding the envelope first takes {{decode}}, about {{decode_over_lookup}} times as long, because the checksum and canonical-form checks run in interpreted code. And a new process spends most of its time admitting the snapshot: loading a registry at the byte limit takes {{load_at_capacity}}, of which JSON Schema validation is {{schema_share}}%.
+Three results stand out. The exact lookup of a decoded value takes {{exact_hit}}. Decoding the envelope first takes {{decode}}, about {{decode_over_lookup}} times as long, because the checksum and canonical-form checks run in interpreted code. And admitting a snapshot costs far more than any lookup in it: full JSON Schema validation of a registry at the byte limit takes {{full_validation_at_capacity}}.
+
+That last cost was the limiting phase, so the package now avoids most of it. At import it compiles each bundled schema into a plain check that answers one question: is this data clearly valid? The check handles only the unambiguous case of every keyword the schemas use, on plain strings, integers, lists, and objects, and it refuses to compile a schema that uses any other keyword. When it says yes, the full validator is skipped. When it does not, the full validator runs and alone decides, so every rejection and every diagnostic is the one the validator has always produced.
+
+::: {.proposition #prop:fast-acceptance title="A fast acceptance check cannot change admission"}
+Let $V(d)$ be the full validator's verdict on data $d$ and $F(d)$ the compiled check's. Admission accepts $d$ when $F(d)\lor V(d)$. If $F(d)\Rightarrow V(d)$ for every $d$, admission accepts exactly the data that $V$ accepts, and every rejection is issued by $V$.
+:::
+
+**Argument.** Under the implication, $F\lor V$ is equivalent to $V$. A rejection occurs only when $F(d)$ is false, and then $V$ runs and rejects. The implication itself is argued keyword by keyword, since each compiled check is the validator's own rule restricted to inputs where that rule has one reading: a pattern is searched with the same regular-expression call, a format is judged by the same checker object, and an integer must be a plain integer, so an integral float is left to the validator. The test suite then looks for a counterexample. It replaces every position of a valid registry and a valid graph with each of several dozen hostile values, applies structural edits, and adds several thousand compound mutations, and it requires that no mutant accepted by $F$ is rejected by $V$. That search is evidence for the implication. It is not a proof of it.
+
+On the registry at the byte limit the compiled check takes {{fast_acceptance_at_capacity}}, about one part in {{admission_ratio}} of the full validation, and the whole load now takes {{load_at_capacity}}.
 
 {{table_capacity}}
 
@@ -140,7 +150,7 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 | Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
 | Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
 | Envelope decoding | Improved in the package | The checksum fold is tabulated; decoding remains the largest per-lookup cost |
-| Snapshot admission | Open, the limiting phase | Schema validation is {{schema_share}}% of load time at capacity |
+| Snapshot admission | Improved in the package | A check compiled from the bundled schema confirms clearly valid input in {{fast_acceptance_at_capacity}} at capacity, against {{full_validation_at_capacity}} for the full validator, which still decides everything else |
 | Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes {{load_at_capacity}} |
 
 : Adoption decisions for the immutable offline snapshot, under the promotion rule that a candidate must match the oracle exactly, stay within its budgets, and improve a named workload end to end on a held-out trace. {#tbl:lookup-decision}

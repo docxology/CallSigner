@@ -1,6 +1,6 @@
 # Lookup structure, measured cost, and the decision to keep the dictionary `(LOOKUP)` {#supplement-lookup}
 
-A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at commit `4cb382420bf4` on CPython 3.15.2.
+A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at commit `54636b9d459a` on CPython 3.15.2.
 
 ## Rank, window, and exact membership `(RANK/exib)` {#lookup-formalisms}
 
@@ -61,29 +61,40 @@ and never when $e\le a$.
 The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The timings are medians from one machine. Each sub-microsecond row has 7 independent runs of 5,000 probes, each probe's result is asserted against the dictionary, and the clock resolves 42 ns, so values near that size are quantized. The full report gives p95, p99, and the spread across runs.
 
 | Operation | Median | Samples |
-| --------------------------------------- | --------: | --------------- |
-| Exact lookup, decoded hit | 166 ns | 7 runs of 4,017 |
+| -------------------------------------------- | --------: | --------------- |
+| Exact lookup, decoded hit | 167 ns | 7 runs of 4,017 |
 | Wrong-scope rejection | 250 ns | 7 runs of 500 |
-| Exact lookup, decoded miss | 417 ns | 7 runs of 983 |
-| Decode one envelope | 13.6 µs | 7 runs of 5,000 |
-| Graph resolve from an envelope | 14.2 µs | 7 runs of 420 |
-| CLI lookup, process reused | 1.2 ms | 7 runs of 60 |
-| Export 7 by 3 with PNG | 20.4 ms | 7 exports |
-| CLI lookup, new process, 7 entries | 102.2 ms | 15 processes |
-| Export 24 by 8 with PNG | 110.1 ms | 7 exports |
-| Validate a 10,000-entry registry | 430.6 ms | 3 loads |
-| CLI lookup, new process, 10,000 entries | 635.1 ms | 15 processes |
-| Validate a 37,717-entry registry | 1.63 s | 3 loads |
+| Exact lookup, decoded miss | 458 ns | 7 runs of 983 |
+| Decode one envelope | 14.2 µs | 7 runs of 5,000 |
+| Graph resolve from an envelope | 14.6 µs | 7 runs of 420 |
+| CLI lookup, process reused | 647.0 µs | 7 runs of 60 |
+| Export 7 by 3 with PNG | 20.2 ms | 7 exports |
+| CLI lookup, new process, 7 entries | 107.3 ms | 15 processes |
+| Export 24 by 8 with PNG | 108.3 ms | 7 exports |
+| Validate a 10,000-entry registry | 61.5 ms | 3 loads |
+| CLI lookup, new process, 10,000 entries | 179.3 ms | 15 processes |
+| Validate a 37,717-entry registry | 242.4 ms | 3 loads |
+| Full schema validation alone, 37,717 entries | 1.51 s | 3 passes |
 
 : Median cost of each step, measured. A new process pays interpreter start, imports, and snapshot validation before its first lookup. {#tbl:lookup-phases}
 
-![Measured median time per operation on a logarithmic axis, from the receipt at commit 4cb382420bf4. The exact lookup of a decoded value is the red bar. Decoding one envelope and validating a snapshot are black. Sample counts per bar are in the preceding table. One machine and one interpreter; no service-level claim.](../output/figures/lookup-phases.png){#fig:lookup-phases width=92%}
+![Measured median time per operation on a logarithmic axis, from the receipt at commit 54636b9d459a. The exact lookup of a decoded value is the red bar. Decoding one envelope and validating a snapshot are black. Sample counts per bar are in the preceding table. One machine and one interpreter; no service-level claim.](../output/figures/lookup-phases.png){#fig:lookup-phases width=92%}
 
 ```{=latex}
 \FloatBarrier
 ```
 
-Three results stand out. The exact lookup of a decoded value takes 166 ns. Decoding the envelope first takes 13.6 µs, about 82 times as long, because the checksum and canonical-form checks run in interpreted code. And a new process spends most of its time admitting the snapshot: loading a registry at the byte limit takes 1.63 s, of which JSON Schema validation is 88%.
+Three results stand out. The exact lookup of a decoded value takes 167 ns. Decoding the envelope first takes 14.2 µs, about 85 times as long, because the checksum and canonical-form checks run in interpreted code. And admitting a snapshot costs far more than any lookup in it: full JSON Schema validation of a registry at the byte limit takes 1.51 s.
+
+That last cost was the limiting phase, so the package now avoids most of it. At import it compiles each bundled schema into a plain check that answers one question: is this data clearly valid? The check handles only the unambiguous case of every keyword the schemas use, on plain strings, integers, lists, and objects, and it refuses to compile a schema that uses any other keyword. When it says yes, the full validator is skipped. When it does not, the full validator runs and alone decides, so every rejection and every diagnostic is the one the validator has always produced.
+
+::: {.proposition #prop:fast-acceptance title="A fast acceptance check cannot change admission"}
+Let $V(d)$ be the full validator's verdict on data $d$ and $F(d)$ the compiled check's. Admission accepts $d$ when $F(d)\lor V(d)$. If $F(d)\Rightarrow V(d)$ for every $d$, admission accepts exactly the data that $V$ accepts, and every rejection is issued by $V$.
+:::
+
+**Argument.** Under the implication, $F\lor V$ is equivalent to $V$. A rejection occurs only when $F(d)$ is false, and then $V$ runs and rejects. The implication itself is argued keyword by keyword, since each compiled check is the validator's own rule restricted to inputs where that rule has one reading: a pattern is searched with the same regular-expression call, a format is judged by the same checker object, and an integer must be a plain integer, so an integral float is left to the validator. The test suite then looks for a counterexample. It replaces every position of a valid registry and a valid graph with each of several dozen hostile values, applies structural edits, and adds several thousand compound mutations, and it requires that no mutant accepted by $F$ is rejected by $V$. That search is evidence for the implication. It is not a proof of it.
+
+On the registry at the byte limit the compiled check takes 83.2 ms, about one part in 18 of the full validation, and the whole load now takes 242.4 ms.
 
 | Label length | Tags | Bytes per entry | Entries admitted | Binding limit | One more entry |
 | ------------: | ----: | ---------------: | ----------------: | ------------- | -------------- |
@@ -131,26 +142,26 @@ Each structure below is built on the same sorted keys and checked against the di
 
 | Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
 | ----------------------- | ------: | ------: | --------: | ----------: | --------: | ------------: |
-| dict hex | 209 ns | 500 ns | 167 ns | 1.2 MiB |  |  |
+| dict hex | 208 ns | 333 ns | 167 ns | 1.2 MiB |  |  |
 | dict int | 84 ns | 167 ns | 83 ns | 991.0 KiB |  |  |
-| sorted bisect | 208 ns | 417 ns | 208 ns | 156.2 KiB |  |  |
+| sorted bisect | 208 ns | 291 ns | 167 ns | 156.2 KiB |  |  |
 | prefix directory | 208 ns | 292 ns | 208 ns | 172.3 KiB |  |  |
-| uniform interpolation | 291 ns | 417 ns | 292 ns | 156.3 KiB |  | 68 |
-| piecewise linear, ε = 8 | 375 ns | 666 ns | 375 ns | 158.4 KiB | 50 | 8 |
-| recursive linear, ε = 8 | 750 ns | 2.1 µs | 750 ns | 158.4 KiB | 50 | 8 |
-| radix spline, ε = 8 | 500 ns | 750 ns | 500 ns | 174.6 KiB | 118 | 8 |
+| uniform interpolation | 291 ns | 375 ns | 291 ns | 156.3 KiB |  | 68 |
+| piecewise linear, ε = 8 | 375 ns | 458 ns | 375 ns | 158.4 KiB | 50 | 8 |
+| recursive linear, ε = 8 | 709 ns | 834 ns | 750 ns | 158.4 KiB | 50 | 8 |
+| radix spline, ε = 8 | 500 ns | 1.5 µs | 541 ns | 174.6 KiB | 118 | 8 |
 
 : Structures on 10,000 derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
 
 | Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
 | ----------------------- | ------: | ------: | --------: | ----------: | --------: | ------------: |
-| dict int | 125 ns | 208 ns | 83 ns | 108.6 MiB |  |  |
-| sorted bisect | 417 ns | 708 ns | 333 ns | 15.3 MiB |  |  |
-| prefix directory | 209 ns | 458 ns | 208 ns | 16.3 MiB |  |  |
-| uniform interpolation | 708 ns | 1.3 µs | 334 ns | 15.3 MiB |  | 1,135 |
-| piecewise linear, ε = 8 | 542 ns | 958 ns | 459 ns | 15.5 MiB | 5,187 | 8 |
-| recursive linear, ε = 8 | 917 ns | 1.3 µs | 792 ns | 15.5 MiB | 5,187 | 8 |
-| radix spline, ε = 8 | 792 ns | 1.3 µs | 542 ns | 15.5 MiB | 11,559 | 8 |
+| dict int | 125 ns | 209 ns | 83 ns | 108.6 MiB |  |  |
+| sorted bisect | 708 ns | 1.4 µs | 292 ns | 15.3 MiB |  |  |
+| prefix directory | 208 ns | 375 ns | 208 ns | 16.3 MiB |  |  |
+| uniform interpolation | 625 ns | 1.0 µs | 375 ns | 15.3 MiB |  | 1,135 |
+| piecewise linear, ε = 8 | 709 ns | 1.2 µs | 500 ns | 15.5 MiB | 5,187 | 8 |
+| recursive linear, ε = 8 | 1.1 µs | 1.5 µs | 875 ns | 15.5 MiB | 5,187 | 8 |
+| radix spline, ε = 8 | 792 ns | 1.2 µs | 584 ns | 15.5 MiB | 11,559 | 8 |
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
@@ -160,25 +171,25 @@ Each structure below is built on the same sorted keys and checked against the di
 \FloatBarrier
 ```
 
-At registry size the hexadecimal dictionary answers in 209 ns and a dictionary keyed by the integer value in 84 ns. Binary search over the sorted table takes 208 ns and the piecewise-linear model 375 ns. The model needs only 50 segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from 1.2 MiB to 156.2 KiB. That saving is small beside the rest of the snapshot: loading the same registry adds 16.5 MiB of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save 125 ns per lookup, which is 0.9% of one decode, so the shipped key stays. At 1,000,000 keys the models keep their error bound with one segment per 193 keys. In three full runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size.
+At registry size the hexadecimal dictionary answers in 208 ns and a dictionary keyed by the integer value in 84 ns. Binary search over the sorted table takes 208 ns and the piecewise-linear model 375 ns. The model needs only 50 segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from 1.2 MiB to 156.2 KiB. That saving is small beside the rest of the snapshot: loading the same registry adds 15.5 MiB of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save 124 ns per lookup, which is 0.9% of one decode, so the shipped key stays. At 1,000,000 keys the models keep their error bound with one segment per 193 keys. In four full runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size.
 
 A filter in front of the lookup fares no better.
 
 | Population | Negatives | AUC | Bloom rate | Prefix-score rate | Bloom probe | Dictionary miss |
 | ------------------ | ----------- | ----: | ----------: | -----------------: | -----------: | ---------------: |
-| derived | uniform | 0.51 | 0.88% | 53.80% | 833 ns | 83 ns |
-| derived | near-member | 0.33 | 0.90% | 61.10% | 792 ns | 83 ns |
-| assigned-clustered | uniform | 1.00 | 0.84% | 0.00% | 791 ns | 83 ns |
+| derived | uniform | 0.51 | 0.88% | 53.80% | 792 ns | 83 ns |
+| derived | near-member | 0.33 | 0.90% | 61.10% | 750 ns | 83 ns |
+| assigned-clustered | uniform | 1.00 | 0.84% | 0.00% | 792 ns | 83 ns |
 | assigned-clustered | near-member | 0.37 | 0.62% | 0.88% | 791 ns | 83 ns |
 
 : Membership filters at ten bits per key, measured on held-out negatives. AUC is the score AUC. The two rate columns are observed false-positive rates. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
 
-A Bloom filter [@bloom1970] probe takes 833 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.2 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
+A Bloom filter [@bloom1970] probe takes 792 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.3 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
 
 | Sidecar | Bytes | Build | Admit | Via sidecar | Exact | Break-even |
 | ---------------- | ---------: | ------: | ------: | -----------: | ------: | ----------: |
-| sorted | 195.4 KiB | 4.3 ms | 3.6 ms | 500 ns | 167 ns | never |
-| piecewise-linear | 197.6 KiB | 8.4 ms | 5.6 ms | 625 ns | 167 ns | never |
+| sorted | 195.4 KiB | 4.1 ms | 3.7 ms | 458 ns | 167 ns | never |
+| piecewise-linear | 197.6 KiB | 8.5 ms | 5.8 ms | 625 ns | 167 ns | never |
 
 : Sidecars on 10,000 derived entries. "Via sidecar" and "Exact" are median lookup times measured through the resolver. "Break-even" is the lookup count of [@eq:break-even] for one process. {#tbl:lookup-sidecar}
 
@@ -188,16 +199,16 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 
 | Track | Outcome | Measured basis |
 | --- | --- | --- |
-| Compact sorted table | Closed, negative result | Never faster than the integer-keyed dictionary at registry size; median 208 ns against 209 ns for the shipped dictionary; the index bytes it saves are small beside the resident records |
-| Integer-keyed dictionary | Not adopted | Saves 125 ns per lookup, 0.9% of one decode |
+| Compact sorted table | Closed, negative result | Never faster than the integer-keyed dictionary at registry size; median 208 ns against 208 ns for the shipped dictionary; the index bytes it saves are small beside the resident records |
+| Integer-keyed dictionary | Not adopted | Saves 124 ns per lookup, 0.9% of one decode |
 | Prefix directory | Closed, negative result | No faster than binary search at registry size |
 | Piecewise-linear, recursive, and spline rank models | Closed, negative result | Correct under [@prop:window-coverage]; none beats the integer-keyed dictionary on median or p99 at registry size in any run |
 | Verifiable sidecar and its cache | Kept as an experiment | Admission and fallback behave as [@prop:fallback-equivalence] states; break-even is never reached |
 | Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
 | Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
 | Envelope decoding | Improved in the package | The checksum fold is tabulated; decoding remains the largest per-lookup cost |
-| Snapshot admission | Open, the limiting phase | Schema validation is 88% of load time at capacity |
-| Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes 1.63 s |
+| Snapshot admission | Improved in the package | A check compiled from the bundled schema confirms clearly valid input in 83.2 ms at capacity, against 1.51 s for the full validator, which still decides everything else |
+| Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes 242.4 ms |
 
 : Adoption decisions for the immutable offline snapshot, under the promotion rule that a candidate must match the oracle exactly, stay within its budgets, and improve a named workload end to end on a held-out trace. {#tbl:lookup-decision}
 

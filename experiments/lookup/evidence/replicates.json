@@ -1,6 +1,6 @@
 {
 "format": "callsigner-lookup-replicates-v1",
-"note": "Uniform held-out trace latency in nanoseconds for each structure, from three full runs of experiments.lookup.run. The last run is the receipt in measurements.json. The structure code is identical in all three.",
+"note": "Uniform held-out trace latency in nanoseconds for each structure, from four full runs of experiments.lookup.run. The last run is the receipt in measurements.json. The structure code is identical in all four.",
 "runs": [
 {
 "comparison": [
@@ -3259,6 +3259,1092 @@
 "python": "3.15.2",
 "source_clean": true,
 "source_commit": "4cb382420bf4c8b70da1e73330bd1d8f2b4e5ae0"
+},
+{
+"comparison": [
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 167.0,
+"p99": 250.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 166.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 166.0,
+"p99": 250.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 166.0,
+"p99": 250.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 209.0,
+"p99": 292.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 458.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 458.0,
+"p99": 542.0
+}
+],
+"corpus_class": "registry",
+"keys": 1000,
+"population": "derived"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 208.0,
+"p99": 333.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 84.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 208.0,
+"p99": 291.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 291.0,
+"p99": 375.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 334.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 709.0,
+"p99": 834.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 375.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 709.0,
+"p99": 834.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 500.0,
+"p99": 1542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 375.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 542.0,
+"p99": 667.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 333.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 541.0,
+"p99": 625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 500.0,
+"p99": 625.0
+}
+],
+"corpus_class": "registry",
+"keys": 10000,
+"population": "derived"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 167.0,
+"p99": 292.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 166.0,
+"p99": 250.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 250.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 417.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 250.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 417.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 334.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 250.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 417.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 333.0,
+"p99": 458.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 250.0,
+"p99": 708.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 417.0,
+"p99": 542.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 333.0,
+"p99": 417.0
+}
+],
+"corpus_class": "registry",
+"keys": 1000,
+"population": "assigned-dense"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 208.0,
+"p99": 333.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 125.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 250.0,
+"p99": 375.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 292.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 250.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 458.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 334.0,
+"p99": 458.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 417.0,
+"p99": 542.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 334.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 417.0,
+"p99": 542.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 375.0,
+"p99": 1041.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 375.0,
+"p99": 459.0
+}
+],
+"corpus_class": "registry",
+"keys": 10000,
+"population": "assigned-dense"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 166.0,
+"p99": 250.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 250.0,
+"p99": 375.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 292.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 375.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 292.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 459.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 375.0,
+"p99": 500.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 459.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 292.0,
+"p99": 416.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 500.0,
+"p99": 584.0
+}
+],
+"corpus_class": "registry",
+"keys": 1000,
+"population": "assigned-clustered"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 84.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 375.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 917.0,
+"p99": 1084.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 333.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 750.0,
+"p99": 875.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 417.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 334.0,
+"p99": 458.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 542.0,
+"p99": 667.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 584.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 375.0,
+"p99": 459.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 542.0,
+"p99": 667.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 500.0,
+"p99": 667.0
+}
+],
+"corpus_class": "registry",
+"keys": 10000,
+"population": "assigned-clustered"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 167.0,
+"p99": 292.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 166.0,
+"p99": 250.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 209.0,
+"p99": 333.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 250.0,
+"p99": 334.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 292.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 459.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 291.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 458.0,
+"p99": 542.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 292.0,
+"p99": 375.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 458.0,
+"p99": 583.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 417.0,
+"p99": 542.0
+}
+],
+"corpus_class": "registry",
+"keys": 1000,
+"population": "assigned-timestamped"
+},
+{
+"backends": [
+{
+"backend": "dict-hex",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 83.0,
+"p99": 167.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 208.0,
+"p99": 292.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 291.0,
+"p99": 375.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 334.0,
+"p99": 459.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 750.0,
+"p99": 1291.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 500.0,
+"p99": 625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 333.0,
+"p99": 417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 500.0,
+"p99": 584.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 458.0,
+"p99": 583.0
+}
+],
+"corpus_class": "registry",
+"keys": 10000,
+"population": "assigned-timestamped"
+},
+{
+"backends": [
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 125.0,
+"p99": 209.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 708.0,
+"p99": 1375.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 208.0,
+"p99": 375.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 625.0,
+"p99": 1041.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 625.0,
+"p99": 1042.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 1375.0,
+"p99": 1875.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 959.0,
+"p99": 1541.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 709.0,
+"p99": 1250.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 1083.0,
+"p99": 1542.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 792.0,
+"p99": 1250.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 708.0,
+"p99": 1167.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 1167.0,
+"p99": 1750.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 916.0,
+"p99": 1375.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 875.0,
+"p99": 1417.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 1041.0,
+"p99": 1625.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 958.0,
+"p99": 1500.0
+}
+],
+"corpus_class": "research",
+"keys": 1000000,
+"population": "derived"
+},
+{
+"backends": [
+{
+"backend": "dict-int",
+"epsilon": null,
+"p50": 125.0,
+"p99": 250.0
+},
+{
+"backend": "sorted-bisect",
+"epsilon": null,
+"p50": 500.0,
+"p99": 1000.0
+},
+{
+"backend": "prefix-directory",
+"epsilon": null,
+"p50": 584.0,
+"p99": 1208.0
+},
+{
+"backend": "uniform-interpolation",
+"epsilon": null,
+"p50": 709.0,
+"p99": 1500.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 4,
+"p50": 583.0,
+"p99": 1000.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 4,
+"p50": 1292.0,
+"p99": 1917.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 4,
+"p50": 750.0,
+"p99": 1208.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 8,
+"p50": 583.0,
+"p99": 1000.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 8,
+"p50": 1000.0,
+"p99": 1458.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 8,
+"p50": 834.0,
+"p99": 1292.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 32,
+"p50": 500.0,
+"p99": 833.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 32,
+"p50": 1000.0,
+"p99": 1500.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 32,
+"p50": 709.0,
+"p99": 1209.0
+},
+{
+"backend": "piecewise-linear",
+"epsilon": 128,
+"p50": 583.0,
+"p99": 1041.0
+},
+{
+"backend": "recursive-linear",
+"epsilon": 128,
+"p50": 875.0,
+"p99": 1459.0
+},
+{
+"backend": "radix-spline",
+"epsilon": 128,
+"p50": 834.0,
+"p99": 1417.0
+}
+],
+"corpus_class": "research",
+"keys": 1000000,
+"population": "assigned-timestamped"
+}
+],
+"platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+"python": "3.15.2",
+"source_clean": true,
+"source_commit": "54636b9d459a0e5f9c6744a66fd88e3a1d0ad712"
 }
 ]
 }
