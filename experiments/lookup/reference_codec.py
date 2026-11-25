@@ -1,10 +1,11 @@
 """Envelope decoding restated one symbol at a time.
 
 The package parses and checksums an envelope through lookup tables. This module
-states the same decoding from the public alphabets alone: one alphabet search
-per symbol, a general bit-stream conversion, and one checksum step per symbol.
-It is the comparison for the shipped decoder, in tests for agreement and in the
-measurement suite for cost. It is not part of the installed package.
+states the same decoding from the public alphabets alone: one lookup per
+symbol, a general bit-stream conversion, a checksum recomputed from the envelope
+prefix, and one checksum step per symbol. It is the comparison for the shipped
+decoder, in tests for agreement and in the measurement suite for cost. It is
+not part of the installed package.
 """
 
 from __future__ import annotations
@@ -14,6 +15,9 @@ import hmac
 from callsigner import codec
 from callsigner.codec import Code
 from callsigner.errors import ChecksumError, CodeFormatError
+
+_ZBASE32 = {char: index for index, char in enumerate(codec.ZBASE32_ALPHABET)}
+_EMOJI16 = {char: index for index, char in enumerate(codec.EMOJI16_ALPHABET)}
 
 
 def _word(text: str) -> int:
@@ -39,15 +43,17 @@ def parse_payload(payload: str, surface: str) -> bytes:
     if surface == "b":
         if len(payload) != 26:
             raise CodeFormatError("a z-base-32 payload must contain 26 symbols")
-        if any(char not in codec.ZBASE32_ALPHABET for char in payload):
-            raise CodeFormatError("invalid z-base-32 symbol")
-        symbols = [codec.ZBASE32_ALPHABET.index(char) for char in payload]
+        try:
+            symbols = [_ZBASE32[char] for char in payload]
+        except KeyError as error:
+            raise CodeFormatError("invalid z-base-32 symbol") from error
         return bytes(codec._convert_bits(symbols, 5, 8, pad=False))
     if len(payload) != 32:
         raise CodeFormatError("an emoji16-v1 payload must contain 32 code points")
-    if any(char not in codec.EMOJI16_ALPHABET for char in payload):
-        raise CodeFormatError("invalid emoji16-v1 symbol")
-    nibbles = [codec.EMOJI16_ALPHABET.index(char) for char in payload]
+    try:
+        nibbles = [_EMOJI16[char] for char in payload]
+    except KeyError as error:
+        raise CodeFormatError("invalid emoji16-v1 symbol") from error
     return bytes((nibbles[index] << 4) | nibbles[index + 1] for index in range(0, 32, 2))
 
 

@@ -144,6 +144,9 @@ def derive_value(seed: bytes, canonical_id: str, *, namespace: str, epoch: int) 
     return _validate_value(_hmac_sha256(seed, message)[:16])
 
 
+# The single-word helpers, ``_convert_bits`` and ``_bech32m_checksum`` state
+# each operation on its own. The envelope paths below use the tables directly;
+# the tests and experiments/lookup/reference_codec.py compare the two.
 def _encode_quintet(word: int) -> str:
     if type(word) is not int or not 0 <= word <= 0xFFFF:
         raise CodeFormatError("a proquint word must be an unsigned 16-bit integer")

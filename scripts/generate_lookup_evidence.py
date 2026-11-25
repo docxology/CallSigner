@@ -175,7 +175,7 @@ class Evidence:
             "sorted_p50": duration(ordered["nanoseconds"]["uniform"]["p50"]),
             "linear_p50": duration(linear["nanoseconds"]["uniform"]["p50"]),
             "dict_hex_bytes": size(dictionary["resident_bytes"]),
-            "replicates": {2: "two", 3: "three", 4: "four"}.get(len(replicates), str(len(replicates))),
+            "replicates": {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(replicates), str(len(replicates))),
             "research_order": research_order,
             "dict_key_saving": duration(key_saving),
             "dict_key_saving_share": f"{100 * key_saving / decode:.1f}",
