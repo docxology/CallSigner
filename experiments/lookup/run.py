@@ -36,7 +36,7 @@ from callsigner.errors import RegistryError
 from callsigner.portfolio import ExportColumn, ExportRow, build_export
 from callsigner.registry import Registry
 
-from . import backends, corpus, discovery, filters, sidecar
+from . import backends, corpus, discovery, filters, reference_codec, sidecar
 from .measure import PEAK_RSS, child, summarize, time_each, timer_overhead
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -244,12 +244,15 @@ def lookup_phases(count: int, probes: int, runs: int, cold: int, directory: Path
 
         assert [exact(parsed) for parsed in decoded] == truth
         assert [whole(code) for code in codes] == truth
+        assert [reference_codec.decode(code) for code in codes] == decoded
         hit = [parsed for parsed, expected in zip(decoded, truth, strict=False) if expected is not None]
         miss = [parsed for parsed, expected in zip(decoded, truth, strict=False) if expected is None]
         result["surfaces"][surface] = {
             "envelope_utf8_bytes": len(codes[0].encode()),
             "input_preparation_nanoseconds_mean": round(prepare, 1),
             "decode": summarize(time_each(decode, codes, runs)),
+            # The same decoding stated one symbol at a time, for comparison.
+            "decode_symbol_walk": summarize(time_each(reference_codec.decode, codes, runs)),
             "exact_lookup_decoded_hit": summarize(time_each(exact, hit, runs)),
             "exact_lookup_decoded_miss": summarize(time_each(exact, miss, runs)),
             "envelope_lookup_mixed": summarize(time_each(whole, codes, runs)),
