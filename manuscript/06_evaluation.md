@@ -36,6 +36,8 @@ The median uses the middle order statistic, averaging the middle pair for an eve
 
 Scheduling, caches, runtime versions, and measurement overhead can change the observed distribution. Repetitions within one process capture within-process variation. A comparative estimate can account for variation between independent process runs as well [@kalibera2013]. The resulting empirical quantiles characterize this 10,000-entry fixture on the recorded runtime.
 
+The lookup supplement extends this benchmark with held-out query traces, misses, and four key populations. [@tbl:lookup-phases] separates decoding, exact lookup, graph resolution, command-line invocation, export, and snapshot admission. [@tbl:lookup-backends] compares the dictionary with exact sorted tables and bounded rank models on the same keys. [@tbl:lookup-decision] records what those measurements decided.
+
 ## Pinned builds and edition checks `(BUILDS/zire)` {#manuscript-production}
 
 The manuscript build requires a clean CallSigner source tree and a clean, exact `docxology/template` commit. Its preflight checks the section roster, citation keys, metadata, and unresolved tokens without importing the template. The rendering command supplies the template path and expected commit explicitly. It uses the template's supported combined PDF and HTML APIs and local web assets, with slides and online review features disabled.
