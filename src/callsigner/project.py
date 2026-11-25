@@ -16,6 +16,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
 
+from ._fastschema import UnsupportedSchema, compile_acceptor
 from .codec import Code
 from .errors import ProjectGraphError
 from .limits import MAX_PROJECT_GRAPH_BYTES
@@ -47,6 +48,16 @@ def _validator() -> Draft202012Validator:
     return Draft202012Validator(schema)
 
 
+@lru_cache(maxsize=1)
+def _acceptor():
+    """Fast acceptance compiled from the packaged schema, or ``None`` to always validate fully."""
+    try:
+        # The full validator asserts no formats for graphs, so none is declared here.
+        return compile_acceptor(project_graph_schema())
+    except UnsupportedSchema:
+        return None
+
+
 def _refuse_number(_: str) -> Any:
     raise ProjectGraphError("project graph JSON does not use numeric fields or nonfinite extensions")
 
@@ -74,11 +85,13 @@ def _parse(payload: str | bytes) -> dict[str, Any]:
         raise
     except (ValueError, RecursionError) as exc:
         raise ProjectGraphError("project graph input is not valid bounded UTF-8 JSON data") from exc
-    try:
-        _validator().validate(data)
-    except ValidationError as exc:
-        # Keep raw document content out of operator-facing diagnostics.
-        raise ProjectGraphError("project graph does not conform to its schema") from exc
+    accept = _acceptor()
+    if accept is None or not accept(data):
+        try:
+            _validator().validate(data)
+        except ValidationError as exc:
+            # Keep raw document content out of operator-facing diagnostics.
+            raise ProjectGraphError("project graph does not conform to its schema") from exc
     return data
 
 
