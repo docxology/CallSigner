@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
   <title id="title">Median cost of each step from envelope to result</title>
-  <desc id="desc">Horizontal bars on a logarithmic time axis. Exact lookup, decoded hit: 167 ns; Wrong-scope rejection: 250 ns; Exact lookup, decoded miss: 458 ns; Decode one envelope: 14.2 µs; Graph resolve from an envelope: 14.6 µs; CLI lookup, process reused: 647.0 µs; Export 7 by 3 with PNG: 20.2 ms; CLI lookup, new process, 7 entries: 107.3 ms; Export 24 by 8 with PNG: 108.3 ms; Validate a 10,000-entry registry: 61.5 ms; CLI lookup, new process, 10,000 entries: 179.3 ms; Validate a 37,717-entry registry: 242.4 ms; Full schema validation alone, 37,717 entries: 1.51 s.</desc>
+  <desc id="desc">Horizontal bars on a logarithmic time axis. Exact lookup, decoded hit: 167 ns; Wrong-scope rejection: 291 ns; Exact lookup, decoded miss: 458 ns; Decode one envelope: 5.0 µs; Graph resolve from an envelope: 5.2 µs; CLI lookup, process reused: 632.0 µs; Export 7 by 3 with PNG: 19.6 ms; CLI lookup, new process, 7 entries: 98.5 ms; Export 24 by 8 with PNG: 103.1 ms; Validate a 10,000-entry registry: 56.9 ms; CLI lookup, new process, 10,000 entries: 167.7 ms; Validate a 37,717-entry registry: 223.3 ms; Full schema validation alone, 37,717 entries: 1.43 s.</desc>
   <rect width="960" height="760" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <text x="24.0" y="46.0" font-size="31" fill="#232323" text-anchor="start" font-weight="700">Lookup is the smallest cost from envelope to result</text>
@@ -27,41 +27,41 @@
     <rect x="470" y="124" width="12.0" height="24" fill="#b3261e"/>
     <text x="490.0" y="142.0" font-size="18" fill="#4f4f4f" text-anchor="start">167 ns</text>
     <text x="456.0" y="181.0" font-size="20" fill="#232323" text-anchor="end">Wrong-scope rejection</text>
-    <rect x="470" y="164" width="21.4" height="24" fill="#7a7a7a"/>
-    <text x="499.4" y="182.0" font-size="18" fill="#4f4f4f" text-anchor="start">250 ns</text>
+    <rect x="470" y="164" width="24.9" height="24" fill="#7a7a7a"/>
+    <text x="502.9" y="182.0" font-size="18" fill="#4f4f4f" text-anchor="start">291 ns</text>
     <text x="456.0" y="221.0" font-size="20" fill="#232323" text-anchor="end">Exact lookup, decoded miss</text>
     <rect x="470" y="204" width="35.5" height="24" fill="#7a7a7a"/>
     <text x="513.5" y="222.0" font-size="18" fill="#4f4f4f" text-anchor="start">458 ns</text>
     <text x="456.0" y="261.0" font-size="20" fill="#232323" text-anchor="end">Decode one envelope</text>
-    <rect x="470" y="244" width="115.7" height="24" fill="#232323"/>
-    <text x="593.7" y="262.0" font-size="18" fill="#4f4f4f" text-anchor="start">14.2 µs</text>
+    <rect x="470" y="244" width="91.5" height="24" fill="#232323"/>
+    <text x="569.5" y="262.0" font-size="18" fill="#4f4f4f" text-anchor="start">5.0 µs</text>
     <text x="456.0" y="301.0" font-size="20" fill="#232323" text-anchor="end">Graph resolve from an envelope</text>
-    <rect x="470" y="284" width="116.3" height="24" fill="#7a7a7a"/>
-    <text x="594.3" y="302.0" font-size="18" fill="#4f4f4f" text-anchor="start">14.6 µs</text>
+    <rect x="470" y="284" width="92.1" height="24" fill="#7a7a7a"/>
+    <text x="570.1" y="302.0" font-size="18" fill="#4f4f4f" text-anchor="start">5.2 µs</text>
     <text x="456.0" y="341.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, process reused</text>
-    <rect x="470" y="324" width="204.8" height="24" fill="#7a7a7a"/>
-    <text x="682.8" y="342.0" font-size="18" fill="#4f4f4f" text-anchor="start">647.0 µs</text>
+    <rect x="470" y="324" width="204.3" height="24" fill="#7a7a7a"/>
+    <text x="682.3" y="342.0" font-size="18" fill="#4f4f4f" text-anchor="start">632.0 µs</text>
     <text x="456.0" y="381.0" font-size="20" fill="#232323" text-anchor="end">Export 7 by 3 with PNG</text>
-    <rect x="470" y="364" width="285.1" height="24" fill="#7a7a7a"/>
-    <text x="763.1" y="382.0" font-size="18" fill="#4f4f4f" text-anchor="start">20.2 ms</text>
+    <rect x="470" y="364" width="284.5" height="24" fill="#7a7a7a"/>
+    <text x="762.5" y="382.0" font-size="18" fill="#4f4f4f" text-anchor="start">19.6 ms</text>
     <text x="456.0" y="421.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, new process, 7 entries</text>
-    <rect x="470" y="404" width="324.2" height="24" fill="#7a7a7a"/>
-    <text x="802.2" y="422.0" font-size="18" fill="#4f4f4f" text-anchor="start">107.3 ms</text>
+    <rect x="470" y="404" width="322.1" height="24" fill="#7a7a7a"/>
+    <text x="800.1" y="422.0" font-size="18" fill="#4f4f4f" text-anchor="start">98.5 ms</text>
     <text x="456.0" y="461.0" font-size="20" fill="#232323" text-anchor="end">Export 24 by 8 with PNG</text>
-    <rect x="470" y="444" width="324.4" height="24" fill="#7a7a7a"/>
-    <text x="802.4" y="462.0" font-size="18" fill="#4f4f4f" text-anchor="start">108.3 ms</text>
+    <rect x="470" y="444" width="323.2" height="24" fill="#7a7a7a"/>
+    <text x="801.2" y="462.0" font-size="18" fill="#4f4f4f" text-anchor="start">103.1 ms</text>
     <text x="456.0" y="501.0" font-size="20" fill="#232323" text-anchor="end">Validate a 10,000-entry registry</text>
-    <rect x="470" y="484" width="311.2" height="24" fill="#232323"/>
-    <text x="789.2" y="502.0" font-size="18" fill="#4f4f4f" text-anchor="start">61.5 ms</text>
+    <rect x="470" y="484" width="309.3" height="24" fill="#232323"/>
+    <text x="787.3" y="502.0" font-size="18" fill="#4f4f4f" text-anchor="start">56.9 ms</text>
     <text x="456.0" y="541.0" font-size="20" fill="#232323" text-anchor="end">CLI lookup, new process, 10,000 entries</text>
-    <rect x="470" y="524" width="336.1" height="24" fill="#7a7a7a"/>
-    <text x="814.1" y="542.0" font-size="18" fill="#4f4f4f" text-anchor="start">179.3 ms</text>
+    <rect x="470" y="524" width="334.6" height="24" fill="#7a7a7a"/>
+    <text x="812.6" y="542.0" font-size="18" fill="#4f4f4f" text-anchor="start">167.7 ms</text>
     <text x="456.0" y="581.0" font-size="20" fill="#232323" text-anchor="end">Validate a 37,717-entry registry</text>
-    <rect x="470" y="564" width="343.2" height="24" fill="#232323"/>
-    <text x="821.2" y="582.0" font-size="18" fill="#4f4f4f" text-anchor="start">242.4 ms</text>
+    <rect x="470" y="564" width="341.2" height="24" fill="#232323"/>
+    <text x="819.2" y="582.0" font-size="18" fill="#4f4f4f" text-anchor="start">223.3 ms</text>
     <text x="456.0" y="621.0" font-size="20" fill="#232323" text-anchor="end">Full schema validation alone, 37,717 entries</text>
-    <rect x="470" y="604" width="385.9" height="24" fill="#cfcfcf"/>
-    <text x="863.9" y="622.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.51 s</text>
+    <rect x="470" y="604" width="384.6" height="24" fill="#cfcfcf"/>
+    <text x="862.6" y="622.0" font-size="18" fill="#4f4f4f" text-anchor="start">1.43 s</text>
     <text x="24.0" y="732.0" font-size="18" fill="#4f4f4f" text-anchor="start">Red: the exact dictionary lookup. Black: decoding and snapshot admission.</text>
     <text x="24.0" y="756.0" font-size="18" fill="#4f4f4f" text-anchor="start">Pale: full schema validation, now skipped for clearly valid input.</text>
   </g>

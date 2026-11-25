@@ -157,7 +157,6 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 | Verifiable sidecar and its cache | Kept as an experiment | Admission and fallback behave as [@prop:fallback-equivalence] states; break-even is never reached |
 | Bloom filter before the lookup | Closed, negative result | A probe costs more than the dictionary miss it avoids |
 | Learned filters | Closed, null result for derived values | No classifier signal in pseudorandom values; gains on clustered values depend on the negatives |
-| Envelope decoding | Improved in the package | The checksum fold is tabulated; decoding remains the largest per-lookup cost |
 | Envelope decoding | Improved in the package | Table lookups and a two-symbol checksum step decode in {{decode}}, against {{decode_reference}} one symbol at a time, with the same results and errors |
 | Snapshot admission | Improved in the package | A check compiled from the bundled schema confirms clearly valid input in {{fast_acceptance_at_capacity}} at capacity, against {{full_validation_at_capacity}} for the full validator, which still decides everything else |
 | Mutable, high-churn registry | Deferred | No workload; a full rebuild at capacity takes {{load_at_capacity}} |
