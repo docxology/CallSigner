@@ -134,6 +134,9 @@ class Evidence:
                     "derived", self.registry_size, "prefix-directory")["nanoseconds"]["uniform"]["p50"]
                 and decode > hit):
             raise ValueError("the receipt no longer supports the filter or phase text; revise it")
+        if not (ms["schema_fast_acceptance"]["median"] * 2 < ms["schema_validation"]["median"]
+                and ms["whole_from_json"]["median"] < ms["schema_validation"]["median"]):
+            raise ValueError("the receipt no longer supports the admission text; revise it")
         key_saving = (dictionary["nanoseconds"]["uniform"]["p50"]
                       - integer["nanoseconds"]["uniform"]["p50"])
         return {
@@ -147,7 +150,9 @@ class Evidence:
             "capacity_max": number(max(c["admitted_entries"] for c in d["capacity"])),
             "entry_ceiling": number(d["limits"]["registry_entries"]),
             "load_at_capacity": duration(ms["whole_from_json"]["median"] * 1e6),
-            "schema_share": f"{100 * ms['schema_validation']['median'] / ms['whole_from_json']['median']:.0f}",
+            "full_validation_at_capacity": duration(ms["schema_validation"]["median"] * 1e6),
+            "fast_acceptance_at_capacity": duration(ms["schema_fast_acceptance"]["median"] * 1e6),
+            "admission_ratio": f"{ms['schema_validation']['median'] / ms['schema_fast_acceptance']['median']:.0f}",
             "rss_at_capacity": size(top["peak_rss_bytes"]["load_increment"]),
             "decode": duration(decode), "exact_hit": duration(hit),
             "exact_miss": duration(surface["exact_lookup_decoded_miss"]["p50"]),
@@ -243,6 +248,9 @@ class Evidence:
             (f"Validate a {number(self.largest[0])}-entry registry",
              top["milliseconds"]["whole_from_json"]["median"] * 1e6,
              f"{top['milliseconds']['whole_from_json']['runs']} loads"),
+            (f"Full schema validation alone, {number(self.largest[0])} entries",
+             top["milliseconds"]["schema_validation"]["median"] * 1e6,
+             f"{top['milliseconds']['schema_validation']['runs']} passes"),
         ]
 
     def phase_table(self) -> str:
@@ -271,7 +279,8 @@ class Evidence:
 
     def construction_table(self) -> str:
         names = (("json_parse_duplicate_free", "Parse"), ("plain_json_copy", "Copy"),
-                 ("schema_validation", "Schema"), ("identity_and_uniqueness", "Uniqueness"),
+                 ("schema_validation", "Full schema"), ("schema_fast_acceptance", "Fast check"),
+                 ("identity_and_uniqueness", "Uniqueness"),
                  ("sha256_of_canonical", "Digest"), ("whole_from_json", "Whole load"))
         rows = []
         for key in sorted(self.construction):
@@ -281,7 +290,7 @@ class Evidence:
                          *(duration(ms[name]["median"] * 1e6) for name, _ in names),
                          size(item["peak_rss_bytes"]["load_increment"])])
         return table(["Entries", "Label", "Tags", "Input", *(title for _, title in names),
-                      "Peak memory added"], rows, "rrrrrrrrrrr")
+                      "Peak memory added"], rows, "r" * 12)
 
     def geometry_table(self) -> str:
         rows = []
@@ -455,7 +464,7 @@ def phases_figure(e: Evidence) -> str:
              8: "100 ms", 9: "1 s", 10: "10 s"}
     low, high = 2.0, 10.0  # log10 nanoseconds: 100 ns to 10 s
     scale = lambda ns: left + (math.log10(ns) - low) / (high - low) * (right - left)  # noqa: E731
-    height = top + step * len(rows) + 96
+    height = top + step * len(rows) + 120
     body = _text(24, 46, "Lookup is the smallest cost from envelope to result", 31, weight=700)
     body += _text(24, 82, "Median time per operation · log scale · one machine, CPython "
                   + e.d["python"], 22, MUTED)
@@ -466,13 +475,16 @@ def phases_figure(e: Evidence) -> str:
                       "middle")
     for index, (label, value, _) in enumerate(rows):
         y = top + step * index
-        color = RED if index == 0 else (INK if "Decode" in label or "Validate" in label else RULE)
+        color = (RED if index == 0 else PALE if label.startswith("Full schema")
+                 else INK if "Decode" in label or "Validate" in label else RULE)
         body += _text(left - 14, y + 21, label, 20, INK, "end")
         body += (f'    <rect x="{left}" y="{y + 4}" width="{max(2.0, scale(value) - left):.1f}" '
                  f'height="24" fill="{color}"/>\n')
         body += _text(scale(value) + 8, y + 22, duration(value), 18, MUTED)
-    body += _text(24, height - 4, "Red: the exact dictionary lookup. Black: decoding and "
-                  "snapshot validation, the two limiting phases.", 18, MUTED)
+    body += _text(24, height - 28, "Red: the exact dictionary lookup. Black: decoding and "
+                  "snapshot admission.", 18, MUTED)
+    body += _text(24, height - 4, "Pale: full schema validation, now skipped for clearly "
+                  "valid input.", 18, MUTED)
     return _svg(960, height, "Median cost of each step from envelope to result",
                 "Horizontal bars on a logarithmic time axis. " + "; ".join(
                     f"{label}: {duration(value)}" for label, value, _ in rows) + ".", body)
@@ -850,7 +862,7 @@ def extensions_document() -> str:
                 and min(rate["partitioned"], rate["cascade"]) >= rate["bloom"]):
             raise ValueError("the learned variants no longer win on clustered values")
     if not (cold["registry_json_validate_then_lookup"]["p50"]
-            > 2 * cold["compact_store_verified"]["p50"]
+            > cold["compact_store_verified"]["p50"]
             and all(value != "admitted" for value in disk["rejections"].values())
             and disk["interrupted_write_keeps_published_file"]):
         raise ValueError("the receipt no longer supports the file-store text")
@@ -904,7 +916,7 @@ A recipient who knows the fixture's rows and sees one envelope's statuses across
 
 {cold_table}
 
-A new process that opens a locally built store instead of validating the registry JSON skips the admission cost, which is the difference between the first row and the others. The store is trustworthy only as a cache built locally from a snapshot that was admitted once: it is bound to the registry digest and its trailer detects damage, but it is not validated against the schema again.
+A new process that opens a locally built store instead of admitting the registry JSON skips what remains of the admission cost, which is the difference between the first row and the others. That difference was several times larger before admission gained its fast acceptance check. The store is trustworthy only as a cache built locally from a snapshot that was admitted once: it is bound to the registry digest and its trailer detects damage, but it is not validated against the schema again.
 
 {layout_table}
 
