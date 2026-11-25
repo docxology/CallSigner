@@ -68,14 +68,22 @@ class TableConstructionTests(unittest.TestCase):
 
     def test_pair_fold_equals_two_single_steps(self):
         generator = random.Random(20261125)
-        states = [0, 1, (1 << 30) - 1, 1 << 29, 1 << 20, (1 << 20) - 1]
-        states += [generator.randrange(1 << 30) for _ in range(4000)]
-        for state in states:
-            first, second = generator.randrange(32), generator.randrange(32)
-            expected = codec._polymod([first, second], state)
-            paired = (((state & 0xFFFFF) << 10) ^ (first << 5 | second)
-                      ^ codec._POLYMOD_FOLD_PAIR[state >> 20])
-            self.assertEqual(paired, expected)
+        self.assertEqual(len(codec._POLYMOD_FOLD_PAIR), 1024)
+        # Every table entry, each with the extreme and several random low halves.
+        for high in range(1024):
+            lows = [0, 1, (1 << 20) - 1] + [generator.randrange(1 << 20) for _ in range(5)]
+            for low in lows:
+                state = high << 20 | low
+                first, second = generator.randrange(32), generator.randrange(32)
+                paired = (((state & 0xFFFFF) << 10) ^ (first << 5 | second)
+                          ^ codec._POLYMOD_FOLD_PAIR[state >> 20])
+                self.assertEqual(paired, codec._polymod([first, second], state))
+        for first in range(32):
+            for second in range(32):
+                state = generator.randrange(1 << 30)
+                paired = (((state & 0xFFFFF) << 10) ^ (first << 5 | second)
+                          ^ codec._POLYMOD_FOLD_PAIR[state >> 20])
+                self.assertEqual(paired, codec._polymod([first, second], state))
 
     def test_polymod_continues_from_a_prefix_state(self):
         generator = random.Random(7)
