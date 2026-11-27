@@ -19,6 +19,8 @@ The Field view starts from the inspection task, and the Review view starts from 
 
 [Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Standalone Workshop, Archive, and Seed Library portfolios](examples/case_portfolios/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns and lookup replay](examples/heading-index/README.md)
 
+[Documentation index](docs/README.md)
+
 ## Install and try
 
 Requires Python 3.12 or later. From a source checkout or unpacked source distribution, create a virtual environment and install the package. Use the Python 3.12 or later interpreter available on your system.
