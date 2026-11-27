@@ -1,0 +1,10 @@
+# CallSigner documentation
+
+- [Protocol and codec](protocol.md), [registry format](registry-format.md),
+  and [project graph](project-graph.md)
+- [Portfolio export](portfolio-export.md) and [lookup invariants](lookup-invariants.md)
+- [Python API](python-api.md) and [CLI](cli.md)
+- [Design decisions](design-decisions.md) and [trust and disclosure](research/trust-and-disclosure.md)
+- [Testing and source checks](testing.md)
+- [Figure source and regeneration](figures/README.md)
+- [Manuscript abstract](../manuscript/00_abstract.md) and [pinned build](manuscript-build.md)
