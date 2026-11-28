@@ -1,85 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="792" viewBox="0 0 960 792" role="img" aria-labelledby="title desc">
-  <title id="title">Harbor Access Survey project graph</title>
-  <desc id="desc">The Harbor Access Survey contains two tasks, two documents and two entities. Inspect the landing uses Field checklist and is assigned to Field team. Publish the access guide uses Field checklist and Access guide, and is assigned to Review desk. Field team authored Field checklist. Review desk authored Access guide. A CallSigner envelope resolves to the registry UUID and then joins to the corresponding typed graph record.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title description">
+  <title id="title">Harbor’s directed project graph and lookup join</title>
+  <desc id="description">Harbor Access Survey contains INSPECT, PUBLISH, CHECKLIST, GUIDE, FIELD, and REVIEW. INSPECT uses CHECKLIST and is assigned to FIELD. PUBLISH uses both CHECKLIST and GUIDE and is assigned to REVIEW. CHECKLIST lists FIELD as its author, and GUIDE lists REVIEW. A decoded INSPECT envelope supplies scope and value. The pinned registry returns the INSPECT UUID, and the bound graph returns its task record and outgoing links.</desc>
   <defs>
-    <marker id="uses-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#595959"/>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#5c5c5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="assigned-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#656565"/>
+    <marker id="red-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#a12427" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="author-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#545454"/>
+    <marker id="light-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#e6e6e6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="960" height="792" fill="#ffffff"/>
-  <g font-family="DejaVu Sans,Arial,sans-serif">
-    <rect x="24" y="21" width="912" height="643" rx="16" fill="#fafafa" stroke="#525252" stroke-width="3"/>
-    <path d="M24 89 H936" stroke="#d5d5d5" stroke-width="2"/>
-    <text x="46" y="64" fill="#232323" font-size="33" font-weight="700">Harbor Access Survey</text>
-    <text x="912" y="61" fill="#525252" font-size="23" text-anchor="end" font-weight="700">PROJECT · HARBOR</text>
-    <text x="480" y="123" fill="#4f4f4f" font-size="25" text-anchor="middle">contains the six records inside the frame</text>
-    <g fill="none" stroke-linejoin="round" stroke-width="3.5">
-      <path d="M288 218 V337" stroke="#595959" marker-end="url(#uses-arrow)"/>
-      <path d="M672 218 V337" stroke="#595959" marker-end="url(#uses-arrow)"/>
-      <path d="M574 218 V276 H396 V337" stroke="#595959" marker-end="url(#uses-arrow)"/>
-      <path d="M134 185 H83 V556 H133" stroke="#656565" stroke-dasharray="7 6" marker-end="url(#assigned-arrow)"/>
-      <path d="M826 185 H877 V556 H827" stroke="#656565" stroke-dasharray="7 6" marker-end="url(#assigned-arrow)"/>
-      <path d="M288 404 V523" stroke="#545454" marker-end="url(#author-arrow)"/>
-      <path d="M672 404 V523" stroke="#545454" marker-end="url(#author-arrow)"/>
+  <rect width="1120" height="660" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#282828">
+    <text x="36" y="56" font-size="37" font-weight="750">Harbor’s directed project graph</text>
+    <text x="1084" y="53" text-anchor="end" font-size="23" font-family="DejaVu Sans Mono, monospace" fill="#5c5c5c">harbor / 7</text>
+
+    <g id="harbor" data-record="HARBOR" data-kind="project">
+      <rect x="36" y="81" width="1048" height="104" rx="8" fill="#303030"/>
+      <text x="57" y="116" fill="#ffaaa4" font-size="19" font-weight="750">HARBOR  ·  PROJECT</text>
+      <text x="57" y="157" fill="#ffffff" font-size="28" font-weight="750">Harbor Access Survey</text>
     </g>
-    <g font-size="24" font-weight="600" fill="#4d4d4d" text-anchor="middle">
-      <text x="251" y="279">uses</text>
-      <text x="634" y="279">uses</text>
-      <text x="484" y="265">uses</text>
+    <g id="harbor-contains" data-source="HARBOR" data-relation="contains" data-targets="INSPECT PUBLISH CHECKLIST GUIDE FIELD REVIEW">
+      <text x="430" y="125" fill="#e6e6e6" font-size="20" font-weight="680">contains</text>
+      <path d="M430 145 H534" fill="none" stroke="#e6e6e6" stroke-width="3" marker-end="url(#light-arrow)"/>
+      <text x="559" y="125" fill="#ffffff" font-size="22" font-weight="680" font-family="DejaVu Sans Mono, monospace">INSPECT  ·  PUBLISH  ·  CHECKLIST</text>
+      <text x="559" y="157" fill="#ffffff" font-size="22" font-weight="680" font-family="DejaVu Sans Mono, monospace">GUIDE    ·  FIELD    ·  REVIEW</text>
     </g>
-    <g font-size="23" font-weight="600" fill="#4f4f4f" text-anchor="middle">
-      <text transform="translate(65 370) rotate(-90)">assigned-to</text>
-      <text transform="translate(895 370) rotate(90)">assigned-to</text>
+
+    <rect x="36" y="199" width="1048" height="322" rx="8" fill="#ffffff" stroke="#d8d8d8" stroke-width="2"/>
+    <g fill="#a12427" font-size="20" font-weight="750">
+      <text x="50" y="226">TASKS</text>
+      <text x="440" y="226">DOCUMENTS</text>
+      <text x="846" y="226">ENTITIES</text>
     </g>
-    <g font-size="23" font-weight="600" fill="#424242">
-      <text x="300" y="471">authored-by</text>
-      <text x="684" y="471">authored-by</text>
+
+    <g fill="none" stroke="#5c5c5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+      <path id="inspect-assigned" data-source="INSPECT" data-relation="assigned-to" data-target="FIELD" d="M187 262 V242 H958 V262" stroke-dasharray="8 6"/>
+      <path id="publish-assigned" data-source="PUBLISH" data-relation="assigned-to" data-target="REVIEW" d="M187 480 V501 H958 V480" stroke-dasharray="8 6"/>
+      <path id="inspect-uses" data-source="INSPECT" data-relation="uses" data-target="CHECKLIST" d="M325 308 H438"/>
+      <path id="publish-uses-guide" data-source="PUBLISH" data-relation="uses" data-target="GUIDE" d="M325 449 H438"/>
+      <path id="checklist-authored" data-source="CHECKLIST" data-relation="authored-by" data-target="FIELD" d="M699 308 H846"/>
+      <path id="guide-authored" data-source="GUIDE" data-relation="authored-by" data-target="REVIEW" d="M699 449 H846"/>
     </g>
-    <g stroke-width="2.5">
-      <rect x="134" y="150" width="308" height="68" rx="11" fill="#ededed" stroke="#525252"/>
-      <rect x="518" y="150" width="308" height="68" rx="11" fill="#ededed" stroke="#525252"/>
-      <rect x="134" y="337" width="308" height="67" rx="11" fill="#efefef" stroke="#606060"/>
-      <rect x="518" y="337" width="308" height="67" rx="11" fill="#efefef" stroke="#606060"/>
-      <rect x="134" y="523" width="308" height="67" rx="11" fill="#ececec" stroke="#545454"/>
-      <rect x="518" y="523" width="308" height="67" rx="11" fill="#ececec" stroke="#545454"/>
+    <path id="publish-uses-checklist" data-source="PUBLISH" data-relation="uses" data-target="CHECKLIST" d="M325 418 H383 V326 H438" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red-arrow)"/>
+    <rect x="485" y="230" width="150" height="24" fill="#ffffff"/>
+    <rect x="485" y="489" width="150" height="24" fill="#ffffff"/>
+    <g fill="#4b4b4b" font-size="20" font-weight="630">
+      <text x="497" y="249">assigned-to</text>
+      <text x="497" y="508">assigned-to</text>
+      <text x="357" y="298">uses</text>
+      <text x="357" y="439">uses</text>
+      <text x="703" y="298">authored-by</text>
+      <text x="703" y="439">authored-by</text>
+      <text x="394" y="376" fill="#a12427" font-weight="750">also uses</text>
     </g>
-    <g fill="#232323" font-weight="700" font-size="24" text-anchor="middle">
-      <text x="288" y="178">Inspect the landing</text>
-      <text x="672" y="178">Publish the access guide</text>
-      <text x="288" y="365">Field checklist</text>
-      <text x="672" y="365">Access guide</text>
-      <text x="288" y="551">Field team</text>
-      <text x="672" y="551">Review desk</text>
+
+    <g id="inspect" data-record="INSPECT" data-kind="task">
+      <rect x="50" y="262" width="275" height="77" rx="8" fill="#f0f0f0" stroke="#d8d8d8"/>
+      <text x="65" y="293" font-size="25" font-weight="750">INSPECT</text>
+      <text x="65" y="322" font-size="21" fill="#4b4b4b">Inspect the landing</text>
     </g>
-    <g fill="#4f4f4f" font-size="21" text-anchor="middle">
-      <text x="288" y="203">TASK · INSPECT</text>
-      <text x="672" y="203">TASK · PUBLISH</text>
-      <text x="288" y="391">DOCUMENT · CHECKLIST</text>
-      <text x="672" y="391">DOCUMENT · GUIDE</text>
-      <text x="288" y="577">ENTITY · FIELD</text>
-      <text x="672" y="577">ENTITY · REVIEW</text>
+    <g id="publish" data-record="PUBLISH" data-kind="task">
+      <rect x="50" y="403" width="275" height="77" rx="8" fill="#f0f0f0" stroke="#d8d8d8"/>
+      <text x="65" y="434" font-size="25" font-weight="750">PUBLISH</text>
+      <text x="65" y="463" font-size="20" fill="#4b4b4b">Publish the access guide</text>
     </g>
-    <text x="480" y="632" fill="#232323" text-anchor="middle" font-size="25" font-weight="700">Two tasks reuse one checklist.</text>
-    <rect x="24" y="687" width="912" height="84" rx="13" fill="#f1f1f1" stroke="#bbbbbb" stroke-width="2"/>
-    <g fill="#232323" font-size="26" font-weight="700" text-anchor="middle">
-      <text x="169" y="723">Envelope</text>
-      <text x="480" y="723">Registry UUID</text>
-      <text x="792" y="723">Typed record</text>
+    <g id="checklist" data-record="CHECKLIST" data-kind="document">
+      <rect x="438" y="262" width="261" height="77" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
+      <text x="453" y="293" font-size="25" font-weight="750">CHECKLIST</text>
+      <text x="453" y="322" font-size="21" fill="#4b4b4b">Field checklist</text>
     </g>
-    <g stroke="#656565" stroke-width="3" marker-end="url(#assigned-arrow)">
-      <path d="M302 725 H347"/>
-      <path d="M612 725 H657"/>
+    <g id="guide" data-record="GUIDE" data-kind="document">
+      <rect x="438" y="403" width="261" height="77" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
+      <text x="453" y="434" font-size="25" font-weight="750">GUIDE</text>
+      <text x="453" y="463" font-size="21" fill="#4b4b4b">Access guide</text>
     </g>
-    <g fill="#4f4f4f" font-size="21" text-anchor="middle">
-      <text x="169" y="751">decode the code value</text>
-      <text x="480" y="751">lookup in pinned registry</text>
-      <text x="792" y="751">join by UUID in pinned graph</text>
+    <g id="field" data-record="FIELD" data-kind="entity">
+      <rect x="846" y="262" width="224" height="77" rx="8" fill="#eeeeee" stroke="#d8d8d8"/>
+      <text x="861" y="293" font-size="25" font-weight="750">FIELD</text>
+      <text x="861" y="322" font-size="21" fill="#4b4b4b">Field team</text>
+    </g>
+    <g id="review" data-record="REVIEW" data-kind="entity">
+      <rect x="846" y="403" width="224" height="77" rx="8" fill="#eeeeee" stroke="#d8d8d8"/>
+      <text x="861" y="434" font-size="25" font-weight="750">REVIEW</text>
+      <text x="861" y="463" font-size="21" fill="#4b4b4b">Review desk</text>
+    </g>
+
+    <text x="36" y="552" fill="#a12427" font-size="20" font-weight="750">LOOKUP BY UUID</text>
+    <g fill="#f6f6f6" stroke="#d8d8d8">
+      <rect x="36" y="565" width="302" height="75" rx="8"/>
+      <rect x="409" y="565" width="302" height="75" rx="8"/>
+      <rect x="782" y="565" width="302" height="75" rx="8"/>
+    </g>
+    <g fill="none" stroke="#5c5c5c" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M347 602 H400"/>
+      <path d="M720 602 H773"/>
+    </g>
+    <g font-size="23" font-weight="750">
+      <text x="53" y="596">Decoded envelope</text>
+      <text x="426" y="596">Pinned registry</text>
+      <text x="799" y="596">Bound graph</text>
+    </g>
+    <g fill="#4b4b4b" font-size="20">
+      <text x="53" y="625">Scope and code value</text>
+      <text x="426" y="625">Value → INSPECT UUID</text>
+      <text x="799" y="625">UUID → typed task + links</text>
     </g>
   </g>
 </svg>

@@ -1,40 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="876" viewBox="0 0 1120 876" role="img" aria-labelledby="title description">
-<title id="title">Carry one reference across systems</title>
-<desc id="description">CallSigner issues a stable scoped reference and provides three levels of offline lookup. Decoding checks the envelope and recovers its value. An admitted registry binds the value to an identity. A bound graph adds a typed record and directed relations. Portfolio export compares the same envelopes across selected views and creates canonical JSON and a PNG. Artifact verification checks exact bytes against trusted digests. The application enrolls identities, selects trust inputs, and makes access decisions.</desc>
-<defs><linearGradient id="field" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1a1a1a"/><stop offset="1" stop-color="#3c3c3c"/></linearGradient></defs>
-<rect x="0" y="0" width="1120" height="876" rx="22" fill="url(#field)" stroke="none"/>
-<text x="44" y="45" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="740">CALLSIGNER  /  PORTABLE RECORD REFERENCES</text>
-<text x="42" y="106" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="750">Carry one reference across systems</text>
-<text x="44" y="150" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Issue a scoped code. Resolve it offline against selected data.</text>
-<rect x="42" y="187" width="1036" height="143" rx="14" fill="#f6f6f6" stroke="none"/>
-<text x="64" y="223" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">ISSUE</text>
-<text x="604" y="223" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">SHARE</text>
-<text id="cover-derive" x="64" y="267" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Derive a scoped value</text>
-<text x="64" y="303" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">UUIDv7, secret seed, namespace and epoch</text>
-<path d="M493 263H573m-9 -6 9 6 -9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="604" y="267" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Carry the envelope</text>
-<text x="604" y="303" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">z-base-32, proquints, or Emoji16</text>
-<text x="44" y="384" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="740">CHOOSE HOW MUCH TO RESOLVE</text>
-<rect x="42" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
-<text id="cover-decode" x="60" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Decode</text>
-<text x="60" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">Scoped code value</text>
-<text x="60" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Envelope and checksum</text>
-<rect x="393" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
-<text id="cover-expand" x="411" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Expand</text>
-<text x="411" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">UUID and callsign</text>
-<text x="411" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Selected registry, pin and time</text>
-<rect x="744" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
-<text id="cover-resolve" x="762" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Resolve</text>
-<text x="762" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">Typed record and links</text>
-<text x="762" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Also supply a bound graph and pin</text>
-<text x="44" y="603" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="740">COMPARE OR CHECK A HANDOFF</text>
-<rect x="42" y="626" width="1036" height="158" rx="14" fill="#f6f6f6" stroke="none"/>
-<text id="cover-export" x="64" y="671" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Export</text>
-<text x="64" y="709" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Run the same references across selected views.</text>
-<text x="64" y="744" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Keep canonical JSON and a reproducible PNG.</text>
-<path d="M558 647V765" stroke="#d8d8d8" stroke-width="2"/>
-<text id="cover-verify-export" x="583" y="671" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Verify export</text>
-<text x="583" y="709" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Check both files against trusted expected digests.</text>
-<text x="583" y="744" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Confirm the JSON binds the received PNG.</text>
-<text id="cover-application" x="44" y="839" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="711" viewBox="0 0 1120 711" role="img" aria-labelledby="title description">
+<title id="title">One envelope. Selected records.</title>
+<desc id="description">Carry one scoped envelope between systems. Decode it alone to read the scope and value. Supply a selected registry, pin, and time to obtain a UUID and callsign. A bound graph and its pin add a typed record and links. Compare selected views in an export and check the resulting artifact bytes. The application controls enrollment, trusted pins, and access.</desc>
+
+<rect x="0" y="0" width="1120" height="711" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="0" y="0" width="1120" height="711" rx="0" fill="#262626" stroke="none"/>
+<text x="48" y="53" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">CALLSIGNER</text>
+<text x="46" y="116" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="750">One envelope. Selected records.</text>
+<text x="48" y="158" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Carry a reference between systems and resolve it offline.</text>
+<rect x="48" y="196" width="1024" height="110" rx="14" fill="#ffffff" stroke="none"/>
+<text id="cover-derive" x="73" y="232" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Derive a scoped value</text>
+<text x="73" y="276" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">cs1 : namespace : epoch : surface : payload : checksum</text>
+<path d="M470 306v29l-7-8m7 8 7-8" fill="none" stroke="#ffaaa4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="361" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">INPUTS</text>
+<text x="438" y="361" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">USE THE SAME ENVELOPE</text>
+<path d="M48 378H1072" stroke="#686868"/>
+<text x="48" y="413" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Envelope alone</text>
+<text id="cover-decode" x="438" y="413" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Decode</text>
+<path d="M596 405H659m-9 -6 9 6 -9 6" fill="none" stroke="#ffaaa4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="413" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="650">Scoped code value</text>
+<path d="M48 438H1072" stroke="#686868"/>
+<text x="48" y="473" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Add registry, pin, and time</text>
+<text id="cover-expand" x="438" y="473" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Expand</text>
+<path d="M596 465H659m-9 -6 9 6 -9 6" fill="none" stroke="#ffaaa4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="473" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="650">UUID and callsign</text>
+<path d="M48 498H1072" stroke="#686868"/>
+<text x="48" y="533" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Add bound graph and pin</text>
+<text id="cover-resolve" x="438" y="533" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Resolve</text>
+<path d="M596 525H659m-9 -6 9 6 -9 6" fill="none" stroke="#ffaaa4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="533" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="650">Typed record and links</text>
+<path d="M48 558H1072" stroke="#686868"/>
+<text id="cover-export" x="48" y="608" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Export</text>
+<text x="150" y="608" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Compare selected views.</text>
+<path d="M532 582V620" stroke="#686868"/>
+<text id="cover-verify-export" x="568" y="608" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Verify export</text>
+<text x="749" y="608" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Check exact output bytes.</text>
+<text id="cover-application" x="48" y="668" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
 </svg>

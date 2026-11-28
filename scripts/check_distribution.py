@@ -107,6 +107,8 @@ def check_distribution(wheel: Path, sdist: Path, wheelhouse: Path, work: Path) -
     ):
         raise ValueError("installed CLI returned the wrong Harbor project")
 
+    run(python, "-I", source / "scripts/generate_supplement_presentations.py", "--check")
+
     for script, arguments in (
         ("project/citation_evidence.py", ("--check",)),
         ("supplement/replay.py", ("--check",)),

@@ -1,67 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="604" viewBox="0 0 960 604" role="img" aria-labelledby="title desc">
-  <title id="title">Same value capacity with different UTF-8 costs</title>
-  <desc id="desc">With a six-byte namespace and one-digit epoch, separators, context fields and six checksum characters contribute 22 bytes in every surface. Base-32 totals 48 bytes including 26 payload bytes, proquint totals 69 including 47 payload bytes, and emoji totals 118 to 150 including 96 to 128 payload bytes. The allowable 128-bit value space excludes two reserved values. The checksum adds zero conditional entropy once context and value are known.</desc>
-  <defs>
-    <pattern id="range" width="12" height="12" patternUnits="userSpaceOnUse">
-      <rect width="12" height="12" fill="#ececec"/>
-      <path d="M-3 9 L9 -3 M3 15 L15 3" stroke="#676767" stroke-width="2"/>
-    </pattern>
-  </defs>
-  <rect width="960" height="604" fill="#ffffff"/>
-  <g font-family="DejaVu Sans,Arial,sans-serif">
-    <text x="24" y="46" font-size="32" font-weight="700" fill="#232323">One value capacity, different UTF-8 costs</text>
-    <text x="24" y="83" font-size="25" fill="#4f4f4f">Complete envelopes with a six-byte namespace and one-digit epoch</text>
-    <g font-size="23" fill="#232323">
-      <rect x="24" y="108" width="26" height="20" rx="2" fill="#6b6b6b"/>
-      <text x="60" y="126">22 fixed bytes</text>
-      <rect x="266" y="108" width="26" height="20" rx="2" fill="#565656"/>
-      <text x="302" y="126">Payload bytes</text>
-      <rect x="523" y="108" width="26" height="20" rx="2" fill="url(#range)" stroke="#676767"/>
-      <text x="559" y="126">Extra UTF-8 bytes by symbol</text>
-    </g>
-    <g fill="none" stroke="#e6e6e6" stroke-width="2">
-      <path d="M195 148 V386 M425 148 V386 M655 148 V386 M885 148 V386"/>
-    </g>
-    <path d="M195 386 H885" stroke="#7f7f7f" stroke-width="2"/>
-    <g font-size="24" fill="#232323" font-weight="600">
-      <text x="25" y="180">b · z-base-32</text>
-      <text x="25" y="262">v · proquint</text>
-      <text x="25" y="344" font-size="21">e · emoji16-v1</text>
-    </g>
-    <g fill="#6b6b6b">
-      <rect x="195" y="153" width="101.2" height="42"/>
-      <rect x="195" y="235" width="101.2" height="42"/>
-      <rect x="195" y="317" width="101.2" height="42"/>
-    </g>
-    <g fill="#565656">
-      <rect x="296.2" y="153" width="119.6" height="42"/>
-      <rect x="296.2" y="235" width="216.2" height="42"/>
-      <rect x="296.2" y="317" width="441.6" height="42"/>
-    </g>
-    <rect x="737.8" y="317" width="147.2" height="42" fill="url(#range)" stroke="#676767" stroke-width="2"/>
-    <g fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">
-      <text x="245.6" y="182">22</text>
-      <text x="245.6" y="264">22</text>
-      <text x="245.6" y="346">22</text>
-      <text x="356" y="182">26</text>
-      <text x="404.3" y="264">47</text>
-      <text x="517" y="346">96 minimum</text>
-    </g>
-    <text x="811.4" y="346" fill="#232323" font-size="23" font-weight="700" text-anchor="middle">up to 32</text>
-    <g fill="#232323" font-size="25" font-weight="700">
-      <text x="428" y="182">48 B</text>
-      <text x="524" y="264">69 B</text>
-      <text x="885" y="308" text-anchor="end">118–150 B</text>
-    </g>
-    <g fill="#4f4f4f" font-size="22" text-anchor="middle">
-      <text x="195" y="418">0</text>
-      <text x="425" y="418">50</text>
-      <text x="655" y="418">100</text>
-      <text x="885" y="418">150</text>
-      <text x="540" y="452" font-size="23">UTF-8 bytes</text>
-    </g>
-    <rect x="24" y="476" width="912" height="107" rx="12" fill="#f3f3f3" stroke="#bbbbbb" stroke-width="2"/>
-    <text x="44" y="516" font-size="25" font-weight="700" fill="#232323">Same 2<tspan baseline-shift="super" font-size="17">128</tspan> − 2 allowed values in each surface.</text>
-    <text x="44" y="550" font-size="23" fill="#4f4f4f">With context fixed, the public checksum is determined by the value.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="538" viewBox="0 0 1120 538" role="img" aria-labelledby="title desc">
+<title id="title">The same value takes different wire lengths</title>
+<desc id="desc">The stacked bars share a zero origin and one UTF-8 byte scale for the namespace harbor and epoch 7. Each envelope uses 22 fixed ASCII bytes. Z-base-32 uses 26 payload bytes for a 48-byte envelope. Proquint uses 47 payload bytes for 69 in total. An emoji16-v1 payload has 32 symbols. The anchor uses three UTF-8 bytes and each other symbol uses four. The shaded extension shows the 0 to 32 extra bytes beyond a 96-byte payload, so the full envelope has 118 through 150 bytes. This is a structural interval in integer-byte steps.</desc>
+<rect x="0.00" y="0.00" width="1120.00" height="538.00" rx="0" fill="#ffffff" stroke="none"/>
+<defs><pattern id="range" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f9ecec"/><path d="M0 0v8" stroke="#a12427" stroke-width="2"/></pattern></defs>
+<text x="36.00" y="55.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="39" font-weight="700" fill="#282828">The same value takes different wire lengths</text>
+<text x="36.00" y="92.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#555555">Complete UTF-8 envelopes · namespace harbor · epoch 7</text>
+<text x="36.00" y="137.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#555555">Bytes</text>
+<text x="232.00" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">0</text>
+<path d="M232.00 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="367.75" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">25</text>
+<path d="M367.75 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="503.50" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">50</text>
+<path d="M503.50 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="639.25" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">75</text>
+<path d="M639.25 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="775.00" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">100</text>
+<path d="M775.00 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="910.75" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">125</text>
+<path d="M910.75 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1046.50" y="137.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">150</text>
+<path d="M1046.50 150V379" fill="none" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="36.00" y="191.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#282828">b  z-base-32</text>
+<rect x="232.00" y="162.00" width="119.46" height="43.00" rx="0" fill="#dedede" stroke="none"/>
+<text x="291.73" y="191.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#282828">22 fixed</text>
+<rect x="351.46" y="162.00" width="141.18" height="43.00" rx="0" fill="#424242" stroke="none"/>
+<text x="422.05" y="191.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#ffffff">26 payload</text>
+<text x="505.64" y="191.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">48</text>
+<text x="36.00" y="269.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#282828">v  Proquint</text>
+<rect x="232.00" y="240.00" width="119.46" height="43.00" rx="0" fill="#dedede" stroke="none"/>
+<text x="291.73" y="269.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#282828">22 fixed</text>
+<rect x="351.46" y="240.00" width="255.21" height="43.00" rx="0" fill="#424242" stroke="none"/>
+<text x="479.06" y="269.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#ffffff">47 payload</text>
+<text x="619.67" y="269.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">69</text>
+<text x="36.00" y="347.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#282828">e  Emoji16-v1</text>
+<rect x="232.00" y="318.00" width="119.46" height="43.00" rx="0" fill="#dedede" stroke="none"/>
+<text x="291.73" y="347.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#282828">22 fixed</text>
+<rect x="351.46" y="318.00" width="521.28" height="43.00" rx="0" fill="#424242" stroke="none"/>
+<text x="612.10" y="347.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#ffffff">96 minimum payload</text>
+<rect x="872.74" y="318.00" width="173.76" height="43.00" rx="0" fill="url(#range)" stroke="#a12427"/>
+<text x="959.62" y="306.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#a12427">0–32 extra</text>
+<path d="M872.74 369v11H1046.50v-11" fill="none" stroke="#a12427" stroke-width="2"/>
+<text x="872.74" y="408.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#a12427">118</text>
+<text x="1046.50" y="408.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#a12427">150</text>
+<text x="36.00" y="408.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">Each anchor is 3 bytes. The other 15 symbols use 4 bytes each.</text>
+<path d="M36 433H1084" fill="none" stroke="#d4d4d4" stroke-width="2"/>
+<text x="36.00" y="474.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">22 fixed ASCII bytes in every row</text>
+<text x="36.00" y="510.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400" fill="#555555">3 version + 6 namespace + 1 epoch + 1 surface + 5 colons + 6 checksum</text>
 </svg>
