@@ -18,6 +18,7 @@ The following synopsis uses uppercase placeholders. Square brackets denote optio
 | `callsigner registry canonicalize FILE` | `[--sha256 PIN]` | Canonical UTF-8 registry bytes without a final newline. |
 | `callsigner registry diff OLD NEW` | `[--check-update]` | Added, removed and changed bindings, epoch-change indicator, and both snapshot identities. |
 | `callsigner project schema` | No input | Bundled project graph JSON Schema. |
+| `callsigner project canonicalize FILE` | `--registry FILE --sha256 PIN [--graph-sha256 PIN]` | Validated canonical UTF-8 graph bytes without a final newline. |
 | `callsigner project validate` | `--registry FILE --sha256 PIN --graph FILE --graph-sha256 PIN [--at UTC]` | Record and relation counts, scope, and verified file pins. |
 | `callsigner project resolve CODE` | Same pinned inputs as `project validate` | Record with callsign, kind, title and outgoing relations. A project result also includes all direct members. |
 | `callsigner portfolio export SPEC.json` | `--output-dir NEW_DIRECTORY` | A new directory containing `portfolio.json` and `portfolio.png`. The UTC time and trusted file pins come from the specification. |
@@ -28,13 +29,15 @@ Supply the seed through `--seed-file`, the path to a regular file containing exa
 
 A pin is a lowercase 64-digit SHA-256 of the **canonical** file content. Input whitespace and object key order can differ. Registry membership uses the registry pin, and graph membership also checks the graph's pin and its internal binding to that registry. `registry validate` can compute a registry digest from local content. That computation alone supplies no distribution authority. Select both expected digests through a trusted independent channel for a production lookup. [Registry canonicalization](registry-format.md) · [Graph canonicalization](project-graph.md)
 
-`--at UTC` uses exactly `YYYY-MM-DDTHH:MM:SSZ`. `expand`, `project validate`, and `project resolve` use current UTC when the flag is omitted. `registry validate` checks freshness only if the flag is supplied. `registry canonicalize` and `registry diff` do no freshness check. A snapshot is fresh over the half-open interval from its generated time through just before its expiry. `portfolio export` takes an explicit evaluation time from its specification. [Portfolio export](portfolio-export.md)
+Use `project canonicalize` with the selected registry pin to prepare a graph for distribution. Hash the exact output bytes with SHA-256 to obtain the graph digest before distributing it through your trusted channel. Supply `--graph-sha256` when you already have an expected graph pin. [Project graphs](project-graph.md)
+
+`--at UTC` uses exactly `YYYY-MM-DDTHH:MM:SSZ`. `expand`, `project validate`, and `project resolve` use current UTC when the flag is omitted. `registry validate` checks freshness only if the flag is supplied. Canonicalization commands and `registry diff` do no freshness check. A snapshot is fresh over the half-open interval from its generated time through just before its expiry. `portfolio export` takes an explicit evaluation time from its specification. [Portfolio export](portfolio-export.md)
 
 `registry diff` compares snapshots in the same namespace. With `--check-update`, the proposed pair must also pass the update rules. Use a diff to inspect changes before deciding whether to select or distribute a replacement. [Update policy](registry-format.md#snapshot-comparison-and-updates)
 
 ## Exit status and streams
 
-- `0` means success, including successful verification. Command results are JSON on standard output except version text, help, and the exact bytes emitted by `registry canonicalize`.
+- `0` means success, including successful verification. Command results are JSON on standard output except version text, help, and the exact bytes emitted by the canonicalization commands.
 - `1` means `verify` completed with a negative result. Its standard output contains `"verified": false`. A malformed envelope also produces a negative verification when the trusted verification inputs are valid.
 - `2` means a command usage or input failure. Command validation errors have an `error` name and a short `message` as JSON on standard error. Argument parsing can emit text usage instead.
 

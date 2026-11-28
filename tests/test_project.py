@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import traceback
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -75,10 +76,11 @@ def test_canonical_digest_ignores_order_not_title_spelling(bundle):
     for record in document["records"]:
         record["relations"].reverse()
     compact = ProjectGraph.from_json(original.to_json(), registry=registry)
+    utf8_text = ProjectGraph.from_json(original.to_json().decode("utf-8"), registry=registry)
     reloaded = load(document, registry, original.sha256)
     assert b"\\u00e9" not in original.to_json()
     assert not original.to_json().endswith(b"\n")
-    assert reloaded.to_json() == original.to_json() == compact.to_json()
+    assert reloaded.to_json() == original.to_json() == compact.to_json() == utf8_text.to_json()
     title["title"] = "Cafe\u0301 Harbor"
     assert load(document, registry).sha256 != original.sha256
     assert original.record(title["canonical_id"]).title == "Caf\u00e9 Harbor"
@@ -96,13 +98,11 @@ def test_project_schema_checked_and_independently_returned(bundle):
 @pytest.mark.parametrize("payload", [
     b"\xff",
     b"\xef\xbb\xbf{}",
-    '{"records": [], "records": []}',
-    '{"records": [{"title": "a", "title": "b"}]}',
+    '\ud800',
     '{"unknown": NaN}',
     '{"unknown": 1e999}',
     "[" * 3000 + "]" * 3000,
     " " * (MAX_PROJECT_GRAPH_BYTES + 1),
-    "\u00e9" * (MAX_PROJECT_GRAPH_BYTES // 2 + 1),
     b" " * (MAX_PROJECT_GRAPH_BYTES + 1),
     None,
 ])
@@ -110,6 +110,35 @@ def test_malformed_graph_inputs_refused_at_byte_boundary(bundle, payload):
     _, registry, _ = bundle
     with pytest.raises(ProjectGraphError):
         ProjectGraph.from_json(payload, registry=registry)
+
+
+def test_graph_text_limit_counts_utf8_bytes(bundle):
+    _, registry, document = bundle
+    document["records"][0]["title"] = "\u00e9" * 160
+    payload = json.dumps(document, ensure_ascii=False)
+    at_limit = payload + " " * (MAX_PROJECT_GRAPH_BYTES - len(payload.encode("utf-8")))
+    graph = ProjectGraph.from_json(at_limit, registry=registry)
+    assert graph.sha256 == load(document, registry).sha256
+    with pytest.raises(ProjectGraphError, match="input limit"):
+        ProjectGraph.from_json(at_limit + " ", registry=registry)
+
+
+@pytest.mark.parametrize("payload", [
+    '{"records": [], "records": []}',
+    '{"records": [{"title": "a", "title": "b"}]}',
+])
+def test_duplicate_graph_keys_get_a_graph_diagnostic(bundle, payload):
+    _, registry, _ = bundle
+    with pytest.raises(ProjectGraphError, match="duplicate JSON object key"):
+        ProjectGraph.from_json(payload, registry=registry)
+
+
+def test_graph_schema_error_traceback_omits_input(bundle):
+    _, registry, document = bundle
+    document["records"][0]["title"] = ["SENTINEL-INPUT-RECORD"]
+    with pytest.raises(ProjectGraphError, match="does not conform to its schema") as failure:
+        load(document, registry)
+    assert "SENTINEL-INPUT-RECORD" not in "".join(traceback.format_exception(failure.value))
 
 
 @pytest.mark.parametrize("title", ["", "SENTINEL-TITLE ", "two\nlines", "bad\u202eorder", "\ud800", "A" * 161])

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from binascii import crc32
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone, tzinfo
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -88,6 +88,7 @@ def test_export_uses_per_column_binding_and_preserves_order(case):
     metadata = json.loads(result.metadata)
     assert result.metadata == json.dumps(metadata, sort_keys=True, separators=(",", ":"),
                                          ensure_ascii=False).encode("utf-8")
+    assert result.metadata_sha256 == sha256(result.metadata).hexdigest()
     assert metadata["format"] == "callsigner-portfolio-export-v1"
     assert metadata["at"] == "2026-11-17T12:00:00Z"
     assert [column["label"] for column in metadata["columns"]] == ["FULL", "PAIRED"]
@@ -150,6 +151,32 @@ def test_export_validation(case, field, value, reason):
     case[field] = value
     with pytest.raises(CallSignerError, match=reason):
         build_export(**case)
+
+
+@pytest.mark.parametrize("offset", [0, timedelta(days=1)])
+def test_export_rejects_invalid_utc_offsets(case, offset):
+    class InvalidOffset(tzinfo):
+        def utcoffset(self, _instant):
+            return offset
+
+    case["at"] = AT.replace(tzinfo=InvalidOffset())
+    with pytest.raises(CallSignerError, match="UTC at exact second precision"):
+        build_export(**case)
+
+
+def test_export_uses_one_utc_offset_for_all_columns_and_artifacts(case):
+    class Clock(tzinfo):
+        calls = 0
+
+        def utcoffset(self, _instant):
+            self.calls += 1
+            return timedelta(hours=self.calls - 1)
+
+    expected = build_export(**case)
+    clock = Clock()
+    case["at"] = AT.replace(tzinfo=clock)
+    assert build_export(**case) == expected
+    assert clock.calls == 1
 
 
 def test_export_rejects_ambiguous_and_unbound_pairs(case):
@@ -297,6 +324,17 @@ def test_cli_rejects_duplicate_malformed_or_oversized_input(tmp_path, capsys, ra
     spec.write_bytes(raw)
     assert cli_export(spec, tmp_path / "out") == 2
     assert json.loads(capsys.readouterr().err)["error"] == "CallSignerError"
+
+
+@pytest.mark.parametrize("name", ["embedded\x00null", "unpaired\ud800surrogate"])
+def test_cli_reports_unreadable_specification_paths(tmp_path, capsys, name):
+    output = tmp_path / "out"
+    assert cli_export(tmp_path / name, output) == 2
+    assert json.loads(capsys.readouterr().err) == {
+        "error": "CallSignerError",
+        "message": "Cannot read portfolio specification",
+    }
+    assert not output.exists()
 
 
 def test_cli_recovers_from_ordinary_output_failure(tmp_path, cli_input, capsys, monkeypatch):

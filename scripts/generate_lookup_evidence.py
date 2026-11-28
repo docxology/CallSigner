@@ -25,6 +25,16 @@ INK, MUTED, RULE, GRID, RED, PALE = "#232323", "#4f4f4f", "#7a7a7a", "#e5e5e5", 
 MODEL_EPSILON = 8
 
 
+def read_receipt(path: Path, schema: str) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or data.get("schema") != schema
+            or not isinstance(data.get("source_commit"), str)
+            or not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", data["source_commit"])
+            or data.get("source_clean") is not True or data.get("source_unchanged") is not True):
+        raise ValueError(f"{path.name} must describe a clean source commit unchanged during measurement")
+    return data
+
+
 def duration(nanoseconds: float) -> str:
     if nanoseconds < 1e3:
         return f"{nanoseconds:.0f} ns"
@@ -833,8 +843,7 @@ In-memory index results, I/O-bound store results, and firmware results are not c
 {chr(10).join(claims)}"""
 
 
-def extensions_document() -> str:
-    d = json.loads(EXTENSIONS.read_text(encoding="utf-8"))
+def extensions_document(d: dict) -> str:
     disk = d["disk"]
     cold = disk["cold_process_milliseconds"]
     names = {"registry_json_validate_then_lookup": "Validate the registry JSON, then look up",
@@ -946,10 +955,14 @@ The counting filter's smallest counter is a certainty signal. Each cell gives th
 
 
 def outputs() -> dict[Path, str]:
-    e = Evidence(json.loads(RECEIPT.read_text(encoding="utf-8")))
+    measurements = read_receipt(RECEIPT, "callsigner-lookup-measurements-v1")
+    extensions = read_receipt(EXTENSIONS, "callsigner-lookup-extensions-v1")
+    if measurements.get("profile") != "full" or extensions.get("quick") is not False:
+        raise ValueError("published lookup evidence requires full measurement runs")
+    e = Evidence(measurements)
     return {
         ROOT / "docs/research/claim-ledger.md": claim_ledger(),
-        ROOT / "docs/research/lookup-extensions.md": extensions_document(),
+        ROOT / "docs/research/lookup-extensions.md": extensions_document(extensions),
         ROOT / "docs/research/lookup-evidence.md": evidence_document(e),
         ROOT / "manuscript/08_supplement_lookup.md": manuscript_section(e),
         ROOT / "docs/figures/lookup-phases.svg": phases_figure(e),
@@ -963,6 +976,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare the tracked outputs")
     arguments = parser.parse_args(argv)
+    try:
+        generated = outputs()
+    except ValueError as error:
+        parser.error(str(error))
     stale = []
     if arguments.check:
         import sys
@@ -970,7 +987,7 @@ def main(argv=None) -> int:
         from experiments.lookup.extra import disclosure
         if disclosure() != json.loads(EXTENSIONS.read_text(encoding="utf-8"))["disclosure"]:
             stale.append("experiments/lookup/evidence/extensions.json (disclosure)")
-    for path, content in outputs().items():
+    for path, content in generated.items():
         if arguments.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:
                 stale.append(str(path.relative_to(ROOT)))
