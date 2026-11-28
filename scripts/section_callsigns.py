@@ -27,8 +27,6 @@ class Heading(NamedTuple):
 # Keep the original HTML fragments and identity paths when wording changes.
 HEADINGS = (
     Heading("00_graphical_abstract.md", "GRAPHICAL", "graphical-abstract", "Graphical abstract"),
-    Heading("00_graphical_case.md", "CASE", "worked-example-harbor-access-survey",
-            "Worked example: Harbor Access Survey"),
     Heading("00_graphical_verification.md", "MATRIX", "portfolio-comparison-and-export",
             "Portfolio comparison and export"),
     Heading("00_abstract.md", "ABSTRACT", "abstract", "Abstract",
@@ -44,9 +42,6 @@ HEADINGS = (
             "Information in the code and in the selected registry"),
     Heading("04_registry.md", "REGISTRY", "registry-methods", "Registry methods",
             "Registry membership, digests, and update rules"),
-    Heading("04_project_case.md", "HARBOR", "worked-example-and-typed-project-context",
-            "Worked example and typed project context",
-            "The Harbor workflow from task lookup to citation verification"),
     Heading("04_portfolios.md", "PORTFOLIO", "callsign-portfolios", "Callsign portfolios",
             "Portfolio closure and comparisons across views"),
     Heading("05_security.md", "TRUST", "cryptographic-evidence-and-trust-boundaries",
@@ -57,6 +52,11 @@ HEADINGS = (
             "Testing, performance, and reproducible builds"),
     Heading("07_discussion.md", "DEPLOY", "interpretation-and-deployment",
             "Interpretation and deployment", "Interpreting the evidence and choosing a deployment"),
+    Heading("00_graphical_case.md", "CASE", "worked-example-harbor-access-survey",
+            "Worked example: Harbor Access Survey"),
+    Heading("04_project_case.md", "HARBOR", "worked-example-and-typed-project-context",
+            "Worked example and typed project context",
+            "The Harbor workflow from task lookup to citation verification"),
     Heading("08_supplement.md", "SUPPLEMENT", "worked-portfolio-export-supplement",
             "Worked portfolio export supplement",
             "Worked exports for closure, packaging, and scope"),
@@ -153,10 +153,6 @@ SUBHEADINGS = (
             'select-context-or-select-membership',
             'Select context or select membership', 'Graph-only and paired registry selection',
             level=2, parent='PORTFOLIO'),
-    Heading('04_portfolios.md', 'HANDOFF',
-            'field-and-review-handoffs',
-            'Field and review handoffs', 'Compare Field and Review handoffs',
-            level=2, parent='PORTFOLIO'),
     Heading('04_portfolios.md', 'FLAGS',
             'information-in-the-reported-outcome',
             'Information in the reported outcome', 'Information revealed by status flags',
@@ -172,6 +168,10 @@ SUBHEADINGS = (
     Heading('04_portfolios.md', 'DIGEST',
             'what-the-digests-verify',
             'What the digests verify', 'Artifact digests and replay agreement',
+            level=2, parent='PORTFOLIO'),
+    Heading('04_portfolios.md', 'HANDOFF',
+            'field-and-review-handoffs',
+            'Field and review handoffs', 'Compare Field and Review handoffs',
             level=2, parent='PORTFOLIO'),
     Heading('05_security.md', 'LINKAGE',
             'keyed-derivation-public-error-control-and-linkability',
@@ -376,11 +376,14 @@ class _Identifiers(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.ids: Counter[str] = Counter()
+        self.headings: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         identifier = dict(attrs).get("id")
         if identifier:
             self.ids[identifier] += 1
+            if tag in ("h1", "h2"):
+                self.headings.append(identifier)
 
 
 def _form_badge(form: dict) -> str:
@@ -466,6 +469,8 @@ def _index_html(manifest: dict, forms: dict) -> str:
     )
     pairs = Counter(form["emoji_prefix"] for form in forms.values())
     distinct_pairs = len(pairs)
+    leak = forms["LEAK"]
+    example = f'LEAK/{base32_preview(leak)} {leak["number"]}'
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -504,8 +509,9 @@ tr[data-level="2"] th{padding-inline-start:1.2rem}
 <p><a href="index.html">CallSigner manuscript</a> · <a href="reading-demo.html">Replay a lookup</a></p>
 <h1>Manuscript heading callsigns</h1>
 <p>Each heading combines a callsign word, a catalog number, and a two-symbol
-emoji preview. Subsections add four z-base-32 payload symbols after a slash. <strong>LEAK/whyt 08.04 <span class="heading-emoji" aria-hidden="true">""" + escape(forms["LEAK"]["emoji_prefix"]) + """</span></strong>
-names the fourth subsection of INFO, item 08 in the authored catalog.</p>
+emoji preview. Subsections add four z-base-32 payload symbols after a slash. <strong>""" + escape(example) + """
+<span class="heading-emoji" aria-hidden="true">""" + escape(leak["emoji_prefix"]) + """</span></strong>
+identifies a subsection of INFO, item """ + escape(forms["INFO"]["number"]) + """ in the authored catalog.</p>
 <p>Two positions in the 16-symbol alphabet give 256 possible previews. This
 edition uses """ + str(distinct_pairs) + """ distinct pairs across """ + str(len(forms)) + """
 headings. Copy the complete z-base-32, voice, or emoji envelope to reproduce
@@ -581,6 +587,9 @@ def publish_web_index(project: Path, web: Path) -> dict:
             "native manuscript lost heading index targets or emitted duplicates: "
             + ", ".join(sorted(invalid))
         )
+    anchors = {spec.anchor for spec in CATALOG}
+    if [anchor for anchor in parser.headings if anchor in anchors] != [spec.anchor for spec in CATALOG]:
+        raise ValueError("native manuscript heading order differs from the authored catalog")
     if source.count("</nav>") != 1 or LABEL_MARKER in source:
         raise ValueError("cannot locate a unique heading index insertion point after the contents")
     source = _link_heading_callsigns(source, forms)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="604" viewBox="0 0 960 604" role="img" aria-labelledby="title desc">
   <title id="title">Same value capacity with different UTF-8 costs</title>
-  <desc id="desc">For fixed public namespace harbor and epoch 7, separators, context fields and six checksum characters contribute 22 bytes in every surface. Base-32 totals 48 bytes including 26 payload bytes, proquint totals 69 including 47 payload bytes, and emoji totals 118 to 150 including 96 to 128 payload bytes. The allowable 128-bit value space excludes two reserved values. The checksum adds zero conditional entropy once context and value are known.</desc>
+  <desc id="desc">With a six-byte namespace and one-digit epoch, separators, context fields and six checksum characters contribute 22 bytes in every surface. Base-32 totals 48 bytes including 26 payload bytes, proquint totals 69 including 47 payload bytes, and emoji totals 118 to 150 including 96 to 128 payload bytes. The allowable 128-bit value space excludes two reserved values. The checksum adds zero conditional entropy once context and value are known.</desc>
   <defs>
     <pattern id="range" width="12" height="12" patternUnits="userSpaceOnUse">
       <rect width="12" height="12" fill="#ececec"/>
@@ -10,7 +10,7 @@
   <rect width="960" height="604" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <text x="24" y="46" font-size="32" font-weight="700" fill="#232323">One value capacity, different UTF-8 costs</text>
-    <text x="24" y="83" font-size="25" fill="#4f4f4f">Complete envelopes in namespace harbor at epoch 7</text>
+    <text x="24" y="83" font-size="25" fill="#4f4f4f">Complete envelopes with a six-byte namespace and one-digit epoch</text>
     <g font-size="23" fill="#232323">
       <rect x="24" y="108" width="26" height="20" rx="2" fill="#6b6b6b"/>
       <text x="60" y="126">22 fixed bytes</text>

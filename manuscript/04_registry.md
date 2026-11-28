@@ -93,3 +93,87 @@ The stated transition relation is relative to the pair the caller supplies. The 
 ```{=latex}
 \FloatBarrier
 ```
+
+**Typed project graphs.** A registry supplies the UUID bound to a scoped value. A separate project graph gives an enrolled UUID a record kind, display title, and outgoing relations. The four kinds are Project, Task, Document, and Entity. Entity records can represent people, teams, or other named actors. A graph can cover a subset of the registry and stores the canonical digest of the registry it uses.
+
+The v1 `callsigner-project-graph` object has a closed JSON schema. It admits 1 to 10,000 unique record UUIDs, at most 256 outgoing relations per record, and at most 2 MiB of raw UTF-8 and canonical JSON independently. A title is a printable display string of 1 to 160 Unicode code points without surrounding whitespace. Admission checks that each UUID is enrolled in the registry, that each relation target has a graph record, and that no relation is repeated within a record. Canonical graph serialization uses the compact UTF-8 profile in [@def:canonical-snapshot], sorts records by UUID and each relation list by relation and target, and preserves titles exactly. Its SHA-256 identifies the graph.
+
+::: {.definition #def:project-context title="Project membership and in-scope edges"}
+Let $G(u)$ denote the typed record keyed by UUID $u$ in graph $G$, and let $E_G$ be its set of directed relation triples. A project $p$ has a set of direct members given by its outgoing containment edges.
+
+$$
+C_G(p)=\{u:(p,\mathrm{contains},u)\in E_G\}.
+$$ {#eq:project-members}
+
+Let $P_G(u)=\{p:u\in C_G(p)\}$ be the projects that contain $u$. Every non-project record satisfies $P_G(u)\ne\varnothing$. For every admitted non-containment edge $(u,r,w)$,
+
+$$
+P_G(u)\subseteq P_G(w).
+$$ {#eq:project-edge-scope}
+
+Each edge also obeys the endpoint kinds in [@tbl:project-relations].
+:::
+
+| Relation | Admitted source | Admitted target |
+|---|---|---|
+| `contains` | Project | Task, Document, or Entity |
+| `uses` | Task | Document |
+| `assigned-to` | Task | Entity |
+| `authored-by` | Document | Entity |
+
+: Admitted relation and endpoint kinds. Both endpoints occur in the graph, and the selected registry enrolls every graph UUID. {#tbl:project-relations}
+
+The directed triples follow the source, relation, and target structure used in Web Linking [@rfc8288]. An `authored-by` relation records an attribution claim, comparable to the role of attribution in PROV-DM [@prov2013].
+
+::: {.proposition #prop:closed-project-roster title="Closure of a project's direct roster"}
+If $u\in C_G(p)$ and $u$ has an outgoing relation to $w$, then $w\in C_G(p)$.
+:::
+
+**Argument.** A member of a direct roster is a task, document, or entity, so its outgoing edges are non-containment edges by [@tbl:project-relations]. Apply [@eq:project-edge-scope] to $p\in P_G(u)$ to conclude $p\in P_G(w)$. When projects share a record, each containing project includes the targets of that record's outgoing relations.
+
+**Pinned lookup of typed records.** Choose a registry $S$ and graph $G$ by their separate canonical SHA-256 digests. Validate their binding and select the instant $t$ for registry freshness. Let $\operatorname{id}$ extract the UUID from a registry binding and $\operatorname{expand}_{S}$ perform the exact lookup in [@def:scoped-lookup]. Under the admitted pair, resolve an envelope $c$ by joining on the returned UUID.
+
+$$
+\operatorname{resolve}_{S,G,t}(c)
+  = G\!\left(\operatorname{id}(\operatorname{expand}_{S}(c))\right).
+$$ {#eq:project-resolution}
+
+::: {.definition #def:bound-snapshot-pair title="Admission of a selected registry and graph"}
+Write $h_S,h_G$ for the caller-selected digests and $H_S,H_G$ for the digests calculated over the admitted canonical data. Let $\operatorname{registry}(G)$ denote the stored registry digest in the graph. The CLI requires
+
+$$
+H_S=h_S,\quad H_G=h_G,\quad
+\operatorname{registry}(G)=H_S,\quad
+\operatorname{Fresh}(S,t).
+$$ {#eq:bound-snapshot-admission}
+
+Graph validation also requires unique UUID keys enrolled in $S$ and the endpoint and membership rules in [@def:project-context].
+:::
+
+The composition in [@eq:project-resolution] is defined only when both lookups succeed. The CLI reports an error for an undefined lookup. A project lookup returns the project and its direct member records with their outgoing relations. A task, document, or entity lookup returns that record and its outgoing relations. The library checks freshness separately from its deterministic lookup. Applications can evaluate it at the instant selected for their workflow.
+
+::: {.proposition #prop:project-surface-invariance title="Surface-invariant project resolution"}
+For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespace, epoch, and raw value both fail resolution or select the same typed record. For a project record, they also select the same typed member roster.
+:::
+
+**Argument.** By [@prop:surface-round-trip], both decoders recover the same raw value. The scoped registry key is the same, so the lookups have the same outcome. If both lookups succeed, the unique graph record and its containment edges determine the result.
+
+**Citation identity and revision evidence.** A Document UUID can identify a work or an edition according to the application's enrollment policy. The application associates bibliographic metadata, such as a DOI or edition, with that UUID and records individual citation occurrences. CiTO distinguishes a reference made in a citing work from the cited bibliographic resource and gives a vocabulary for citation purposes [@shotton2010cito].
+
+::: {.definition #def:editorial-citation title="Document identity and citation occurrence"}
+For an application that tracks references, let $O=(d,a,u,\ell,r)$ record a citing document UUID $d$, local citing anchor $a$, cited document UUID $u$, cited locator $\ell$, and purpose $r$. The source projection sends the occurrence to its target identity.
+
+$$
+\pi_{\mathrm{source}}(d,a,u,\ell,r)=u.
+$$ {#eq:citation-source-projection}
+
+An application can bind each locator to a document revision when it requires edition-specific references.
+:::
+
+Several occurrences can refer to the same Document UUID and reuse its envelope in the same scope. A publication workflow can require both cited and citing documents to be known inputs of a selected task $q$. Define that task's document dependencies by its outgoing `uses` relations.
+
+$$
+U_G(q)=\{u:(q,\mathrm{uses},u)\in E_G\}.
+$$ {#eq:task-document-dependencies}
+
+For this policy, resolve the task and both documents under the same selected pair and check $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ for the focal project $p$. The graph and registry pins select the identity and relation assertions. To verify a quotation in specified revisions, the application compares the digest of each document's bytes with its expected revision digest, locates the specified passages, and compares the quoted text. These checks establish separate evidence about the selected document bytes and the occurrence in those bytes.

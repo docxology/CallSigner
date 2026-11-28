@@ -1,85 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1100" viewBox="0 0 1120 1100" role="img" aria-labelledby="title description">
-<title id="title">Carry a reference across the work</title>
-<desc id="description">Issue and carry a scoped reference, resolve it locally with selected pins, follow links between tasks, documents, and teams, and compare outcomes. Harbor illustrates three outcomes for the same task. Workshop compares paired task handoffs that share a certificate. Community Archive shows which bindings remain in a custody handoff.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="876" viewBox="0 0 1120 876" role="img" aria-labelledby="title description">
+<title id="title">Carry one reference across systems</title>
+<desc id="description">CallSigner issues a stable scoped reference and provides three levels of offline lookup. Decoding checks the envelope and recovers its value. An admitted registry binds the value to an identity. A bound graph adds a typed record and directed relations. Portfolio export compares the same envelopes across selected views and creates canonical JSON and a PNG. Artifact verification checks exact bytes against trusted digests. The application enrolls identities, selects trust inputs, and makes access decisions.</desc>
 <defs><linearGradient id="field" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1a1a1a"/><stop offset="1" stop-color="#3c3c3c"/></linearGradient></defs>
-<rect x="0" y="0" width="1120" height="1100" rx="22" fill="url(#field)" stroke="none"/>
-<text x="42" y="43" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">CALLSIGNER   /   PORTABLE REFERENCES FOR WORK RECORDS</text>
-<text x="40" y="105" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="750">Carry a reference across the work</text>
-<text x="42" y="143" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Share a code in a message, tracker, or file. Resolve it against selected data offline.</text>
-<rect x="40" y="171" width="332" height="129" rx="14" fill="#333333" stroke="#797979"/>
-<text x="55" y="206" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">ISSUE</text>
-<text x="55" y="243" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="690">UUIDv7 + namespace + epoch</text>
-<text x="55" y="275" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Keyed HMAC-SHA-256 → 128 bits</text>
-<rect x="394" y="171" width="332" height="129" rx="14" fill="#333333" stroke="#797979"/>
-<text x="409" y="206" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">CARRY</text>
-<text x="409" y="243" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="690">Base32 · voice · Emoji16</text>
-<text x="409" y="275" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Context, payload, and checksum</text>
-<rect x="748" y="171" width="332" height="129" rx="14" fill="#333333" stroke="#797979"/>
-<text x="763" y="206" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">RESOLVE</text>
-<text x="763" y="243" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="690">Select registry and graph pins</text>
-<text x="763" y="275" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Recover identity, kind, and links</text>
-<rect x="40" y="324" width="1040" height="306" rx="14" fill="#f6f6f6" stroke="none"/>
-<text x="59" y="355" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">WORKED CASE   /   FICTIONAL PROJECT</text>
-<text id="cover-project" x="59" y="393" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">HARBOR/trbp   Harbor Access Survey</text>
-<text id="cover-members" x="667" y="391" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">6 project members</text>
-<text id="cover-scope" x="872" y="391" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Scope  harbor / 7</text>
-<text x="57" y="426" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TASK</text>
-<text x="419" y="426" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">DOCUMENT</text>
-<text x="782" y="426" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TEAM ENTITY</text>
-<rect x="57" y="442" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-inspect" x="69" y="467" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">INSPECT/pq1j</text>
-<text x="69" y="489" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Inspect the landing</text>
-<rect x="419" y="442" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-checklist" x="431" y="467" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">CHECKLIST/u4nf</text>
-<text x="431" y="489" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Field checklist</text>
-<rect x="782" y="442" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-field" x="794" y="467" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">FIELD/o8rr</text>
-<text x="794" y="489" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Field team</text>
-<text x="343" y="464" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="500">uses</text>
-<path d="M341 479H414m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="706" y="464" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="500">author</text>
-<path d="M704 479H777m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="57" y="511" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-publish" x="69" y="536" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">PUBLISH/crht</text>
-<text x="69" y="558" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Publish the access guide</text>
-<rect x="419" y="511" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-guide" x="431" y="536" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">GUIDE/eh3q</text>
-<text x="431" y="558" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Access guide</text>
-<rect x="782" y="511" width="280" height="57" rx="8" fill="#ffffff" stroke="#d8d8d8"/>
-<text id="cover-record-review" x="794" y="536" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="750">REVIEW/4jp4</text>
-<text x="794" y="558" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Review desk</text>
-<text x="343" y="533" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="500">uses</text>
-<path d="M341 548H414m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="706" y="533" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="500">author</text>
-<path d="M704 548H777m-9 -6 9 6 -9 6" fill="none" stroke="#6d6d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="57" y="582" width="1005" height="36" rx="6" fill="#f9ecec" stroke="none"/>
-<text id="cover-citation" x="69" y="607" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">CITATION   GUIDE §2 cites CHECKLIST §1</text>
-<text x="628" y="607" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Check both selected text revisions.</text>
-<text x="42" y="666" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">QUERY THIS TASK   /   SAME ENVELOPE IN THREE VIEWS</text>
-<text id="cover-task-envelope" x="42" y="704" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
-<rect x="40" y="728" width="332" height="113" rx="14" fill="#333333" stroke="#797979"/>
-<text x="55" y="761" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Full</text>
-<text id="cover-outcome-full" x="55" y="793" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="730">Task with links</text>
-<text x="55" y="822" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">7 bindings · 7 typed records</text>
-<rect x="394" y="728" width="332" height="113" rx="14" fill="#333333" stroke="#797979"/>
-<text x="409" y="761" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Review graph only</text>
-<text id="cover-outcome-graph-only" x="409" y="793" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="730">UUID binding only</text>
-<text x="409" y="822" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">7 bindings · 6 typed records</text>
-<rect x="748" y="728" width="332" height="113" rx="14" fill="#333333" stroke="#797979"/>
-<text x="763" y="761" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Review paired</text>
-<text id="cover-outcome-paired" x="763" y="793" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="730">Absent from registry</text>
-<text x="763" y="822" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">6 bindings · 6 typed records</text>
-<text x="42" y="884" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">REPLAY IN TWO MORE SCOPES   /   ORDERED LOOKUPS AND CITATION CHECKS</text>
-<rect x="40" y="907" width="511" height="104" rx="14" fill="#333333" stroke="#797979"/>
-<text id="case-workshop-label" x="56" y="934" fill="#ffaaa4" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="740">WORKSHOP/buu8</text>
-<text id="case-workshop-scope" x="401" y="934" fill="#e6e6e6" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">workshop/3</text>
-<text x="56" y="964" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="720">One certificate across two task handoffs</text>
-<text id="case-workshop-result" x="56" y="991" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Typed rows 7/4/6 · Citation verified in 2 of 3 views</text>
-<rect x="569" y="907" width="511" height="104" rx="14" fill="#333333" stroke="#797979"/>
-<text id="case-archive-label" x="585" y="934" fill="#ffaaa4" font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="740">ARCHIVE/amje</text>
-<text id="case-archive-scope" x="930" y="934" fill="#e6e6e6" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">archive/4</text>
-<text x="585" y="964" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="720">One custody graph, two binding policies</text>
-<text id="case-archive-result" x="585" y="991" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Typed rows 7/4/4 · Citation verified in 1 of 3 views</text>
-<text x="42" y="1045" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Export ordered outcomes and snapshot pins as JSON and a hashable PNG.</text>
-<text id="cover-source" x="42" y="1075" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="650">PLANNED PUBLIC SOURCE   docxology/CallSigner</text>
+<rect x="0" y="0" width="1120" height="876" rx="22" fill="url(#field)" stroke="none"/>
+<text x="44" y="45" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="740">CALLSIGNER  /  PORTABLE RECORD REFERENCES</text>
+<text x="42" y="106" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="51" font-weight="750">Carry one reference across systems</text>
+<text x="44" y="150" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Issue a scoped code. Resolve it offline against selected data.</text>
+<rect x="42" y="187" width="1036" height="143" rx="14" fill="#f6f6f6" stroke="none"/>
+<text x="64" y="223" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">ISSUE</text>
+<text x="604" y="223" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="740">SHARE</text>
+<text id="cover-derive" x="64" y="267" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Derive a scoped value</text>
+<text x="64" y="303" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">UUIDv7, secret seed, namespace and epoch</text>
+<path d="M493 263H573m-9 -6 9 6 -9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="604" y="267" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Carry the envelope</text>
+<text x="604" y="303" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">z-base-32, proquints, or Emoji16</text>
+<text x="44" y="384" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="740">CHOOSE HOW MUCH TO RESOLVE</text>
+<rect x="42" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
+<text id="cover-decode" x="60" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Decode</text>
+<text x="60" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">Scoped code value</text>
+<text x="60" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Envelope and checksum</text>
+<rect x="393" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
+<text id="cover-expand" x="411" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Expand</text>
+<text x="411" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">UUID and callsign</text>
+<text x="411" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Selected registry, pin and time</text>
+<rect x="744" y="407" width="334" height="141" rx="14" fill="#303030" stroke="#797979"/>
+<text id="cover-resolve" x="762" y="448" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Resolve</text>
+<text x="762" y="489" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="680">Typed record and links</text>
+<text x="762" y="524" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Also supply a bound graph and pin</text>
+<text x="44" y="603" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="740">COMPARE OR CHECK A HANDOFF</text>
+<rect x="42" y="626" width="1036" height="158" rx="14" fill="#f6f6f6" stroke="none"/>
+<text id="cover-export" x="64" y="671" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Export</text>
+<text x="64" y="709" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Run the same references across selected views.</text>
+<text x="64" y="744" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Keep canonical JSON and a reproducible PNG.</text>
+<path d="M558 647V765" stroke="#d8d8d8" stroke-width="2"/>
+<text id="cover-verify-export" x="583" y="671" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">Verify export</text>
+<text x="583" y="709" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Check both files against trusted expected digests.</text>
+<text x="583" y="744" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Confirm the JSON binds the received PNG.</text>
+<text id="cover-application" x="44" y="839" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
 </svg>

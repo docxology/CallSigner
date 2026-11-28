@@ -1,41 +1,36 @@
 # CallSigner
 
-CallSigner gives you compact codes to carry references between notes, task trackers, documents, and team handoffs. Paste a code for a task into a note, for instance, and a reader with the selected data can recover the task's identity, title, linked documents, and recorded assignee. The same workflow works for a project, a document, or a team.
-
-## From a shared code to a usable record
-
-1. **Share a code.** Derive a code for an enrolled identity and copy its envelope into the place you work. The canonical envelope carries the namespace and epoch.
-2. **Decode it.** `callsigner decode` checks the envelope checksum and reads the scope and code value. A pinned lookup can take the same envelope directly.
-3. **Look up the record.** Supply the registry and its expected SHA-256 digest to `callsigner expand` to recover the canonical UUID and callsign. Also supply the graph and its expected digest to `callsigner project resolve` to get the record's kind, title, and outgoing links. Use the UUIDs to join results to application records and follow links such as task to document or document to author.
-4. **Compare what different views resolve.** `callsigner portfolio export` applies the same set of codes to several selected registry and graph pairs. It writes structured JSON for inspection or processing and a deterministic PNG for review. For a reproducible comparison, supply the expected pins and a fixed evaluation time.
-5. **Verify a received export.** `callsigner portfolio verify` checks both files against their expected SHA-256 digests and confirms the JSON binds the PNG. Obtain the expected digests through a trusted channel.
-
-Your application supplies the registry and graph snapshots, chooses which digests to trust, and controls who receives the records or exports. The CallSigner commands work offline on the supplied data. You can keep a code in a task tracker or a document using its existing text fields.
-
-## Worked examples
-
-The fictional Harbor Access Survey shows a project with two tasks, two documents, and two teams. The Field team inspects a landing using the Field checklist. The Review desk publishes the Access guide, which quotes and links to the checklist's procedure. The project uses callsign `HARBOR`, and all seven records use the `harbor` namespace at epoch `7`.
-
-The Field view starts from the inspection task, and the Review view starts from publication. Both retain the checklist and the Field team because publication also uses the checklist. The supplements compare these views, show what a registry binding can reveal when the graph omits its record, and use a separate Equipment Yard project to demonstrate a scope mismatch.
-
-[Project walkthrough and citation](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Standalone Workshop, Archive, and Seed Library portfolios](examples/case_portfolios/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Manuscript heading callsigns and lookup replay](examples/heading-index/README.md)
-
-[Documentation index](docs/README.md)
+CallSigner is an offline tool for carrying UUIDv7 references between documents, messages, and applications. A CallSigner envelope carries a scoped code value with a transcription checksum. Readers can decode an envelope on its own, resolve a UUID and callsign in a selected local registry, or retrieve a typed record and its links from a graph bound to that registry.
 
 ## Install and try
 
-Requires Python 3.12 or later. From a source checkout or unpacked source distribution, create a virtual environment and install the package. Use the Python 3.12 or later interpreter available on your system.
+From a checkout or unpacked source distribution, create a virtual environment with Python 3.12 or later and install the package.
 
 ~~~sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install .
 callsigner --version
-callsigner decode cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2
-callsigner registry validate examples/registry-v1.json
+callsigner decode cs1:cogsec:7:b:yye1rc4rkiu8xnr3ik7h3zxq9h:5ex33v
+callsigner expand cs1:cogsec:7:b:yye1rc4rkiu8xnr3ik7h3zxq9h:5ex33v \
+  --registry examples/registry-v1.json \
+  --sha256 17a72bd4400b043ce50521915422c63af908acb3a25a43c6165999dd36930e92 \
+  --at 2026-11-17T12:00:00Z
 ~~~
 
-The decode command above parses the HARBOR project envelope. The Harbor walkthrough looks up a document, checks its citation, and resolves all seven project records and their declared links. The portfolio replay distinguishes a typed result, a registry binding without a graph record, and a registry miss. The worked exports produce a separate JSON and PNG pair for each small case. Their published fixture pins and fixed UTC times make the results reproducible. Follow the [publication portfolio audit](docs/portfolio-export.md#export-and-audit-a-publication-portfolio) to compare a complete project roster, trace task dependencies and document credits, and verify both output files.
+Decode reports the namespace, epoch, surface, and raw value. Expansion uses the published fixture pin and fixed time to resolve that value to `COGSEC-1` and its canonical UUID. The fixture contains assigned example values. [Registry fixture](examples/registry-v1.json)
+
+In Python, use `callsigner.decode` to read the envelope and `Registry.from_json` to load the snapshot with an expected digest. Call `Registry.check_freshness` for time policy and `Registry.expand` for the lookup. [Python API](docs/python-api.md)
+
+## From a shared code to a usable record
+
+1. **Share a code.** Use `callsigner derive` with a UUIDv7, secret seed, namespace, and epoch to issue an envelope. Copy the complete envelope into an existing text field or pass it between programs.
+2. **Decode it.** `callsigner decode` checks the envelope checksum and reads the scope and code value. A pinned lookup can take the same envelope directly.
+3. **Resolve a binding or a typed record.** Supply the registry and its expected SHA-256 digest to `callsigner expand` to recover the canonical UUID and callsign. `callsigner project resolve` takes an additional graph and expected digest and returns a matching record's kind, title, and outgoing relations. Use the UUID to join the result to application data.
+4. **Compare what different views resolve.** `callsigner portfolio export` applies the same set of codes to several selected registry and graph pairs. Set the expected pins and evaluation time in the export specification. The command writes structured JSON for inspection or processing and a deterministic PNG for review.
+5. **Verify a received export.** `callsigner portfolio verify` checks both files against their expected SHA-256 digests and confirms the JSON binds the PNG. Obtain the expected digests through a trusted channel.
+
+The checksum provides a public transcription check. A seed holder can use `callsigner verify` to check a static keyed derivation. Registry and graph lookups establish membership in the supplied snapshots. The application selects trusted pins, controls access, and authenticates counterparties. [Design and assurance](docs/design-decisions.md)
 
 ## Interfaces and contracts
 
@@ -50,7 +45,13 @@ The decode command above parses the HARBOR project envelope. The Harbor walkthro
 | Development | Tests, independent oracles, packaging, and rendering | [Validation and packaging](docs/testing.md) · [Manuscript build](docs/manuscript-build.md) |
 | Research | `experiments/lookup/`, outside the installed package | [Decision record](docs/research/decision-record.md) · [Measurements](docs/research/lookup-evidence.md) · [Follow-up measurements](docs/research/lookup-extensions.md) · [Claim ledger](docs/research/claim-ledger.md) · [Trust and disclosure](docs/research/trust-and-disclosure.md) · [Conditional tracks](docs/research/conditional-tracks.md) |
 
-The codec derives a 128-bit value from a UUIDv7 and a secret seed in a named namespace and epoch. It uses Python's standard library and renders the value as proquints, z-base-32, or a fixed experimental emoji alphabet. Registry and graph validation use bundled JSON Schemas through `jsonschema`. A check compiled from the same schemas confirms clearly valid input first, and the full validator decides everything else, including every rejection. Export uses the same offline lookup pipeline. A checksum supports transcription checks. Keyed derivation checks a static match with the supplied seed. Registry and graph lookups establish membership in selected local data. Static envelopes are replayable. The application chooses the pins, controls access, and authenticates counterparties. [Design and assurance](docs/design-decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The standard-library codec renders each scoped 128-bit value as proquints, z-base-32, or a fixed experimental emoji alphabet. The registry and graph use bundled JSON Schemas with `jsonschema`. A check compiled from those schemas confirms clearly valid input first. The full validator decides all other cases. [Documentation index](docs/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Worked examples
+
+- Harbor Access Survey resolves a roster of tasks, documents, and teams and checks a citation against exact document revisions. The selected views and worked exports test typed hits, registry-only hits, misses, and scope mismatch. [Harbor walkthrough](examples/project/README.md) · [Portfolio views](examples/portfolios/README.md) · [Worked exports](examples/supplement/README.md) · [Publication portfolio audit](docs/portfolio-export.md#export-and-audit-a-publication-portfolio)
+- Workshop Calibration, Community Archive Release, and Seed Library Exchange supply standalone replays for shared evidence, disclosure across views, and exact lookup across implementations. [Standalone portfolios](examples/case_portfolios/README.md)
+- The manuscript registers its own headings as document records. Resolve an exact heading envelope and replay it across three selected views. [Heading index and replay](examples/heading-index/README.md)
 
 ## Lookup stays a dictionary
 
