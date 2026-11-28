@@ -1,27 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="402" viewBox="0 0 960 402" role="img" aria-labelledby="title desc">
-  <title id="title">Payload encodings retain the same 128 bits</title>
-  <desc id="desc">The proquint payload has eight 16-bit words of five symbols with seven joining hyphens. The z-base-32 payload has 26 five-bit symbols and two obligatory zero padding bits. The emoji16-v1 payload contains 32 four-bit code points. Payload calculations omit envelope metadata and checksum.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#4f4f4f"/>
-    </marker>
-  </defs>
-  <rect width="960" height="402" fill="white"/>
-  <text x="27" y="45" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="600" fill="#232323">One value, three payload layouts</text>
-  <text x="27" y="83" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400" fill="#4f4f4f">Each row accounts for the same 128 data bits.</text>
-  <rect x="26" y="108" width="908" height="79" rx="10" fill="#f0f0f0" stroke="#484848" stroke-width="2"/>
-  <text x="44" y="140" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#484848">v · proquint</text>
-  <text x="291" y="140" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">8 × [4 + 2 + 4 + 2 + 4 bits]</text>
-  <text x="291" y="169" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#4f4f4f">7 joining hyphens</text>
-  <text x="913" y="155" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">47 ASCII chars</text>
-  <rect x="26" y="203" width="908" height="79" rx="10" fill="#f1f1f1" stroke="#565656" stroke-width="2"/>
-  <text x="44" y="235" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#565656">b · z-base-32</text>
-  <text x="291" y="235" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">26 × 5 bits = 128 data + 2 pad</text>
-  <text x="291" y="264" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#4f4f4f">2 mandatory zero bits</text>
-  <text x="913" y="250" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">26 ASCII chars</text>
-  <rect x="26" y="298" width="908" height="79" rx="10" fill="#f4f4f4" stroke="#4f4f4f" stroke-width="2"/>
-  <text x="44" y="330" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#4f4f4f">e · emoji16-v1</text>
-  <text x="291" y="330" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">32 × 4 bits</text>
-  <text x="291" y="359" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#4f4f4f">High nibble before low</text>
-  <text x="913" y="345" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="600" fill="#232323">32 code points</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">One bit stream, three reversible layouts</title>
+<desc id="desc">The horizontal positions align across rows from data bit 127 to bit zero. Proquint splits the stream into eight 16-bit words and each word into five fields of four, two, four, two, and four bits. Its seven hyphens are outside the bit map. Z-base-32 splits into twenty-six five-bit indices. The end of the final index is two required zero bits to the right of the shared data boundary. Emoji16-v1 splits each byte in high and low four-bit nibbles, with one code point per nibble. Envelope framing is separate.</desc>
+<rect x="0.00" y="0.00" width="1120.00" height="540.00" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36.00" y="55.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="39" font-weight="700" fill="#282828">One bit stream, three reversible layouts</text>
+<text x="36.00" y="92.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#555555">Every row reads the same 128 data bits, most significant first.</text>
+<text x="286.00" y="128.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">Bit 127</text>
+<text x="1030.96" y="128.00" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">Bit 0</text>
+<path d="M286 134V455 M1030.96 134V455" fill="none" stroke="#bcbcbc" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="36.00" y="181.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">v  Proquint</text>
+<text x="36.00" y="209.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">47 ASCII characters</text>
+<text x="286.00" y="228.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">8 words × 16 bits · CVCVC groups 4, 2, 4, 2, 4 bits</text>
+<text x="36.00" y="293.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">b  z-base-32</text>
+<text x="36.00" y="321.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">26 ASCII characters</text>
+<text x="286.00" y="340.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">26 groups × 5 bits · Final group starts with 3 data bits</text>
+<text x="36.00" y="405.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">e  emoji16-v1</text>
+<text x="36.00" y="433.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">32 code points</text>
+<text x="286.00" y="452.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">16 bytes × two 4-bit symbols · High nibble first</text>
+<rect x="286.00" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
+<rect x="309.28" y="152.00" width="11.64" height="44.00" rx="0" fill="#e8c7c8" stroke="#bdbdbd"/>
+<rect x="320.92" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
+<rect x="344.20" y="152.00" width="11.64" height="44.00" rx="0" fill="#e8c7c8" stroke="#bdbdbd"/>
+<rect x="355.84" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
+<rect x="379.12" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="402.40" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="414.04" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="437.32" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="448.96" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M379.12 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="472.24" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="495.52" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="507.16" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="530.44" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="542.08" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M472.24 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="565.36" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="588.64" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="600.28" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="623.56" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="635.20" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M565.36 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="658.48" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="681.76" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="693.40" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="716.68" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="728.32" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M658.48 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="751.60" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="774.88" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="786.52" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="809.80" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="821.44" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M751.60 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="844.72" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="868.00" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="879.64" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="902.92" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="914.56" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M844.72 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="937.84" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="961.12" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="972.76" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="996.04" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="1007.68" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M937.84 152v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="286.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="315.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="344.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="373.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="402.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="431.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="460.60" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="489.70" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="518.80" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="547.90" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="577.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="606.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="635.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="664.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="693.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="722.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="751.60" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="780.70" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="809.80" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="838.90" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="868.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="897.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="926.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="955.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="984.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="1013.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
+<rect x="1030.96" y="264.00" width="11.64" height="44.00" rx="0" fill="#a12427" stroke="none"/>
+<path d="M1036.78 308v12l-12 12" fill="none" stroke="#a12427" stroke-width="2"/>
+<text x="1052.00" y="358.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#a12427">2 low zero bits</text>
+<rect x="286.00" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<rect x="309.28" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="332.56" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M332.56 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="355.84" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="379.12" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M379.12 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="402.40" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="425.68" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M425.68 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="448.96" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="472.24" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M472.24 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="495.52" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="518.80" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M518.80 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="542.08" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="565.36" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M565.36 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="588.64" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="611.92" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M611.92 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="635.20" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="658.48" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M658.48 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="681.76" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="705.04" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M705.04 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="728.32" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="751.60" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M751.60 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="774.88" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="798.16" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M798.16 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="821.44" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="844.72" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M844.72 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="868.00" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="891.28" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M891.28 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="914.56" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="937.84" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M937.84 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="961.12" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<rect x="984.40" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
+<path d="M984.40 376v44" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="1007.68" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
+<path d="M36 480H1084" fill="none" stroke="#d4d4d4" stroke-width="2"/>
+<text x="36.00" y="515.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">Proquint adds seven ASCII hyphens between words. They carry zero value bits.</text>
 </svg>

@@ -20,7 +20,7 @@ The Harbor Access Survey is a fictional project with one inspection job and one 
 
 : Complete roster and outgoing links for the pinned Harbor registry and graph in namespace harbor and epoch 7. The suffixes abbreviate the full UUIDs for print. Records join on the canonical UUID, and the callsigns and titles provide display context. {#tbl:project-catalog}
 
-![Harbor's seven-record handoff. The project contains both tasks, both documents, and both named entities. Follow PUBLISH to its document dependencies and the Review desk, then follow CHECKLIST to the Field team. The lower strip shows the registry-to-graph join used to recover any of those typed records.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
+![The Harbor project contains six named members. Directed links show the documents each task uses, the assignees, and the recorded document authors. The lower strip follows the decoded INSPECT value through the selected registry to the UUID and then through the graph join to the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
 
 ## Typed links and closed project rosters `(EDGES/rd97)` {#type-the-edges-and-close-the-roster}
 
@@ -71,7 +71,7 @@ The editorial exercise ships two small UTF-8 documents and an application-side c
 
 > Record the tide stage before inspecting the landing.
 
-![The Harbor citation audit first selects the registry and graph and checks that PUBLISH uses GUIDE and CHECKLIST. It then compares the complete SHA-256 digests of the two exact document files. Finally it checks that GUIDE section 2 quotes a sentence from CHECKLIST section 1. Each outcome is evidence of its own stated input and scope.](../output/figures/citation-audit.png){#fig:citation-audit width=96%}
+![The pinned Harbor graph links PUBLISH to GUIDE and CHECKLIST. The citation audit compares the complete SHA-256 digests of both document files and checks that GUIDE section 2 links to CHECKLIST section 1 and repeats its quoted sentence. The diagram shows digest prefixes from the checked sidecar.](../output/figures/citation-audit.png){#fig:citation-audit width=96%}
 
 The checker reports successful fixture replay. Independently selected pins and application authority determine what that observation supports in deployment. In this example, the citation is stored with the exact locators, purpose, and quotation. The graph records authorship and task inputs as separate relations.
 

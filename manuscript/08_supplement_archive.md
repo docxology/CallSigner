@@ -28,7 +28,7 @@ The EXHIBIT digest begins `25f5369b4f54` and the TRANSCRIPT digest begins `21c46
 \clearpage
 ```
 
-![Archive at 2026-11-21 12:00 UTC. FULL has seven typed cells. CURATE GRAPH has four typed cells and three registry-only cells. CURATE PAIRED has the same four typed cells and three absent cells. Both custody columns lack the typed publication records required by the citation. The checked canonical PNG is 932 by 676 pixels with SHA-256 beginning fd2e376594f6.](../output/figures/supplement-archive.png){#fig:supplement-archive width=92%}
+![Archive at 2026-11-21 12:00 UTC. FULL has seven typed cells. CURATE GRAPH has four typed cells and three registry-only cells. CURATE PAIRED has the same four typed cells and three absent cells. Both custody columns lack the typed publication records required by the citation. The canonical replay PNG is 932 by 676 pixels with SHA-256 beginning fd2e376594f6.](../output/figures/supplement-archive-presentation.png){#fig:supplement-archive width=92%}
 
 **Reproduce the handoff.** From the package root, with CallSigner installed, emit and verify the selected snapshots, the citation receipt, the document bytes, the canonical JSON, and the PNG. Use a fresh directory for `--emit`.
 
@@ -37,7 +37,7 @@ python examples/case_portfolios/replay.py archive --emit build/archive
 python examples/case_portfolios/replay.py archive --verify build/archive
 ~~~
 
-The exact publication envelope below returns a typed task, a UUID binding, and an in-scope miss in column order. The receipt contains the full selected digests for all columns and both text revisions. The canonical artifact for the image check is `manuscript/figures/supplement-archive.png`. [@fig:supplement-archive] shows its grayscale presentation copy.
+The exact publication envelope below returns a typed task, a UUID binding, and an in-scope miss in column order. The receipt contains the full selected digests for all columns and both text revisions. The canonical artifact for the image check is `manuscript/figures/supplement-archive.png`. [@fig:supplement-archive] presents the checked JSON outcomes for reading.
 
 ~~~text
 cs1:archive:4:b:yjeccq11uoosc4usd449nso11r:45cndk

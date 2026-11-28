@@ -28,7 +28,7 @@ The receipt pins the two source files by SHA-256. The MEMO digest begins `1c6106
 \clearpage
 ```
 
-![Workshop at 2026-11-21 12:00 UTC. Rows are exact envelopes for the seven named records. FULL, CALIBRATION, and RELEASE yield seven, four, and six typed rows respectively. Both paired task views keep CERTIFICATE and LAB. The release citation verifies in FULL and RELEASE. The checked canonical PNG is 932 by 676 pixels with SHA-256 beginning 30c4aa64c362.](../output/figures/supplement-workshop.png){#fig:supplement-workshop width=92%}
+![Workshop at 2026-11-21 12:00 UTC. Rows are exact envelopes for the seven named records. FULL, CALIBRATION, and RELEASE yield seven, four, and six typed rows respectively. Both paired task views keep CERTIFICATE and LAB. The release citation verifies in FULL and RELEASE. The canonical replay PNG is 932 by 676 pixels with SHA-256 beginning 30c4aa64c362.](../output/figures/supplement-workshop-presentation.png){#fig:supplement-workshop width=92%}
 
 **Reproduce the handoff.** From the package root, with CallSigner installed, run the commands below. The first writes the document revisions, the three pinned snapshot pairs, the ordered export input, the receipt, and the exact JSON and PNG. The second checks each file against the published fixture. Use a fresh directory for `--emit`.
 
@@ -37,7 +37,7 @@ python examples/case_portfolios/replay.py workshop --emit build/workshop
 python examples/case_portfolios/replay.py workshop --verify build/workshop
 ~~~
 
-For a concrete probe, the exact release envelope is shown below. Its row is typed in FULL and RELEASE and absent in CALIBRATION. The other six envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. The receipt supplies all file digests and the full citation check for each column. Use the canonical PNG in `manuscript/figures/supplement-workshop.png` to check the image digest. The grayscale rendering in [@fig:supplement-workshop] is for reading.
+For a concrete probe, the exact release envelope is shown below. Its row is typed in FULL and RELEASE and absent in CALIBRATION. The other six envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. The receipt supplies all file digests and the full citation check for each column. Use the canonical PNG in `manuscript/figures/supplement-workshop.png` to check the image digest. [@fig:supplement-workshop] presents the checked JSON outcomes for reading.
 
 ~~~text
 cs1:workshop:3:b:87wzb37x48y84zogmhq5eimhcr:mr9rm7

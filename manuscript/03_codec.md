@@ -20,7 +20,7 @@ The epoch occupies four unsigned big-endian bytes. The UUID occupies 16 network-
 
 [@fig:message-bytes] shows the fields of [@eq:derivation-frame] in transmission order.
 
-![Byte layout of the HMAC message. The five fields occupy 21, 1, namespace length, 4, and 16 bytes respectively.](../output/figures/message-bytes.png){#fig:message-bytes width=95%}
+![Schematic byte layout of the version 1 HMAC message. The namespace-length byte locates the later boundaries. The lower strip shows the exact hexadecimal bytes of the fixed domain.](../output/figures/message-bytes.png){#fig:message-bytes width=95%}
 
 ::: {.theorem #thm:frame-injective title="Unambiguous framing"}
 The serialization in [@def:framed-message] is injective on valid $(N,E,U)$ tuples.
@@ -78,7 +78,7 @@ This procedure returns one interpretation or an error. Fuzzy suggestions, if pro
 
 : Canonical payload widths. Proquint length includes its seven ASCII hyphens. {#tbl:codec-surfaces}
 
-![Three reversible layouts for the same 128 bits. Proquint hyphens carry no bits, and z-base-32 appends two mandatory zero bits.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
+![Three reversible layouts aligned on the same 128 data bits. Proquint adds hyphens between words. Z-base-32 appends two mandatory low zero bits. Emoji16-v1 maps the high nibble of each byte first.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
 
 For proquints, the alphabets $C$ and $A$ are `bdfghjklmnprstvz` and `aiou`, respectively. For one big-endian 16-bit word, the five fields $(c_0,a_0,c_1,a_1,c_2)$ occupy 4, 2, 4, 2, and 4 bits. They address alphabet positions in the output $C[c_0]A[a_0]C[c_1]A[a_1]C[c_2]$. The input word is reconstructed by
 

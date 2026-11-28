@@ -42,10 +42,10 @@ COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
 COVER_WEB_MARKER = '<div id="paper-cover"'
 HEADING_INDEX = "examples/heading-index/heading-index.json"
-SUPPLEMENT_PREVIEWS = {
-    "supplement-closure.png", "supplement-packaging.png", "supplement-composition.png",
-    "supplement-workshop.png", "supplement-archive.png", "supplement-seedbank.png",
-}
+CANONICAL_PORTFOLIO_IMAGES = frozenset(
+    f"manuscript/figures/supplement-{case}.png"
+    for case in ("closure", "packaging", "composition", "workshop", "archive", "seedbank")
+)
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
 )
@@ -195,7 +195,8 @@ def manuscript_lines(source: str):
 
 
 def numbering_inventory(
-    sections: dict[str, str], manuscript: Path, *, cover_asset: str | None = None
+    sections: dict[str, str], manuscript: Path, *, cover_asset: str | None = None,
+    evidence_assets: frozenset[str] = frozenset(),
 ) -> tuple[dict, set[str]]:
     """Bind numbered objects, citations and image bytes in document order."""
     labels: dict[str, dict[str, Any]] = {}
@@ -256,8 +257,8 @@ def numbering_inventory(
     figure_dir = manuscript / "figures"
     ordinary_descendant(manuscript, figure_dir)
     inventory = {f"manuscript/figures/{path.name}" for path in figure_dir.iterdir()} if figure_dir.is_dir() else set()
-    admitted = assets | ({cover_asset} if cover_asset else set())
-    if cover_asset in assets or admitted != inventory or len(admitted) > 32:
+    admitted = assets | ({cover_asset} if cover_asset else set()) | evidence_assets
+    if cover_asset in assets or assets & evidence_assets or admitted != inventory or len(admitted) > 32:
         raise BuildError("figure inventory differs from the bounded set of named manuscript images")
     return {"labels": labels, "references": {name: sorted(keys) for name, keys in references.items()},
             "assets": sorted(assets)}, citations
@@ -426,12 +427,14 @@ def check_sources(project: Path) -> dict[str, Any]:
             raise BuildError(f"remote manuscript image is forbidden: {name}")
         sections[name] = text
         words += len(text.split())
-    numbering, cited = numbering_inventory(sections, manuscript, cover_asset=COVER_ASSET)
+    numbering, cited = numbering_inventory(
+        sections, manuscript, cover_asset=COVER_ASSET, evidence_assets=CANONICAL_PORTFOLIO_IMAGES,
+    )
     unknown = cited.difference(entries)
     if unknown:
         raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
     frontmatter = check_frontmatter(paper, sections, numbering)
-    for asset in (*numbering["assets"], COVER_ASSET):
+    for asset in (*numbering["assets"], COVER_ASSET, *sorted(CANONICAL_PORTFOLIO_IMAGES)):
         path = project / asset
         ordinary_descendant(manuscript, path)
         if not path.is_file() or path.stat().st_size > MAX_SOURCE_BYTES:
@@ -1176,17 +1179,11 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_snapshot)
     staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
-    from PIL import Image
-
     for name in preflight["numbering"]["assets"]:
         staged_figure = stage / "output/figures" / Path(name).name
         digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
         if digest != staged_hashes[name]:
             raise BuildError(f"figure input changed during staging: {name}")
-        if staged_figure.name in SUPPLEMENT_PREVIEWS:
-            with Image.open(stage / name, formats=("PNG",)) as canonical:
-                canonical.convert("L").save(staged_figure)
-            digest = sha256(staged_figure)
         staged_hashes[staged_figure.relative_to(stage).as_posix()] = digest
     sections = [manuscript / name for name in SECTIONS[:-1]]
     sections += [appendix, manuscript / SECTIONS[-1]]

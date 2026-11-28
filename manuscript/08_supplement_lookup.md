@@ -78,7 +78,7 @@ The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The ti
 
 : Median cost of each step, measured. A new process pays interpreter start, imports, and snapshot validation before its first lookup. {#tbl:lookup-phases}
 
-![Measured median time per operation on a logarithmic axis, from the receipt at commit 873b902da29c. The exact lookup of a decoded value is the red bar. Decoding one envelope and validating a snapshot are black. Sample counts per bar are in the preceding table. One machine and one interpreter; no service-level claim.](../output/figures/lookup-phases.png){#fig:lookup-phases width=92%}
+![Measured median time per operation on a logarithmic axis, from the receipt at commit 873b902da29c. The red point marks an exact lookup of an already-decoded value. The gray row measures full schema validation in isolation. The preceding table reports sample counts. These timings describe one machine and interpreter.](../output/figures/lookup-phases.png){#fig:lookup-phases width=95%}
 
 ```{=latex}
 \FloatBarrier
@@ -136,7 +136,7 @@ A learned index is a model of key geometry, which [@tbl:lookup-geometry] measure
 
 : Largest rank residual of the single uniform line of [@prop:uniform-residual], and the fraction of empty buckets in a prefix directory, measured. "Expected" columns are the uniform model's theoretical values. {#tbl:lookup-geometry}
 
-![Largest rank error of the uniform predictor against population size, on logarithmic axes. Points are measured populations. The dashed line is the theoretical expectation $0.87\sqrt{n}$ for independent uniform values, an analytic model. The pale line $n$ marks a predictor that carries no information. Each point is one deterministic population, so there is no sampling interval to show.](../output/figures/lookup-residuals.png){#fig:lookup-residuals width=88%}
+![Largest rank error of the uniform predictor against population size. Four panels share logarithmic axes. The dashed line is the theoretical expectation $0.87\sqrt{n}$ for independent uniform values. The solid line $n$ marks the no-information scale. Each point is one deterministic population.](../output/figures/lookup-residuals.png){#fig:lookup-residuals width=95%}
 
 ```{=latex}
 \FloatBarrier
@@ -173,7 +173,7 @@ Each structure below is built on the same sorted keys and checked against the di
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
-![Serialized bytes per key against p99 lookup time for each structure, measured in the receipt's run, at two population sizes. Dictionaries are red. Rank models use a declared error of eight positions. Points are medians of 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=92%}
+![Serialized bytes per key and p99 lookup latency for each exact structure at two derived population sizes, drawn on shared scales. Red marks the shipped hex dictionary. The research-size trace omits that dictionary. Rank models use a declared error of eight positions. Latencies are the medians of per-run p99 values from 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=95%}
 
 ```{=latex}
 \FloatBarrier
@@ -222,7 +222,7 @@ By [@def:lookup-amortization] the sidecar never repays its cost here, because th
 
 The package keeps its dictionary. The two phases worth engineering are decoding and admission, and neither is a lookup structure. Retaining the exact baseline is the outcome the promotion rule produces. The decision for a prospective mutable registry is separate and deferred until a workload exists.
 
-![Authority and fallback for one lookup. This diagram describes the experimental design, not a shipped feature. The validated registry snapshot is the only authority. An optional sidecar bound to the registry digest may narrow the search. When it is stale, damaged, over budget, or absent, a reason code is recorded and the exact path answers.](../output/figures/lookup-authority.png){#fig:lookup-authority width=88%}
+![Authority and fallback for one lookup. The package uses the validated registry's exact dictionary. An experimental sidecar can narrow the search after scope matches and must compare the complete value. When the sidecar is stale, damaged, over budget, or absent, the experimental resolver records the reason and uses the dictionary.](../output/figures/lookup-authority.png){#fig:lookup-authority width=95%}
 
 ```{=latex}
 \FloatBarrier

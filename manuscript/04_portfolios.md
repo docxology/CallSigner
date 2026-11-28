@@ -193,7 +193,7 @@ Start the Field request with INSPECT. Its task links add CHECKLIST and FIELD. CH
 
 [@fig:portfolio-views] compares the Full baseline with both packaged variants of Field and Review. The rosters intersect at CHECKLIST and FIELD. Including HARBOR, the two reduced graphs share three UUIDs and three directed edges. The union of their rosters is the full six-member roster, as in [@eq:portfolio-union].
 
-![Resolution of seven Harbor callsigns under five selected file pairs. Full has seven graph records and thirteen edges. Field retains four records and six edges, and Review retains six records and ten edges, including contains links in each count. Both modes of a view resolve its included UUIDs. The full registry in each graph-only view still maps omitted values to UUIDs. The paired subset inventory misses those values at the registry lookup. All outcomes preserve the original envelopes at the fixture instant, 2026-11-17T12:00:00Z.](../output/figures/portfolio-views.png){#fig:portfolio-views width=98%}
+![The matrix probes the same seven Harbor callsigns against five pinned pairs at 2026-11-17T12:00:00Z. Within Field and Review, graph-only packaging returns UUIDs for omitted graph records, and paired packaging produces registry misses for those callsigns. Full has seven graph records and thirteen edges. Field retains four records and six edges, and Review retains six records and ten edges. The counts include contains edges, and all three surfaces agree.](../output/figures/portfolio-views.png){#fig:portfolio-views width=98%}
 
 | Probe | Full resolution | Field resolution | Review resolution |
 |---|---|---|---|
@@ -224,7 +224,7 @@ python examples/portfolios/replay.py --check
 
 **Disclosure in the reported outcomes.** Apply [@eq:portfolio-observation] to a uniform draw over the seven Harbor UUIDs at the fixture instant. The observer sees a typed hit or a common miss and knows the complete seven-UUID catalogue. Full gives constant success. Field splits the catalogue into four hits and three misses, and Review splits it into six hits and one miss. Observing both flags for the same identity gives three classes of sizes three, one, and three, corresponding to success in both views, Field only, and Review only. The joint report yields 1.449 bits under this model.
 
-![Status-only observation classes on the known seven-UUID Harbor catalogue under a uniform draw. Full gives one class of seven and 0 bits. Field gives classes of four and three and 0.985 bits. Review gives classes of six and one and 0.592 bits. The pair of flags for the same UUID gives classes of three, one, and three and 1.449 bits. All failure stages map to one miss. These values are evaluations of the specified model.](../output/figures/portfolio-information.png){#fig:portfolio-information width=98%}
+![Blocks group equally likely Harbor identities that give the same report. Full gives one class of seven and 0 bits. Field gives classes of four and three and 0.985 bits. Review gives classes of six and one and 0.592 bits. The two flags for the same UUID give classes of three, one, and three and 1.449 bits. Each failure stage maps to the same miss. The one-guess column gives the mean success probability.](../output/figures/portfolio-information.png){#fig:portfolio-information width=98%}
 
 By [@eq:portfolio-joint-observation], Review adds 0.464 bits after Field, and Field adds 0.857 bits after Review. The sum of the separate reports' information exceeds the joint result by 0.128 bits.
 
@@ -262,4 +262,4 @@ For a fair draw between the two graph titles in [@tbl:portfolio-visual-witness],
 
 : Exact one-guess success and rounded Shannon information for the same Harbor binary outcome classes under two declared priors. Full returns a constant hit. Under a uniform prior Field carries more Shannon information than Review. Under the inspection-heavy prior Review carries more. The observer receives outcome flags only, as in [@fig:portfolio-information]. {#tbl:prior-sensitive-disclosure}
 
-![Observed Harbor status flags under two identity priors. Left, Shannon information in bits. Right, probability of a correct single guess. Field reveals more bits with equal weights and Review reveals more under the declared inspection-heavy prior. Both panels use the same lookup outcomes.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}
+![Changing the prior reverses the Shannon information ordering of Field and Review. Field yields more bits under a uniform draw, and Review yields more under the inspection-heavy prior. The right panel gives the mean probability of a correct single guess. Both panels use the same Harbor lookup flags.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}

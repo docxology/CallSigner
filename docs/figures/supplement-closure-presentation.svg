@@ -1,0 +1,48 @@
+<!-- Presentation PNG SHA-256 324d0d312b9beefae95786501c6449e6f734b8aed44df6912bb891eb6d98b9ec -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="471" viewBox="0 0 1120 471"
+     role="img" aria-labelledby="title desc">
+<title id="title">Field dependency closure</title>
+<desc id="desc">2026-11-17 12:00 UTC. Columns in order are FULL, FIELD PAIRED. HARBOR reads Typed, Typed. INSPECT reads Typed, Typed. CHECKLIST reads Typed, Typed. FIELD reads Typed, Typed. PUBLISH reads Typed, Absent. The Field pair keeps INSPECT and both dependency targets. Canonical PNG SHA-256 ebb2f5e1c45c6cfa1696a710d1bfa455ae7b925bbc50fae95262baf11a5a4a55. This figure is a separate presentation.</desc>
+<style>
+text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
+.title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
+.detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
+.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
+.rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="48" class="title">Field dependency closure</text>
+<text x="32" y="78" class="detail">Checked portfolio at 2026-11-17 12:00 UTC · harbor/7</text>
+<text x="32" y="121" class="column">Envelope row</text>
+<text x="513" y="101" class="column" text-anchor="middle">FULL</text>
+<text x="513" y="125" class="detail" text-anchor="middle">5 of 5 typed</text>
+<text x="896" y="101" class="column" text-anchor="middle">FIELD PAIRED</text>
+<text x="896" y="125" class="detail" text-anchor="middle">4 of 5 typed</text>
+<path d="M32 132H1088" class="rule"/>
+<text x="45" y="162" class="label">HARBOR</text>
+<text x="513" y="162" class="value typed" text-anchor="middle">Typed project</text>
+<text x="896" y="162" class="value typed" text-anchor="middle">Typed project</text>
+<path d="M32 177H1088" class="rule"/>
+<text x="45" y="207" class="label">INSPECT</text>
+<text x="513" y="207" class="value typed" text-anchor="middle">Typed task</text>
+<text x="896" y="207" class="value typed" text-anchor="middle">Typed task</text>
+<path d="M32 222H1088" class="rule"/>
+<text x="45" y="252" class="label">CHECKLIST</text>
+<text x="513" y="252" class="value typed" text-anchor="middle">Typed document</text>
+<text x="896" y="252" class="value typed" text-anchor="middle">Typed document</text>
+<path d="M32 267H1088" class="rule"/>
+<text x="45" y="297" class="label">FIELD</text>
+<text x="513" y="297" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="896" y="297" class="value typed" text-anchor="middle">Typed entity</text>
+<rect x="32" y="312" width="1056" height="45" class="row-focus"/>
+<rect x="32" y="312" width="5" height="45" fill="#a12427"/>
+<path d="M32 312H1088" class="rule"/>
+<text x="45" y="342" class="label focus">PUBLISH</text>
+<text x="513" y="342" class="value typed" text-anchor="middle">Typed task</text>
+<text x="896" y="342" class="value" text-anchor="middle">Absent</text>
+<path d="M32 357H1088" class="rule"/>
+<text x="32" y="390" class="evidence">The Field pair keeps INSPECT and both dependency targets.</text>
+<text x="32" y="429" class="digest">Canonical PNG SHA-256 begins ebb2f5e1c45c6cfa</text>
+<text x="32" y="456" class="detail">Presentation derived from checked JSON. The fixture receipt gives the full canonical digest.</text>
+</svg>
