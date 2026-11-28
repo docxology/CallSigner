@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from callsigner.codec import decode, derive, derive_value, encode  # noqa: E402
+from callsigner.limits import MAX_REGISTRY_BYTES, MAX_REGISTRY_ENTRIES  # noqa: E402
 from callsigner.registry import Registry  # noqa: E402
 
 
@@ -40,19 +41,29 @@ def measure(operation, count):
 
 
 def benchmark(entries=10000, samples=1000):
-    if type(entries) is not int or not 1 <= entries <= 100000:
-        raise ValueError("entries must be an integer from 1 to 100000")
     if type(samples) is not int or not 1 <= samples <= 10000:
         raise ValueError("samples must be an integer from 1 to 10000")
     seed = bytes(range(32))
     base = UUID("01890f3e-7c00-7000-8000-000000000000").int
-    identities = [str(UUID(int=base + i + 1)) for i in range(entries)]
-    records = [{"canonical_id": identity, "callsign": f"BENCH-{i:05d}",
+
+    def entry(index):
+        identity = str(UUID(int=base + index + 1))
+        return {"canonical_id": identity, "callsign": f"BENCH-{index:05d}",
                 "code_value": derive_value(seed, identity, namespace="bench", epoch=1).hex()}
-               for i, identity in enumerate(identities)]
+
     value = {"format": "callsigner-registry", "schema_version": "1.0.0", "namespace": "bench",
              "version": "1.0.0", "epoch": 1, "generated": "2026-01-01T00:00:00Z",
-             "expires": "2027-01-01T00:00:00Z", "entries": records}
+             "expires": "2027-01-01T00:00:00Z", "entries": []}
+    first = entry(0)
+    # The fixture entries are fixed-width ASCII and canonical entries include empty tags.
+    header_bytes = len(json.dumps(value, separators=(",", ":")))
+    entry_bytes = len(json.dumps({**first, "tags": []}, separators=(",", ":")))
+    capacity = min(MAX_REGISTRY_ENTRIES, (MAX_REGISTRY_BYTES - header_bytes + 1) // (entry_bytes + 1))
+    if type(entries) is not int or not 1 <= entries <= capacity:
+        raise ValueError(f"entries must be an integer from 1 to {capacity} for this benchmark fixture")
+    records = [first] + [entry(index) for index in range(1, entries)]
+    identities = [record["canonical_id"] for record in records]
+    value["entries"] = records
     start = time.perf_counter_ns()
     registry = Registry.from_dict(value)
     validation_ns = time.perf_counter_ns() - start
@@ -87,7 +98,9 @@ def source_binding():
     def git(*args):
         return subprocess.run(["git", "-C", str(ROOT), *args], stdin=subprocess.DEVNULL,
                               capture_output=True, text=True, check=True, timeout=10).stdout
-    commit = git("rev-parse", "HEAD").strip()
+    if Path(git("rev-parse", "--show-toplevel").rstrip("\n")).resolve() != ROOT.resolve():
+        raise ValueError("benchmark requires its own Git checkout")
+    commit = git("rev-parse", "--verify", "HEAD").strip()
     if git("status", "--porcelain", "--untracked-files=all").strip():
         raise ValueError("benchmark requires a clean committed source tree")
     hashes = {}
@@ -108,10 +121,13 @@ def main(argv=None):
     output = args.output.resolve()
     if not output.is_relative_to((ROOT / "build").resolve()):
         p.error("output must be below this checkout's ignored build directory")
-    if output.exists() and any(output.iterdir()):
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
         p.error("output must be new or empty")
     before = source_binding()
-    report = benchmark(args.entries, args.samples)
+    try:
+        report = benchmark(args.entries, args.samples)
+    except ValueError as error:
+        p.error(str(error))
     if source_binding() != before:
         raise ValueError("benchmark source changed during measurement")
     report["source_commit"], report["source_sha256"] = before

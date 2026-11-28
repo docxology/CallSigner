@@ -281,7 +281,13 @@ def test_source_symlink_is_not_followed(tmp_path: Path) -> None:
         RENDER.check_sources(project)
 
 
-@pytest.mark.parametrize("payload", [b'{"source_commit":"' + b"a" * 40 + b'","tests":NaN}', b'{"source_commit":"' + b"a" * 40 + b'","tests":1e999}', b'{"source_commit":"a","source_commit":"b"}', b"\xff"])
+@pytest.mark.parametrize("payload", [
+    b'{"source_commit":"' + b"a" * 40 + b'","tests":NaN}',
+    b'{"source_commit":"' + b"a" * 40 + b'","tests":1e999}',
+    b'{"source_commit":' + b"1" * 40 + b'}',
+    b'{"source_commit":"a","source_commit":"b"}',
+    b"\xff",
+])
 def test_invalid_evidence_is_not_imported(tmp_path: Path, payload: bytes) -> None:
     path = tmp_path / "evidence.json"
     path.write_bytes(payload)
@@ -305,17 +311,21 @@ def test_oversized_report_is_rejected_before_parse(tmp_path: Path) -> None:
 
 def test_absent_report_is_explicit_in_evidence_appendix(tmp_path: Path) -> None:
     path = tmp_path / "appendix.md"
-    assert RENDER.evidence_appendix(path, None, "a" * 40) is None
+    assert RENDER.evidence_appendix(path, None) is None
     assert "No measured execution report was supplied" in path.read_text()
 
 
 def test_report_import_is_bound_to_exact_bytes_and_source(tmp_path: Path) -> None:
     report = tmp_path / "report.json"
-    report.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"passed": 17}}))
+    original = json.dumps({"source_commit": "a" * 40, "tests": {"passed": 17}}).encode()
+    report.write_bytes(original)
+    snapshot = RENDER.validate_report(report, "a" * 40)
+    report.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"passed": 23}}))
     appendix = tmp_path / "appendix.md"
-    result = RENDER.evidence_appendix(appendix, report, "a" * 40)
-    assert result == {"sha256": RENDER.sha256(report), "source_commit": "a" * 40}
-    assert "caller-supplied" in appendix.read_text()
+    result = RENDER.evidence_appendix(appendix, snapshot)
+    assert result == {"sha256": hashlib.sha256(original).hexdigest(), "source_commit": "a" * 40}
+    content = appendix.read_text()
+    assert "caller-supplied" in content and '"passed": 17' in content
 
 
 def test_html_asset_check_distinguishes_assets_from_citations() -> None:

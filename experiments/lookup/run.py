@@ -542,10 +542,20 @@ def source_binding() -> tuple[str, bool]:
         return subprocess.run(["git", "-C", str(ROOT), *arguments], stdin=subprocess.DEVNULL,
                               capture_output=True, text=True, check=True, timeout=30).stdout
     try:
-        return git("rev-parse", "HEAD").strip(), not git("status", "--porcelain").strip()
+        if Path(git("rev-parse", "--show-toplevel").rstrip("\n")).resolve() == ROOT.resolve():
+            return (git("rev-parse", "--verify", "HEAD").strip(),
+                    not git("status", "--porcelain", "--untracked-files=all").strip())
     except (OSError, subprocess.SubprocessError):
-        # An unpacked source distribution has no commit to bind to.
-        return "not-a-git-checkout", False
+        pass
+    # An unpacked source distribution has no commit of its own, even under another repository.
+    return "not-a-git-checkout", False
+
+
+def write_receipt(target: Path, report: dict) -> None:
+    with tempfile.TemporaryDirectory(prefix=".receipt-", dir=target.parent) as directory:
+        pending = Path(directory) / target.name
+        pending.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        pending.replace(target)
 
 
 def main(argv=None) -> int:
@@ -607,12 +617,11 @@ def main(argv=None) -> int:
             "discovery": discovery_study(min(largest, 5000), runs),
         }
     report["wall_seconds"] = round(time.time() - started, 1)
-    again, still_clean = source_binding()
-    report["source_unchanged"] = (again, still_clean) == (commit, clean)
+    report["source_unchanged"] = clean and source_binding() == (commit, True)
+    if not report["source_unchanged"] and not arguments.allow_dirty:
+        parser.error("source changed during measurements")
     target = output / "measurements.json"
-    pending = target.with_suffix(".pending")
-    pending.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    pending.replace(target)
+    write_receipt(target, report)
     print(json.dumps({"written": str(target), "wall_seconds": report["wall_seconds"],
                       "source_commit": commit, "source_clean": clean}))
     return 0

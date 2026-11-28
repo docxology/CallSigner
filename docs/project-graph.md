@@ -25,15 +25,16 @@ The graph admits up to 10,000 records, 256 outbound edges per record, and 2 MiB 
 
 The [command reference](cli.md) and [Python API](python-api.md) describe the interfaces and failure modes.
 
-The CLI uses two trusted pins and one explicit validity decision. It checks the selected registry's freshness before returning a project result. Set `--at` to a fixed UTC instant for a reproducible freshness decision. Without it, the CLI uses current UTC.
-
 | Command | Result |
 | --- | --- |
 | `callsigner project schema` | Bundled graph JSON Schema |
+| `callsigner project canonicalize FILE` | Canonical graph bytes for packaging and digest calculation |
 | `callsigner project validate` | Validated graph and registry pins, context, freshness and counts |
 | `callsigner project resolve CODE` | Record and typed relations, plus member records for a project |
 
-The last two commands require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, while the graph's internal registry pin prevents accidental pairing with a different snapshot. Editing a title or relation requires a new graph digest. Use the same snapshots, pins, and validity instant to reproduce the lookup.
+For offline packaging, run `callsigner project canonicalize FILE --registry FILE --sha256 PIN` and hash the exact output bytes with SHA-256. The command validates the graph's internal registry binding and accepts `--graph-sha256 PIN` to verify an existing graph digest. Canonicalization is independent of the registry's validity interval. Editing a title or relation requires a new graph digest.
+
+Both `project validate` and `project resolve` require `--registry`, `--sha256`, `--graph`, and `--graph-sha256`. Acquire both expected digests from a source trusted for the selection. The fixture uses published example pins. Matching a pin establishes content equality, and the graph's internal registry pin binds the graph to that registry snapshot. Both commands check registry freshness at the current UTC time by default. Supply the same snapshots, pins, and fixed `--at` time to reproduce a lookup.
 
 In Python, construct a validated immutable graph with `ProjectGraph.from_json(payload, registry=registry, expected_sha256=graph_digest)`. Use `resolve(code)` for the registry-to-graph join, `record(canonical_id)` for direct lookup, and `members(project_id)` for the project view. These methods are deterministic and do not read the clock. Call `registry.check_freshness(at)` where the application decides which as-of time it trusts.
 
