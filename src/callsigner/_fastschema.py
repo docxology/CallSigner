@@ -18,7 +18,7 @@ for every input.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 import re
 from typing import Any
 
@@ -29,14 +29,16 @@ KEYWORDS = frozenset({
     "uniqueItems", "format", "not", "$ref",
 })
 _REFERENCE = re.compile(r"#/\$defs/([A-Za-z][A-Za-z0-9]*)\Z")
+_DRAFT_2020_12 = "https://json-schema.org/draft/2020-12/schema"
 Check = Callable[[Any], bool]
+FormatCheck = Callable[[str], bool]
 
 
 class UnsupportedSchema(ValueError):
     """The schema uses a keyword or shape this module does not compile."""
 
 
-def compile_acceptor(schema: dict, formats: dict[str, Callable[[str], bool]] | None = None) -> Check:
+def compile_acceptor(schema: dict, formats: Mapping[str, FormatCheck | None] | None = None) -> Check:
     """Compile ``schema``. ``formats`` maps each asserted format name to its checker.
 
     A format that the full validator asserts must be supplied here. A format
@@ -46,6 +48,8 @@ def compile_acceptor(schema: dict, formats: dict[str, Callable[[str], bool]] | N
     formats = formats or {}
     if type(schema) is not dict:
         raise UnsupportedSchema("boolean and non-object schemas are not supported")
+    if schema.get("$schema", _DRAFT_2020_12) not in (_DRAFT_2020_12, _DRAFT_2020_12 + "#"):
+        raise UnsupportedSchema("only Draft 2020-12 schemas are supported")
     definitions = schema.get("$defs", {})
     if type(definitions) is not dict:
         raise UnsupportedSchema("$defs must be an object")
@@ -82,9 +86,13 @@ def compile_acceptor(schema: dict, formats: dict[str, Callable[[str], bool]] | N
             return lambda value: type(value) is str and value not in banned
         raise UnsupportedSchema("unsupported not")
 
-    def build(node) -> Check:
+    def build(node, *, root: bool = False) -> Check:
         if type(node) is not dict:
             raise UnsupportedSchema("boolean and non-object schemas are not supported")
+        if not root and ("$id" in node or "$schema" in node):
+            # A nested resource can change the meaning of a local reference
+            # or select another dialect. This compiler resolves root $defs only.
+            raise UnsupportedSchema("nested schema resources are not supported")
         unknown = set(node) - KEYWORDS - ANNOTATIONS
         if unknown:
             raise UnsupportedSchema(f"unsupported keyword: {sorted(unknown)[0]}")
@@ -185,4 +193,4 @@ def compile_acceptor(schema: dict, formats: dict[str, Callable[[str], bool]] | N
             return checks[0]
         return lambda value: all(check(value) for check in checks)
 
-    return build(schema)
+    return build(schema, root=True)

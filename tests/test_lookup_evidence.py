@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import runpy
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = runpy.run_path(str(ROOT / "scripts/generate_lookup_evidence.py"))
 
@@ -27,6 +29,15 @@ def test_receipt_is_source_bound_and_asserted():
     assert all(item["one_more_entry"]["observation"] == "rejected" for item in receipt["capacity"])
     classes = {item["corpus_class"] for item in receipt["workloads"]}
     assert classes == {"registry", "research"}
+
+
+def test_unbound_receipt_is_refused_before_rendering(tmp_path):
+    path = tmp_path / "measurements.json"
+    schema = "callsigner-lookup-measurements-v1"
+    path.write_text(json.dumps({"schema": schema, "source_commit": "a" * 40,
+                               "source_clean": True, "source_unchanged": False}))
+    with pytest.raises(ValueError, match="clean source commit unchanged"):
+        GENERATOR["read_receipt"](path, schema)
 
 
 def test_template_holds_no_measured_numerals():

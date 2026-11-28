@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import lru_cache, partial
 import hashlib
 import hmac
 from importlib.resources import files
@@ -16,13 +16,14 @@ from typing import Any
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError, ValidationError
 
-from ._fastschema import UnsupportedSchema, compile_acceptor
+from ._fastschema import Check, UnsupportedSchema, compile_acceptor
 from .codec import Code
 from .errors import ProjectGraphError
 from .limits import MAX_PROJECT_GRAPH_BYTES
-from .registry import Registry, _canonical_bytes, _duplicate_free_object
+from .registry import Registry, _canonical_bytes, _duplicate_free_object, _plain_json
 
 _DIGEST = re.compile(r"[0-9a-f]{64}")
+_NUMBER_ERROR = "project graph JSON does not use numeric fields or nonfinite extensions"
 _EDGE_KINDS = {
     "contains": {("project", "task"), ("project", "document"), ("project", "entity")},
     "uses": {("task", "document")},
@@ -49,50 +50,53 @@ def _validator() -> Draft202012Validator:
 
 
 @lru_cache(maxsize=1)
-def _acceptor():
+def _acceptor() -> Check | None:
     """Fast acceptance compiled from the packaged schema, or ``None`` to always validate fully."""
     try:
         # The full validator asserts no formats for graphs, so none is declared here.
-        return compile_acceptor(project_graph_schema())
+        return compile_acceptor(_validator().schema)
     except UnsupportedSchema:
         return None
 
 
 def _refuse_number(_: str) -> Any:
-    raise ProjectGraphError("project graph JSON does not use numeric fields or nonfinite extensions")
+    raise ProjectGraphError(_NUMBER_ERROR)
 
 
-def _parse(payload: str | bytes) -> dict[str, Any]:
+def _parse(payload: str | bytes) -> Any:
     if type(payload) not in (str, bytes):
         raise ProjectGraphError("project graph input must be UTF-8 bytes or text")
     if len(payload) > MAX_PROJECT_GRAPH_BYTES:
         raise ProjectGraphError("project graph exceeds the 2 MiB input limit")
     try:
-        raw = payload.encode("utf-8", errors="strict") if type(payload) is str else payload
-        if len(raw) > MAX_PROJECT_GRAPH_BYTES:
-            raise ProjectGraphError("project graph exceeds the 2 MiB input limit")
-        text = raw.decode("utf-8", errors="strict")
+        if type(payload) is str:
+            text = payload
+            if not text.isascii() and len(text.encode("utf-8")) > MAX_PROJECT_GRAPH_BYTES:
+                raise ProjectGraphError("project graph exceeds the 2 MiB input limit")
+        else:
+            text = payload.decode("utf-8")
         if text.startswith("\ufeff"):
             raise ProjectGraphError("a UTF-8 BOM is not part of the project graph format")
-        data = json.loads(
+        return json.loads(
             text,
-            object_pairs_hook=_duplicate_free_object,
+            object_pairs_hook=partial(_duplicate_free_object, error_type=ProjectGraphError),
             parse_constant=_refuse_number,
             parse_int=_refuse_number,
             parse_float=_refuse_number,
         )
     except ProjectGraphError:
         raise
-    except (ValueError, RecursionError) as exc:
-        raise ProjectGraphError("project graph input is not valid bounded UTF-8 JSON data") from exc
-    accept = _acceptor()
-    if accept is None or not accept(data):
-        try:
-            _validator().validate(data)
-        except ValidationError as exc:
-            # Keep raw document content out of operator-facing diagnostics.
-            raise ProjectGraphError("project graph does not conform to its schema") from exc
-    return data
+    except (ValueError, RecursionError):
+        raise ProjectGraphError("project graph input is not valid bounded UTF-8 JSON data") from None
+
+
+def _validate_load_options(registry: Registry, expected_sha256: str | None) -> None:
+    if not isinstance(registry, Registry):
+        raise ProjectGraphError("project graph requires a validated registry snapshot")
+    if expected_sha256 is not None and (
+        type(expected_sha256) is not str or _DIGEST.fullmatch(expected_sha256) is None
+    ):
+        raise ProjectGraphError("expected graph digest must be 64 lowercase hexadecimal characters")
 
 
 @dataclass(frozen=True, slots=True, order=True)
@@ -150,7 +154,7 @@ def _validate_relations(by_id: Mapping[str, ProjectRecord]) -> None:
 
 @dataclass(frozen=True, slots=True)
 class ProjectGraph:
-    """An immutable sidecar bound to a supplied Registry. Construct with from_json."""
+    """An immutable sidecar bound to a registry. Construct with from_json or from_dict."""
 
     registry_sha256: str
     sha256: str
@@ -168,29 +172,59 @@ class ProjectGraph:
         expected_sha256: str | None = None,
     ) -> ProjectGraph:
         """Validate a bounded graph and optionally compare its canonical digest to a pin."""
-        if not isinstance(registry, Registry):
-            raise ProjectGraphError("project graph requires a validated registry snapshot")
-        if expected_sha256 is not None and (
-            type(expected_sha256) is not str or _DIGEST.fullmatch(expected_sha256) is None
-        ):
-            raise ProjectGraphError("expected graph digest must be 64 lowercase hexadecimal characters")
-        data = _parse(payload)
+        _validate_load_options(registry, expected_sha256)
+        return cls._from_document(_parse(payload), registry, expected_sha256)
+
+    @classmethod
+    def from_dict(
+        cls,
+        mapping: Mapping[str, Any],
+        *,
+        registry: Registry,
+        expected_sha256: str | None = None,
+    ) -> ProjectGraph:
+        """Validate and isolate an in-memory graph with the same canonical form as JSON."""
+        _validate_load_options(registry, expected_sha256)
+        if not isinstance(mapping, Mapping):
+            raise ProjectGraphError("project graph root must be an object")
+        try:
+            data = _plain_json(
+                mapping, max_bytes=MAX_PROJECT_GRAPH_BYTES, error_type=ProjectGraphError,
+                label="project graph", numeric_error=_NUMBER_ERROR,
+            )
+        except ProjectGraphError:
+            raise
+        except (ValueError, TypeError, RecursionError):
+            raise ProjectGraphError("project graph input is not valid bounded UTF-8 JSON data") from None
+        return cls._from_document(data, registry, expected_sha256)
+
+    @classmethod
+    def _from_document(
+        cls, data: Any, registry: Registry, expected_sha256: str | None,
+    ) -> ProjectGraph:
+        accept = _acceptor()
+        if accept is None or not accept(data):
+            try:
+                _validator().validate(data)
+            except ValidationError:
+                # Keep raw document content out of operator-facing diagnostics.
+                raise ProjectGraphError("project graph does not conform to its schema") from None
         if not hmac.compare_digest(data["registry_sha256"], registry.sha256):
             raise ProjectGraphError("project graph does not identify the supplied registry snapshot")
-        identities = {entry.canonical_id: entry for entry in registry.entries}
         by_id: dict[str, ProjectRecord] = {}
         for item in data["records"]:
             key, title = item["canonical_id"], item["title"]
             if key in by_id:
                 raise ProjectGraphError("duplicate canonical identity in project graph")
-            if key not in identities:
+            identity = registry._identity(key)
+            if identity is None:
                 raise ProjectGraphError("project record is missing from the supplied registry")
             if not title.isprintable() or title.strip() != title:
                 raise ProjectGraphError("project titles must use printable text without surrounding space")
             edges = tuple(sorted(ProjectRelation(**edge) for edge in item["relations"]))
             if len(edges) != len(set(edges)):
                 raise ProjectGraphError("duplicate relation in project record")
-            by_id[key] = ProjectRecord(key, item["kind"], title, identities[key].callsign, edges)
+            by_id[key] = ProjectRecord(key, item["kind"], title, identity.callsign, edges)
         _validate_relations(by_id)
         records = tuple(by_id[key] for key in sorted(by_id))
         canonical = _canonical_bytes({
@@ -212,8 +246,10 @@ class ProjectGraph:
 
     def record(self, canonical_id: str) -> ProjectRecord:
         """Look up one graph record by its canonical identity."""
-        if type(canonical_id) is str and canonical_id in self._by_id:
-            return self._by_id[canonical_id]
+        if type(canonical_id) is str:
+            record = self._by_id.get(canonical_id)
+            if record is not None:
+                return record
         raise ProjectGraphError("identity is not present in this project graph")
 
     def resolve(self, code: str) -> ProjectRecord:

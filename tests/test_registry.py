@@ -2,9 +2,10 @@
 
 from copy import deepcopy
 from dataclasses import FrozenInstanceError
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, tzinfo
 import hashlib
 import json
+from traceback import format_exception
 
 import pytest
 
@@ -210,6 +211,30 @@ def test_freshness_requires_an_explicit_aware_utc_clock(document, now):
         Registry.from_dict(document).check_freshness(now)
 
 
+def test_freshness_samples_a_custom_utc_offset_once(document):
+    class Clock(tzinfo):
+        calls = 0
+
+        def utcoffset(self, _now):
+            self.calls += 1
+            return timedelta(0)
+
+    clock = Clock()
+    now = datetime(2026, 11, 17, tzinfo=clock)
+    Registry.from_dict(document).check_freshness(now)
+    assert clock.calls == 1
+
+
+def test_invalid_timezone_uses_a_registry_error(document):
+    class InvalidOffset(tzinfo):
+        def utcoffset(self, _now):
+            return 0
+
+    now = datetime(2026, 11, 17, tzinfo=InvalidOffset())
+    with pytest.raises(RegistryError, match="timezone-aware UTC time"):
+        Registry.from_dict(document).check_freshness(now)
+
+
 @pytest.mark.parametrize("payload", [
     b"\xff", b"\xef\xbb\xbf{}", "\ufeff{}", "", "[]", "null", "true", "{} trailing",
     '{"epoch":7,"epoch":8}', '{"entry":{"tags":[],"tags":[]}}',
@@ -282,6 +307,34 @@ def test_canonical_limit_is_applied_independently(document, monkeypatch):
     monkeypatch.setattr(module, "MAX_REGISTRY_BYTES", normalized_length - 1)
     with pytest.raises(RegistryError, match="canonical-data"):
         Registry.from_json(source)
+
+
+def test_canonical_limit_accepts_exact_normalized_size(document, monkeypatch):
+    import callsigner.registry as module
+
+    registry = Registry.from_dict(document)
+    monkeypatch.setattr(module, "MAX_REGISTRY_BYTES", len(registry.to_json()))
+    assert Registry.from_dict(document).to_json() == registry.to_json()
+    assert Registry.from_json(registry.to_json()).sha256 == registry.sha256
+
+
+def test_repeated_mapping_values_fit_under_the_same_copy_budget(monkeypatch):
+    import callsigner.registry as module
+
+    monkeypatch.setattr(module, "MAX_REGISTRY_BYTES", 100)
+    repeated = {"value": "x" * 20}
+    # Repeated mappings cost the same as separate copies. Once the byte limit
+    # is certain to be exceeded, later opaque values need not be visited.
+    with pytest.raises(RegistryError, match="canonical-data"):
+        Registry.from_dict({"unexpected": [repeated] * 5, "other": object()})
+
+
+def test_schema_error_traceback_omits_registry_values(document):
+    private_value = "private input that should stay out of diagnostics"
+    document["entries"][0]["callsign"] = private_value
+    with pytest.raises(RegistryError, match="does not conform") as raised:
+        Registry.from_dict(document)
+    assert private_value not in "".join(format_exception(raised.value))
 
 
 def test_entry_count_limit_refuses_before_ambiguous_duplicate_handling(document):
@@ -369,3 +422,26 @@ def test_diff_is_read_only_and_rejects_unrelated_namespace(document):
     for operation in (diff_registries, validate_update):
         with pytest.raises(RegistryError):
             operation(old, {})
+
+
+def test_diff_orders_each_group_by_uuid_with_unsorted_sources(document):
+    def binding(index):
+        return {
+            "canonical_id": f"019a8c00-0000-7000-8000-{index:012x}",
+            "callsign": f"BEFORE-{index}",
+            "code_value": f"{index:032x}",
+        }
+
+    def revised(index):
+        return {**binding(index), "callsign": f"AFTER-{index}"}
+
+    old = Registry.from_dict({**document, "entries": [binding(i) for i in (7, 4, 1, 3, 2)]})
+    new = Registry.from_dict(update_document(document, epoch=8, entries=[
+        binding(6), revised(4), binding(7), revised(3), binding(5),
+    ]))
+
+    validate_update(old, new)
+    diff = diff_registries(old, new)
+    assert [item["callsign"] for item in diff["removed"]] == ["BEFORE-1", "BEFORE-2"]
+    assert [item["callsign"] for item in diff["added"]] == ["BEFORE-5", "BEFORE-6"]
+    assert [item["after"]["callsign"] for item in diff["changed"]] == ["AFTER-3", "AFTER-4"]

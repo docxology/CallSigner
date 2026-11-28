@@ -31,10 +31,10 @@ This is the shape of the existing `callsigner-standalone-example-v1` receipts wi
 
 ## Rules
 
-- **Paths** are relative, use `/`, and contain no `..`, no leading `/`, and no symlinks. A verifier resolves each path inside the bundle directory and refuses anything that escapes it.
+- **Paths** identify regular files inside the bundle and use `/` between components. The verifier rejects absolute paths, dot segments, symlinks, and trailing slashes.
 - **Limits.** The manifest is at most 64 KiB. A bundle lists at most 64 files. Each registry and graph keeps its own package limit. Documents are at most 1 MiB each.
 - **Canonical form.** Sorted keys, compact separators, UTF-8, no trailing newline in the digested form.
-- **Self-reference.** The manifest lists every file except itself.
+- **Inventory.** The manifest pins every file it makes a claim about and omits its own filename.
 - **Pins.** A column's registry and graph digests are canonical digests, as the package defines them. A document digest is over raw bytes.
 - **Trusted pins.** The manifest's own digest reaches the recipient through a channel they already trust: a signed release, a reviewed commit, or a value read aloud. Digests inside an unauthenticated manifest only show internal consistency.
 
@@ -50,11 +50,11 @@ This is the shape of the existing `callsigner-standalone-example-v1` receipts wi
 | PNG and JSON digests of an export | No | They are functions of the selected columns, rows, and time |
 | Freshness | No | It depends on the evaluation time and each registry's validity interval |
 
-A verifier therefore rechecks the last four for every view. The standalone cases show this: the same citation is `verified` in one column and `unavailable` in another.
+The generic manifest verifier checks the listed file hashes, each column's snapshot pins and scope, and registry freshness at the stated UTC instant. The reported citation statuses are claims carried by the manifest. The standalone replay also checks the locator, quotation, source link, typed roles and edges, and reproduces the portfolio JSON and PNG. A full view reports `verified` where a reduced view can report `unavailable`.
 
 ## Failure vectors
 
-`manifest.verify` rejects each of the following with a stable code. `tests/test_extensions.py` exercises every row on the Workshop bundle.
+The manifest verifier and standalone replay exercise the following cases.
 
 | Vector | Covered today |
 | --- | --- |
@@ -64,6 +64,7 @@ A verifier therefore rechecks the last four for every view. The standalone cases
 | A graph bound to another registry | `tests/test_lookup_core.py` |
 | A missing typed record, reported as `unavailable` | `tests/test_case_portfolios.py` |
 | A missing edge between present records | `tests/test_example_citations.py` |
+| A duplicate column label, impossible timestamp, or expired selected registry | `tests/test_extensions.py` |
 | A path with `..`, a leading `/`, or a dot segment; a symlink; a manifest over 64 KiB; more than 64 files; a manifest that lists itself; a non-canonical or duplicate-key manifest; a wrong format string; a scope that differs from a column's registry | `tests/test_extensions.py` |
 
 ## Relation to existing receipts

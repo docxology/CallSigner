@@ -48,6 +48,11 @@ copy pass allows at most 16 nesting levels; the accepted schema itself is much
 shallower. All malformed-input errors use `RegistryError` or its
 `CollisionError` subclass and do not reproduce arbitrary input values.
 
+`Registry.from_dict()` copies caller-owned mappings within the same canonical
+byte budget. Each occurrence of a shared value counts toward the copied tree's
+size. The copy stops when the tree is already too large to encode within the
+limit, and an exact byte check follows for completed copies.
+
 The runtime applies the bundled schema with `Draft202012Validator` and an
 explicit `FormatChecker`. `registry_format_checker()` supplies the exact UTC
 timestamp assertion through the standard library, so correctness does not depend
