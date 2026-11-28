@@ -192,8 +192,9 @@ artifact = build_export(
 )
 metadata = json.loads(artifact.metadata)
 assert metadata["rows"][0]["cells"][0]["callsign"] == "HARBOR"
+assert artifact.metadata_sha256 == sha256(artifact.metadata).hexdigest()
 assert metadata["png"]["sha256"] == artifact.png_sha256 == sha256(artifact.png).hexdigest()
 print(artifact.png_sha256)
 ~~~
 
-Run this from the checkout or source archive root. The fixture supplies known digests. A deployment supplies corresponding expected digests from its trusted selection channel. The builder takes a whole-second aware UTC `datetime`, checks graph binding and freshness, and returns a `PortfolioExport` whose `metadata` and `png` values are immutable bytes. It also exposes `png_sha256`, `width`, and `height`. Supply rows and columns in the intended presentation order. The builder returns bytes in memory and leaves file writes to the caller. [Python API](python-api.md)
+Run this from the checkout or source archive root. The fixture supplies known digests. A deployment supplies corresponding expected digests from its trusted selection channel. The builder takes a whole-second aware UTC `datetime`, checks graph binding and freshness, and returns a `PortfolioExport` whose `metadata` and `png` values are immutable bytes. It also exposes `metadata_sha256`, `png_sha256`, `width`, and `height`. Supply rows and columns in the intended presentation order. The builder returns bytes in memory and leaves file writes to the caller. [Python API](python-api.md)

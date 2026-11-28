@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -18,8 +19,10 @@ ID = "01890f3e-7c00-7000-8000-000000000001"
 SEED = bytes(range(32))
 
 
-def command(*args, cwd=None):
+def command(*args, cwd=None, io_encoding=None):
     environment = dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONDONTWRITEBYTECODE="1")
+    if io_encoding is not None:
+        environment["PYTHONIOENCODING"] = io_encoding
     return subprocess.run([sys.executable, "-m", "callsigner", *map(str, args)],
                           stdin=subprocess.DEVNULL, capture_output=True, text=True,
                           cwd=cwd, env=environment, timeout=15)
@@ -63,6 +66,18 @@ def test_derive_decode_verify_in_real_process(seed_file):
     assert json.loads(mismatch.stdout)["verified"] is False
 
 
+def test_json_preserves_emoji_with_an_ascii_output_encoding(seed_file):
+    args = ("derive", ID, "--seed-file", seed_file, "--namespace", "test", "--epoch", "1",
+            "--surface", "e")
+    expected = derive(SEED, ID, namespace="test", epoch=1, surface="e")
+    utf8 = command(*args, io_encoding="utf-8")
+    assert utf8.returncode == 0 and expected in utf8.stdout
+    ascii_output = command(*args, io_encoding="ascii:replace")
+    assert ascii_output.returncode == 0 and not ascii_output.stderr
+    assert ascii_output.stdout.isascii()
+    assert json.loads(ascii_output.stdout)["code"] == expected
+
+
 @pytest.mark.parametrize("surface", ["v", "b", "e"])
 def test_expand_pinned_snapshot(registry_file, surface):
     path, snapshot = registry_file
@@ -96,6 +111,9 @@ def test_registry_validate_canonicalize_schema_and_diff(registry_file):
     checked = command("registry", "validate", path, "--at", "2026-11-17T00:00:00Z")
     assert checked.returncode == 0
     assert json.loads(checked.stdout)["freshness"] == "checked"
+    empty = command("registry", "validate", path, "--at", "")
+    assert empty.returncode == 2 and not empty.stdout
+    assert json.loads(empty.stderr)["error"] == "CallSignerError"
     canonical = command("registry", "canonicalize", path)
     assert canonical.returncode == 0
     assert canonical.stdout.encode() == snapshot.to_json()
@@ -105,6 +123,40 @@ def test_registry_validate_canonicalize_schema_and_diff(registry_file):
     difference = command("registry", "diff", path, path, "--check-update")
     assert difference.returncode == 0, difference.stderr
     assert isinstance(json.loads(difference.stdout), dict)
+
+
+def test_project_canonicalize_produces_exact_bytes_with_an_optional_graph_pin():
+    fixture = ROOT / "examples" / "project"
+    selection = json.loads((fixture / "codes.json").read_bytes())
+    args = ("project", "canonicalize", fixture / "graph.json", "--registry",
+            fixture / "registry.json", "--sha256", selection["registry_sha256"])
+    unpinned = command(*args)
+    pinned = command(*args, "--graph-sha256", selection["graph_sha256"])
+    assert unpinned.returncode == pinned.returncode == 0
+    assert not unpinned.stderr and not pinned.stderr
+    assert unpinned.stdout == pinned.stdout
+    assert not unpinned.stdout.endswith("\n")
+    assert sha256(unpinned.stdout.encode("utf-8")).hexdigest() == selection["graph_sha256"]
+    mismatch = command(*args, "--graph-sha256", "0" * 64)
+    assert mismatch.returncode == 2 and not mismatch.stdout
+    assert json.loads(mismatch.stderr)["error"] == "ProjectGraphError"
+
+
+@pytest.mark.parametrize("field, value", [("registry", ""), ("graph", "in\0valid.json")])
+def test_portfolio_requires_nonempty_snapshot_paths(tmp_path, field, value):
+    spec = tmp_path / "spec.json"
+    out = tmp_path / "out"
+    column = {"label": "FULL", "registry": "registry.json", "graph": "graph.json",
+              "registry_sha256": "0" * 64, "graph_sha256": "0" * 64}
+    column[field] = value
+    spec.write_text(json.dumps({
+        "format": "callsigner-portfolio-export-input-v1",
+        "title": "HARBOR CHECK", "at": "2026-11-17T12:00:00Z", "columns": [column],
+        "rows": [{"label": "HARBOR", "code": "unused"}],
+    }), encoding="utf-8")
+    result = command("portfolio", "export", spec, "--output-dir", out)
+    assert result.returncode == 2 and not result.stdout and not out.exists()
+    assert "nonempty snapshot paths" in json.loads(result.stderr)["message"]
 
 
 @pytest.mark.parametrize("size", [0, 31, 33, 100000])

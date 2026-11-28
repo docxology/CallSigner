@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
 
@@ -49,6 +49,11 @@ class PortfolioExport:
     png_sha256: str
     width: int
     height: int
+
+    @property
+    def metadata_sha256(self) -> str:
+        """Return the SHA-256 digest of the exact canonical JSON bytes."""
+        return sha256(self.metadata).hexdigest()
 
 
 def _label(value: str, maximum: int, field: str) -> None:
@@ -117,8 +122,16 @@ def build_export(
     about the selected files, with no counterparty or access decision.
     """
     _label(title, MAX_TITLE_LENGTH, "title")
-    if not isinstance(at, datetime) or at.utcoffset() != timedelta(0) or at.microsecond:
-        raise CallSignerError("Portfolio freshness time must be UTC at exact second precision")
+    time_error = "Portfolio freshness time must be UTC at exact second precision"
+    if not isinstance(at, datetime):
+        raise CallSignerError(time_error)
+    try:
+        offset = at.utcoffset()
+    except (TypeError, ValueError):
+        raise CallSignerError(time_error) from None
+    if offset != timedelta(0) or at.microsecond:
+        raise CallSignerError(time_error)
+    at = at.replace(tzinfo=timezone.utc)
     if not isinstance(columns, Sequence) or not 1 <= len(columns) <= MAX_COLUMNS:
         raise CallSignerError(f"Portfolio requires 1–{MAX_COLUMNS} columns")
     if not isinstance(rows, Sequence) or not 1 <= len(rows) <= MAX_ROWS:

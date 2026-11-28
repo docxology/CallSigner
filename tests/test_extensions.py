@@ -132,7 +132,7 @@ def _bundle(tmp_path, case):
     return root, document
 
 
-@pytest.mark.parametrize("case", ["workshop", "seedbank"])
+@pytest.mark.parametrize("case", ["workshop", "archive", "seedbank"])
 def test_manifest_verifies_a_complete_bundle(tmp_path, case):
     root, document = _bundle(tmp_path, case)
     payload = manifest.canonical(document)
@@ -161,15 +161,22 @@ def test_manifest_failure_vectors(tmp_path):
     first = sorted(document["sha256"])[0]
     refuse("manifest-too-large", payload=b" " * (manifest.MAX_MANIFEST_BYTES + 1))
     refuse("not-json", payload=b"{")
+    refuse("not-json", payload=b'{"title":NaN}')
+    refuse("not-json", payload=json.dumps({**document, "title": "\ud800"}).encode())
     refuse("duplicate-key", payload=b'{"format":1,"format":2}')
     refuse("not-canonical", payload=json.dumps(document, indent=1).encode())
     refuse("schema", lambda m: m.update(format="callsigner-evidence-manifest-v2"))
     refuse("schema", lambda m: m["sha256"].update({"../outside.txt": "0" * 64}))
     refuse("schema", lambda m: m["sha256"].update({"/etc/hosts": "0" * 64}))
     refuse("schema", lambda m: m["sha256"].update({"a/./b": "0" * 64}))
+    refuse("schema", lambda m: m["sha256"].update({"directory/": "0" * 64}))
+    refuse("schema", lambda m: m["sha256"].update({"extra.txt\n": "0" * 64}))
     refuse("schema", lambda m: m["sha256"].update({f"extra/{i}.txt": "0" * 64 for i in range(70)}))
     refuse("lists-itself", lambda m: m["sha256"].update({manifest.NAME: "0" * 64}))
     refuse("inconsistent-inputs", lambda m: m["inputs"].update(columns=2))
+    refuse("inconsistent-inputs", lambda m: m["columns"][1].update(label=m["columns"][0]["label"]))
+    refuse("invalid-evaluation-time", lambda m: m.update(at="2026-02-30T00:00:00Z"))
+    refuse("snapshot-not-fresh", lambda m: m.update(at="2030-01-01T00:00:00Z"))
     refuse("missing-file", lambda m: m["sha256"].update({"absent.txt": "0" * 64}))
     refuse("digest-mismatch", lambda m: m["sha256"].update({first: "0" * 64}))
     refuse("document-not-pinned", lambda m: m["citation"]["cited"].update(sha256="0" * 64))
@@ -186,6 +193,8 @@ def test_manifest_failure_vectors(tmp_path):
     certificate = root / "documents/certificate.md"
     certificate.write_bytes(certificate.read_bytes() + b" ")
     refuse("digest-mismatch")
+    certificate.write_bytes(b" " * (manifest.MAX_DOCUMENT_BYTES + 1))
+    refuse("file-too-large")
 
 
 def test_ed25519_matches_rfc_8032_vectors():

@@ -148,18 +148,31 @@ def _float(value: str) -> float:
     return number
 
 
-def load_json(path: Path, maximum: int) -> Any:
-    if not path.is_file() or path.is_symlink() or path.stat().st_size > maximum:
+def json_bytes(path: Path, maximum: int) -> bytes:
+    if path.is_symlink():
         raise BuildError(f"input must be a bounded ordinary file: {path.name}")
     try:
+        return ordinary_bytes(path, maximum)
+    except OSError as exc:
+        raise BuildError(f"input must be a bounded ordinary file: {path.name}") from exc
+
+
+def parse_json(data: bytes, name: str) -> Any:
+    try:
         return json.loads(
-            path.read_bytes().decode("utf-8"),
+            data.decode("utf-8"),
             object_pairs_hook=_object,
             parse_constant=_nonfinite,
             parse_float=_float,
         )
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
-        raise BuildError(f"invalid JSON input: {path.name}") from exc
+    except BuildError:
+        raise
+    except (ValueError, RecursionError) as exc:
+        raise BuildError(f"invalid JSON input: {name}") from exc
+
+
+def load_json(path: Path, maximum: int) -> Any:
+    return parse_json(json_bytes(path, maximum), path.name)
 
 
 def manuscript_lines(source: str):
@@ -500,27 +513,28 @@ def tool_versions() -> dict[str, dict[str, str]]:
     return result
 
 
-def validate_report(path: Path, source_commit: str | None = None) -> dict[str, Any]:
-    report = load_json(path, MAX_REPORT_BYTES)
-    if not isinstance(report, dict) or not COMMIT_RE.fullmatch(str(report.get("source_commit", ""))):
+def validate_report(path: Path, source_commit: str | None = None) -> tuple[dict[str, Any], str]:
+    data = json_bytes(path, MAX_REPORT_BYTES)
+    report = parse_json(data, path.name)
+    commit = report.get("source_commit") if isinstance(report, dict) else None
+    if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
         raise BuildError("test report must be an object with an exact source_commit")
-    if source_commit is not None and report["source_commit"] != source_commit:
+    if source_commit is not None and commit != source_commit:
         raise BuildError("test report source_commit differs from the manuscript source")
-    return report
+    return report, hashlib.sha256(data).hexdigest()
 
 
-def evidence_appendix(path: Path, report_path: Path | None, source_commit: str) -> dict[str, Any] | None:
+def evidence_appendix(path: Path, snapshot: tuple[dict[str, Any], str] | None) -> dict[str, Any] | None:
     text = "# Execution evidence\n\n"
     evidence: dict[str, Any] | None = None
-    if report_path is None:
+    if snapshot is None:
         text += "No measured execution report was supplied to this build. No passing test count, coverage percentage, or measured latency is asserted by this derivative.\n"
     else:
-        report = validate_report(report_path, source_commit)
-        digest = sha256(report_path)
+        report, digest = snapshot
         text += "The following is caller-supplied execution evidence for the exact source commit used by this build. The renderer checks the source binding and records the report digest; it does not independently rerun or certify the reported commands.\n\n"
         text += f"Report SHA-256: `{digest}`.\n\n"
         text += "```json\n" + json.dumps(report, ensure_ascii=True, indent=2, sort_keys=True, allow_nan=False) + "\n```\n"
-        evidence = {"sha256": digest, "source_commit": source_commit}
+        evidence = {"sha256": digest, "source_commit": report["source_commit"]}
     path.write_text(text, encoding="utf-8")
     return evidence
 
@@ -1046,8 +1060,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         if check.returncode:
             raise BuildError("in-repository output directory must be ignored")
     report_path = args.test_report.expanduser().absolute() if args.test_report else None
-    if report_path is not None:
-        validate_report(report_path, source_commit)
+    report_snapshot = validate_report(report_path, source_commit) if report_path is not None else None
     tools = tool_versions()
     output.mkdir(parents=True, exist_ok=True)
     stage = prepare_project(project, template, preflight["source_hashes"])
@@ -1055,7 +1068,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     assets = prepare_assets(template, args.assets_from)
     manuscript = stage / "manuscript"
     appendix = manuscript / "08_execution_evidence.md"
-    report_evidence = evidence_appendix(appendix, report_path, source_commit)
+    report_evidence = evidence_appendix(appendix, report_snapshot)
     staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
     from PIL import Image
 
@@ -1143,8 +1156,10 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     if clean_commit(project, source_commit, "CallSigner") != source_commit or tracked_hashes(project) != source_hashes:
         raise BuildError("CallSigner source changed during rendering")
     clean_commit(template, template_commit, "template")
-    if report_path is not None and report_evidence is not None and sha256(report_path) != report_evidence["sha256"]:
-        raise BuildError("test report changed during rendering")
+    if report_path is not None and report_evidence is not None:
+        final_report = json_bytes(report_path, MAX_REPORT_BYTES)
+        if hashlib.sha256(final_report).hexdigest() != report_evidence["sha256"]:
+            raise BuildError("test report changed during rendering")
     artifacts = exported_artifacts(output)
     dependencies = {}
     for distribution in ("PyYAML", "Pillow", "matplotlib", "pypandoc"):

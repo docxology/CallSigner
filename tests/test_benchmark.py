@@ -29,6 +29,11 @@ def test_unbounded_workloads_are_rejected(entries, samples):
         MODULE.benchmark(entries, samples)
 
 
+def test_fixture_capacity_is_lower_than_the_registry_entry_limit():
+    with pytest.raises(ValueError, match="entries must be an integer .* for this benchmark fixture"):
+        MODULE.benchmark(MODULE.MAX_REGISTRY_ENTRIES, samples=1)
+
+
 def test_dirty_source_cannot_be_reported_as_commit_bound(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], stdin=subprocess.DEVNULL, check=True)
     subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
