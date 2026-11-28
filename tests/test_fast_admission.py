@@ -239,6 +239,9 @@ def test_bundled_schemas_use_only_keywords_the_fast_path_handles():
     {"type": "object", "additionalProperties": True},
     {"type": "object", "additionalProperties": False, "patternProperties": {"x": {"type": "string"}}},
     {"type": "object", "additionalProperties": False, "required": ["a"]},
+    {"$schema": "http://json-schema.org/draft-07/schema#", "type": "string"},
+    {"type": "array", "items": {"$schema": "http://json-schema.org/draft-07/schema#",
+                                "type": "string"}},
     {"type": ["string", "null"]},
     {"type": "number"},
     {"type": "string", "minimum": 1},
@@ -258,6 +261,27 @@ def test_bundled_schemas_use_only_keywords_the_fast_path_handles():
 ])
 def test_unsupported_schemas_refuse_to_compile(schema):
     with pytest.raises(UnsupportedSchema):
+        compile_acceptor(schema)
+
+
+def test_fast_compiler_defers_local_refs_in_nested_schema_resources():
+    from jsonschema import Draft202012Validator
+
+    schema = {
+        "$id": "https://example.invalid/root",
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {"choice": {
+            "$id": "nested",
+            "$ref": "#/$defs/word",
+            "$defs": {"word": {"const": "nested"}},
+        }},
+        "$defs": {"word": {"const": "root"}},
+    }
+    full = Draft202012Validator(schema)
+    assert full.is_valid({"choice": "nested"})
+    assert not full.is_valid({"choice": "root"})
+    with pytest.raises(UnsupportedSchema, match="nested schema resources"):
         compile_acceptor(schema)
 
 

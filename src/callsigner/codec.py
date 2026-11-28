@@ -15,6 +15,7 @@ from typing import Iterable
 from uuid import RFC_4122, UUID
 
 from .errors import CallSignerError, ChecksumError, CodeFormatError
+from .limits import SEED_BYTES
 
 # Fixed domain separation for the version 1 derivation.
 DERIVATION_DOMAIN = b"CallSigner\x00\x4d\x30\x00derive\x00"
@@ -60,9 +61,13 @@ _TEN_BIT_SHIFTS = tuple(range(120, -1, -10))
 
 def validate_namespace(namespace: str) -> str:
     """Return the exact ASCII namespace, or reject noncanonical input."""
-    if not isinstance(namespace, str) or _NAMESPACE.fullmatch(namespace) is None:
-        raise CodeFormatError("namespace must be 1–32 canonical ASCII characters")
-    return namespace
+    namespace_type = type(namespace)
+    if namespace_type is str:
+        if _NAMESPACE.fullmatch(namespace) is not None:
+            return namespace
+    elif issubclass(namespace_type, str) and _NAMESPACE.fullmatch(namespace) is not None:
+        return str.__str__(namespace)
+    raise CodeFormatError("namespace must be 1–32 canonical ASCII characters")
 
 
 def validate_epoch(epoch: int) -> int:
@@ -74,9 +79,11 @@ def validate_epoch(epoch: int) -> int:
 
 def validate_identity(canonical_id: str) -> UUID:
     """Parse a canonical lowercase UUIDv7 with the RFC variant."""
-    if not isinstance(canonical_id, str) or _UUID7.fullmatch(canonical_id) is None:
+    if not issubclass(type(canonical_id), str) or _UUID7.fullmatch(canonical_id) is None:
         raise CallSignerError("identity must be a canonical lowercase RFC UUIDv7")
     # The fixed grammar enforces representation; UUID independently checks bits.
+    if type(canonical_id) is not str:
+        canonical_id = str.__str__(canonical_id)
     identity = UUID(canonical_id)
     if identity.version != 7 or identity.variant != RFC_4122 or str(identity) != canonical_id:
         raise CallSignerError("identity must be a canonical lowercase RFC UUIDv7")
@@ -84,8 +91,8 @@ def validate_identity(canonical_id: str) -> UUID:
 
 
 def _validate_seed(seed: bytes) -> bytes:
-    if type(seed) is not bytes or len(seed) != 32:
-        raise CallSignerError("seed must be exactly 32 bytes")
+    if type(seed) is not bytes or len(seed) != SEED_BYTES:
+        raise CallSignerError(f"seed must be exactly {SEED_BYTES} bytes")
     return seed
 
 
@@ -98,9 +105,15 @@ def _validate_value(value: bytes) -> bytes:
 
 
 def _validate_surface(surface: str) -> str:
-    if not isinstance(surface, str) or surface not in _SURFACES:
-        raise CodeFormatError("surface must be one of v, b, or e")
-    return surface
+    surface_type = type(surface)
+    if surface_type is str:
+        if surface in _SURFACES:
+            return surface
+    elif issubclass(surface_type, str) and str.__len__(surface) == 1:
+        text = str.__str__(surface)
+        if text in _SURFACES:
+            return text
+    raise CodeFormatError("surface must be one of v, b, or e")
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,10 +126,26 @@ class Code:
     value: bytes
 
     def __post_init__(self) -> None:
-        validate_namespace(self.namespace)
+        namespace, surface = self.namespace, self.surface
+        validated_namespace = validate_namespace(namespace)
         validate_epoch(self.epoch)
-        _validate_surface(self.surface)
+        validated_surface = _validate_surface(surface)
         _validate_value(self.value)
+        # Use the admitted characters even if a str subclass overrides formatting or comparison.
+        if validated_namespace is not namespace:
+            object.__setattr__(self, "namespace", validated_namespace)
+        if validated_surface is not surface:
+            object.__setattr__(self, "surface", validated_surface)
+
+    @classmethod
+    def _from_decoded(cls, namespace: str, epoch: int, surface: str, value: bytes) -> Code:
+        """Construct a result from fields the envelope decoder has already validated."""
+        code = object.__new__(cls)
+        object.__setattr__(code, "namespace", namespace)
+        object.__setattr__(code, "epoch", epoch)
+        object.__setattr__(code, "surface", surface)
+        object.__setattr__(code, "value", value)
+        return code
 
 
 def _hmac_sha256(key: bytes, message: bytes) -> bytes:
@@ -314,20 +343,33 @@ def _unrender(payload: str, surface: str) -> bytes:
 def encode(value: bytes, *, namespace: str, epoch: int, surface: str) -> str:
     """Render a value into one exact, checksummed version 1 envelope."""
     parsed = Code(namespace, epoch, surface, value)
-    payload = _render(parsed.value, parsed.surface)
+    namespace, surface = parsed.namespace, parsed.surface
+    payload = _render(value, surface)
     checksum = _checksum(value, namespace=namespace, epoch=epoch, surface=surface)
     return f"cs1:{namespace}:{epoch}:{surface}:{payload}:{checksum}"
 
 
+def _plain_envelope(code: str) -> str:
+    """Read a bounded string subclass without invoking its methods."""
+    if not issubclass(type(code), str) or str.__len__(code) > MAX_CODE_CHARACTERS:
+        raise CodeFormatError("code must be a string of at most 256 characters")
+    return str.__str__(code)
+
+
 def decode(code: str) -> Code:
     """Parse without normalization, guessed alphabets, or error correction."""
-    if not isinstance(code, str) or len(code) > MAX_CODE_CHARACTERS:
+    if type(code) is not str:
+        code = _plain_envelope(code)
+    length = len(code)
+    if length > MAX_CODE_CHARACTERS:
         raise CodeFormatError("code must be a string of at most 256 characters")
-    try:
-        encoded = code.encode("utf-8")
-    except UnicodeEncodeError as error:
-        raise CodeFormatError("code must be valid Unicode") from error
-    if len(encoded) > MAX_CODE_UTF8_BYTES:
+    # ASCII code points occupy one UTF-8 byte each.
+    if not code.isascii():
+        try:
+            length = len(code.encode("utf-8"))
+        except UnicodeEncodeError as error:
+            raise CodeFormatError("code must be valid Unicode") from error
+    if length > MAX_CODE_UTF8_BYTES:
         raise CodeFormatError("code exceeds the 512-byte UTF-8 limit")
     fields = code.split(":")
     if len(fields) != 6:
@@ -335,11 +377,11 @@ def decode(code: str) -> Code:
     prefix, namespace, epoch_text, surface, payload, supplied_checksum = fields
     if prefix != "cs1":
         raise CodeFormatError("unsupported envelope version")
-    validate_namespace(namespace)
+    namespace = validate_namespace(namespace)
     if _EPOCH_TEXT.fullmatch(epoch_text) is None:
         raise CodeFormatError("epoch must have canonical positive decimal spelling")
     epoch = validate_epoch(int(epoch_text))
-    _validate_surface(surface)
+    surface = _validate_surface(surface)
     if len(supplied_checksum) != 6 or not _BECH32_SYMBOLS.issuperset(supplied_checksum):
         raise CodeFormatError("checksum must contain six lowercase Bech32m symbols")
     value = _validate_value(_unrender(payload, surface))
@@ -349,7 +391,7 @@ def decode(code: str) -> Code:
     # Explicitly preserve a single spelling even if a future renderer changes.
     if _render(value, surface) != payload:
         raise CodeFormatError("payload is not canonically rendered")
-    return Code(namespace, epoch, surface, value)
+    return Code._from_decoded(namespace, epoch, surface, value)
 
 
 def derive(seed: bytes, canonical_id: str, *, namespace: str, epoch: int, surface: str = "v") -> str:
@@ -369,6 +411,6 @@ def verify(seed: bytes, canonical_id: str, code: str, *, namespace: str, epoch: 
         parsed = decode(code)
     except CodeFormatError:
         return False
-    if parsed.namespace != namespace or parsed.epoch != epoch:
+    if parsed.namespace != str.__str__(namespace) or parsed.epoch != epoch:
         return False
     return hmac.compare_digest(parsed.value, expected_value)

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -208,6 +209,29 @@ def test_numbered_figure_uses_caption_and_image_within_the_target(tmp_path) -> N
         RENDER.html_numbering(tmp_path, numbering)
 
 
+@pytest.mark.parametrize("opening,closing", [
+    ('<table id="tbl:witness">', '</table>'),
+    ('<div id="tbl:witness"><div class="table-scroll"><table>', '</table></div></div>'),
+])
+def test_numbered_table_uses_its_rendered_caption(tmp_path: Path, opening: str, closing: str) -> None:
+    section = RENDER.SECTIONS[0]
+    label = "tbl:witness"
+    numbering = {
+        "labels": {label: {"section": section, "number": "1"}},
+        "references": {name: [] for name in RENDER.SECTIONS},
+    }
+    html = f'{opening}<caption>Table 1: Witness.</caption>{closing}'
+    for name in RENDER.SECTIONS:
+        path = tmp_path / f"manuscript__{Path(name).stem}.html"
+        path.write_text(html if name == section else "<p>Other section</p>")
+    combined = tmp_path / "index.html"
+    combined.write_text(html)
+    assert RENDER.html_numbering(tmp_path, numbering) == {label: "1"}
+    combined.write_text(html.replace("Table 1:", "Table 2:"))
+    with pytest.raises(RENDER.BuildError, match="target renders the wrong number"):
+        RENDER.html_numbering(tmp_path, numbering)
+
+
 def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:
     project = manuscript_copy(tmp_path)
     (project / "manuscript" / RENDER.SECTIONS[0]).unlink()
@@ -281,7 +305,38 @@ def test_source_symlink_is_not_followed(tmp_path: Path) -> None:
         RENDER.check_sources(project)
 
 
-@pytest.mark.parametrize("payload", [b'{"source_commit":"' + b"a" * 40 + b'","tests":NaN}', b'{"source_commit":"' + b"a" * 40 + b'","tests":1e999}', b'{"source_commit":"a","source_commit":"b"}', b"\xff"])
+def test_source_validation_parses_the_bytes_it_hashes(tmp_path: Path, monkeypatch) -> None:
+    project = manuscript_copy(tmp_path)
+    source = project / "manuscript/01_scope.md"
+    data = source.read_bytes()
+    read = RENDER.read_input_bytes
+
+    def read_then_edit(path, limit):
+        payload = read(path, limit)
+        if path == source:
+            source.write_bytes(b"different bytes")
+        return payload
+
+    monkeypatch.setattr(RENDER, "read_input_bytes", read_then_edit)
+    preflight = RENDER.check_sources(project)
+    assert preflight["source_hashes"]["manuscript/01_scope.md"] == hashlib.sha256(data).hexdigest()
+
+
+def test_clean_commit_requires_the_selected_checkout_root(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    nested = tmp_path / "template"
+    nested.mkdir()
+    with pytest.raises(RENDER.BuildError, match="root of its own Git worktree"):
+        RENDER.clean_commit(nested, None, "template")
+
+
+@pytest.mark.parametrize("payload", [
+    b'{"source_commit":"' + b"a" * 40 + b'","tests":NaN}',
+    b'{"source_commit":"' + b"a" * 40 + b'","tests":1e999}',
+    b'{"source_commit":' + b"1" * 40 + b'}',
+    b'{"source_commit":"a","source_commit":"b"}',
+    b"\xff",
+])
 def test_invalid_evidence_is_not_imported(tmp_path: Path, payload: bytes) -> None:
     path = tmp_path / "evidence.json"
     path.write_bytes(payload)
@@ -305,17 +360,21 @@ def test_oversized_report_is_rejected_before_parse(tmp_path: Path) -> None:
 
 def test_absent_report_is_explicit_in_evidence_appendix(tmp_path: Path) -> None:
     path = tmp_path / "appendix.md"
-    assert RENDER.evidence_appendix(path, None, "a" * 40) is None
+    assert RENDER.evidence_appendix(path, None) is None
     assert "No measured execution report was supplied" in path.read_text()
 
 
 def test_report_import_is_bound_to_exact_bytes_and_source(tmp_path: Path) -> None:
     report = tmp_path / "report.json"
-    report.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"passed": 17}}))
+    original = json.dumps({"source_commit": "a" * 40, "tests": {"passed": 17}}).encode()
+    report.write_bytes(original)
+    snapshot = RENDER.validate_report(report, "a" * 40)
+    report.write_text(json.dumps({"source_commit": "a" * 40, "tests": {"passed": 23}}))
     appendix = tmp_path / "appendix.md"
-    result = RENDER.evidence_appendix(appendix, report, "a" * 40)
-    assert result == {"sha256": RENDER.sha256(report), "source_commit": "a" * 40}
-    assert "caller-supplied" in appendix.read_text()
+    result = RENDER.evidence_appendix(appendix, snapshot)
+    assert result == {"sha256": hashlib.sha256(original).hexdigest(), "source_commit": "a" * 40}
+    content = appendix.read_text()
+    assert "caller-supplied" in content and '"passed": 17' in content
 
 
 def test_html_asset_check_distinguishes_assets_from_citations() -> None:
@@ -328,11 +387,18 @@ def test_html_asset_check_distinguishes_assets_from_citations() -> None:
 
 def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: Path) -> None:
     dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    legacy_polyfill = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>'
+    mathjax_loader = '<script src="assets/mathjax-4.0.0/mathjax/tex-chtml.js"></script>'
+    citation = '<a href="https://www.rfc-editor.org/">source</a>'
     original = (
-        f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
-        '</head><body><a href="#fig:witness">1</a></body></html>'
+        f'<html><head>{legacy_polyfill}'
+        f'<script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>{mathjax_loader}'
+        f'</head><body>CallSigner<a href="#fig:witness">1</a>{citation}</body></html>'
     )
     pages = [tmp_path / "index.html", tmp_path / "manuscript__00_graphical_abstract.html"]
+    loader = tmp_path / RENDER.MATHJAX_WEB_PATH / "mathjax/tex-chtml.js"
+    loader.parent.mkdir(parents=True)
+    loader.write_bytes(b"fixture loader")
     for page in pages:
         page.write_text(original)
     assert RENDER.style_web_edition(tmp_path) == 2
@@ -340,9 +406,75 @@ def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: 
         styled = page.read_text()
         assert f'dynamicPrefix: new URL("{dynamic}", document.baseURI).href' in styled
         assert 'href="#fig:witness"' in styled
+        assert mathjax_loader in styled and citation in styled
+        assert legacy_polyfill not in styled
         assert styled.count(RENDER.WEB_PRESENTATION) == 1
+    RENDER.validate_web_edition(pages[0])
     with pytest.raises(RENDER.BuildError, match="unique HTML presentation insertion point"):
         RENDER.style_web_edition(tmp_path)
+
+
+def test_web_edition_refuses_unexpected_remote_script_on_split_page(tmp_path: Path) -> None:
+    combined = tmp_path / "index.html"
+    split = tmp_path / "manuscript__01_scope.html"
+    dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    head = f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
+    tail = '</head><body>CallSigner</body></html>'
+    remote = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es5"></script>'
+    combined.write_text(head + tail)
+    split.write_text(head + remote + tail)
+    RENDER.style_web_edition(tmp_path)
+    with pytest.raises(RENDER.BuildError, match="remote render assets: manuscript__01_scope.html"):
+        RENDER.validate_web_edition(combined)
+
+
+def test_web_edition_checks_figure_paths_after_export(tmp_path: Path) -> None:
+    html = tmp_path / "web/index.html"
+    html.parent.mkdir()
+    figures = tmp_path / "figures"
+    figures.mkdir()
+    figure = figures / "figure with spaces.png"
+    figure.write_bytes(b"local figure")
+    html.write_text('<title>CallSigner</title><img src="../figures/figure%20with%20spaces.png?revision=1">')
+    RENDER.validate_web_edition(html)
+    figure.unlink()
+    with pytest.raises(RENDER.BuildError, match="missing local render asset"):
+        RENDER.validate_web_edition(html)
+
+
+def test_exported_mathjax_must_match_the_staged_closure(tmp_path: Path) -> None:
+    root = tmp_path / RENDER.MATHJAX_WEB_PATH
+    loader = root / "mathjax/tex-chtml.js"
+    font = root / "newcm/chtml/woff2/font.woff2"
+    contents = {loader: b"loader", font: b"font"}
+    files = []
+    rows = []
+    for package, (path, content) in zip(RENDER.OFFLINE_PACKAGES, contents.items(), strict=True):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(content)
+        digest = hashlib.sha256(content).hexdigest()
+        files.append({"package": package, "path": path.relative_to(tmp_path).as_posix(), "sha256": digest})
+        rows.append((f"{package}/{path.relative_to(root / RENDER.MATHJAX_WEB_PACKAGES[package])}", digest))
+    expected = {"packages": RENDER.OFFLINE_PACKAGES, "package_lock_sha256": "a" * 64,
+                "bytes": sum(map(len, contents.values())), "files": len(files),
+                "closure_sha256": RENDER.offline_closure_digest(rows)}
+    manifest = root / "asset-manifest.json"
+    document = {"schema_version": "template-local-mathjax-assets-v1", "packages": expected["packages"],
+                "package_lock_sha256": expected["package_lock_sha256"], "files": files}
+    manifest.write_text(json.dumps(document))
+    assert RENDER.verify_offline_assets(tmp_path, expected) == RENDER.sha256(manifest)
+    extra = root / "extra.js"
+    extra.write_bytes(b"unlisted data")
+    with pytest.raises(RENDER.BuildError, match="unlisted asset"):
+        RENDER.verify_offline_assets(tmp_path, expected)
+    extra.unlink()
+    font.write_bytes(b"edit")
+    with pytest.raises(RENDER.BuildError, match="asset differs from the manifest"):
+        RENDER.verify_offline_assets(tmp_path, expected)
+    files[1]["sha256"] = RENDER.sha256(font)
+    manifest.write_text(json.dumps(document))
+    with pytest.raises(RENDER.BuildError, match="differ from the staged closure"):
+        RENDER.verify_offline_assets(tmp_path, expected)
 
 
 @pytest.mark.parametrize("value", ["", "https://doi.org/10.1000/182", "10.1000/a\nb", 193])

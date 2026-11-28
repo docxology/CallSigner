@@ -149,6 +149,14 @@ The CLI creates a new directory with owner-only permissions and publishes the JS
 
 Keep the input specification and both outputs with their expected file digests. Keep the selected snapshots or arrange access to identical canonical content for replay. Select the canonical snapshot pins and evaluation time through a trusted application channel. Obtain expected output hashes through an independently trusted channel when checking a received handoff. A receipt copied alongside the files can support a self-consistency check. Authority for a receipt depends on how the recipient obtained it.
 
+~~~sh
+callsigner portfolio verify RECEIVED_DIRECTORY \
+  --metadata-sha256 "$EXPECTED_METADATA_SHA256" \
+  --png-sha256 "$EXPECTED_PNG_SHA256"
+~~~
+
+The command reads `portfolio.json` and `portfolio.png` from the directory. It checks both exact file digests, canonical version 1 metadata, the embedded PNG digest, and the PNG's dimensions and chunk framing. The JSON receipt reports `verified: true` with the file digests, row and column counts, and image dimensions. The verifier accepts up to 4 MiB of metadata and 2 MiB of PNG data. Use the separate selection and replay checks to evaluate the reported lookups and their source snapshots.
+
 | Check | What to compare |
 | --- | --- |
 | Received files | Hash the original PNG and JSON bytes. Compare each result with the corresponding expected digest. Also compare the PNG hash with `png.sha256` in the JSON. |
@@ -192,8 +200,11 @@ artifact = build_export(
 )
 metadata = json.loads(artifact.metadata)
 assert metadata["rows"][0]["cells"][0]["callsign"] == "HARBOR"
+assert artifact.metadata_sha256 == sha256(artifact.metadata).hexdigest()
 assert metadata["png"]["sha256"] == artifact.png_sha256 == sha256(artifact.png).hexdigest()
 print(artifact.png_sha256)
 ~~~
 
-Run this from the checkout or source archive root. The fixture supplies known digests. A deployment supplies corresponding expected digests from its trusted selection channel. The builder takes a whole-second aware UTC `datetime`, checks graph binding and freshness, and returns a `PortfolioExport` whose `metadata` and `png` values are immutable bytes. It also exposes `png_sha256`, `width`, and `height`. Supply rows and columns in the intended presentation order. The builder returns bytes in memory and leaves file writes to the caller. [Python API](python-api.md)
+Run this from the checkout or source archive root. The fixture supplies known digests. A deployment supplies corresponding expected digests from its trusted selection channel. The builder takes a whole-second aware UTC `datetime`, checks graph binding and freshness, and returns a `PortfolioExport` whose `metadata` and `png` values are immutable bytes. It also exposes `metadata_sha256`, `png_sha256`, `width`, and `height`. Supply rows and columns in the intended presentation order. The builder returns bytes in memory and leaves file writes to the caller. [Python API](python-api.md)
+
+Call `verify_export(metadata, png, expected_metadata_sha256=..., expected_png_sha256=...)` with the received bytes and the two independently trusted digests. It returns a frozen `PortfolioReceipt` with the same six digest and layout fields reported by export. [Python API](python-api.md#portfolio-export)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import FrozenInstanceError
+from enum import Enum
 import random
 import unittest
 from unittest.mock import patch
@@ -109,6 +110,25 @@ class ExplicitContextValidation(unittest.TestCase):
         with self.assertRaises(CodeFormatError):
             codec.Code("a", 1, "v", bytes(16))
 
+    def test_string_enums_serialize_as_their_canonical_text(self):
+        class Context(str, Enum):
+            NAMESPACE = "a"
+            SURFACE = "b"
+            IDENTITY = IDENTITY
+
+        expected = codec.encode(VALUE, namespace="a", epoch=1, surface="b")
+        encoded = codec.encode(VALUE, namespace=Context.NAMESPACE, epoch=1, surface=Context.SURFACE)
+        self.assertEqual(encoded, expected)
+        parsed = codec.Code(Context.NAMESPACE, 1, Context.SURFACE, VALUE)
+        self.assertIs(type(parsed.namespace), str)
+        self.assertIs(type(parsed.surface), str)
+
+        derived = codec.derive(SEED, Context.IDENTITY, namespace=Context.NAMESPACE, epoch=1,
+                               surface=Context.SURFACE)
+        self.assertEqual(derived, codec.derive(SEED, IDENTITY, namespace="a", epoch=1, surface="b"))
+        self.assertTrue(codec.verify(SEED, Context.IDENTITY, derived, namespace=Context.NAMESPACE,
+                                     epoch=1))
+
 
 class CanonicalEnvelopes(unittest.TestCase):
     def setUp(self):
@@ -130,6 +150,12 @@ class CanonicalEnvelopes(unittest.TestCase):
                 self.assertLessEqual(len(code.encode("utf-8")), 512)
                 parsed = codec.decode(code)
                 self.assertEqual(parsed, codec.Code("cogsec", 7, surface, VALUE))
+                self.assertIs(type(parsed.namespace), str)
+                self.assertIs(type(parsed.epoch), int)
+                self.assertIs(type(parsed.surface), str)
+                self.assertIs(type(parsed.value), bytes)
+                with self.assertRaises(FrozenInstanceError):
+                    parsed.epoch = 8
                 self.assertEqual(codec.encode(parsed.value, namespace=parsed.namespace, epoch=parsed.epoch,
                                               surface=parsed.surface), code)
 
@@ -201,6 +227,20 @@ class CanonicalEnvelopes(unittest.TestCase):
         for text in ("a" * 257, "😀" * 256, "\ud800", None, b"cs1:a:1:v:", 42):
             with self.subTest(input_type=type(text).__name__):
                 self.assert_invalid(text)
+
+    def test_decode_reads_string_subclass_characters_directly(self):
+        class Envelope(str):
+            def __len__(self):
+                raise AssertionError("decode must measure the actual characters")
+
+            def encode(self, *args, **kwargs):
+                raise AssertionError("decode must encode the actual characters")
+
+            def split(self, *args, **kwargs):
+                raise AssertionError("decode must split the actual characters")
+
+        self.assertEqual(codec.decode(Envelope(self.valid["v"])), codec.decode(self.valid["v"]))
+        self.assert_invalid(Envelope("a" * 257))
 
     def test_encode_surface_is_explicit(self):
         for surface in ("proquint", "z-base-32", "emoji", "V", "", None, ["v"]):

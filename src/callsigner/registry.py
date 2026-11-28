@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
 import hmac
@@ -22,7 +22,7 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
 
-from ._fastschema import UnsupportedSchema, compile_acceptor
+from ._fastschema import Check, UnsupportedSchema, compile_acceptor
 from .codec import Code, decode, validate_epoch, validate_identity, validate_namespace
 from .errors import CallSignerError, CollisionError, RegistryError
 from .limits import MAX_JSON_DEPTH, MAX_REGISTRY_BYTES
@@ -31,11 +31,13 @@ from .limits import MAX_REGISTRY_ENTRIES as MAX_ENTRIES
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
-def _duplicate_free_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+def _duplicate_free_object(
+    pairs: list[tuple[str, Any]], *, error_type: type[ValueError] = RegistryError
+) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
         if key in result:
-            raise RegistryError("duplicate JSON object key")
+            raise error_type("duplicate JSON object key")
         result[key] = value
     return result
 
@@ -44,30 +46,66 @@ def _reject_constant(_value: str) -> Any:
     raise RegistryError("non-finite JSON number")
 
 
-def _plain_json(value: Any, depth: int = 0) -> Any:
-    """Copy only JSON values; reject Python objects and unpaired surrogates."""
-    if depth > MAX_JSON_DEPTH:
-        raise RegistryError("registry JSON nesting limit exceeded")
-    if isinstance(value, Mapping):
-        result = {}
-        for key, item in value.items():
-            if type(key) is not str:
-                raise RegistryError("JSON object keys must be strings")
-            if key in result:
-                raise RegistryError("duplicate JSON object key")
-            key.encode("utf-8", errors="strict")
-            result[key] = _plain_json(item, depth + 1)
-        return result
-    if type(value) is list:
-        return [_plain_json(item, depth + 1) for item in value]
-    if type(value) is str:
-        value.encode("utf-8", errors="strict")
-        return value
-    if value is None or type(value) in (bool, int):
-        return value
-    if type(value) is float and math.isfinite(value):
-        return value
-    raise RegistryError("registry contains a value outside the JSON data model")
+def _plain_json(
+    value: Any,
+    *,
+    max_bytes: int | None = None,
+    error_type: type[CallSignerError] = RegistryError,
+    label: str = "registry",
+    numeric_error: str | None = None,
+) -> Any:
+    """Isolate JSON values while bounding the size of the copied tree."""
+    byte_limit = MAX_REGISTRY_BYTES if max_bytes is None else max_bytes
+    remaining = byte_limit
+
+    def charge(minimum_bytes: int) -> None:
+        nonlocal remaining
+        remaining -= minimum_bytes
+        if remaining < 0:
+            mebibytes = byte_limit // (1024 * 1024)
+            raise error_type(f"{label} exceeds the {mebibytes} MiB canonical-data limit")
+
+    def copy(item: Any, depth: int) -> Any:
+        if depth > MAX_JSON_DEPTH:
+            raise error_type(f"{label} JSON nesting limit exceeded")
+        if isinstance(item, Mapping):
+            charge(2)  # Braces. Each key also needs quotes and a colon.
+            result = {}
+            for key, child in item.items():
+                if type(key) is not str:
+                    raise error_type("JSON object keys must be strings")
+                if key in result:
+                    raise error_type("duplicate JSON object key")
+                charge(len(key) + 3)
+                if not key.isascii():
+                    key.encode("utf-8", errors="strict")
+                result[key] = copy(child, depth + 1)
+            return result
+        if type(item) is list:
+            charge(2 + max(0, len(item) - 1))  # Brackets and commas.
+            return [copy(child, depth + 1) for child in item]
+        if type(item) is str:
+            charge(len(item) + 2)  # UTF-8 encoding and JSON escaping can only add bytes.
+            if not item.isascii():
+                item.encode("utf-8", errors="strict")
+            return item
+        if item is None or type(item) is bool:
+            charge(4)
+            return item
+        if numeric_error is not None and type(item) in (int, float):
+            raise error_type(numeric_error)
+        if type(item) is int:
+            # log10(2) is greater than 0.3. Ignore a possible minus sign.
+            charge(1 + max(0, item.bit_length() - 1) * 3 // 10)
+            return item
+        if type(item) is float and math.isfinite(item):
+            charge(1)
+            return item
+        raise error_type(f"{label} contains a value outside the JSON data model")
+
+    # The exact byte check follows the copy. This lower bound stops early even
+    # when a caller-owned mapping repeats the same object many times.
+    return copy(value, 0)
 
 
 def _canonical_bytes(value: dict[str, Any]) -> bytes:
@@ -94,9 +132,7 @@ def _timestamp(value: str) -> datetime:
 def _validator() -> Draft202012Validator:
     # Only this packaged schema is trusted. Its references are all local $defs;
     # untrusted registry data cannot supply or select a resolver or schema.
-    schema = json.loads(
-        files("callsigner").joinpath("schemas", "registry-v1.schema.json").read_text(encoding="utf-8")
-    )
+    schema = registry_schema()
     try:
         Draft202012Validator.check_schema(schema)
     except SchemaError as exc:
@@ -118,14 +154,15 @@ def _format_names(node: Any) -> set[str]:
 
 
 @lru_cache(maxsize=1)
-def _acceptor():
+def _acceptor() -> Check | None:
     """Fast acceptance compiled from the packaged schema, or ``None`` to always validate fully.
 
     It can only confirm that data is clearly valid. Anything else, including
     every invalid registry, goes to the full validator, which decides.
     """
-    schema = registry_schema()
-    checker = registry_format_checker()
+    validator = _validator()
+    schema = validator.schema
+    checker = validator.format_checker
     # Each format is judged by the same checker object the full validator uses.
     formats = {name: (lambda value, name=name: checker.conforms(value, name))
                for name in _format_names(schema)}
@@ -208,22 +245,17 @@ class Registry:
         channel; a digest supplied by the same attacker is not authentication.
         """
         try:
-            if type(payload) is str:
-                # Every valid code point needs at least one UTF-8 byte. Reject
-                # clearly oversized text before allocating its encoded copy.
-                if len(payload) > MAX_REGISTRY_BYTES:
-                    raise RegistryError("registry exceeds the 5 MiB input limit")
-                raw = payload.encode("utf-8", errors="strict")
-                text = payload
-            elif type(payload) is bytes:
-                raw = payload
-                if len(raw) > MAX_REGISTRY_BYTES:
-                    raise RegistryError("registry exceeds the 5 MiB input limit")
-                text = raw.decode("utf-8", errors="strict")
-            else:
+            if type(payload) not in (str, bytes):
                 raise RegistryError("registry input must be UTF-8 bytes or text")
-            if len(raw) > MAX_REGISTRY_BYTES:
+            # Every valid code point needs at least one UTF-8 byte.
+            if len(payload) > MAX_REGISTRY_BYTES:
                 raise RegistryError("registry exceeds the 5 MiB input limit")
+            if type(payload) is str:
+                if not payload.isascii() and len(payload.encode("utf-8")) > MAX_REGISTRY_BYTES:
+                    raise RegistryError("registry exceeds the 5 MiB input limit")
+                text = payload
+            else:
+                text = payload.decode("utf-8")
             if text.startswith("\ufeff"):
                 raise RegistryError("a UTF-8 BOM is not part of the registry format")
             document = json.loads(
@@ -262,10 +294,10 @@ class Registry:
             if accept is None or not accept(data):
                 try:
                     _validator().validate(data)
-                except ValidationError as exc:
+                except ValidationError:
                     # Never interpolate arbitrary registry strings, object keys or
                     # values into diagnostics; they may be secret-bearing or hostile.
-                    raise RegistryError("registry does not conform to registry-v1 schema") from exc
+                    raise RegistryError("registry does not conform to registry-v1 schema") from None
             validate_namespace(data["namespace"])
             validate_epoch(data["epoch"])
             generated = _timestamp(data["generated"])
@@ -325,6 +357,10 @@ class Registry:
         """Return immutable canonical UTF-8 bytes, without a final newline."""
         return self._canonical
 
+    def _identity(self, canonical_id: str) -> Identity | None:
+        """Join the graph's validated UUID against the existing registry index."""
+        return self._by_id.get(canonical_id)
+
     def expand(self, code: str) -> Identity:
         """Resolve one exact code in this snapshot, without clock or I/O reads."""
         try:
@@ -361,10 +397,15 @@ class Registry:
 
     def check_freshness(self, now: datetime) -> None:
         """Require ``generated <= now < expires`` using an explicit UTC clock."""
-        if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        if not isinstance(now, datetime) or now.tzinfo is None:
             raise RegistryError("freshness requires an explicitly timezone-aware UTC time")
-        if now.utcoffset().total_seconds() != 0:
+        try:
+            offset = now.utcoffset()
+        except (TypeError, ValueError):
+            raise RegistryError("freshness requires an explicitly timezone-aware UTC time") from None
+        if offset != timedelta(0):
             raise RegistryError("freshness requires an explicitly timezone-aware UTC time")
+        now = now.replace(tzinfo=timezone.utc)
         if now < self._generated_at:
             raise RegistryError("registry is not valid yet at the supplied time")
         if now >= self._expires_at:
@@ -377,18 +418,28 @@ def diff_registries(old: Registry, new: Registry) -> dict[str, Any]:
         raise RegistryError("registry comparison requires two validated snapshots")
     if old.namespace != new.namespace:
         raise RegistryError("registries from different namespaces are not comparable updates")
-    old_ids, new_ids = set(old._by_id), set(new._by_id)
-    common = sorted(old_ids & new_ids)
+    # Entries already follow canonical UUID order, so every list can retain
+    # that order while using the admitted indexes to classify each binding.
+    added = [entry.to_dict() for entry in new.entries if entry.canonical_id not in old._by_id]
+    removed = []
+    changed = []
+    for before in old.entries:
+        after = new._by_id.get(before.canonical_id)
+        if after is None:
+            removed.append(before.to_dict())
+        elif after != before:
+            changed.append({
+                "canonical_id": before.canonical_id,
+                "before": before.to_dict(),
+                "after": after.to_dict(),
+            })
     return {
         "namespace": old.namespace,
         "from": {"version": old.version, "epoch": old.epoch, "sha256": old.sha256},
         "to": {"version": new.version, "epoch": new.epoch, "sha256": new.sha256},
-        "added": [new._by_id[key].to_dict() for key in sorted(new_ids - old_ids)],
-        "removed": [old._by_id[key].to_dict() for key in sorted(old_ids - new_ids)],
-        "changed": [
-            {"canonical_id": key, "before": old._by_id[key].to_dict(), "after": new._by_id[key].to_dict()}
-            for key in common if old._by_id[key] != new._by_id[key]
-        ],
+        "added": added,
+        "removed": removed,
+        "changed": changed,
         "epoch_changed": old.epoch != new.epoch,
     }
 
@@ -405,7 +456,7 @@ def validate_update(old: Registry, new: Registry) -> None:
         raise RegistryError("update validation requires two validated snapshots")
     if old.namespace != new.namespace:
         raise RegistryError("registry update cannot change namespace")
-    if old.to_json() == new.to_json():
+    if old.sha256 == new.sha256 and old.to_json() == new.to_json():
         return
     old_version = tuple(map(int, old.version.split(".")))
     new_version = tuple(map(int, new.version.split(".")))
