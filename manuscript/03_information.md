@@ -16,7 +16,7 @@ Let $C=(N,E,s)$ be the displayed namespace, epoch, and surface. Let $V$ be an ad
 
 : All three payload counts are $2^{128}$. Seven separators in a proquint payload carry no value bits. Two canonical zero pad bits restrict the last z-base-32 symbol to eight positions. The anchor uses three UTF-8 bytes and the other fifteen emoji use four. Both byte endpoints have admitted values. {#tbl:representation-accounting}
 
-![UTF-8 budgets for a canonical envelope in namespace harbor at epoch 7. The fixed 22 ASCII bytes include all separators and the checksum. The total is 48 bytes for z-base-32, 69 for proquint, and 118 to 150 for Emoji16. These are wire lengths for the same value space.](../output/figures/information-budget.png){#fig:information-budget width=95%}
+![UTF-8 budgets for a canonical envelope with a six-byte namespace and a one-digit epoch. The fixed 22 ASCII bytes include all separators and the checksum. The total is 48 bytes for z-base-32, 69 for proquint, and 118 to 150 for Emoji16. These are wire lengths for the same value space.](../output/figures/information-budget.png){#fig:information-budget width=95%}
 
 Write $n$ for namespace length and $d$ for the number of decimal digits in the epoch. The version, surface, separators, and checksum use $3+1+5+6$ ASCII bytes. With $B_s(V)$ the UTF-8 payload length,
 
@@ -24,7 +24,7 @@ $$
 B(Y)=15+n+d+B_s(V).
 $$ {#eq:envelope-byte-budget}
 
-In [@fig:information-budget], `harbor` and epoch `7` give $n=6$ and $d=1$. Equation [@eq:envelope-byte-budget] counts bytes rather than display advance or human reading time. Emoji presentation and transcription need separate empirical measures.
+In [@fig:information-budget], the illustrated case has $n=6$ and $d=1$. Equation [@eq:envelope-byte-budget] counts bytes rather than display advance or human reading time. Emoji presentation and transcription need separate empirical measures.
 
 ::: {.theorem #thm:conditional-information title="Information under canonical rendering"}
 For every $c$ of positive probability in [@def:information-context], the canonical codec is a bijection from the admitted values to their envelopes at $c$. The resulting conditional quantities in bits are
@@ -171,7 +171,7 @@ b\geq\lceil\log_2 j\rceil.
 $$ {#eq:dictionary-width}
 :::
 
-The lower bound counts the $2^b$ available words, and an agreed enumeration supplies a matching construction. The seven-record Harbor graph can use three-bit local indices if all parties share its exact ordered dictionary. CallSigner carries the 128-bit value in explicit scope, allowing a reader to recover it before selecting a dictionary.
+The lower bound counts the $2^b$ available words, and an agreed enumeration supplies a matching construction. Seven entries fit in a three-bit local index when all parties share the same ordered dictionary. CallSigner carries the 128-bit value in explicit scope, allowing a reader to recover it before selecting a dictionary.
 
 ::: {.proposition #prop:resolution-dependence title="Resolution depends on selected data"}
 For the member pairs in [@eq:registry-side-information], a decoder supplied with $R$ recovers the record's UUID. Omitting $R$ can leave uncertainty: two independently validated registries in the same scope may bind the same value to different UUIDs. A resolved UUID can likewise have different application titles or relations in independently admitted graphs.
@@ -203,19 +203,8 @@ $$ {#eq:deterministic-report-risk}
 If a public deterministic function merges some report classes, both information and one-guess probability can only decrease.
 :::
 
-The deterministic map gives $H(O\mid U,Z=z)=0$. For a given $o$, the optimal guess is a member of its class with greatest prior probability. Multiplying the maximum posterior probability by $\Pr(O=o\mid Z=z)$ cancels the normalizer, giving the sum in [@eq:deterministic-report-risk]. The sum contains the greatest prior mass and each of its $k$ terms is bounded by that mass. Merging classes replaces a sum of separate maxima by their joint maximum. It also makes the entropy of the merged report at most that of the original report. Averaging the success probabilities across $z$ gives the unconditional side-information result. The uniform-prior Harbor calculation in [@prop:portfolio-observation] is a special case.
-
-The same portfolio files can disclose different amounts under different priors. Use the seven Harbor candidates and binary hit/miss reports in [@fig:portfolio-information]. As a hypothetical inspection-heavy prior, assign INSPECT probability $13/20$, CHECKLIST $2/20$, and each of the five other identities $1/20$. Field then reports hit with probability $17/20$, Review reports hit with probability $7/20$, and their joint report classes have masses $4/20,13/20,3/20$. Within each class the best guess depends on its heaviest member. [@fig:prior-disclosure] shows both disclosure measures under the two priors.
-
-| Binary report | Uniform information (bits) | Uniform best guess | Inspection-heavy information (bits) | Inspection-heavy best guess |
-| --- | ---: | ---: | ---: | ---: |
-| Full | 0.000 | $1/7$ | 0.000 | $13/20$ |
-| Field | 0.985 | $2/7$ | 0.610 | $14/20$ |
-| Review | 0.592 | $2/7$ | 0.934 | $15/20$ |
-| Field and Review | 1.449 | $3/7$ | 1.279 | $16/20$ |
-
-: Exact one-guess success and rounded Shannon information for the same Harbor binary outcome classes under two declared priors. Full returns a constant hit. Under a uniform prior Field carries more Shannon information than Review. Under the inspection-heavy prior Review carries more. The observer receives outcome flags only, as in [@fig:portfolio-information]. {#tbl:prior-sensitive-disclosure}
+The deterministic map gives $H(O\mid U,Z=z)=0$. For a given $o$, the optimal guess is a member of its class with greatest prior probability. Multiplying the maximum posterior probability by $\Pr(O=o\mid Z=z)$ cancels the normalizer, giving the sum in [@eq:deterministic-report-risk]. The sum contains the greatest prior mass and each of its $k$ terms is bounded by that mass. Merging classes replaces a sum of separate maxima by their joint maximum. It also makes the entropy of the merged report at most that of the original report. Averaging the success probabilities across $z$ gives the unconditional side-information result. The uniform-catalogue model in [@prop:portfolio-observation] is a special case.
 
 A richer report can refine these classes. If it also yields the canonical UUID on a hit, the hit classes become singletons. If a separately delivered envelope and a complete selected registry already identify the UUID, its conditional uncertainty is zero by [@eq:registry-side-information]. The same public code infrastructure supports all three observations, so each result should identify what the recipient actually sees.
 
-![Observed Harbor status flags under two identity priors. Left, Shannon information in bits. Right, probability of a correct single guess. Field reveals more bits with equal weights and Review reveals more under the declared inspection-heavy prior. Both panels use the same lookup outcomes.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}
+The worked portfolio comparison applies [@thm:report-refinement] to two explicit priors and the same selected files [@tbl:prior-sensitive-disclosure].

@@ -36,7 +36,6 @@ GRAPHICAL_ABSTRACT = "00_graphical_abstract.md"
 GRAPHICAL_ABSTRACT_LABEL = "fig:graphical-abstract"
 FRONTMATTER = (
     (GRAPHICAL_ABSTRACT, GRAPHICAL_ABSTRACT_LABEL),
-    ("00_graphical_case.md", "fig:graphical-case"),
     ("00_graphical_verification.md", "fig:graphical-verification"),
 )
 COVER_ASSET = "manuscript/figures/cover.png"
@@ -83,11 +82,12 @@ SECTIONS = (
     "03_codec.md",
     "03_information.md",
     "04_registry.md",
-    "04_project_case.md",
     "04_portfolios.md",
     "05_security.md",
     "06_evaluation.md",
     "07_discussion.md",
+    "00_graphical_case.md",
+    "04_project_case.md",
     "08_supplement.md",
     "08_supplement_workshop.md",
     "08_supplement_archive.md",
@@ -309,17 +309,20 @@ def cover_example(index: dict[str, Any]) -> dict[str, str]:
 def cover_example_html(example: dict[str, str]) -> str:
     anchor, code, envelope = (escape(example[key]) for key in ("anchor", "callsign", "envelope"))
     return (
-        f'<p id="paper-cover-example" class="paper-cover-example">'
-        f'<a href="#{anchor}">Open {code}<code>{envelope}</code></a>'
-        '<a href="reading-demo.html">Replay the lookup</a> · '
-        '<a href="heading-index.html">Browse heading callsigns</a></p>'
         '<p class="paper-cover-example" id="paper-opening-links">'
-        f'<a href="{COVER_WEB_PATH}">Enlarge cover</a> · '
-        '<a href="#graphical-abstract">Read a code</a> · '
-        '<a href="#worked-example-harbor-access-survey">Follow a task and citation</a> · '
-        '<a href="#portfolio-comparison-and-export">Compare selected views</a> · '
-        '<a href="#supplement-workshop">Replay Workshop</a> · '
-        '<a href="#supplement-archive">Replay Archive</a></p>'
+        '<a href="#graphical-abstract">Read and resolve a reference</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare and export selected views</a> · '
+        '<a href="#TOC">Contents</a> · '
+        f'<a href="{COVER_WEB_PATH}">Enlarge cover</a></p>'
+        '<p class="paper-cover-example" id="paper-cover-example">'
+        'Optional reading replay · <a href="reading-demo.html">Replay the lookup</a> · '
+        '<a href="heading-index.html">Browse heading callsigns</a> · '
+        f'<a href="#{anchor}">Open the {code} subsection<code>{envelope}</code></a></p>'
+        '<p class="paper-cover-example" id="paper-worked-examples">'
+        'Worked examples · <a href="#worked-example-harbor-access-survey">Harbor Access Survey</a> · '
+        '<a href="#supplement-workshop">Workshop Calibration</a> · '
+        '<a href="#supplement-archive">Community Archive Release</a> · '
+        '<a href="#supplement-seedbank">Seed Library Exchange</a></p>'
     )
 
 
@@ -328,7 +331,7 @@ def check_frontmatter(
 ) -> list[dict[str, str]]:
     """Admit the same ordered single-figure plates as the pinned native template."""
     if paper.get("frontmatter") != [name for name, _ in FRONTMATTER]:
-        raise BuildError("paper.frontmatter must declare the graphical abstract, case and verification plates in order")
+        raise BuildError("paper.frontmatter must declare the graphical abstract and portfolio plates in order")
     plates = []
     for number, (section, label) in enumerate(FRONTMATTER, 1):
         lines = sections[section].rstrip().splitlines()
@@ -789,7 +792,7 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
 def validate_opening(
     root: Path, pdf: Path, html: Path, preflight: dict[str, Any], tools: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    """Verify the native cover, three full plates and following contents."""
+    """Verify the native cover, two full plates and following contents."""
     web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
     parser = _ResourceParser()
     web = ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8")

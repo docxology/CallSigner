@@ -68,6 +68,17 @@ def test_all_authored_headings_and_exact_envelopes_match():
         REPLAY["resolve"]("LEAK")
 
 
+def test_heading_catalog_order_matches_the_rendered_sections():
+    renderer = runpy.run_path(str(ROOT / "scripts/render_manuscript.py"))
+    standalone = {
+        "08_supplement_workshop.md", "08_supplement_archive.md", "08_supplement_seedbank.md",
+    }
+    assert [spec.name for spec in TOOLS["HEADINGS"]] == [
+        name for name in renderer["SECTIONS"] if name not in standalone
+    ]
+    assert TOOLS["CATALOG"][-1].callsign == "REFERENCES"
+
+
 def test_apply_changes_only_authored_heading_lines(tmp_path):
     manuscript = tmp_path / "manuscript"
     manuscript.mkdir()
@@ -115,6 +126,9 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     edition.write_text(start + "\n".join([headings[0], *headings]) + end)
     with pytest.raises(ValueError, match="emitted duplicates"):
         TOOLS["publish_web_index"](ROOT, tmp_path)
+    edition.write_text(start + "\n".join([headings[1], headings[0], *headings[2:]]) + end)
+    with pytest.raises(ValueError, match="heading order differs"):
+        TOOLS["publish_web_index"](ROOT, tmp_path)
     edition.write_text(start + "\n".join(headings) + end)
     summary = TOOLS["publish_web_index"](ROOT, tmp_path)
     assert summary["sections"] == 67 and summary["index"] == "heading-index.html"
@@ -123,7 +137,7 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert 'href="heading-index.html#heading-leak"' in edition.read_text()
     assert edition.read_text().count('class="heading-form"') == 67
     assert "<code>(LEAK/whyt)</code>" in edition.read_text()
-    assert 'class="heading-reading-number">08.04</span>' in edition.read_text()
+    assert 'class="heading-reading-number">07.04</span>' in edition.read_text()
     assert 'class="heading-emoji" aria-hidden="true">🎈🌻</span>' in edition.read_text()
     assert summary["forms_sha256"] == sha256((FIXTURE / "heading-forms.json").read_bytes()).hexdigest()
     assert '<tr id="heading-leak"' in (tmp_path / "heading-index.html").read_text()
