@@ -1,35 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="503" viewBox="0 0 960 503" role="img" aria-labelledby="title desc">
-  <title id="title">CallSigner assurance paths</title>
-  <desc id="desc">The keyed verifier compares a decoded value with a value derived from the seed and expected context. The registry reader looks up the decoded value in an explicitly selected snapshot in the same context. The checksum and syntax checks identify valid encodings. Neither result authenticates a current speaker.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="646" viewBox="0 0 1120 646" role="img" aria-labelledby="title desc">
+  <title id="title">What each reference check establishes</title>
+  <desc id="desc">Decode checks canonical syntax and the public checksum and returns the namespace, epoch, and value. Keyed verification recomputes the value from a seed and expected identity and scope to test for a static derivation match. Pinned lookup checks the selected registry and exact scoped value to determine which identity is present. The application establishes pin provenance, verifies publisher claims, and authenticates live parties independently.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#4f4f4f"/>
+    <marker id="arrow-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a12427"/>
     </marker>
   </defs>
-  <rect width="960" height="503" fill="white"/>
-  <rect x="26" y="18" width="908" height="91" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
-  <text x="44" y="51" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Shared input: canonical CallSigner envelope</text>
-  <text x="44" y="83" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Decode checks exact syntax, payload, context fields, and public checksum.</text>
-  <line x1="480" y1="110" x2="480" y2="137" stroke="#4f4f4f" stroke-width="2.5"/>
-  <line x1="246" y1="137" x2="714" y2="137" stroke="#4f4f4f" stroke-width="2.5"/>
-  <line x1="246" y1="137" x2="246" y2="160" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <line x1="714" y1="137" x2="714" y2="160" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="162" width="440" height="126" rx="10" fill="#f1f1f1" stroke="#565656" stroke-width="2"/>
-  <text x="44" y="195" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Keyed verification</text>
-  <text x="44" y="227" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Seed, UUIDv7, expected namespace</text>
-  <text x="44" y="253" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">and epoch → recomputed value</text>
-  <rect x="494" y="162" width="440" height="126" rx="10" fill="#f0f0f0" stroke="#484848" stroke-width="2"/>
-  <text x="512" y="195" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Snapshot membership</text>
-  <text x="512" y="227" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Selected snapshot and matching</text>
-  <text x="512" y="253" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">namespace/epoch → exact lookup</text>
-  <line x1="246" y1="289" x2="246" y2="313" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <line x1="714" y1="289" x2="714" y2="313" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="315" width="440" height="91" rx="10" fill="#f1f1f1" stroke="#565656" stroke-width="2"/>
-  <text x="44" y="348" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Result</text>
-  <text x="44" y="380" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Equality to recomputed value</text>
-  <rect x="494" y="315" width="440" height="91" rx="10" fill="#f0f0f0" stroke="#484848" stroke-width="2"/>
-  <text x="512" y="348" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Result</text>
-  <text x="512" y="380" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Record in the selected snapshot</text>
-  <rect x="26" y="436" width="908" height="51" rx="10" fill="#f6f6f6" stroke="#515151" stroke-width="2"/>
-  <text x="46" y="469" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="600" fill="#515151">Live speaker authentication requires a separate protocol.</text>
+  <rect width="1120" height="646" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#282828">
+    <text x="36" y="60" font-size="43" font-weight="750">What each reference check establishes</text>
+    <text x="36" y="99" font-size="23" fill="#4b4b4b">One received envelope feeds two distinct checks.</text>
+
+    <rect x="36" y="126" width="1048" height="105" rx="10" fill="#303030"/>
+    <text x="56" y="163" font-size="21" font-weight="750" fill="#ffaaa4">PUBLIC DECODE</text>
+    <text x="56" y="204" font-size="26" font-weight="650" fill="#ffffff">Canonical syntax and checksum</text>
+    <path d="M534 195H572m-8-6 8 6-8 6" fill="none" stroke="#ffaaa4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="601" y="204" font-size="26" font-weight="650" fill="#ffffff">Namespace, epoch, and value</text>
+
+    <g fill="none" stroke="#a12427" stroke-width="3">
+      <path d="M560 231V253H290V275" marker-end="url(#arrow-tip)"/>
+      <path d="M560 253H830V275" marker-end="url(#arrow-tip)"/>
+    </g>
+
+    <rect x="36" y="280" width="508" height="193" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+    <rect x="576" y="280" width="508" height="193" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+
+    <text x="56" y="320" font-size="29" font-weight="750">Keyed verification</text>
+    <text x="56" y="358" font-size="23" fill="#4b4b4b">Seed, expected UUIDv7, and scope</text>
+    <text x="56" y="394" font-size="23" fill="#4b4b4b">Recompute the value and compare.</text>
+    <path d="M56 412H524" stroke="#d0d0d0"/>
+    <text x="56" y="448" font-size="24" font-weight="750" fill="#a12427">Static derivation verdict</text>
+
+    <text x="596" y="320" font-size="29" font-weight="750">Selected registry lookup</text>
+    <text x="596" y="358" font-size="23" fill="#4b4b4b">Registry and expected SHA-256 digest</text>
+    <text x="596" y="394" font-size="23" fill="#4b4b4b">Check pin and scope. Look up the value.</text>
+    <path d="M596 412H1064" stroke="#d0d0d0"/>
+    <text x="596" y="448" font-size="24" font-weight="750" fill="#a12427">Identity binding or in-scope miss</text>
+
+    <path d="M36 499H1084" stroke="#b8b8b8" stroke-width="2"/>
+    <text x="36" y="538" font-size="20" font-weight="750" fill="#a12427">APPLICATION AUTHORITY</text>
+    <text x="36" y="576" font-size="24" font-weight="750">Snapshot selection</text>
+    <text x="36" y="609" font-size="22" fill="#4b4b4b">Trusted pins and time policy</text>
+    <text x="398" y="576" font-size="24" font-weight="750">Publisher identity</text>
+    <text x="398" y="609" font-size="22" fill="#4b4b4b">Authorized signature</text>
+    <text x="760" y="576" font-size="24" font-weight="750">Live authentication</text>
+    <text x="760" y="609" font-size="22" fill="#4b4b4b">Fresh proof tied to identity</text>
+  </g>
 </svg>

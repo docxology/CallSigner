@@ -42,8 +42,12 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
-    } | set(result["numbering"]["assets"]) | {RENDER.COVER_ASSET}
+    } | set(result["numbering"]["assets"]) | {RENDER.COVER_ASSET} | RENDER.CANONICAL_PORTFOLIO_IMAGES
     assert RENDER.COVER_ASSET not in result["numbering"]["assets"]
+    assert RENDER.CANONICAL_PORTFOLIO_IMAGES.isdisjoint(result["numbering"]["assets"])
+    for source in RENDER.CANONICAL_PORTFOLIO_IMAGES:
+        label = f"fig:{Path(source).stem}"
+        assert result["numbering"]["labels"][label]["asset"] == source.removesuffix(".png") + "-presentation.png"
     assert result["numbering"]["labels"][RENDER.GRAPHICAL_ABSTRACT_LABEL]["number"] == "1"
     assert [(plate["label"], plate["number"]) for plate in result["frontmatter"]] == [
         ("fig:graphical-abstract", "1"),

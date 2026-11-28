@@ -1,31 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="483" viewBox="0 0 960 483" role="img" aria-labelledby="title desc">
-  <title id="title">Local registry transition policy</title>
-  <desc id="desc">Compare two validated snapshots in the same namespace. Identical canonical bytes return successfully as a no-op. Other updates must increase stable semantic version and preserve nondecreasing epoch and generation time. At the same epoch every old identity binding must remain equal. At a higher epoch changes to the record set are allowed by this local comparison. Freshness, selected digest, and distribution authority are separate.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="726" viewBox="0 0 1120 726" role="img" aria-labelledby="title desc">
+  <title id="title">When a registry update is admissible</title>
+  <desc id="desc">Start with two validated snapshots in the same namespace. Identical canonical bytes are an accepted no-op. For different bytes, the stable numeric version must increase and the epoch and generation time must stay equal or increase. At the same epoch every prior binding, including UUID, callsign, code value, and tags, must remain unchanged. New bindings and metadata-only changes are allowed. At a higher epoch the validated candidate may change the binding set. Expiry can change subject to its own validity interval. Freshness, digest selection, and publication authority are separate.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#4f4f4f"/>
+    <marker id="arrow-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a12427"/>
     </marker>
   </defs>
-  <rect width="960" height="483" fill="white"/>
-  <rect x="26" y="16" width="908" height="88" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
-  <text x="44" y="49" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Two validated snapshots, one namespace</text>
-  <text x="44" y="81" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Identical canonical bytes are accepted as a no-op.</text>
-  <line x1="480" y1="106" x2="480" y2="131" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="133" width="908" height="88" rx="10" fill="#f4f4f4" stroke="#afafaf" stroke-width="2"/>
-  <text x="44" y="166" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">For different canonical bytes</text>
-  <text x="44" y="198" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Version must increase. Epoch and generation time cannot decrease.</text>
-  <line x1="480" y1="223" x2="480" y2="251" stroke="#4f4f4f" stroke-width="2.5"/>
-  <line x1="246" y1="251" x2="714" y2="251" stroke="#4f4f4f" stroke-width="2.5"/>
-  <line x1="246" y1="251" x2="246" y2="276" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <line x1="714" y1="251" x2="714" y2="276" stroke="#4f4f4f" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <rect x="26" y="278" width="440" height="124" rx="10" fill="#f1f1f1" stroke="#565656" stroke-width="2"/>
-  <text x="44" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Same epoch</text>
-  <text x="44" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Keep every earlier binding equal.</text>
-  <text x="44" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Add only nonconflicting records.</text>
-  <rect x="494" y="278" width="440" height="124" rx="10" fill="#f0f0f0" stroke="#484848" stroke-width="2"/>
-  <text x="512" y="311" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#232323">Higher epoch</text>
-  <text x="512" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">May rotate or remove bindings.</text>
-  <text x="512" y="369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" fill="#4f4f4f">Validate the new snapshot itself.</text>
-  <rect x="26" y="423" width="908" height="46" rx="10" fill="#f6f6f6" stroke="#515151" stroke-width="2"/>
-  <text x="44" y="454" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="600" fill="#515151">Digest selection and freshness are separate caller checks.</text>
+  <rect width="1120" height="726" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#282828">
+    <text x="36" y="60" font-size="43" font-weight="750">When a registry update is admissible</text>
+    <rect x="36" y="89" width="1048" height="92" rx="10" fill="#303030"/>
+    <text x="56" y="128" font-size="27" font-weight="750" fill="#ffffff">Compare two validated snapshots in the same namespace</text>
+    <text x="56" y="158" font-size="22" fill="#ededed">Reject a namespace change.</text>
+
+    <g fill="none" stroke="#a12427" stroke-width="3">
+      <path d="M560 181V207H206V229" marker-end="url(#arrow-tip)"/>
+      <path d="M560 207H730V229" marker-end="url(#arrow-tip)"/>
+      <path d="M730 392V422H290V446" marker-end="url(#arrow-tip)"/>
+      <path d="M730 422H830V446" marker-end="url(#arrow-tip)"/>
+    </g>
+
+    <rect x="36" y="234" width="340" height="158" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+    <text x="56" y="276" font-size="26" font-weight="750">Identical bytes</text>
+    <text x="56" y="318" font-size="24" font-weight="750" fill="#a12427">Accept as a no-op.</text>
+    <text x="56" y="352" font-size="22" fill="#4b4b4b">Canonical forms match.</text>
+
+    <rect x="408" y="234" width="676" height="158" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+    <text x="428" y="276" font-size="26" font-weight="750">Different canonical bytes</text>
+    <text x="428" y="315" font-size="23" fill="#4b4b4b">Stable numeric SemVer must strictly increase.</text>
+    <text x="428" y="349" font-size="23" fill="#4b4b4b">Epoch and generation time may stay equal or increase.</text>
+    <text x="428" y="377" font-size="19" font-weight="750" fill="#a12427">CONTINUE IF BOTH RULES HOLD</text>
+
+    <rect x="36" y="452" width="508" height="152" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+    <rect x="576" y="452" width="508" height="152" rx="10" fill="#f6f6f6" stroke="#cccccc"/>
+    <text x="56" y="493" font-size="29" font-weight="750">Same epoch</text>
+    <text x="56" y="528" font-size="23" fill="#4b4b4b">Keep every existing binding intact.</text>
+    <text x="56" y="559" font-size="23" fill="#4b4b4b">Preserve UUID, callsign, value, and tags.</text>
+    <text x="56" y="590" font-size="22" fill="#4b4b4b">Add bindings or update metadata.</text>
+    <text x="596" y="493" font-size="29" font-weight="750">Higher epoch</text>
+    <text x="596" y="528" font-size="23" fill="#4b4b4b">Allow additions, removals, and rotation.</text>
+    <text x="596" y="559" font-size="23" fill="#4b4b4b">The candidate follows snapshot rules.</text>
+
+    <path d="M36 631H1084" stroke="#b8b8b8" stroke-width="2"/>
+    <text x="36" y="662" font-size="22" fill="#4b4b4b">Expiry can change within a valid interval. Check freshness at the caller’s evaluation time.</text>
+    <text x="36" y="694" font-size="22" fill="#4b4b4b">Trusted digest selection and distribution authority are separate decisions.</text>
+  </g>
 </svg>

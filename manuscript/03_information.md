@@ -16,7 +16,7 @@ Let $C=(N,E,s)$ be the displayed namespace, epoch, and surface. Let $V$ be an ad
 
 : All three payload counts are $2^{128}$. Seven separators in a proquint payload carry no value bits. Two canonical zero pad bits restrict the last z-base-32 symbol to eight positions. The anchor uses three UTF-8 bytes and the other fifteen emoji use four. Both byte endpoints have admitted values. {#tbl:representation-accounting}
 
-![UTF-8 budgets for a canonical envelope with a six-byte namespace and a one-digit epoch. The fixed 22 ASCII bytes include all separators and the checksum. The total is 48 bytes for z-base-32, 69 for proquint, and 118 to 150 for Emoji16. These are wire lengths for the same value space.](../output/figures/information-budget.png){#fig:information-budget width=95%}
+![Complete UTF-8 envelope lengths for namespace harbor and epoch 7. Each row starts with 22 fixed ASCII bytes. The hatched segment shows how four-byte symbols can add up to 32 bytes to the minimum emoji16-v1 length.](../output/figures/information-budget.png){#fig:information-budget width=95%}
 
 Write $n$ for namespace length and $d$ for the number of decimal digits in the epoch. The version, surface, separators, and checksum use $3+1+5+6$ ASCII bytes. With $B_s(V)$ the UTF-8 payload length,
 
