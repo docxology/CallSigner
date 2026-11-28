@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 
 import pytest
@@ -280,13 +281,25 @@ def test_label_discovery_is_scoped_bounded_paged_and_literal():
         discovery.LabelDirectory([{"entries": []}])
 
 
-def test_runner_writes_an_asserted_smoke_report(tmp_path, capsys):
+def test_runner_writes_an_asserted_smoke_report(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(run, "source_binding", lambda: ("a" * 40, False))
     assert run.main(["--profile", "smoke", "--allow-dirty", "--output", str(tmp_path)]) == 0
     summary = json.loads(capsys.readouterr().out)
     report = json.loads(Path(summary["written"]).read_text(encoding="utf-8"))
     assert report["schema"] == "callsigner-lookup-measurements-v1"
+    assert report["source_clean"] is False and report["source_unchanged"] is False
     assert {row["backend"] for row in report["comparison"][0]["backends"]} >= {
         "dict-hex", "sorted-bisect", "piecewise-linear", "radix-spline"}
     assert all(event.get("diagnostic", "stale-parent") == "stale-parent"
                for event in report["sidecar"]["lifecycle"])
     assert not list(tmp_path.glob("tmp*"))
+
+
+def test_source_dist_under_another_git_tree_is_unbound(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "commit", "--quiet", "--allow-empty", "-m", "Fixture"], check=True)
+    nested = tmp_path / "unpacked"
+    nested.mkdir()
+    monkeypatch.setattr(run, "ROOT", nested)
+    assert run.source_binding() == ("not-a-git-checkout", False)

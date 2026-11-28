@@ -62,10 +62,10 @@ def restrict_project(records, project_id: str, members) -> list[dict]:
 
 def graph_from_records(registry: Registry, records) -> ProjectGraph:
     """Admit record dictionaries as a graph bound to `registry`."""
-    return ProjectGraph.from_json(json_bytes({
+    return ProjectGraph.from_dict({
         "format": "callsigner-project-graph", "schema_version": "1.0.0",
         "registry_sha256": registry.sha256, "records": list(records),
-    }), registry=registry)
+    }, registry=registry)
 
 
 def registry_subset(registry: Registry, keep) -> Registry:

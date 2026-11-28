@@ -8,6 +8,7 @@ from typing import Any
 from zlib import adler32
 
 PROFILE = "callsigner-indexed-png-v1"
+_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 # CallSigner's fixed 5-by-7 glyphs. Each byte gives one row of five pixels.
 _GLYPHS = {
@@ -70,6 +71,9 @@ _STYLES = {
 }
 _MARGIN = 24
 _LABEL_WIDTH = 260
+_TABLE_TOP = 183
+_ROW_PITCH = 57
+_FOOTER_HEIGHT = 94
 
 
 class _Canvas:
@@ -100,6 +104,34 @@ def _chunk(kind: bytes, data: bytes) -> bytes:
     return pack(">I", len(data)) + kind + data + pack(">I", crc32(kind + data))
 
 
+_IEND = _chunk(b"IEND", b"")
+
+
+def _header(width: int, height: int) -> bytes:
+    image_header = pack(">IIBBBBB", width, height, 4, 3, 0, 0, 0)
+    return _SIGNATURE + _chunk(b"IHDR", image_header) + _chunk(b"PLTE", _PALETTE)
+
+
+def dimensions(columns: int, rows: int) -> tuple[int, int]:
+    width = max(832, 2 * _MARGIN + _LABEL_WIDTH + 208 * columns)
+    height = _TABLE_TOP + _ROW_PITCH * rows + _FOOTER_HEIGHT
+    return width, height
+
+
+def matches_png_layout(png: bytes, width: int, height: int) -> bool:
+    """Check this profile's dimensions, palette, and four-chunk framing."""
+    header = _header(width, height)
+    if not png.startswith(header) or not png.endswith(_IEND):
+        return False
+    data = memoryview(png)[len(header):-len(_IEND)]
+    length = len(data) - 12  # IDAT framing adds a length, type, and CRC.
+    return (
+        length > 0
+        and data[:8] == pack(">I4s", length, b"IDAT")
+        and data[-4:] == pack(">I", crc32(data[4:-4]))
+    )
+
+
 def _stored_zlib(data: bytes) -> bytes:
     """Wrap DEFLATE's literal stored blocks in the RFC 1950 zlib format."""
     stream = bytearray(b"\x78\x01")
@@ -121,13 +153,10 @@ def _encode(canvas: _Canvas) -> bytes:
             (pixels[index] << 4) | pixels[index + 1]
             for index in range(start, start + canvas.width, 2)
         )
-    header = pack(">IIBBBBB", canvas.width, canvas.height, 4, 3, 0, 0, 0)
     return b"".join((
-        b"\x89PNG\r\n\x1a\n",
-        _chunk(b"IHDR", header),
-        _chunk(b"PLTE", _PALETTE),
+        _header(canvas.width, canvas.height),
         _chunk(b"IDAT", _stored_zlib(bytes(scanlines))),
-        _chunk(b"IEND", b""),
+        _IEND,
     ))
 
 
@@ -135,10 +164,9 @@ def render_png(
     title: str, at: str, columns: list[dict[str, Any]], rows: list[dict[str, Any]],
 ) -> tuple[bytes, int, int]:
     """Render an already-validated ordered table with a shared status legend."""
-    width = max(832, 2 * _MARGIN + _LABEL_WIDTH + 208 * len(columns))
+    width, height = dimensions(len(columns), len(rows))
     cell_width = (width - 2 * _MARGIN - _LABEL_WIDTH) // len(columns)
-    table_bottom = 183 + 57 * len(rows)
-    height = table_bottom + 94
+    table_bottom = height - _FOOTER_HEIGHT
     canvas = _Canvas(width, height)
     canvas.rectangle(0, 0, width, 102, 1)
     canvas.text(_MARGIN, 18, "CALLSIGN / PORTFOLIO EXPORT", 1, 13)
@@ -156,7 +184,7 @@ def render_png(
         canvas.centered(left, 150, tile_width, column["namespace"].upper(), 1, 4)
         canvas.centered(left, 161, tile_width, f'EPOCH {column["epoch"]}', 1, 4)
     for number, row in enumerate(rows):
-        top = 183 + number * 57
+        top = _TABLE_TOP + number * _ROW_PITCH
         canvas.rectangle(_MARGIN, top, _LABEL_WIDTH - 6, 51, 2)
         canvas.text(_MARGIN + 8, top + 8, row["label"], 2, 1)
         canvas.text(_MARGIN + 8, top + 29, row["namespace"].upper(), 1, 4)

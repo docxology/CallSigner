@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from binascii import crc32
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone, tzinfo
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -15,7 +15,8 @@ import pytest
 from callsigner import cli
 from callsigner.codec import encode
 from callsigner.errors import CallSignerError
-from callsigner.portfolio import ExportColumn, ExportRow, build_export
+from callsigner.limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
+from callsigner.portfolio import ExportColumn, ExportRow, PortfolioReceipt, build_export, verify_export
 from callsigner.project import ProjectGraph
 from callsigner.registry import Registry
 
@@ -88,6 +89,7 @@ def test_export_uses_per_column_binding_and_preserves_order(case):
     metadata = json.loads(result.metadata)
     assert result.metadata == json.dumps(metadata, sort_keys=True, separators=(",", ":"),
                                          ensure_ascii=False).encode("utf-8")
+    assert result.metadata_sha256 == sha256(result.metadata).hexdigest()
     assert metadata["format"] == "callsigner-portfolio-export-v1"
     assert metadata["at"] == "2026-11-17T12:00:00Z"
     assert [column["label"] for column in metadata["columns"]] == ["FULL", "PAIRED"]
@@ -128,6 +130,75 @@ def test_export_uses_per_column_binding_and_preserves_order(case):
     assert [color(285, y) for y in (184, 241, 298, 355)] == [5, 7, 9, 11]
 
 
+def check_received_bytes(metadata, png):
+    return verify_export(
+        metadata, png,
+        expected_metadata_sha256=sha256(metadata).hexdigest(),
+        expected_png_sha256=sha256(png).hexdigest(),
+    )
+
+
+def compact_json(document):
+    return json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def test_verify_export_reports_exact_pair_and_checks_each_pin(case):
+    artifact = build_export(**case)
+    pins = {
+        "expected_metadata_sha256": artifact.metadata_sha256,
+        "expected_png_sha256": artifact.png_sha256,
+    }
+    receipt = verify_export(artifact.metadata, artifact.png, **pins)
+    assert receipt == PortfolioReceipt(
+        artifact.metadata_sha256, artifact.png_sha256, artifact.width, artifact.height, 4, 2,
+    )
+    with pytest.raises(CallSignerError, match="metadata SHA-256 does not match"):
+        verify_export(artifact.metadata + b"\n", artifact.png, **pins)
+    with pytest.raises(CallSignerError, match="PNG SHA-256 does not match"):
+        verify_export(artifact.metadata, artifact.png[:-1], **pins)
+    with pytest.raises(CallSignerError, match="Expected PNG SHA-256 must use 64 lowercase"):
+        verify_export(artifact.metadata, artifact.png, **{**pins, "expected_png_sha256": "A" * 64})
+
+
+def test_verify_export_bounds_immutable_artifacts():
+    with pytest.raises(CallSignerError, match="metadata must be bytes within"):
+        check_received_bytes(bytearray(b"{}"), b"")
+    with pytest.raises(CallSignerError, match="metadata must be bytes within"):
+        check_received_bytes(b" " * (MAX_PORTFOLIO_METADATA_BYTES + 1), b"")
+    with pytest.raises(CallSignerError, match="PNG must be bytes within"):
+        check_received_bytes(b"{}", b" " * (MAX_PORTFOLIO_PNG_BYTES + 1))
+
+
+@pytest.mark.parametrize("metadata", [b"\xff", b'{"a":0,"a":1}', b"{}\n", b'{"a":NaN}'])
+def test_verify_export_rejects_noncanonical_metadata(metadata):
+    with pytest.raises(CallSignerError, match="canonical UTF-8 JSON"):
+        check_received_bytes(metadata, b"")
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda d: d.update(format="other"), "versioned output shape"),
+    (lambda d: d["rows"][0].update(cells=[]), "invalid row or column layout"),
+    (lambda d: d["png"].update(width=831), "invalid PNG profile or dimensions"),
+    (lambda d: d["png"].update(sha256="0" * 64), "does not bind the supplied PNG"),
+])
+def test_verify_export_checks_layout_and_embedded_png_digest(case, change, reason):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    change(document)
+    with pytest.raises(CallSignerError, match=reason):
+        check_received_bytes(compact_json(document), artifact.png)
+
+
+def test_verify_export_rejects_bad_png_framing_with_matching_digests(case):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    bad_crc = artifact.png[:-13] + bytes((artifact.png[-13] ^ 1,)) + artifact.png[-12:]
+    for png in (artifact.png[:-1], bad_crc):
+        document["png"]["sha256"] = sha256(png).hexdigest()
+        with pytest.raises(CallSignerError, match="PNG does not match the recorded profile"):
+            check_received_bytes(compact_json(document), png)
+
+
 @pytest.mark.parametrize("field,value,reason", [
     ("title", "", "title"),
     ("title", "lowercase", "title"),
@@ -150,6 +221,32 @@ def test_export_validation(case, field, value, reason):
     case[field] = value
     with pytest.raises(CallSignerError, match=reason):
         build_export(**case)
+
+
+@pytest.mark.parametrize("offset", [0, timedelta(days=1)])
+def test_export_rejects_invalid_utc_offsets(case, offset):
+    class InvalidOffset(tzinfo):
+        def utcoffset(self, _instant):
+            return offset
+
+    case["at"] = AT.replace(tzinfo=InvalidOffset())
+    with pytest.raises(CallSignerError, match="UTC at exact second precision"):
+        build_export(**case)
+
+
+def test_export_uses_one_utc_offset_for_all_columns_and_artifacts(case):
+    class Clock(tzinfo):
+        calls = 0
+
+        def utcoffset(self, _instant):
+            self.calls += 1
+            return timedelta(hours=self.calls - 1)
+
+    expected = build_export(**case)
+    clock = Clock()
+    case["at"] = AT.replace(tzinfo=clock)
+    assert build_export(**case) == expected
+    assert clock.calls == 1
 
 
 def test_export_rejects_ambiguous_and_unbound_pairs(case):
@@ -297,6 +394,17 @@ def test_cli_rejects_duplicate_malformed_or_oversized_input(tmp_path, capsys, ra
     spec.write_bytes(raw)
     assert cli_export(spec, tmp_path / "out") == 2
     assert json.loads(capsys.readouterr().err)["error"] == "CallSignerError"
+
+
+@pytest.mark.parametrize("name", ["embedded\x00null", "unpaired\ud800surrogate"])
+def test_cli_reports_unreadable_specification_paths(tmp_path, capsys, name):
+    output = tmp_path / "out"
+    assert cli_export(tmp_path / name, output) == 2
+    assert json.loads(capsys.readouterr().err) == {
+        "error": "CallSignerError",
+        "message": "Cannot read portfolio specification",
+    }
+    assert not output.exists()
 
 
 def test_cli_recovers_from_ordinary_output_failure(tmp_path, cli_input, capsys, monkeypatch):

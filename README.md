@@ -8,6 +8,7 @@ CallSigner gives you compact codes to carry references between notes, task track
 2. **Decode it.** `callsigner decode` checks the envelope checksum and reads the scope and code value. A pinned lookup can take the same envelope directly.
 3. **Look up the record.** Supply the registry and its expected SHA-256 digest to `callsigner expand` to recover the canonical UUID and callsign. Also supply the graph and its expected digest to `callsigner project resolve` to get the record's kind, title, and outgoing links. Use the UUIDs to join results to application records and follow links such as task to document or document to author.
 4. **Compare what different views resolve.** `callsigner portfolio export` applies the same set of codes to several selected registry and graph pairs. It writes structured JSON for inspection or processing and a deterministic PNG for review. For a reproducible comparison, supply the expected pins and a fixed evaluation time.
+5. **Verify a received export.** `callsigner portfolio verify` checks both files against their expected SHA-256 digests and confirms the JSON binds the PNG. Obtain the expected digests through a trusted channel.
 
 Your application supplies the registry and graph snapshots, chooses which digests to trust, and controls who receives the records or exports. The CallSigner commands work offline on the supplied data. You can keep a code in a task tracker or a document using its existing text fields.
 
@@ -42,8 +43,8 @@ The decode command above parses the HARBOR project envelope. The Harbor walkthro
 | --- | --- | --- |
 | Codec | `derive`, `decode`, `verify` | Exact derivation inputs, canonical envelopes, surfaces, and checksums. [Protocol](docs/protocol.md) |
 | Registry | `schema`, `registry`, `expand` | Canonical bytes, local membership, freshness, and update policy. [Registry snapshots](docs/registry-format.md) |
-| Project graph | `project schema`, `project validate`, `project resolve` | Typed records and relationships under registry and graph pins. [Project graphs](docs/project-graph.md) |
-| Portfolio export | `portfolio export` | Ordered rows and columns, structured results, deterministic PNG, and SHA-256. [Export contract](docs/portfolio-export.md) |
+| Project graph | `project schema`, `project canonicalize`, `project validate`, `project resolve` | Typed records and relationships under registry and graph pins. [Project graphs](docs/project-graph.md) |
+| Portfolio export | `portfolio export`, `portfolio verify` | Ordered lookup results, a deterministic PNG, and exact-byte verification. [Export contract](docs/portfolio-export.md) |
 | Reference | Console command and Python package | [Command reference](docs/cli.md) · [Python API](docs/python-api.md) |
 | Lookup | `Registry.expand_decoded` behind every resolver | One exact lookup, its rejection order, and where an optional index may take part. [Lookup invariants](docs/lookup-invariants.md) |
 | Development | Tests, independent oracles, packaging, and rendering | [Validation and packaging](docs/testing.md) · [Manuscript build](docs/manuscript-build.md) |

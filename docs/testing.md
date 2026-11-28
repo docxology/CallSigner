@@ -1,27 +1,14 @@
 # Validation, packaging, and reproducibility
 
-Use a Python 3.12 or later virtual environment. Install from the source root with `python -m pip install '.[dev]'`, then run the source gates.
+Use a Python 3.12 or later virtual environment. Install from the source root with `python -m pip install '.[dev]'`, then run the local source gates.
 
 ```sh
-python scripts/generate_vectors.py --check
-python scripts/generate_project_example.py --check
-python examples/project/citation_evidence.py --check
-python examples/portfolios/replay.py --check
-python examples/supplement/replay.py --check
-python scripts/generate_portfolio_figures.py --check
-python examples/case_portfolios/replay.py workshop --check
-python examples/case_portfolios/replay.py archive --check
-python examples/case_portfolios/replay.py seedbank --check
-python examples/heading-index/replay.py check
-python scripts/generate_lookup_evidence.py --check
-python -m experiments.signing.vectors --check
-python -m ruff check src tests scripts examples experiments
-python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
-python scripts/render_manuscript.py --check
-python -m build
+python scripts/check_source.py
 ```
 
-The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls; pytest-cov 7 no longer supplies that instrumentation itself. Coverage is an execution measure, not evidence of security completeness. Run the same gates locally on each supported interpreter, Python 3.12 through 3.15, then build the distributions and exercise the installed console entry point and bundled schema from outside the source directory. Every gate is offline and needs no hosted service.
+The runner prints each command, uses the current checkout's `src/` and the selected interpreter, and stops at the first failed check with that command's exit status. It checks the generated fixtures and research evidence, runs the manuscript source preflight and Ruff, and runs the test suite. Each run gets its own directory in `build/checks/` for the coverage JSON and JUnit XML reports. The [runner](../scripts/check_source.py) lists the individual commands.
+
+The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls. Run the same source gates locally on Python 3.12 through 3.15, then build and check the distributions as described below. Once dependencies are provisioned, the source checks and distribution smoke check run offline.
 
 The [public codec vectors](../vectors/codec-v1.json) are checked against a standalone oracle. The oracle is independent of package imports and emits message bytes, full HMAC-SHA-256 values, truncations, and complete envelopes. Its `--check` mode detects fixture drift. Codec tests additionally use external primitive examples, exhaustive proquint word coverage, deterministic multi-surface round trips, noncanonical padding, malformed Unicode/metadata, and checksum mutations. Registry tests distinguish JSON Schema assertions from cross-entry and cross-snapshot semantic invariants, including duplicate JSON keys, digest pins, timestamp ordering, resource bounds, immutable indexes, ambiguity, and prohibited reassignment. CLI tests exercise real process arguments, errors, exit statuses, pinned expansion, and bounded seed reads without secret echo.
 
@@ -37,14 +24,13 @@ The Harbor fixture has complete matching registry and graph pins. Its determinis
 
 ## Lookup conformance and measurements
 
-One exact lookup decides every result, and [the lookup invariants](lookup-invariants.md) give its decision table. Three test modules hold alternatives to it.
+One exact lookup decides every result. The following tests cover its behavior, byte parity, and the experimental alternatives. [Lookup invariants](lookup-invariants.md)
 
 - `tests/test_lookup_core.py` checks the shared decoded lookup on all three surfaces, the rejection order (envelope, then scope, then membership), that each resource limit has one definition, that raw and canonical byte limits apply independently, that equivalent JSON has one canonical identity, that an export decodes each row once, and that snapshot reuse within an export requires identical bytes and an identical pin.
 - `tests/test_codec_tables.py` holds the table-driven codec to the symbol-by-symbol statement in `experiments/lookup/reference_codec.py`. Rendering, parsing, and the checksum must agree on sampled and edge values in several scopes; every single-position edit of an envelope must give the same result or the same error class and message from both decoders; each table must be a bijection over its symbol groups; and the two-symbol checksum table must equal two single steps.
 - `tests/test_fast_admission.py` holds the fast acceptance check to one rule: it may skip the full JSON Schema validator but may never accept what the validator rejects. It mutates valid registries and graphs position by position and in random compounds, compares the two verdicts on every mutant, checks that both bundled schemas use only keywords the check handles, and checks that unsupported schemas refuse to compile.
 - `tests/test_conformance.py` is the backend conformance and byte-parity suite. For every checked fixture view (Harbor, the manuscript heading index, and each column of the three standalone cases) it compares each candidate with the oracle on every member, on values adjacent to members, at both ends of the sorted range, and in foreign scopes. It compares the Python API, the CLI's output and exit status, and the export cells, and checks that the CLI export bytes equal the library's. It also covers a same-epoch addition and an epoch transition.
 - `tests/test_lookup_experiments.py` checks the experimental structures in `experiments/lookup/`: deterministic corpora and traces, every structure against the dictionary on four key populations and several sizes including empty and single-entry tables, the sidecar's failure vectors with their reason codes, build budgets, the cache lifecycle, filters, and label discovery.
-
 - `tests/test_extensions.py` checks the filter variants, the file-resident store and its refusals, the exact disclosure arithmetic, the evidence manifest verifier with its failure vectors, the vector-only Ed25519 against RFC 8032, and the signed-statement vectors.
 
 `experiments/` is research code. It ships in the source distribution and is absent from the wheel. Nothing in `callsigner` imports it.
@@ -58,29 +44,17 @@ The first command needs a clean committed tree. It writes `measurements.json`, b
 
 ## Distribution contents and smoke check
 
-`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive additionally carries the documentation, examples, experiments, source gates, and manuscript source assets. Install the wheel's runtime dependencies before an offline smoke check. Select one exact built wheel when several builds share the directory.
+`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive also carries the documentation, examples, experiments, source gates, and manuscript assets. The console version and distribution metadata both come from `callsigner.__version__`.
 
-~~~sh
-python -m pip install --force-reinstall --no-deps dist/callsigner-0.1.0-py3-none-any.whl
-callsigner --version
-callsigner schema
-callsigner project schema
-callsigner portfolio export --help
-~~~
+To build offline, install the requirements from `[build-system]` in `pyproject.toml` into the active environment, then run `python -m build --no-isolation`.
 
-Run the [pinned Harbor lookup](cli.md#try-a-pinned-graph-lookup) outside the source tree with absolute fixture paths to check the installed runtime. The commands below run the whole check from an empty directory, with `SOURCE` set to the absolute path of the checkout or unpacked source distribution.
+Use an interpreter with `venv` and bundled `ensurepip` available. Prepare a local directory of runtime dependency wheels for that Python version and platform. Build requirements are separate and needed only when producing the artifacts. If you still need the runtime wheels, run the first command while provisioning. Select one exact wheel and its matching source archive if several builds share `dist/`.
 
-~~~sh
-callsigner project resolve cs1:harbor:7:b:trbp43qh6amskji5s6nqb6zwph:a55hh2 \
-  --registry "$SOURCE/examples/project/registry.json" \
-  --sha256 7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b \
-  --graph "$SOURCE/examples/project/graph.json" \
-  --graph-sha256 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756 \
-  --at 2026-11-17T12:00:00Z
-python "$SOURCE/examples/project/citation_evidence.py" --check
-python "$SOURCE/examples/supplement/replay.py" --check
-python "$SOURCE/examples/case_portfolios/replay.py" seedbank --check
-~~~
- Run the [worked exports](../examples/supplement/README.md) from their fixture tree with the installed package on the same interpreter. The package and its supplementary PNG exporter run offline once dependencies are installed. Native PDF and HTML builds use the separate [manuscript toolchain](manuscript-build.md).
+```sh
+python -m pip download --only-binary=:all: --dest build/wheelhouse dist/*.whl
+python scripts/check_distribution.py dist/*.whl dist/*.tar.gz --wheelhouse build/wheelhouse
+```
+
+The smoke check compares the packaged runtime files byte for byte, then installs the built wheel and its dependencies in a temporary environment using only the local wheel directory. It checks the console version, both packaged schemas, and the pinned Harbor lookup from outside the source tree. It runs the citation, portfolio, and heading replays against inputs unpacked from the source archive. Native PDF and HTML builds use the separate [manuscript toolchain](manuscript-build.md).
 
 For GitVault-managed checkouts, use its intent-governed repository runner for edits and its bounded offline test classification for tests, builds, and rendering. Native Git integration uses repository leases. Ordinary commands here describe reproducible project entry points, not an exception to the host's execution policy.

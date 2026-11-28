@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 from datetime import datetime, timezone
-from hashlib import sha256
 from importlib.resources import files
 import json
 import os
@@ -22,12 +21,20 @@ from .limits import MAX_PORTFOLIO_SPEC_BYTES, MAX_REGISTRY_BYTES, SEED_BYTES
 if TYPE_CHECKING:
     from .portfolio import PortfolioExport
     from .project import ProjectRecord
+    from .registry import Registry
 
 __all__ = ["MAX_REGISTRY_BYTES", "main", "parser"]
 
 
 def _json(value: object) -> None:
-    print(json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False))
+    output = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
+    # Preserve Unicode values even when stdout uses a limited encoding.
+    if sys.stdout.encoding and not output.isascii():
+        try:
+            output.encode(sys.stdout.encoding, errors="strict")
+        except UnicodeEncodeError:
+            output = json.dumps(value, ensure_ascii=True, sort_keys=True, allow_nan=False)
+    print(output)
 
 
 def _seed(path: Path) -> bytes:
@@ -37,7 +44,7 @@ def _seed(path: Path) -> bytes:
     return value
 
 
-def _snapshot(path: Path, pin: str | None = None):
+def _snapshot(path: Path, pin: str | None = None) -> Registry:
     from ._loading import load_registry
 
     return load_registry(path, pin)
@@ -67,6 +74,10 @@ def _project(args: argparse.Namespace) -> None:
         _json(project_graph_schema())
         return
     snapshot = _snapshot(args.registry, args.sha256)
+    if args.operation == "canonicalize":
+        graph = load_graph(args.path, snapshot, args.graph_sha256)
+        sys.stdout.buffer.write(graph.to_json())
+        return
     snapshot.check_freshness(_instant(args.at))
     graph = load_graph(args.graph, snapshot, args.graph_sha256)
     result = {
@@ -114,19 +125,25 @@ def _portfolio_input(path: Path) -> dict:
         or not isinstance(document["at"], str)
     ):
         raise CallSignerError("Portfolio specification does not match its versioned input shape")
-    for key, limit, fields in (
+    for key, maximum, fields in (
         ("columns", MAX_COLUMNS, {"label", "registry", "registry_sha256", "graph", "graph_sha256"}),
         ("rows", MAX_ROWS, {"label", "code"}),
     ):
         items = document[key]
-        if not isinstance(items, list) or not 1 <= len(items) <= limit:
-            raise CallSignerError(f"Portfolio specification requires 1–{limit} {key}")
+        if not isinstance(items, list) or not 1 <= len(items) <= maximum:
+            raise CallSignerError(f"Portfolio specification requires 1–{maximum} {key}")
         if any(
             not isinstance(item, dict) or set(item) != fields
             or any(not isinstance(value, str) for value in item.values())
             for item in items
         ):
             raise CallSignerError(f"Portfolio specification {key} have invalid fields")
+    if any(
+        not column[key] or "\0" in column[key]
+        for column in document["columns"]
+        for key in ("registry", "graph")
+    ):
+        raise CallSignerError("Portfolio specification requires nonempty snapshot paths without NUL")
     return document
 
 
@@ -160,7 +177,7 @@ def _write_portfolio(output: Path, artifact: PortfolioExport) -> None:
         raise CallSignerError("Cannot write complete portfolio output") from exc
 
 
-def _portfolio(args: argparse.Namespace) -> None:
+def _portfolio_export(args: argparse.Namespace) -> None:
     from ._loading import SnapshotLoader
     from .portfolio import ExportColumn, ExportRow, build_export
 
@@ -180,12 +197,28 @@ def _portfolio(args: argparse.Namespace) -> None:
     _write_portfolio(args.output_dir, artifact)
     _json({
         "png_sha256": artifact.png_sha256,
-        "metadata_sha256": sha256(artifact.metadata).hexdigest(),
+        "metadata_sha256": artifact.metadata_sha256,
         "width": artifact.width,
         "height": artifact.height,
         "rows": len(rows),
         "columns": len(columns),
     })
+
+
+def _portfolio_verify(args: argparse.Namespace) -> None:
+    from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
+    from .portfolio import verify_export
+
+    metadata = _read_regular(args.directory / "portfolio.json", MAX_PORTFOLIO_METADATA_BYTES + 1,
+                             "Portfolio metadata")
+    png = _read_regular(args.directory / "portfolio.png", MAX_PORTFOLIO_PNG_BYTES + 1,
+                        "Portfolio PNG")
+    receipt = verify_export(
+        metadata, png,
+        expected_metadata_sha256=args.metadata_sha256,
+        expected_png_sha256=args.png_sha256,
+    )
+    _json({"verified": True, **asdict(receipt)})
 
 
 def parser() -> argparse.ArgumentParser:
@@ -220,10 +253,17 @@ def parser() -> argparse.ArgumentParser:
     command = registry.add_parser("diff")
     command.add_argument("old", type=Path)
     command.add_argument("new", type=Path)
-    command.add_argument("--check-update", action="store_true")
+    command.add_argument("--old-sha256", help="Trusted canonical SHA-256 of the old snapshot")
+    command.add_argument("--new-sha256", help="Trusted canonical SHA-256 of the new snapshot")
+    command.add_argument("--check-update", action="store_true", help="Enforce snapshot update rules")
     project = commands.add_parser("project", help="Inspect a pinned project graph")
     graph = project.add_subparsers(dest="operation", required=True)
     graph.add_parser("schema", help="Print the bundled project graph JSON Schema")
+    canonicalize = graph.add_parser("canonicalize", help="Write canonical graph bytes")
+    canonicalize.add_argument("path", type=Path)
+    canonicalize.add_argument("--registry", type=Path, required=True)
+    canonicalize.add_argument("--sha256", required=True, help="Trusted canonical registry SHA-256")
+    canonicalize.add_argument("--graph-sha256", help="Optional trusted canonical graph SHA-256")
     for name in ("validate", "resolve"):
         command = graph.add_parser(name)
         if name == "resolve":
@@ -233,11 +273,15 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--graph", type=Path, required=True)
         command.add_argument("--graph-sha256", required=True, help="Trusted canonical graph SHA-256")
         command.add_argument("--at", help="Explicit UTC freshness time; default is current UTC")
-    portfolio = commands.add_parser("portfolio", help="Render digest-selected portfolio lookups")
+    portfolio = commands.add_parser("portfolio", help="Export and verify portfolio lookups")
     portfolio_commands = portfolio.add_subparsers(dest="operation", required=True)
     export = portfolio_commands.add_parser("export", help="Write an ordered JSON and PNG pair")
     export.add_argument("spec", type=Path, help="Versioned portfolio specification JSON")
     export.add_argument("--output-dir", type=Path, required=True, help="New directory for the export")
+    verify_pair = portfolio_commands.add_parser("verify", help="Check an exported JSON and PNG pair")
+    verify_pair.add_argument("directory", type=Path, help="Directory containing portfolio.json and portfolio.png")
+    verify_pair.add_argument("--metadata-sha256", required=True, help="Trusted SHA-256 of the JSON bytes")
+    verify_pair.add_argument("--png-sha256", required=True, help="Trusted SHA-256 of the PNG bytes")
     return result
 
 
@@ -268,33 +312,39 @@ def main(argv: list[str] | None = None) -> int:
                    "registry_sha256": snapshot.sha256, "assurance": "local-registry-membership",
                    "counterparty_authenticated": False})
         elif args.command == "schema":
-            value = files("callsigner").joinpath("schemas/registry-v1.schema.json").read_text()
+            schema = files("callsigner").joinpath("schemas", "registry-v1.schema.json")
+            value = schema.read_text(encoding="utf-8")
             _json(json.loads(value))
         elif args.command == "project":
             _project(args)
         elif args.command == "portfolio":
-            _portfolio(args)
+            if args.operation == "export":
+                _portfolio_export(args)
+            else:
+                _portfolio_verify(args)
         elif args.operation in ("validate", "canonicalize"):
             snapshot = _snapshot(args.path, args.sha256)
             if args.operation == "canonicalize":
                 sys.stdout.buffer.write(snapshot.to_json())
             else:
-                if args.at:
+                check_freshness = args.at is not None
+                if check_freshness:
                     snapshot.check_freshness(_instant(args.at))
                 _json({"valid": True, "namespace": snapshot.namespace, "epoch": snapshot.epoch,
                        "version": snapshot.version, "sha256": snapshot.sha256,
                        "entries": len(snapshot.entries),
-                       "freshness": "checked" if args.at else "not-checked",
+                       "freshness": "checked" if check_freshness else "not-checked",
                        "signature_verified": False})
         else:
             from .registry import diff_registries, validate_update
 
-            old, new = _snapshot(args.old), _snapshot(args.new)
+            old = _snapshot(args.old, args.old_sha256)
+            new = _snapshot(args.new, args.new_sha256)
             if args.check_update:
                 validate_update(old, new)
             _json(diff_registries(old, new))
         return 0
-    except (CallSignerError, ValueError) as exc:
+    except ValueError as exc:
         print(json.dumps({"error": type(exc).__name__, "message": str(exc)},
                          ensure_ascii=True), file=sys.stderr)
         return 2

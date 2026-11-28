@@ -26,7 +26,7 @@ from callsigner.registry import Registry
 
 from . import corpus, diskstore, filters
 from .measure import child, summarize, time_each
-from .run import ROOT, _environment, source_binding
+from .run import ROOT, _environment, source_binding, write_receipt
 
 PAYLOADS = (0, 1024, 4096)
 """Bytes each record is padded to: the bare entry, a short note, a page of text."""
@@ -266,9 +266,11 @@ def main(argv=None) -> int:
             "disk": disk_study(count, probes, runs, cold, Path(scratch)),
             "disclosure": disclosure(),
         }
-    report["source_unchanged"] = source_binding() == (commit, clean)
+    report["source_unchanged"] = clean and source_binding() == (commit, True)
+    if not report["source_unchanged"] and not arguments.allow_dirty:
+        parser.error("source changed during measurements")
     target = output / "extensions.json"
-    target.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    write_receipt(target, report)
     print(json.dumps({"written": str(target), "source_commit": commit, "source_clean": clean}))
     return 0
 

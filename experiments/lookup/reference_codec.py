@@ -82,7 +82,9 @@ def checksum(value: bytes, namespace: str, epoch: int, surface: str) -> str:
 
 def decode(code: str) -> Code:
     """Same grammar, order of checks, and result as ``callsigner.codec.decode``."""
-    if not isinstance(code, str) or len(code) > codec.MAX_CODE_CHARACTERS:
+    if type(code) is not str:
+        code = codec._plain_envelope(code)
+    elif len(code) > codec.MAX_CODE_CHARACTERS:
         raise CodeFormatError("code must be a string of at most 256 characters")
     try:
         encoded = code.encode("utf-8")
