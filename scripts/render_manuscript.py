@@ -106,6 +106,7 @@ NATIVE_ORIGIN_KEYS = (
 )
 OFFLINE_PACKAGES = {"mathjax": "4.0.0", "@mathjax/mathjax-newcm-font": "4.0.0"}
 OFFLINE_CHTML_DYNAMIC_PATH = f"assets/mathjax-{OFFLINE_PACKAGES['mathjax']}/newcm/chtml/dynamic"
+PANDOC_LEGACY_POLYFILL = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>'
 MAX_ASSET_BYTES = 8 * 1024 * 1024
 MAX_ASSET_TOTAL = 96 * 1024 * 1024
 MAX_ASSET_FILES = 20_000
@@ -575,11 +576,18 @@ class _NumberedHTML(HTMLParser):
         self.open: list[tuple[str, str | None, list[str] | None]] = []
 
     def enclosing_target(self, element: str) -> str | None:
-        return next(
-            (identifier for tag, identifier, _ in reversed(self.open)
-             if tag == element and identifier in self.labels),
-            None,
-        )
+        ancestors = reversed(self.open)
+        for tag, identifier, _ in ancestors:
+            if tag != element:
+                continue
+            if identifier in self.labels:
+                return identifier
+            if element == "table":
+                # Pandoc 3.1 places a table's target on a surrounding Div.
+                return next((identifier for tag, identifier, _ in ancestors
+                             if tag == "div" and identifier in self.labels
+                             and identifier.startswith("tbl:")), None)
+        return None
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -702,6 +710,18 @@ def pdf_numbering(pdf: Path, numbering: dict[str, Any], tools: dict[str, dict[st
     return checked
 
 
+def validate_web_edition(html: Path) -> None:
+    """Check the combined and split reading pages for remote render assets."""
+    for page in sorted(html.parent.glob("*.html")):
+        source = ordinary_bytes(page, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+        resources = _ResourceParser()
+        resources.feed(source)
+        if resources.remote or re.search(r"url\(\s*['\"]?(?:https?:)?//", source, re.IGNORECASE):
+            raise BuildError(f"generated HTML contains remote render assets: {page.name}")
+        if page == html and "CallSigner" not in source:
+            raise BuildError("generated HTML does not contain the manuscript title")
+
+
 def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]) -> dict[str, Any]:
     if not pdf.is_file() or pdf.stat().st_size < 1000 or not html.is_file():
         raise BuildError("renderer did not produce nonempty PDF and HTML artifacts")
@@ -731,13 +751,7 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
             if not (0 <= x0 <= x1 <= width and 0 <= y0 <= y1 <= height):
                 raise BuildError("PDF text extends outside its page bounds")
         words += len(page_words)
-    html_text = html.read_text(encoding="utf-8")
-    resources = _ResourceParser()
-    resources.feed(html_text)
-    if resources.remote or re.search(r"url\(\s*['\"]?(?:https?:)?//", html_text, re.IGNORECASE):
-        raise BuildError("generated HTML contains remote render assets")
-    if "CallSigner" not in html_text:
-        raise BuildError("generated HTML does not contain the manuscript title")
+    validate_web_edition(html)
     return {"pages": len(pages), "words_checked": words, "out_of_page_words": 0, "remote_html_assets": 0}
 
 
@@ -828,6 +842,8 @@ def style_web_edition(
     pages = sorted(web.glob("*.html"))
     for path in pages:
         source = ordinary_bytes(path, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
+        # Older Pandoc HTML templates add this tag before the local MathJax loader.
+        source = source.replace(PANDOC_LEGACY_POLYFILL, "")
         if source.count("</head>") != 1 or 'id="callsigner-presentation"' in source:
             raise BuildError(f"cannot locate the unique HTML presentation insertion point in {path.name}")
         literal_prefix = f'dynamicPrefix: "{OFFLINE_CHTML_DYNAMIC_PATH}"'
