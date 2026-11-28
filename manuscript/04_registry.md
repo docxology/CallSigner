@@ -53,48 +53,9 @@ Let $I_S(V)$ index the unique record having code value $V$ in the validated snap
 
 The tag $s_c$ affects decoding and its checksum. The index consumes only the recovered value in the admitted scope. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid scope and value select one record. The lookup consumes an immutable snapshot and can be reproduced using the same inputs. [@tbl:design-choices] states the distinct inputs needed for keyed comparison and application decisions.
 
-## Expiry and admissible snapshot updates `(FRESH/g9zk)` {#time-and-transitions}
+### Typed graph admission and resolution {#typed-graph-resolution}
 
-::: {.definition #def:registry-freshness title="Freshness at an explicit instant"}
-For an explicitly timezone-aware UTC instant $t$, the validity interval is left-closed and right-open.
-
-$$
-\operatorname{Fresh}(S,t)\iff g_S\leq t<x_S.
-$$ {#eq:registry-validity}
-
-The CLI requires both the selected digest and a time satisfying [@eq:registry-validity] before expansion. The library exposes the time check separately from the lookup in [@def:scoped-lookup].
-:::
-
-::: {.definition #def:registry-transition title="Local update admissibility"}
-Compare two validated snapshots $S_0$ and $S_1$ from the same namespace. Equality of their canonical bytes is an admitted no-op. Otherwise, write $v_i$ for the stable version's numeric triple and let $M_i$ map an identity to its complete record. Use $\operatorname{graph}(M_i)$ for the set of identity-record pairs in that map. Admit the candidate exactly when
-
-$$
-\begin{aligned}
-v_1&>_{\mathrm{lex}}v_0,\qquad E_1\geq E_0,\qquad g_1\geq g_0,\\
-E_1=E_0&\implies \operatorname{graph}(M_0)\subseteq\operatorname{graph}(M_1).
-\end{aligned}
-$$ {#eq:registry-transition}
-
-The inclusion is non-strict. Metadata-only changes are allowed at the same epoch under the stated constraints. The candidate's expiry must satisfy its own snapshot interval. This predicate imposes no monotonicity on expiry. Use [@def:registry-freshness] to check the candidate at a particular time.
-:::
-
-[@fig:registry-transitions] illustrates the decisions in [@eq:registry-transition] and the separate no-op case.
-
-![Local registry update decision. Same-epoch updates retain all existing bindings. Higher epochs can replace the active record set under the same namespace and monotone version, epoch, and generation constraints.](../output/figures/registry-transitions.png){#fig:registry-transitions width=95%}
-
-::: {.proposition #prop:same-epoch-preservation title="Preservation of existing bindings"}
-Every record in an accepted snapshot remains the same in each later snapshot reached by a chain of admitted updates within one epoch.
-:::
-
-**Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the base map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] requires an envelope with the selected snapshot's epoch.
-
-The stated transition relation is relative to the pair the caller supplies. The consumer chooses a trusted base when it uses that predicate to evaluate a candidate. The Update Framework's signed roles, version and expiry metadata, and length and hash checks illustrate the additional decisions made by a distribution authority [@tuf]. CallSigner consumes the selected pair for a local comparison and consumes the selected pin for a local content check.
-
-```{=latex}
-\FloatBarrier
-```
-
-**Typed project graphs.** A registry supplies the UUID bound to a scoped value. A separate project graph gives an enrolled UUID a record kind, display title, and outgoing relations. The four kinds are Project, Task, Document, and Entity. Entity records can represent people, teams, or other named actors. A graph can cover a subset of the registry and stores the canonical digest of the registry it uses.
+A registry supplies the UUID bound to a scoped value. A separate project graph gives an enrolled UUID a record kind, display title, and outgoing relations. The four kinds are Project, Task, Document, and Entity. Entity records can represent people, teams, or other named actors. A graph can cover a subset of the registry and stores the canonical digest of the registry it uses.
 
 The v1 `callsigner-project-graph` object has a closed JSON schema. It admits 1 to 10,000 unique record UUIDs, at most 256 outgoing relations per record, and at most 2 MiB of raw UTF-8 and canonical JSON independently. A title is a printable display string of 1 to 160 Unicode code points without surrounding whitespace. Admission checks that each UUID is enrolled in the registry, that each relation target has a graph record, and that no relation is repeated within a record. Canonical graph serialization uses the compact UTF-8 profile in [@def:canonical-snapshot], sorts records by UUID and each relation list by relation and target, and preserves titles exactly. Its SHA-256 identifies the graph.
 
@@ -158,7 +119,9 @@ For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespac
 
 **Argument.** By [@prop:surface-round-trip], both decoders recover the same raw value. The scoped registry key is the same, so the lookups have the same outcome. If both lookups succeed, the unique graph record and its containment edges determine the result.
 
-**Citation identity and revision evidence.** A Document UUID can identify a work or an edition according to the application's enrollment policy. The application associates bibliographic metadata, such as a DOI or edition, with that UUID and records individual citation occurrences. CiTO distinguishes a reference made in a citing work from the cited bibliographic resource and gives a vocabulary for citation purposes [@shotton2010cito].
+### Citation identity and revision evidence {#citation-evidence-method}
+
+A Document UUID can identify a work or an edition according to the application's enrollment policy. The application associates bibliographic metadata, such as a DOI or edition, with that UUID and records individual citation occurrences. CiTO distinguishes a reference made in a citing work from the cited bibliographic resource and gives a vocabulary for citation purposes [@shotton2010cito].
 
 ::: {.definition #def:editorial-citation title="Document identity and citation occurrence"}
 For an application that tracks references, let $O=(d,a,u,\ell,r)$ record a citing document UUID $d$, local citing anchor $a$, cited document UUID $u$, cited locator $\ell$, and purpose $r$. The source projection sends the occurrence to its target identity.
@@ -177,3 +140,44 @@ U_G(q)=\{u:(q,\mathrm{uses},u)\in E_G\}.
 $$ {#eq:task-document-dependencies}
 
 For this policy, resolve the task and both documents under the same selected pair and check $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ for the focal project $p$. The graph and registry pins select the identity and relation assertions. To verify a quotation in specified revisions, the application compares the digest of each document's bytes with its expected revision digest, locates the specified passages, and compares the quoted text. These checks establish separate evidence about the selected document bytes and the occurrence in those bytes.
+
+## Expiry and admissible snapshot updates `(FRESH/g9zk)` {#time-and-transitions}
+
+::: {.definition #def:registry-freshness title="Freshness at an explicit instant"}
+For an explicitly timezone-aware UTC instant $t$, the validity interval is left-closed and right-open.
+
+$$
+\operatorname{Fresh}(S,t)\iff g_S\leq t<x_S.
+$$ {#eq:registry-validity}
+
+The CLI requires both the selected digest and a time satisfying [@eq:registry-validity] before expansion. The library exposes the time check separately from the lookup in [@def:scoped-lookup].
+:::
+
+::: {.definition #def:registry-transition title="Local update admissibility"}
+Compare two validated snapshots $S_0$ and $S_1$ from the same namespace. Equality of their canonical bytes is an admitted no-op. Otherwise, write $v_i$ for the stable version's numeric triple and let $M_i$ map an identity to its complete record. Use $\operatorname{graph}(M_i)$ for the set of identity-record pairs in that map. Admit the candidate exactly when
+
+$$
+\begin{aligned}
+v_1&>_{\mathrm{lex}}v_0,\qquad E_1\geq E_0,\qquad g_1\geq g_0,\\
+E_1=E_0&\implies \operatorname{graph}(M_0)\subseteq\operatorname{graph}(M_1).
+\end{aligned}
+$$ {#eq:registry-transition}
+
+The inclusion is non-strict. Metadata-only changes are allowed at the same epoch under the stated constraints. The candidate's expiry must satisfy its own snapshot interval. This predicate imposes no monotonicity on expiry. Use [@def:registry-freshness] to check the candidate at a particular time.
+:::
+
+[@fig:registry-transitions] illustrates the decisions in [@eq:registry-transition] and the separate no-op case.
+
+![Local registry update decision. Same-epoch updates retain all existing bindings. Higher epochs can replace the active record set under the same namespace and monotone version, epoch, and generation constraints.](../output/figures/registry-transitions.png){#fig:registry-transitions width=95%}
+
+::: {.proposition #prop:same-epoch-preservation title="Preservation of existing bindings"}
+Every record in an accepted snapshot remains the same in each later snapshot reached by a chain of admitted updates within one epoch.
+:::
+
+**Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the base map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] requires an envelope with the selected snapshot's epoch.
+
+The stated transition relation is relative to the pair the caller supplies. The consumer chooses a trusted base when it uses that predicate to evaluate a candidate. The Update Framework's signed roles, version and expiry metadata, and length and hash checks illustrate the additional decisions made by a distribution authority [@tuf]. CallSigner consumes the selected pair for a local comparison and consumes the selected pin for a local content check.
+
+```{=latex}
+\FloatBarrier
+```
