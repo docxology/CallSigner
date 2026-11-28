@@ -150,6 +150,12 @@ class CanonicalEnvelopes(unittest.TestCase):
                 self.assertLessEqual(len(code.encode("utf-8")), 512)
                 parsed = codec.decode(code)
                 self.assertEqual(parsed, codec.Code("cogsec", 7, surface, VALUE))
+                self.assertIs(type(parsed.namespace), str)
+                self.assertIs(type(parsed.epoch), int)
+                self.assertIs(type(parsed.surface), str)
+                self.assertIs(type(parsed.value), bytes)
+                with self.assertRaises(FrozenInstanceError):
+                    parsed.epoch = 8
                 self.assertEqual(codec.encode(parsed.value, namespace=parsed.namespace, epoch=parsed.epoch,
                                               surface=parsed.surface), code)
 

@@ -137,6 +137,16 @@ class Code:
         if validated_surface is not surface:
             object.__setattr__(self, "surface", validated_surface)
 
+    @classmethod
+    def _from_decoded(cls, namespace: str, epoch: int, surface: str, value: bytes) -> Code:
+        """Construct a result from fields the envelope decoder has already validated."""
+        code = object.__new__(cls)
+        object.__setattr__(code, "namespace", namespace)
+        object.__setattr__(code, "epoch", epoch)
+        object.__setattr__(code, "surface", surface)
+        object.__setattr__(code, "value", value)
+        return code
+
 
 def _hmac_sha256(key: bytes, message: bytes) -> bytes:
     """A single named primitive, covered by a published known-answer vector."""
@@ -367,11 +377,11 @@ def decode(code: str) -> Code:
     prefix, namespace, epoch_text, surface, payload, supplied_checksum = fields
     if prefix != "cs1":
         raise CodeFormatError("unsupported envelope version")
-    validate_namespace(namespace)
+    namespace = validate_namespace(namespace)
     if _EPOCH_TEXT.fullmatch(epoch_text) is None:
         raise CodeFormatError("epoch must have canonical positive decimal spelling")
     epoch = validate_epoch(int(epoch_text))
-    _validate_surface(surface)
+    surface = _validate_surface(surface)
     if len(supplied_checksum) != 6 or not _BECH32_SYMBOLS.issuperset(supplied_checksum):
         raise CodeFormatError("checksum must contain six lowercase Bech32m symbols")
     value = _validate_value(_unrender(payload, surface))
@@ -381,7 +391,7 @@ def decode(code: str) -> Code:
     # Explicitly preserve a single spelling even if a future renderer changes.
     if _render(value, surface) != payload:
         raise CodeFormatError("payload is not canonically rendered")
-    return Code(namespace, epoch, surface, value)
+    return Code._from_decoded(namespace, epoch, surface, value)
 
 
 def derive(seed: bytes, canonical_id: str, *, namespace: str, epoch: int, surface: str = "v") -> str:

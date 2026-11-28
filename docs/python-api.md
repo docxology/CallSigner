@@ -48,6 +48,7 @@ Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_sc
 | API | Inputs and result |
 | --- | --- |
 | `ProjectGraph.from_json(payload, *, registry, expected_sha256=None)` | Validates bounded UTF-8 graph bytes or text against a validated registry. An expected graph digest is optional at the API boundary. |
+| `ProjectGraph.from_dict(mapping, *, registry, expected_sha256=None)` | Validates a caller-owned mapping with the same graph fields and canonical byte limit. Returns a frozen snapshot isolated from later mutations. |
 | `graph.to_json()` | Returns canonical graph bytes without a final newline. `graph.sha256` identifies them and `graph.registry_sha256` identifies the bound registry. |
 | `graph.record(canonical_id)` | Returns the matching record or raises `ProjectGraphError`. |
 | `graph.resolve(code)` | Joins the registry binding to a typed record. A registry miss raises `RegistryError`, and a missing graph record raises `ProjectGraphError`. |
@@ -60,8 +61,10 @@ Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_sc
 
 Use `ExportColumn`, `ExportRow`, and `build_export` from `callsigner.portfolio` to obtain the same structured JSON and PNG bytes that the command writes. The API takes validated snapshots and a caller-supplied UTC time, with row and column labels constrained by the display profile. It returns both serializations without selecting files or writing them. [Export arguments, statuses and output bytes](portfolio-export.md)
 
+`verify_export(metadata, png, *, expected_metadata_sha256, expected_png_sha256)` takes the exact `bytes` from both files and two lowercase SHA-256 digest strings obtained through a trusted channel. It compares both pins, checks canonical metadata and the JSON-to-PNG binding, and returns a frozen `PortfolioReceipt` with `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. It checks the received file pair without reading the input specification or source snapshots. [Handoff verification](portfolio-export.md#verify-a-handoff)
+
 ## Errors and trust
 
-`CallSignerError` extends `ValueError`. `CodeFormatError` covers invalid format and context, and `ChecksumError` specializes it. `RegistryError` covers invalid records and operations on snapshots, and `CollisionError` specializes duplicate UUID, callsign, or value admission errors. `ProjectGraphError` covers invalid graph content, binding errors, and graph lookup misses. `build_export` raises `CallSignerError` or a subclass for rejected inputs. In a successful export, a scope, binding, or graph miss is a cell status.
+`CallSignerError` extends `ValueError`. `CodeFormatError` covers invalid format and context, and `ChecksumError` specializes it. `RegistryError` covers invalid records and operations on snapshots, and `CollisionError` specializes duplicate UUID, callsign, or value admission errors. `ProjectGraphError` covers invalid graph content, binding errors, and graph lookup misses. `build_export` and `verify_export` raise `CallSignerError` or a subclass for rejected inputs. In a successful export, a scope, binding, or graph miss is a cell status.
 
 A selected data pin is a digest comparison. Obtain it independently of the bytes whose authority you need to establish. These calls establish local results without acquiring trust anchors, managing secrets, or authenticating a live counterparty. [Design and assurance](design-decisions.md)
