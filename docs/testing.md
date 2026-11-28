@@ -1,28 +1,14 @@
 # Validation, packaging, and reproducibility
 
-Use a Python 3.12 or later virtual environment. Install from the source root with `python -m pip install '.[dev]'`, then run the source gates.
+Use a Python 3.12 or later virtual environment. Install from the source root with `python -m pip install '.[dev]'`, then run the local source gates.
 
 ```sh
-python scripts/generate_vectors.py --check
-python scripts/generate_project_example.py --check
-python examples/project/citation_evidence.py --check
-python examples/portfolios/replay.py --check
-python examples/supplement/replay.py --check
-python scripts/generate_portfolio_figures.py --check
-python examples/case_portfolios/replay.py workshop --check
-python examples/case_portfolios/replay.py archive --check
-python examples/case_portfolios/replay.py seedbank --check
-python examples/heading-index/replay.py check
-python examples/heading-index/reading_demo.py check
-python scripts/generate_lookup_evidence.py --check
-python -m experiments.signing.vectors --check
-python -m ruff check src tests scripts examples experiments
-python -m pytest --cov --cov-branch --cov-report=term-missing --cov-report=json:build/coverage.json --junitxml=build/junit.xml
-python scripts/render_manuscript.py --check
-python -m build
+python scripts/check_source.py
 ```
 
-The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls. Run the same gates locally on Python 3.12 through 3.15. Once dependencies are provisioned, the source checks and distribution smoke check run offline. To build offline, install the requirements from `[build-system]` in `pyproject.toml` into the active environment, then run `python -m build --no-isolation`.
+The runner prints each command, uses the current checkout's `src/` and the selected interpreter, and stops at the first failed check with that command's exit status. It checks the generated fixtures and research evidence, runs the manuscript source preflight and Ruff, and runs the test suite. Each run gets its own directory in `build/checks/` for the coverage JSON and JUnit XML reports. The [runner](../scripts/check_source.py) lists the individual commands.
+
+The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls. Run the same source gates locally on Python 3.12 through 3.15, then build and check the distributions as described below. Once dependencies are provisioned, the source checks and distribution smoke check run offline.
 
 The [public codec vectors](../vectors/codec-v1.json) are checked against a standalone oracle. The oracle is independent of package imports and emits message bytes, full HMAC-SHA-256 values, truncations, and complete envelopes. Its `--check` mode detects fixture drift. Codec tests additionally use external primitive examples, exhaustive proquint word coverage, deterministic multi-surface round trips, noncanonical padding, malformed Unicode/metadata, and checksum mutations. Registry tests distinguish JSON Schema assertions from cross-entry and cross-snapshot semantic invariants, including duplicate JSON keys, digest pins, timestamp ordering, resource bounds, immutable indexes, ambiguity, and prohibited reassignment. CLI tests exercise real process arguments, errors, exit statuses, pinned expansion, and bounded seed reads without secret echo.
 
@@ -59,6 +45,8 @@ The first command needs a clean committed tree. It writes `measurements.json`, b
 ## Distribution contents and smoke check
 
 `python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive also carries the documentation, examples, experiments, source gates, and manuscript assets. The console version and distribution metadata both come from `callsigner.__version__`.
+
+To build offline, install the requirements from `[build-system]` in `pyproject.toml` into the active environment, then run `python -m build --no-isolation`.
 
 Use an interpreter with `venv` and bundled `ensurepip` available. Prepare a local directory of runtime dependency wheels for that Python version and platform. Build requirements are separate and needed only when producing the artifacts. If you still need the runtime wheels, run the first command while provisioning. Select one exact wheel and its matching source archive if several builds share `dist/`.
 

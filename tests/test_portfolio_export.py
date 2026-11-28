@@ -15,7 +15,8 @@ import pytest
 from callsigner import cli
 from callsigner.codec import encode
 from callsigner.errors import CallSignerError
-from callsigner.portfolio import ExportColumn, ExportRow, build_export
+from callsigner.limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
+from callsigner.portfolio import ExportColumn, ExportRow, PortfolioReceipt, build_export, verify_export
 from callsigner.project import ProjectGraph
 from callsigner.registry import Registry
 
@@ -127,6 +128,75 @@ def test_export_uses_per_column_binding_and_preserves_order(case):
         return (byte & 15) if x % 2 else byte >> 4
 
     assert [color(285, y) for y in (184, 241, 298, 355)] == [5, 7, 9, 11]
+
+
+def check_received_bytes(metadata, png):
+    return verify_export(
+        metadata, png,
+        expected_metadata_sha256=sha256(metadata).hexdigest(),
+        expected_png_sha256=sha256(png).hexdigest(),
+    )
+
+
+def compact_json(document):
+    return json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def test_verify_export_reports_exact_pair_and_checks_each_pin(case):
+    artifact = build_export(**case)
+    pins = {
+        "expected_metadata_sha256": artifact.metadata_sha256,
+        "expected_png_sha256": artifact.png_sha256,
+    }
+    receipt = verify_export(artifact.metadata, artifact.png, **pins)
+    assert receipt == PortfolioReceipt(
+        artifact.metadata_sha256, artifact.png_sha256, artifact.width, artifact.height, 4, 2,
+    )
+    with pytest.raises(CallSignerError, match="metadata SHA-256 does not match"):
+        verify_export(artifact.metadata + b"\n", artifact.png, **pins)
+    with pytest.raises(CallSignerError, match="PNG SHA-256 does not match"):
+        verify_export(artifact.metadata, artifact.png[:-1], **pins)
+    with pytest.raises(CallSignerError, match="Expected PNG SHA-256 must use 64 lowercase"):
+        verify_export(artifact.metadata, artifact.png, **{**pins, "expected_png_sha256": "A" * 64})
+
+
+def test_verify_export_bounds_immutable_artifacts():
+    with pytest.raises(CallSignerError, match="metadata must be bytes within"):
+        check_received_bytes(bytearray(b"{}"), b"")
+    with pytest.raises(CallSignerError, match="metadata must be bytes within"):
+        check_received_bytes(b" " * (MAX_PORTFOLIO_METADATA_BYTES + 1), b"")
+    with pytest.raises(CallSignerError, match="PNG must be bytes within"):
+        check_received_bytes(b"{}", b" " * (MAX_PORTFOLIO_PNG_BYTES + 1))
+
+
+@pytest.mark.parametrize("metadata", [b"\xff", b'{"a":0,"a":1}', b"{}\n", b'{"a":NaN}'])
+def test_verify_export_rejects_noncanonical_metadata(metadata):
+    with pytest.raises(CallSignerError, match="canonical UTF-8 JSON"):
+        check_received_bytes(metadata, b"")
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda d: d.update(format="other"), "versioned output shape"),
+    (lambda d: d["rows"][0].update(cells=[]), "invalid row or column layout"),
+    (lambda d: d["png"].update(width=831), "invalid PNG profile or dimensions"),
+    (lambda d: d["png"].update(sha256="0" * 64), "does not bind the supplied PNG"),
+])
+def test_verify_export_checks_layout_and_embedded_png_digest(case, change, reason):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    change(document)
+    with pytest.raises(CallSignerError, match=reason):
+        check_received_bytes(compact_json(document), artifact.png)
+
+
+def test_verify_export_rejects_bad_png_framing_with_matching_digests(case):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    bad_crc = artifact.png[:-13] + bytes((artifact.png[-13] ^ 1,)) + artifact.png[-12:]
+    for png in (artifact.png[:-1], bad_crc):
+        document["png"]["sha256"] = sha256(png).hexdigest()
+        with pytest.raises(CallSignerError, match="PNG does not match the recorded profile"):
+            check_received_bytes(compact_json(document), png)
 
 
 @pytest.mark.parametrize("field,value,reason", [

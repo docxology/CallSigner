@@ -125,6 +125,19 @@ def test_registry_validate_canonicalize_schema_and_diff(registry_file):
     assert isinstance(json.loads(difference.stdout), dict)
 
 
+def test_registry_diff_checks_both_optional_pins(registry_file):
+    path, snapshot = registry_file
+    args = ("registry", "diff", path, path, "--check-update")
+    checked = command(*args, "--old-sha256", snapshot.sha256, "--new-sha256", snapshot.sha256)
+    assert checked.returncode == 0 and not checked.stderr
+    assert json.loads(checked.stdout) == json.loads(command(*args).stdout)
+
+    for old, new in (("0" * 64, snapshot.sha256), (snapshot.sha256, "0" * 64)):
+        wrong_pin = command(*args, "--old-sha256", old, "--new-sha256", new)
+        assert wrong_pin.returncode == 2 and not wrong_pin.stdout
+        assert json.loads(wrong_pin.stderr)["error"] == "RegistryError"
+
+
 def test_project_canonicalize_produces_exact_bytes_with_an_optional_graph_pin():
     fixture = ROOT / "examples" / "project"
     selection = json.loads((fixture / "codes.json").read_bytes())
@@ -157,6 +170,45 @@ def test_portfolio_requires_nonempty_snapshot_paths(tmp_path, field, value):
     result = command("portfolio", "export", spec, "--output-dir", out)
     assert result.returncode == 2 and not result.stdout and not out.exists()
     assert "nonempty snapshot paths" in json.loads(result.stderr)["message"]
+
+
+def test_portfolio_verify_checks_the_exact_export_pair(tmp_path):
+    harbor = ROOT / "examples" / "project"
+    fixture = json.loads((harbor / "codes.json").read_bytes())
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps({
+        "format": "callsigner-portfolio-export-input-v1",
+        "title": "HARBOR CHECK",
+        "at": fixture["at"],
+        "columns": [{
+            "label": "FULL",
+            "registry": str(harbor / "registry.json"),
+            "registry_sha256": fixture["registry_sha256"],
+            "graph": str(harbor / "graph.json"),
+            "graph_sha256": fixture["graph_sha256"],
+        }],
+        "rows": [{"label": "HARBOR", "code": fixture["codes"]["HARBOR"]["surfaces"]["b"]}],
+    }), encoding="utf-8")
+    directory = tmp_path / "export"
+    exported = command("portfolio", "export", spec, "--output-dir", directory)
+    assert exported.returncode == 0, exported.stderr
+    receipt = json.loads(exported.stdout)
+    args = ("portfolio", "verify", directory, "--metadata-sha256", receipt["metadata_sha256"],
+            "--png-sha256", receipt["png_sha256"])
+    checked = command(*args, cwd=tmp_path)
+    assert checked.returncode == 0 and not checked.stderr
+    assert json.loads(checked.stdout) == {"verified": True, **receipt}
+
+    png = directory / "portfolio.png"
+    png.write_bytes(png.read_bytes() + b"changed")
+    changed = command(*args)
+    assert changed.returncode == 2 and not changed.stdout
+    assert json.loads(changed.stderr)["error"] == "CallSignerError"
+
+    png.unlink()
+    incomplete = command(*args)
+    assert incomplete.returncode == 2 and not incomplete.stdout
+    assert "Cannot read portfolio png" == json.loads(incomplete.stderr)["message"]
 
 
 @pytest.mark.parametrize("size", [0, 31, 33, 100000])

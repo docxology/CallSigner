@@ -9,6 +9,7 @@ normalized snapshot and is the value a caller pins.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from hashlib import sha256
 from pathlib import Path
 
@@ -46,22 +47,33 @@ class SnapshotLoader:
         self.validations = 0
         self.reuses = 0
 
+    def _admit[Key, Snapshot](
+        self, cache: dict[Key, Snapshot], key: Key | None, load: Callable[[], Snapshot]
+    ) -> Snapshot:
+        if key is not None:
+            cached = cache.get(key)
+            if cached is not None:
+                self.reuses += 1
+                return cached
+        self.validations += 1
+        snapshot = load()
+        if key is not None:
+            cache[key] = snapshot
+        return snapshot
+
     def registry(self, path: Path, pin: str | None) -> Registry:
         raw = read_regular(path, MAX_REGISTRY_BYTES + 1, "Registry file")
-        key = (sha256(raw).hexdigest(), pin)
-        if key in self._registries:
-            self.reuses += 1
-            return self._registries[key]
-        self.validations += 1
-        self._registries[key] = Registry.from_json(raw, expected_sha256=pin)
-        return self._registries[key]
+        # Admission owns invalid-argument errors and their ordering. Only an
+        # exact string or None can participate in the cache key.
+        key = (sha256(raw).hexdigest(), pin) if pin is None or type(pin) is str else None
+        return self._admit(self._registries, key, lambda: Registry.from_json(raw, expected_sha256=pin))
 
     def graph(self, path: Path, registry: Registry, pin: str | None) -> ProjectGraph:
         raw = read_regular(path, MAX_PROJECT_GRAPH_BYTES + 1, "Project graph file")
-        key = (sha256(raw).hexdigest(), pin, registry.sha256)
-        if key in self._graphs:
-            self.reuses += 1
-            return self._graphs[key]
-        self.validations += 1
-        self._graphs[key] = ProjectGraph.from_json(raw, registry=registry, expected_sha256=pin)
-        return self._graphs[key]
+        key = None
+        if isinstance(registry, Registry) and (pin is None or type(pin) is str):
+            key = (sha256(raw).hexdigest(), pin, registry.sha256)
+        return self._admit(
+            self._graphs, key,
+            lambda: ProjectGraph.from_json(raw, registry=registry, expected_sha256=pin),
+        )

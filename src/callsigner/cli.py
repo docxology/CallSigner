@@ -177,7 +177,7 @@ def _write_portfolio(output: Path, artifact: PortfolioExport) -> None:
         raise CallSignerError("Cannot write complete portfolio output") from exc
 
 
-def _portfolio(args: argparse.Namespace) -> None:
+def _portfolio_export(args: argparse.Namespace) -> None:
     from ._loading import SnapshotLoader
     from .portfolio import ExportColumn, ExportRow, build_export
 
@@ -203,6 +203,22 @@ def _portfolio(args: argparse.Namespace) -> None:
         "rows": len(rows),
         "columns": len(columns),
     })
+
+
+def _portfolio_verify(args: argparse.Namespace) -> None:
+    from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
+    from .portfolio import verify_export
+
+    metadata = _read_regular(args.directory / "portfolio.json", MAX_PORTFOLIO_METADATA_BYTES + 1,
+                             "Portfolio metadata")
+    png = _read_regular(args.directory / "portfolio.png", MAX_PORTFOLIO_PNG_BYTES + 1,
+                        "Portfolio PNG")
+    receipt = verify_export(
+        metadata, png,
+        expected_metadata_sha256=args.metadata_sha256,
+        expected_png_sha256=args.png_sha256,
+    )
+    _json({"verified": True, **asdict(receipt)})
 
 
 def parser() -> argparse.ArgumentParser:
@@ -237,7 +253,9 @@ def parser() -> argparse.ArgumentParser:
     command = registry.add_parser("diff")
     command.add_argument("old", type=Path)
     command.add_argument("new", type=Path)
-    command.add_argument("--check-update", action="store_true")
+    command.add_argument("--old-sha256", help="Trusted canonical SHA-256 of the old snapshot")
+    command.add_argument("--new-sha256", help="Trusted canonical SHA-256 of the new snapshot")
+    command.add_argument("--check-update", action="store_true", help="Enforce snapshot update rules")
     project = commands.add_parser("project", help="Inspect a pinned project graph")
     graph = project.add_subparsers(dest="operation", required=True)
     graph.add_parser("schema", help="Print the bundled project graph JSON Schema")
@@ -255,11 +273,15 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--graph", type=Path, required=True)
         command.add_argument("--graph-sha256", required=True, help="Trusted canonical graph SHA-256")
         command.add_argument("--at", help="Explicit UTC freshness time; default is current UTC")
-    portfolio = commands.add_parser("portfolio", help="Render digest-selected portfolio lookups")
+    portfolio = commands.add_parser("portfolio", help="Export and verify portfolio lookups")
     portfolio_commands = portfolio.add_subparsers(dest="operation", required=True)
     export = portfolio_commands.add_parser("export", help="Write an ordered JSON and PNG pair")
     export.add_argument("spec", type=Path, help="Versioned portfolio specification JSON")
     export.add_argument("--output-dir", type=Path, required=True, help="New directory for the export")
+    verify_pair = portfolio_commands.add_parser("verify", help="Check an exported JSON and PNG pair")
+    verify_pair.add_argument("directory", type=Path, help="Directory containing portfolio.json and portfolio.png")
+    verify_pair.add_argument("--metadata-sha256", required=True, help="Trusted SHA-256 of the JSON bytes")
+    verify_pair.add_argument("--png-sha256", required=True, help="Trusted SHA-256 of the PNG bytes")
     return result
 
 
@@ -290,12 +312,16 @@ def main(argv: list[str] | None = None) -> int:
                    "registry_sha256": snapshot.sha256, "assurance": "local-registry-membership",
                    "counterparty_authenticated": False})
         elif args.command == "schema":
-            value = files("callsigner").joinpath("schemas/registry-v1.schema.json").read_text()
+            schema = files("callsigner").joinpath("schemas", "registry-v1.schema.json")
+            value = schema.read_text(encoding="utf-8")
             _json(json.loads(value))
         elif args.command == "project":
             _project(args)
         elif args.command == "portfolio":
-            _portfolio(args)
+            if args.operation == "export":
+                _portfolio_export(args)
+            else:
+                _portfolio_verify(args)
         elif args.operation in ("validate", "canonicalize"):
             snapshot = _snapshot(args.path, args.sha256)
             if args.operation == "canonicalize":
@@ -312,12 +338,13 @@ def main(argv: list[str] | None = None) -> int:
         else:
             from .registry import diff_registries, validate_update
 
-            old, new = _snapshot(args.old), _snapshot(args.new)
+            old = _snapshot(args.old, args.old_sha256)
+            new = _snapshot(args.new, args.new_sha256)
             if args.check_update:
                 validate_update(old, new)
             _json(diff_registries(old, new))
         return 0
-    except (CallSignerError, ValueError) as exc:
+    except ValueError as exc:
         print(json.dumps({"error": type(exc).__name__, "message": str(exc)},
                          ensure_ascii=True), file=sys.stderr)
         return 2

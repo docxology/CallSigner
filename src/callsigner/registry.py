@@ -46,27 +46,36 @@ def _reject_constant(_value: str) -> Any:
     raise RegistryError("non-finite JSON number")
 
 
-def _plain_json(value: Any) -> Any:
+def _plain_json(
+    value: Any,
+    *,
+    max_bytes: int | None = None,
+    error_type: type[CallSignerError] = RegistryError,
+    label: str = "registry",
+    numeric_error: str | None = None,
+) -> Any:
     """Isolate JSON values while bounding the size of the copied tree."""
-    remaining = MAX_REGISTRY_BYTES
+    byte_limit = MAX_REGISTRY_BYTES if max_bytes is None else max_bytes
+    remaining = byte_limit
 
     def charge(minimum_bytes: int) -> None:
         nonlocal remaining
         remaining -= minimum_bytes
         if remaining < 0:
-            raise RegistryError("registry exceeds the 5 MiB canonical-data limit")
+            mebibytes = byte_limit // (1024 * 1024)
+            raise error_type(f"{label} exceeds the {mebibytes} MiB canonical-data limit")
 
     def copy(item: Any, depth: int) -> Any:
         if depth > MAX_JSON_DEPTH:
-            raise RegistryError("registry JSON nesting limit exceeded")
+            raise error_type(f"{label} JSON nesting limit exceeded")
         if isinstance(item, Mapping):
             charge(2)  # Braces. Each key also needs quotes and a colon.
             result = {}
             for key, child in item.items():
                 if type(key) is not str:
-                    raise RegistryError("JSON object keys must be strings")
+                    raise error_type("JSON object keys must be strings")
                 if key in result:
-                    raise RegistryError("duplicate JSON object key")
+                    raise error_type("duplicate JSON object key")
                 charge(len(key) + 3)
                 if not key.isascii():
                     key.encode("utf-8", errors="strict")
@@ -83,6 +92,8 @@ def _plain_json(value: Any) -> Any:
         if item is None or type(item) is bool:
             charge(4)
             return item
+        if numeric_error is not None and type(item) in (int, float):
+            raise error_type(numeric_error)
         if type(item) is int:
             # log10(2) is greater than 0.3. Ignore a possible minus sign.
             charge(1 + max(0, item.bit_length() - 1) * 3 // 10)
@@ -90,7 +101,7 @@ def _plain_json(value: Any) -> Any:
         if type(item) is float and math.isfinite(item):
             charge(1)
             return item
-        raise RegistryError("registry contains a value outside the JSON data model")
+        raise error_type(f"{label} contains a value outside the JSON data model")
 
     # The exact byte check follows the copy. This lower bound stops early even
     # when a caller-owned mapping repeats the same object many times.
@@ -407,18 +418,28 @@ def diff_registries(old: Registry, new: Registry) -> dict[str, Any]:
         raise RegistryError("registry comparison requires two validated snapshots")
     if old.namespace != new.namespace:
         raise RegistryError("registries from different namespaces are not comparable updates")
-    old_ids, new_ids = set(old._by_id), set(new._by_id)
-    common = sorted(old_ids & new_ids)
+    # Entries already follow canonical UUID order, so every list can retain
+    # that order while using the admitted indexes to classify each binding.
+    added = [entry.to_dict() for entry in new.entries if entry.canonical_id not in old._by_id]
+    removed = []
+    changed = []
+    for before in old.entries:
+        after = new._by_id.get(before.canonical_id)
+        if after is None:
+            removed.append(before.to_dict())
+        elif after != before:
+            changed.append({
+                "canonical_id": before.canonical_id,
+                "before": before.to_dict(),
+                "after": after.to_dict(),
+            })
     return {
         "namespace": old.namespace,
         "from": {"version": old.version, "epoch": old.epoch, "sha256": old.sha256},
         "to": {"version": new.version, "epoch": new.epoch, "sha256": new.sha256},
-        "added": [new._by_id[key].to_dict() for key in sorted(new_ids - old_ids)],
-        "removed": [old._by_id[key].to_dict() for key in sorted(old_ids - new_ids)],
-        "changed": [
-            {"canonical_id": key, "before": old._by_id[key].to_dict(), "after": new._by_id[key].to_dict()}
-            for key in common if old._by_id[key] != new._by_id[key]
-        ],
+        "added": added,
+        "removed": removed,
+        "changed": changed,
         "epoch_changed": old.epoch != new.epoch,
     }
 
@@ -435,7 +456,7 @@ def validate_update(old: Registry, new: Registry) -> None:
         raise RegistryError("update validation requires two validated snapshots")
     if old.namespace != new.namespace:
         raise RegistryError("registry update cannot change namespace")
-    if old.to_json() == new.to_json():
+    if old.sha256 == new.sha256 and old.to_json() == new.to_json():
         return
     old_version = tuple(map(int, old.version.split(".")))
     new_version = tuple(map(int, new.version.split(".")))
