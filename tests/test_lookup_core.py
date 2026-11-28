@@ -202,6 +202,27 @@ def test_loader_reuses_only_identical_bytes_under_identical_pins(tmp_path):
         loader.graph(graph_path, replaced, None)
 
 
+def test_loader_keeps_argument_errors_after_cache_hits():
+    class PinText(str):
+        pass
+
+    loader = SnapshotLoader()
+    path, graph_path = HARBOR / "registry.json", HARBOR / "graph.json"
+    pin, graph_pin = CODES["registry_sha256"], CODES["graph_sha256"]
+    snapshot = loader.registry(path, pin)
+    loader.graph(graph_path, snapshot, graph_pin)
+
+    for invalid_pin in ([], PinText(pin)):
+        with pytest.raises(RegistryError, match="expected registry digest"):
+            loader.registry(path, invalid_pin)
+    for invalid_pin in ([], PinText(graph_pin)):
+        with pytest.raises(ProjectGraphError, match="expected graph digest"):
+            loader.graph(graph_path, snapshot, invalid_pin)
+    with pytest.raises(ProjectGraphError, match="requires a validated registry snapshot"):
+        loader.graph(graph_path, object(), graph_pin)
+    assert (loader.validations, loader.reuses) == (7, 0)
+
+
 def _decode_calls(action) -> int:
     """Count real calls into the codec's decode function while ``action`` runs."""
     calls = 0

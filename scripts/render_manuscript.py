@@ -105,7 +105,9 @@ NATIVE_ORIGIN_KEYS = (
     "TEMPLATE_PUBLIC_REFERENCE_FINGERPRINT",
 )
 OFFLINE_PACKAGES = {"mathjax": "4.0.0", "@mathjax/mathjax-newcm-font": "4.0.0"}
-OFFLINE_CHTML_DYNAMIC_PATH = f"assets/mathjax-{OFFLINE_PACKAGES['mathjax']}/newcm/chtml/dynamic"
+MATHJAX_WEB_PATH = f"assets/mathjax-{OFFLINE_PACKAGES['mathjax']}"
+OFFLINE_CHTML_DYNAMIC_PATH = f"{MATHJAX_WEB_PATH}/newcm/chtml/dynamic"
+MATHJAX_WEB_PACKAGES = {"mathjax": "mathjax", "@mathjax/mathjax-newcm-font": "newcm"}
 PANDOC_LEGACY_POLYFILL = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>'
 MAX_ASSET_BYTES = 8 * 1024 * 1024
 MAX_ASSET_TOTAL = 96 * 1024 * 1024
@@ -149,7 +151,7 @@ def _float(value: str) -> float:
     return number
 
 
-def json_bytes(path: Path, maximum: int) -> bytes:
+def read_input_bytes(path: Path, maximum: int) -> bytes:
     if path.is_symlink():
         raise BuildError(f"input must be a bounded ordinary file: {path.name}")
     try:
@@ -173,7 +175,7 @@ def parse_json(data: bytes, name: str) -> Any:
 
 
 def load_json(path: Path, maximum: int) -> Any:
-    return parse_json(json_bytes(path, maximum), path.name)
+    return parse_json(read_input_bytes(path, maximum), path.name)
 
 
 def manuscript_lines(source: str):
@@ -370,13 +372,15 @@ def check_sources(project: Path) -> dict[str, Any]:
     """Validate manuscript inputs without loading template or invoking tools."""
     manuscript = project / "manuscript"
     required = (*SECTIONS, "config.yaml", "preamble.md", "references.bib")
-    hashes: dict[str, str] = {}
+    inputs: dict[str, bytes] = {}
     for name in required:
         path = manuscript / name
-        if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_SOURCE_BYTES:
-            raise BuildError(f"missing or unsafe manuscript source: {name}")
-        hashes[f"manuscript/{name}"] = sha256(path)
-    config = load_json(manuscript / "config.yaml", MAX_SOURCE_BYTES)
+        try:
+            inputs[name] = read_input_bytes(path, MAX_SOURCE_BYTES)
+        except BuildError as exc:
+            raise BuildError(f"missing or unsafe manuscript source: {name}") from exc
+    hashes = {f"manuscript/{name}": hashlib.sha256(data).hexdigest() for name, data in inputs.items()}
+    config = parse_json(inputs["config.yaml"], "config.yaml")
     if not isinstance(config, dict):
         raise BuildError("manuscript config must be a JSON object (valid YAML)")
     paper = config.get("paper")
@@ -403,14 +407,14 @@ def check_sources(project: Path) -> dict[str, Any]:
     ):
         raise BuildError("unrequested workflow features must be explicitly disabled")
     cover_doi = cover_publication(publication)
-    bibliography = (manuscript / "references.bib").read_text(encoding="utf-8")
+    bibliography = inputs["references.bib"].decode("utf-8")
     entries = re.findall(r"@\w+\s*\{\s*([A-Za-z][\w:-]*)\s*,", bibliography)
     if not entries or len(set(entries)) != len(entries):
         raise BuildError("bibliography needs nonduplicate entry keys")
     sections: dict[str, str] = {}
     words = 0
     for name in SECTIONS:
-        text = (manuscript / name).read_text(encoding="utf-8")
+        text = inputs[name].decode("utf-8")
         if not text.strip() or not text.startswith("# "):
             raise BuildError(f"manuscript section needs a leading heading: {name}")
         if re.search(r"\{\{[^}]+\}\}|\[\[(?:FIG|TABLE|EQ|SEC):|\b(?:TODO|TBD)\b", text):
@@ -466,6 +470,8 @@ def git(root: Path, *args: str) -> str:
 def clean_commit(root: Path, expected: str | None, label: str) -> str:
     if not root.is_dir() or root.is_symlink():
         raise BuildError(f"{label} must be an ordinary Git worktree directory")
+    if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root.resolve():
+        raise BuildError(f"{label} must be the root of its own Git worktree")
     commit = git(root, "rev-parse", "--verify", "HEAD")
     if not COMMIT_RE.fullmatch(commit):
         raise BuildError(f"{label} HEAD is not a supported immutable commit")
@@ -515,7 +521,7 @@ def tool_versions() -> dict[str, dict[str, str]]:
 
 
 def validate_report(path: Path, source_commit: str | None = None) -> tuple[dict[str, Any], str]:
-    data = json_bytes(path, MAX_REPORT_BYTES)
+    data = read_input_bytes(path, MAX_REPORT_BYTES)
     report = parse_json(data, path.name)
     commit = report.get("source_commit") if isinstance(report, dict) else None
     if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
@@ -544,6 +550,7 @@ class _ResourceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.remote: list[str] = []
+        self.local: list[str] = []
         self.cover_alternatives: list[str | None] = []
         self.opening_ids: list[str] = []
 
@@ -552,13 +559,30 @@ class _ResourceParser(HTMLParser):
         identifier = values.get("id")
         if identifier is not None and identifier in WEB_OPENING_IDS:
             self.opening_ids.append(identifier)
-        resource = values.get("src") if tag in ("script", "img", "iframe", "source") else None
-        if tag == "link" and "stylesheet" in (values.get("rel") or "").lower().split():
-            resource = values.get("href")
-        if resource and re.match(r"(?:https?:)?//", resource, flags=re.IGNORECASE):
+        attributes = {
+            "script": ("src",), "img": ("src",), "iframe": ("src",), "source": ("src",),
+            "audio": ("src",), "video": ("src", "poster"), "object": ("data",), "embed": ("src",),
+        }.get(tag, ())
+        if tag == "link" and {"stylesheet", "icon", "preload", "modulepreload"}.intersection(
+            (values.get("rel") or "").lower().split()
+        ):
+            attributes = ("href",)
+        if tag == "base" and values.get("href"):
             self.remote.append(tag)
-        if tag == "img" and resource == COVER_WEB_PATH:
+        for attribute in attributes:
+            if resource := values.get(attribute):
+                self.resource(tag, resource)
+        if tag == "img" and values.get("src") == COVER_WEB_PATH:
             self.cover_alternatives.append(values.get("alt"))
+
+    def resource(self, tag: str, resource: str) -> None:
+        url = urlsplit(resource.strip())
+        if url.scheme == "data":
+            return
+        if url.scheme or url.netloc or url.path.startswith("/"):
+            self.remote.append(tag)
+        elif url.path:
+            self.local.append(unquote(url.path))
 
 
 class _NumberedHTML(HTMLParser):
@@ -711,13 +735,20 @@ def pdf_numbering(pdf: Path, numbering: dict[str, Any], tools: dict[str, dict[st
 
 
 def validate_web_edition(html: Path) -> None:
-    """Check the combined and split reading pages for remote render assets."""
+    """Check the combined and split pages' directly referenced render assets."""
+    root = html.parent.parent
     for page in sorted(html.parent.glob("*.html")):
         source = ordinary_bytes(page, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
         resources = _ResourceParser()
         resources.feed(source)
         if resources.remote or re.search(r"url\(\s*['\"]?(?:https?:)?//", source, re.IGNORECASE):
             raise BuildError(f"generated HTML contains remote render assets: {page.name}")
+        for relative in sorted(set(resources.local)):
+            # The renderer uses ../figures for the published manuscript figures.
+            target = Path(os.path.normpath(page.parent / relative))
+            ordinary_descendant(root, target)
+            if not target.is_file():
+                raise BuildError(f"generated HTML references a missing local render asset: {page.name}: {target.name}")
         if page == html and "CallSigner" not in source:
             raise BuildError("generated HTML does not contain the manuscript title")
 
@@ -940,6 +971,8 @@ def ordinary_descendant(root: Path, path: Path) -> None:
         relative = path.absolute().relative_to(root.absolute())
     except ValueError as exc:
         raise BuildError("staging path escapes its selected root") from exc
+    if ".." in relative.parts:
+        raise BuildError("staging path escapes its selected root")
     if root.is_symlink() or any((root / Path(*relative.parts[:i])).is_symlink() for i in range(1, len(relative.parts) + 1)):
         raise BuildError("staging and dependency paths must not contain symlink aliases")
 
@@ -969,8 +1002,10 @@ def prepare_project(project: Path, template: Path, source_hashes: dict[str, str]
 def prepare_assets(template: Path, assets_from: Path | None) -> dict[str, Any]:
     """Copy only the two offline runtime packages; never install or download."""
     declarations = load_json(template / "package.json", 1024 * 1024)
-    lock = load_json(template / "package-lock.json", 8 * 1024 * 1024)
-    source_root = assets_from.expanduser().resolve() if assets_from is not None else template
+    lock_path = template / "package-lock.json"
+    lock_bytes = read_input_bytes(lock_path, MAX_ASSET_BYTES)
+    lock = parse_json(lock_bytes, lock_path.name)
+    source_root = assets_from.expanduser().absolute() if assets_from is not None else template
     if not source_root.is_dir() or source_root.is_symlink():
         raise BuildError("--assets-from must name an ordinary read-only template checkout")
     if assets_from is not None:
@@ -1010,14 +1045,66 @@ def prepare_assets(template: Path, assets_from: Path | None) -> dict[str, Any]:
             digest = independent_copy(item, target / relative, MAX_ASSET_BYTES)
             total += size
             rows.append((f"{name}/{relative.as_posix()}", digest))
+    return {
+        "packages": OFFLINE_PACKAGES, "files": len(rows), "bytes": total,
+        "source": str(source_root), "closure_sha256": offline_closure_digest(rows),
+        "package_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
+    }
+
+
+def offline_closure_digest(rows: list[tuple[str, str]]) -> str:
     combined = hashlib.sha256()
     for name, digest in sorted(rows):
         combined.update(f"{name}\0{digest}\n".encode("utf-8"))
-    return {
-        "packages": OFFLINE_PACKAGES, "files": len(rows), "bytes": total,
-        "source": str(source_root), "closure_sha256": combined.hexdigest(),
-        "package_lock_sha256": sha256(template / "package-lock.json"),
-    }
+    return combined.hexdigest()
+
+
+def verify_offline_assets(web: Path, expected: dict[str, Any]) -> str:
+    """Bind the exported MathJax files and manifest to the staged package bytes."""
+    root = web / MATHJAX_WEB_PATH
+    manifest = root / "asset-manifest.json"
+    ordinary_descendant(web, manifest)
+    manifest_bytes = read_input_bytes(manifest, MAX_ASSET_BYTES)
+    data = parse_json(manifest_bytes, manifest.name)
+    if (not isinstance(data, dict) or data.get("schema_version") != "template-local-mathjax-assets-v1"
+            or data.get("package_lock_sha256") != expected["package_lock_sha256"]
+            or data.get("packages") != expected["packages"]):
+        raise BuildError("exported MathJax manifest differs from staged package identities")
+    files = data.get("files")
+    if not isinstance(files, list) or not 0 < len(files) == expected["files"] <= MAX_ASSET_FILES:
+        raise BuildError("exported MathJax manifest has an unexpected file count")
+    paths: set[Path] = set()
+    rows = []
+    total = 0
+    for entry in files:
+        if (not isinstance(entry, dict) or set(entry) != {"package", "path", "sha256"}
+                or not isinstance(entry["package"], str) or entry["package"] not in MATHJAX_WEB_PACKAGES
+                or not isinstance(entry["path"], str)):
+            raise BuildError("invalid exported MathJax manifest entry")
+        name = entry["package"]
+        relative = Path(entry["path"])
+        prefix = Path(MATHJAX_WEB_PATH) / MATHJAX_WEB_PACKAGES[name]
+        if (relative.as_posix() != entry["path"] or not relative.is_relative_to(prefix)
+                or relative == prefix or relative in paths):
+            raise BuildError("exported MathJax manifest path is duplicated or outside its package")
+        path = web / relative
+        ordinary_descendant(web, path)
+        content = read_input_bytes(path, MAX_ASSET_BYTES)
+        digest = hashlib.sha256(content).hexdigest()
+        if digest != entry["sha256"]:
+            raise BuildError(f"exported MathJax asset differs from the manifest: {relative}")
+        total += len(content)
+        if total > MAX_ASSET_TOTAL:
+            raise BuildError("exported MathJax assets exceed the bounded build allowance")
+        paths.add(relative)
+        rows.append((f"{name}/{relative.relative_to(prefix).as_posix()}", digest))
+    if total != expected["bytes"] or offline_closure_digest(rows) != expected["closure_sha256"]:
+        raise BuildError("exported MathJax assets differ from the staged closure")
+    for path in root.rglob("*"):
+        ordinary_descendant(root, path)
+        if not path.is_dir() and path != manifest and path.relative_to(web) not in paths:
+            raise BuildError(f"exported MathJax directory contains an unlisted asset: {path.name}")
+    return hashlib.sha256(manifest_bytes).hexdigest()
 
 
 def export_derivatives(stage: Path, output: Path, pdf: Path) -> tuple[Path, Path]:
@@ -1157,6 +1244,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
             raise BuildError("staged manuscript changed during rendering")
     pdf, html = export_derivatives(stage, output, pdf)
     validate_derivatives(pdf, html, tools)
+    assets["web_manifest_sha256"] = verify_offline_assets(html.parent, assets)
     validate_opening(output, pdf, html, preflight, tools)
     if numbering["labels"] and html_numbering(html.parent, numbering) != pdf_numbers:
         raise BuildError("exported HTML numbering differs from the verified PDF")
@@ -1173,7 +1261,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         raise BuildError("CallSigner source changed during rendering")
     clean_commit(template, template_commit, "template")
     if report_path is not None and report_evidence is not None:
-        final_report = json_bytes(report_path, MAX_REPORT_BYTES)
+        final_report = read_input_bytes(report_path, MAX_REPORT_BYTES)
         if hashlib.sha256(final_report).hexdigest() != report_evidence["sha256"]:
             raise BuildError("test report changed during rendering")
     artifacts = exported_artifacts(output)

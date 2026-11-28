@@ -7,11 +7,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
+import json
+import re
 
-from ._portfolio_png import FONT, PROFILE, render_png
+from ._portfolio_png import FONT, PROFILE, dimensions, matches_png_layout, render_png
 from .codec import Code, decode
 from .errors import CallSignerError, ProjectGraphError, RegistryError
 from .limits import MAX_PORTFOLIO_COLUMNS as MAX_COLUMNS
+from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
 from .limits import MAX_PORTFOLIO_ROWS as MAX_ROWS
 from .project import ProjectGraph
 from .registry import Registry, _canonical_bytes
@@ -21,6 +24,7 @@ EXPORT_FORMAT = "callsigner-portfolio-export-v1"
 MAX_TITLE_LENGTH = 42
 MAX_ROW_LABEL_LENGTH = 20
 MAX_COLUMN_LABEL_LENGTH = 16
+_DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +58,95 @@ class PortfolioExport:
     def metadata_sha256(self) -> str:
         """Return the SHA-256 digest of the exact canonical JSON bytes."""
         return sha256(self.metadata).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class PortfolioReceipt:
+    """Exact file digests and layout counts for a verified export pair."""
+
+    metadata_sha256: str
+    png_sha256: str
+    width: int
+    height: int
+    rows: int
+    columns: int
+
+
+def _check_artifact(payload: bytes, expected: str, maximum: int, name: str) -> str:
+    if type(expected) is not str or _DIGEST.fullmatch(expected) is None:
+        raise CallSignerError(
+            f"Expected {name} SHA-256 must use 64 lowercase hexadecimal characters"
+        )
+    if type(payload) is not bytes or len(payload) > maximum:
+        raise CallSignerError(
+            f"Portfolio {name} must be bytes within the {maximum // (1024 ** 2)} MiB limit"
+        )
+    actual = sha256(payload).hexdigest()
+    if not hmac.compare_digest(actual, expected):
+        raise CallSignerError(f"Portfolio {name} SHA-256 does not match the expected digest")
+    return actual
+
+
+def verify_export(
+    metadata: bytes,
+    png: bytes,
+    *,
+    expected_metadata_sha256: str,
+    expected_png_sha256: str,
+) -> PortfolioReceipt:
+    """Check exact export bytes against trusted digests and check their binding.
+
+    The receipt reports the recorded layout. Verification uses the supplied pins
+    and operates on the exported files without loading the selected snapshots.
+    """
+    metadata_sha256 = _check_artifact(
+        metadata, expected_metadata_sha256, MAX_PORTFOLIO_METADATA_BYTES, "metadata",
+    )
+    png_sha256 = _check_artifact(png, expected_png_sha256, MAX_PORTFOLIO_PNG_BYTES, "PNG")
+    canonical_error = "Portfolio metadata must be canonical UTF-8 JSON"
+    try:
+        document = json.loads(metadata.decode("utf-8"))
+        canonical = _canonical_bytes(document)
+    except (ValueError, RecursionError):
+        raise CallSignerError(canonical_error) from None
+    if canonical != metadata:
+        raise CallSignerError(canonical_error)
+    if (
+        not isinstance(document, dict)
+        or set(document) != {"format", "title", "at", "columns", "rows", "png"}
+        or document["format"] != EXPORT_FORMAT
+        or not isinstance(document["title"], str)
+        or not isinstance(document["at"], str)
+    ):
+        raise CallSignerError("Portfolio metadata does not match its versioned output shape")
+
+    columns, rows = document["columns"], document["rows"]
+    if (
+        not isinstance(columns, list) or not 1 <= len(columns) <= MAX_COLUMNS
+        or not isinstance(rows, list) or not 1 <= len(rows) <= MAX_ROWS
+        or any(not isinstance(column, dict) for column in columns)
+        or any(
+            not isinstance(row, dict) or not isinstance(row.get("cells"), list)
+            or len(row["cells"]) != len(columns)
+            for row in rows
+        )
+    ):
+        raise CallSignerError("Portfolio metadata has invalid row or column layout")
+
+    width, height = dimensions(len(columns), len(rows))
+    image = document["png"]
+    if (
+        not isinstance(image, dict) or set(image) != {"sha256", "width", "height", "profile"}
+        or image["profile"] != PROFILE
+        or type(image["width"]) is not int or image["width"] != width
+        or type(image["height"]) is not int or image["height"] != height
+    ):
+        raise CallSignerError("Portfolio metadata has invalid PNG profile or dimensions")
+    if image["sha256"] != png_sha256:
+        raise CallSignerError("Portfolio metadata does not bind the supplied PNG SHA-256")
+    if not matches_png_layout(png, width, height):
+        raise CallSignerError("Portfolio PNG does not match the recorded profile and dimensions")
+    return PortfolioReceipt(metadata_sha256, png_sha256, width, height, len(rows), len(columns))
 
 
 def _label(value: str, maximum: int, field: str) -> None:

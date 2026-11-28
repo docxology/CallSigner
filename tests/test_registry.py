@@ -422,3 +422,26 @@ def test_diff_is_read_only_and_rejects_unrelated_namespace(document):
     for operation in (diff_registries, validate_update):
         with pytest.raises(RegistryError):
             operation(old, {})
+
+
+def test_diff_orders_each_group_by_uuid_with_unsorted_sources(document):
+    def binding(index):
+        return {
+            "canonical_id": f"019a8c00-0000-7000-8000-{index:012x}",
+            "callsign": f"BEFORE-{index}",
+            "code_value": f"{index:032x}",
+        }
+
+    def revised(index):
+        return {**binding(index), "callsign": f"AFTER-{index}"}
+
+    old = Registry.from_dict({**document, "entries": [binding(i) for i in (7, 4, 1, 3, 2)]})
+    new = Registry.from_dict(update_document(document, epoch=8, entries=[
+        binding(6), revised(4), binding(7), revised(3), binding(5),
+    ]))
+
+    validate_update(old, new)
+    diff = diff_registries(old, new)
+    assert [item["callsign"] for item in diff["removed"]] == ["BEFORE-1", "BEFORE-2"]
+    assert [item["callsign"] for item in diff["added"]] == ["BEFORE-5", "BEFORE-6"]
+    assert [item["after"]["callsign"] for item in diff["changed"]] == ["AFTER-3", "AFTER-4"]
