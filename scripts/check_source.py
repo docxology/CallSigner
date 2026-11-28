@@ -18,6 +18,7 @@ SOURCE_CHECKS = (
     ("examples/project/citation_evidence.py", "--check"),
     ("examples/portfolios/replay.py", "--check"),
     ("examples/supplement/replay.py", "--check"),
+    ("scripts/generate_cover.py", "--check"),
     ("scripts/generate_portfolio_figures.py", "--check"),
     ("examples/case_portfolios/replay.py", "workshop", "--check"),
     ("examples/case_portfolios/replay.py", "archive", "--check"),

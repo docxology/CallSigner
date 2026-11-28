@@ -5,9 +5,9 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 | Figure | Source and scope |
 | --- | --- |
 | Cover | The general issuance, transmission, lookup, and export workflow. The Harbor fixture supplies typed record references, a citation, and three outcomes for the same INSPECT envelope. Workshop and Archive add coverage and citation results for independent projects. |
-| Graphical abstract | The fields and exact wire sizes of LEAK's envelopes, the decoded value, typed record, and the selected registry, graph, and time. |
-| Harbor worked example | The fictional Harbor project and its six members, the guide citation with both document revision digests, and the exact INSPECT and CHECKLIST envelopes. |
-| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views, with the selected snapshot digest prefixes, evaluation time, and exact exported PNG digest. It also reports coverage and citation results from the two standalone project examples. |
+| Graphical abstract | An annotated LEAK envelope, the path from the scoped value to its document record, and a comparison of complete envelope byte lengths. |
+| Harbor worked example | A directed diagram of the fictional project’s task, document, and team relationships, with the exact envelopes and revision digests for the guide citation. |
+| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views. The highlighted LEAK row shows how the outcome changes with the pinned files. The plate also gives the exact exported PNG digest and results from two standalone project examples. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
@@ -36,6 +36,6 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The SVG-derived PNGs were produced with librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+The three graphical plate PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The other SVG-derived PNGs use librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.
