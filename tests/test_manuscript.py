@@ -208,6 +208,29 @@ def test_numbered_figure_uses_caption_and_image_within_the_target(tmp_path) -> N
         RENDER.html_numbering(tmp_path, numbering)
 
 
+@pytest.mark.parametrize("opening,closing", [
+    ('<table id="tbl:witness">', '</table>'),
+    ('<div id="tbl:witness"><div class="table-scroll"><table>', '</table></div></div>'),
+])
+def test_numbered_table_uses_its_rendered_caption(tmp_path: Path, opening: str, closing: str) -> None:
+    section = RENDER.SECTIONS[0]
+    label = "tbl:witness"
+    numbering = {
+        "labels": {label: {"section": section, "number": "1"}},
+        "references": {name: [] for name in RENDER.SECTIONS},
+    }
+    html = f'{opening}<caption>Table 1: Witness.</caption>{closing}'
+    for name in RENDER.SECTIONS:
+        path = tmp_path / f"manuscript__{Path(name).stem}.html"
+        path.write_text(html if name == section else "<p>Other section</p>")
+    combined = tmp_path / "index.html"
+    combined.write_text(html)
+    assert RENDER.html_numbering(tmp_path, numbering) == {label: "1"}
+    combined.write_text(html.replace("Table 1:", "Table 2:"))
+    with pytest.raises(RENDER.BuildError, match="target renders the wrong number"):
+        RENDER.html_numbering(tmp_path, numbering)
+
+
 def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:
     project = manuscript_copy(tmp_path)
     (project / "manuscript" / RENDER.SECTIONS[0]).unlink()
@@ -338,9 +361,13 @@ def test_html_asset_check_distinguishes_assets_from_citations() -> None:
 
 def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: Path) -> None:
     dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    legacy_polyfill = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>'
+    mathjax_loader = '<script src="assets/mathjax-4.0.0/mathjax/tex-chtml.js"></script>'
+    citation = '<a href="https://www.rfc-editor.org/">source</a>'
     original = (
-        f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
-        '</head><body><a href="#fig:witness">1</a></body></html>'
+        f'<html><head>{legacy_polyfill}'
+        f'<script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>{mathjax_loader}'
+        f'</head><body>CallSigner<a href="#fig:witness">1</a>{citation}</body></html>'
     )
     pages = [tmp_path / "index.html", tmp_path / "manuscript__00_graphical_abstract.html"]
     for page in pages:
@@ -350,9 +377,26 @@ def test_web_presentation_preserves_links_on_combined_and_split_pages(tmp_path: 
         styled = page.read_text()
         assert f'dynamicPrefix: new URL("{dynamic}", document.baseURI).href' in styled
         assert 'href="#fig:witness"' in styled
+        assert mathjax_loader in styled and citation in styled
+        assert legacy_polyfill not in styled
         assert styled.count(RENDER.WEB_PRESENTATION) == 1
+    RENDER.validate_web_edition(pages[0])
     with pytest.raises(RENDER.BuildError, match="unique HTML presentation insertion point"):
         RENDER.style_web_edition(tmp_path)
+
+
+def test_web_edition_refuses_unexpected_remote_script_on_split_page(tmp_path: Path) -> None:
+    combined = tmp_path / "index.html"
+    split = tmp_path / "manuscript__01_scope.html"
+    dynamic = RENDER.OFFLINE_CHTML_DYNAMIC_PATH
+    head = f'<html><head><script>window.MathJax = {{chtml: {{dynamicPrefix: "{dynamic}"}}}};</script>'
+    tail = '</head><body>CallSigner</body></html>'
+    remote = '<script src="https://polyfill.io/v3/polyfill.min.js?features=es5"></script>'
+    combined.write_text(head + tail)
+    split.write_text(head + remote + tail)
+    RENDER.style_web_edition(tmp_path)
+    with pytest.raises(RENDER.BuildError, match="remote render assets: manuscript__01_scope.html"):
+        RENDER.validate_web_edition(combined)
 
 
 @pytest.mark.parametrize("value", ["", "https://doi.org/10.1000/182", "10.1000/a\nb", 193])

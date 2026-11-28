@@ -89,3 +89,7 @@ Every record in an accepted snapshot remains the same in each later snapshot rea
 **Argument.** A no-op retains the same map. Every nonidentical same-epoch update includes the base map's identity-record pairs in the candidate map, by [@def:registry-transition]. Each map has a unique record for each identity by [@def:registry-snapshot]. Inclusion therefore preserves the whole record, including callsign, value, and tags. Transitivity gives the result for a chain. An epoch increase removes the inclusion condition, and [@def:scoped-lookup] requires an envelope with the selected snapshot's epoch.
 
 The stated transition relation is relative to the pair the caller supplies. The consumer chooses a trusted base when it uses that predicate to evaluate a candidate. The Update Framework's signed roles, version and expiry metadata, and length and hash checks illustrate the additional decisions made by a distribution authority [@tuf]. CallSigner consumes the selected pair for a local comparison and consumes the selected pin for a local content check.
+
+```{=latex}
+\FloatBarrier
+```
