@@ -4,15 +4,15 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | The general issuance, transmission, lookup, and export workflow. The Harbor fixture supplies typed record references, a citation, and three outcomes for the same INSPECT envelope. Workshop and Archive add coverage and citation results for independent projects. |
-| Graphical abstract | An annotated LEAK envelope, the path from the scoped value to its document record, and a comparison of complete envelope byte lengths. |
-| Harbor worked example | A directed diagram of the fictional project’s task, document, and team relationships, with the exact envelopes and revision digests for the guide citation. |
-| Portfolio comparison and export | The package-generated comparison of INFO, LEAK, and Harbor INSPECT across three manuscript views. The highlighted LEAK row shows how the outcome changes with the pinned files. The plate also gives the exact exported PNG digest and results from two standalone project examples. |
+| Cover | The reusable issuance, lookup, comparison, and export checks, with the inputs the application supplies. |
+| Graphical abstract | The shared envelope format and the inputs and outputs for decoding, keyed verification, and pinned lookup. A labeled LEAK replay shows one concrete use. |
+| Portfolio comparison and export | The inputs to a multi-view comparison, the four outcomes, and how the exact JSON and PNG fit together. A labeled strip shows a single LEAK row from the complete heading-index replay. |
+| Harbor worked example | A directed diagram of the fictional project’s task, document, and team relationships, with the exact envelopes and revision digests for the guide citation. The plate appears in the worked case after the core chapters. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. |
 | Registry transitions | The same-epoch update rules and higher-epoch boundary. |
-| Information budget | Exact UTF-8 lengths for namespace `harbor` and epoch `7`. Five separators, version, context, surface tag, and checksum contribute 22 bytes. The emoji payload length varies with the number of 3-byte anchor code points. |
+| Information budget | Exact UTF-8 lengths for a six-byte namespace and a one-digit epoch. Five separators, version, context, surface tag, and checksum contribute 22 bytes. The emoji payload length varies with the number of 3-byte anchor code points. |
 | Ideal collision bound | The analytical union bound `n(n-1) / 2**129` for independent uniform raw 128-bit values. The points use `n = 7, 10000, 100000`. Both axes are logarithmic. |
 | Project workflow | The seven synthetic records in `examples/project/graph.json`. The frame encodes the project's containment edges. The labeled arrows show the remaining typed relations. |
 | Portfolio outcomes | Five selected snapshot pairs and the stage reached by each of the seven Harbor callsigns, with binding, graph, edge, and envelope counts. |
@@ -27,7 +27,7 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 
 The supplements have a separate generated PNG for each structured portfolio export. The [standalone case replays](../../examples/case_portfolios/README.md) verify the Workshop and Archive PNGs, their JSON exports, and document citation receipts. The manuscript uses grayscale presentation copies. The canonical PNGs in `manuscript/figures/` retain the exact bytes for digest checks. Run `python examples/supplement/replay.py --check` to verify the image bytes and corresponding metadata. Regenerate the supplement figures with `python examples/supplement/replay.py --emit NEW_DIRECTORY` and use each case directory’s `portfolio.png` for its manuscript figure. Preserve the corresponding JSON and rerun `--check` to compare the complete worked pair. [Supplement replay](../../examples/supplement/README.md) · [Package export profile](../portfolio-export.md)
 
-Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. Run `python scripts/generate_cover.py` to regenerate all four opening SVGs from the checked heading, Harbor, reading comparison, and standalone case fixtures. Use `--check` to compare them with the checked-in sources. The cover PNG is selected in the manuscript configuration. The next three plates occupy PDF pages 2 through 4 in the same order as the manuscript frontmatter.
+Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. Run `python scripts/generate_cover.py` to regenerate the cover and three plates. The worked illustrations use checked heading, reading comparison, and Harbor fixtures. Use `--check` to compare with the checked-in SVGs. The manuscript opens with the cover and two capability plates on PDF pages 1–3. The Harbor plate appears with its worked case.
 
 ```sh
 for figure in docs/figures/*.svg; do
@@ -36,6 +36,6 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The three graphical plate PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The other SVG-derived PNGs use librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+The cover, three graphical plates, and information-budget PNG use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The other SVG-derived PNGs use librsvg 2.63.4, Cairo 1.18.6, and Pango 1.58.2. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.

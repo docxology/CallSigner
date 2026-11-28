@@ -47,12 +47,17 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert result["numbering"]["labels"][RENDER.GRAPHICAL_ABSTRACT_LABEL]["number"] == "1"
     assert [(plate["label"], plate["number"]) for plate in result["frontmatter"]] == [
         ("fig:graphical-abstract", "1"),
-        ("fig:graphical-case", "2"),
-        ("fig:graphical-verification", "3"),
+        ("fig:graphical-verification", "2"),
     ]
+    start = RENDER.SECTIONS.index("07_discussion.md")
+    assert RENDER.SECTIONS[start:start + 4] == (
+        "07_discussion.md", "00_graphical_case.md", "04_project_case.md", "08_supplement.md",
+    )
+    assert int(result["numbering"]["labels"]["fig:graphical-case"]["number"]) > 2
+    assert RENDER.WEB_OPENING_IDS == ("paper-cover", "paper-frontmatter-1", "paper-frontmatter-2", "TOC")
 
 
-def test_opening_plates_show_exact_lookup_inputs_and_measurements() -> None:
+def test_capability_plates_and_later_case_show_correct_outputs() -> None:
     def labels(name):
         figure = ET.parse(ROOT / "docs/figures" / f"{name}.svg")
         return {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
@@ -65,19 +70,27 @@ def test_opening_plates_show_exact_lookup_inputs_and_measurements() -> None:
     assert harbor["cited-envelope"] == citation["source"]["envelope"]
     assert harbor["source-revision"] == "SHA-256  " + citation["source"]["sha256"]
 
-    envelopes = json.loads((ROOT / "examples/heading-index/reading-surfaces.json").read_bytes())["LEAK"]["envelopes"]
+    index = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())
+    leak = index["headings"]["LEAK"]
     abstract = labels("graphical-abstract")
-    for surface, name in (("b", "base"), ("v", "voice"), ("e", "emoji")):
-        size = len(envelopes[surface].encode("utf-8"))
-        assert abstract[f"abstract-{name}-bytes"] == f"{size} UTF-8 bytes in this envelope"
-    assert abstract["abstract-envelope"] == envelopes["b"]
-    assert abstract["abstract-voice"] == envelopes["v"]
+    assert abstract["abstract-envelope-format"] == "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>"
+    assert abstract["abstract-envelope"] == leak["envelope"]
+    assert abstract["abstract-title"] == leak["title"]
+    assert {abstract[key] for key in ("abstract-decode", "abstract-registry", "abstract-graph")} == {
+        "Scope and 128-bit value", "UUID and callsign for an exact match", "Typed record and relations",
+    }
 
     portfolio = json.loads((ROOT / "examples/heading-index/reading-portfolio.json").read_bytes())
     matrix = labels("graphical-verification")
-    png = portfolio["png"]
-    assert matrix["reading-png-digest"] == "PNG SHA-256  " + png["sha256"]
-    assert matrix["matrix-size"] == f'{png["width"]} × {png["height"]} PNG'
+    outcomes = {
+        "out-of-scope": "Scope mismatch", "absent": "In-scope miss",
+        "registry-only": "Registry only", "typed": "Typed record",
+    }
+    assert {status: matrix[f"portfolio-{status}"] for status in outcomes} == outcomes
+    row = next(row for row in portfolio["rows"] if row["label"] == "LEAK")
+    for column, cell in zip(portfolio["columns"], row["cells"], strict=True):
+        label = column["label"].lower().replace(" ", "-")
+        assert matrix[f"portfolio-example-{label}"] == outcomes[cell["status"]]
 
 
 def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
@@ -87,33 +100,30 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     assert RENDER.cover_example(data) == example
     links = RENDER.cover_example_html(example)
     assert leak["envelope"] in links
-    for target in (
-        "assets/paper-cover.png", "#graphical-abstract",
-        "#worked-example-harbor-access-survey", "#portfolio-comparison-and-export",
-        "#supplement-workshop", "#supplement-archive",
-    ):
-        assert f'href="{target}"' in links
+    assert re.findall(r'href="([^"]+)"', links) == [
+        "#graphical-abstract", "#portfolio-comparison-and-export", "#TOC", "assets/paper-cover.png",
+        "reading-demo.html", "heading-index.html", "#" + leak["anchor"],
+        "#worked-example-harbor-access-survey", "#supplement-workshop", "#supplement-archive",
+        "#supplement-seedbank",
+    ]
+    assert "Optional reading replay" in links and "Worked examples" in links
 
-    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())["codes"]
+
+def test_cover_overview_names_the_reusable_operations() -> None:
     figure = ET.parse(ROOT / "docs/figures/cover.svg")
-    labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
-    assert labels["cover-task-envelope"] == fixture["INSPECT"]["surfaces"]["b"]
-    for callsign in ("INSPECT", "PUBLISH", "CHECKLIST", "GUIDE", "FIELD", "REVIEW"):
-        payload = fixture[callsign]["surfaces"]["b"].split(":")[4]
-        assert labels[f"cover-record-{callsign.lower()}"] == f"{callsign}/{payload[:4]}"
-    views = json.loads((ROOT / "examples/portfolios/results.json").read_bytes())["portfolios"]
-    states = {"typed": "Task with links", "registry-only": "UUID binding only", "absent": "Absent from registry"}
-    for view, packaging in (("full", "full"), ("review", "graph-only"), ("review", "paired")):
-        result = views[view]["bundles"][packaging]["outcomes"]["INSPECT"]
-        assert labels[f"cover-outcome-{packaging}"] == states[result]
+    labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text") if node.get("id")}
+    assert labels == {
+        "cover-derive": "Derive a scoped value", "cover-decode": "Decode", "cover-expand": "Expand",
+        "cover-resolve": "Resolve", "cover-export": "Export", "cover-verify-export": "Verify export",
+        "cover-application": "Your application enrolls records, chooses trusted pins, and controls access.",
+    }
+    assert "Harbor" not in " ".join(figure.getroot().itertext())
 
 
+def test_supplement_names_match_replay_receipts() -> None:
     for case in ("workshop", "archive"):
         case_dir = ROOT / "examples/case_portfolios" / case
         receipt = json.loads((case_dir / "receipt.json").read_bytes())
-        scope = receipt["scope"]
-        assert labels[f"case-{case}-label"] == receipt["project_label"]
-        assert labels[f"case-{case}-scope"] == f'{scope["namespace"]}/{scope["epoch"]}'
         assert f'`({receipt["project_label"]})`' in (
             ROOT / "manuscript" / f"08_supplement_{case}.md"
         ).read_text(encoding="utf-8")

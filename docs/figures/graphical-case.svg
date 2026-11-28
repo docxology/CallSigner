@@ -3,7 +3,7 @@
 <desc id="description">The Harbor graph includes two tasks, two documents and two teams. Inspection uses the Field checklist and is assigned to the Field team. Publication uses both documents and is assigned to the Review desk. Each document points to its recorded author. A separate panel links Access guide section 2 to Field checklist section 1 and gives their complete revision hashes, the issued references and the checked quotation.</desc>
 
 <rect x="0" y="0" width="1120" height="1084" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="43" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">CASE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
+<text x="36" y="43" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">WORKED EXAMPLE   /   FICTIONAL HARBOR ACCESS SURVEY</text>
 <text x="36" y="101" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="750">Follow the work to its source</text>
 <text x="36" y="142" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Both tasks use the Field checklist. The guide points to an exact revision.</text>
 <path d="M36 164H1084" stroke="#d8d8d8" stroke-width="2"/>
