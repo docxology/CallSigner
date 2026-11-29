@@ -14,9 +14,51 @@ generator, and the experimental implementations. It also carries worked
 examples, manuscript figure sources and raster output, and the local
 reading-demo script.
 
-The example portfolio PNG profile uses bitmap glyphs defined in
-`src/callsigner/_portfolio_png.py`. The figure SVG files reference system fonts
-including [DejaVu Sans and DejaVu Sans Mono](https://dejavu-fonts.github.io/License.html).
-The Python distributions contain no font files. A separate manuscript render
-uses its own template, fonts, and local MathJax packages. See the
-[manuscript build guide](docs/manuscript-build.md) for those inputs.
+## Repository-authored assets
+
+The source audit matched all 32 files in `manuscript/figures/` to the
+following local sources. Each name in the table has a `.png` extension.
+
+| Origin | Manuscript figures |
+| --- | --- |
+| `scripts/generate_cover.py`, using tracked heading, portfolio, and Harbor fixtures | `cover`, `graphical-abstract`, `graphical-case`, `graphical-verification` |
+| `scripts/generate_portfolio_figures.py`, using tracked replay results and citation evidence | `citation-audit`, `portfolio-information`, `portfolio-views`, `prior-disclosure`, `supplement-audit` |
+| `scripts/generate_lookup_evidence.py`, using tracked lookup evidence and the lookup design | `lookup-authority`, `lookup-phases`, `lookup-residuals`, `lookup-tradeoff` |
+| Editable diagrams authored in `docs/figures/` | `assurance-paths`, `ideal-collision-bound`, `information-budget`, `message-bytes`, `project-workflow`, `registry-transitions`, `surface-bits` |
+| `scripts/generate_supplement_presentations.py`, using checked portfolio exports | `supplement-archive-presentation`, `supplement-closure-presentation`, `supplement-composition-presentation`, `supplement-packaging-presentation`, `supplement-seedbank-presentation`, `supplement-workshop-presentation` |
+| Exact exports from `examples/supplement/replay.py` and `examples/case_portfolios/replay.py` | `supplement-archive`, `supplement-closure`, `supplement-composition`, `supplement-packaging`, `supplement-seedbank`, `supplement-workshop` |
+
+The first 26 PNGs in this inventory have same-named editable SVG sources
+in `docs/figures/`. Those SVGs use drawing primitives, text, and internal
+references. The six exact supplement PNGs and
+`examples/heading-index/reading-portfolio.png` use the repository's
+indexed PNG encoder and fixed 5-by-7 bitmap glyphs in
+`src/callsigner/_portfolio_png.py`. The replay checks verify those exact
+PNG bytes or their pinned digests.
+
+The worked examples cover the standalone registry, the fictional Harbor
+documents and project, Harbor portfolio projections, the manuscript's
+heading index and reading replay, the Closure, Composition, and Packaging
+supplements, and the synthetic Archive, Seed Library, and Workshop cases.
+Their data and export inputs come from the tracked fixtures. The reading
+page uses repository-authored HTML and CSS in `scripts/reading_demo_page.py`,
+the local `scripts/reading-demo.js` driver using browser APIs, and the
+tracked heading fixtures and exports. The audited CallSigner sources
+contain no embedded third-party imagery, vendored browser library, or
+unattributed third-party non-font visual, web, or example asset.
+
+## Fonts and rendered editions
+
+The figure SVGs refer to system fonts, primarily
+[DejaVu Sans and DejaVu Sans Mono](https://dejavu-fonts.github.io/License.html),
+with system fallbacks. Rasterized figure lettering uses the rasterizer's
+installed fonts. The Python distributions contain no font files. Rendered
+PDF and HTML editions use the separately pinned `docxology/template`
+toolchain and its rendering inputs. The offline HTML edition also
+carries files from MathJax 4.0.0 and the MathJax New Computer Modern font
+package 4.0.0. Those inputs retain their own terms. See the
+[manuscript build guide](docs/manuscript-build.md) for their source and
+the export verification boundary.
+
+This notice records provenance. The first-party distribution license
+for CallSigner remains pending.

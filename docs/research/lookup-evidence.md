@@ -99,14 +99,14 @@ The residual is the distance between a key's true rank and `floor(key * n / 2^12
 
 ## Structures on 10,000 keys
 
-Across five full runs (`experiments/lookup/evidence/replicates.json`), no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. At 1,000,000 keys the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size. The tables below are the last run.
+The five full runs recorded in `experiments/lookup/evidence/replicates.json` span the historical commits `5bf7eef1`, `df91e78d`, `4cb38242`, `54636b9d`, `873b902d` on macOS with CPython 3.15.2. This series is a pre-1.0.0 baseline. The tables below use the final run at `873b902da29c`. Across the series, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. At 1,000,000 keys the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size.
 
 ### Derived values
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
 | ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
-| dict-hex | 208 ns | 292 ns | 167 ns | 167 ns | 1.2 MiB | 1.2 MiB |  |  | 1.6 ms |
-| dict-int | 83 ns | 166 ns | 83 ns | 83 ns | 991.0 KiB | 991.0 KiB |  |  | 880.0 µs |
+| dict-hex | 208 ns | 292 ns | 167 ns | 167 ns | 1.2 MiB | — |  |  | 1.6 ms |
+| dict-int | 83 ns | 166 ns | 83 ns | 83 ns | 991.0 KiB | — |  |  | 880.0 µs |
 | sorted-bisect | 167 ns | 250 ns | 167 ns | 167 ns | 507.7 KiB | 156.2 KiB |  |  | 320.0 µs |
 | prefix-directory | 167 ns | 250 ns | 167 ns | 208 ns | 523.8 KiB | 172.3 KiB |  |  | 1.2 ms |
 | uniform-interpolation | 250 ns | 334 ns | 250 ns | 291 ns | 507.7 KiB | 156.3 KiB |  | 68 | 1.0 ms |
@@ -118,8 +118,8 @@ Across five full runs (`experiments/lookup/evidence/replicates.json`), no struct
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
 | ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
-| dict-hex | 208 ns | 291 ns | 167 ns | 167 ns | 1.2 MiB | 1.2 MiB |  |  | 1.4 ms |
-| dict-int | 84 ns | 167 ns | 83 ns | 83 ns | 991.2 KiB | 991.2 KiB |  |  | 850.0 µs |
+| dict-hex | 208 ns | 291 ns | 167 ns | 167 ns | 1.2 MiB | — |  |  | 1.4 ms |
+| dict-int | 84 ns | 167 ns | 83 ns | 83 ns | 991.2 KiB | — |  |  | 850.0 µs |
 | sorted-bisect | 208 ns | 292 ns | 167 ns | 167 ns | 507.9 KiB | 156.2 KiB |  |  | 390.0 µs |
 | prefix-directory | 250 ns | 334 ns | 209 ns | 208 ns | 523.9 KiB | 172.3 KiB |  |  | 1.2 ms |
 | uniform-interpolation | 292 ns | 417 ns | 292 ns | 292 ns | 507.9 KiB | 156.3 KiB |  | 3,556 | 1.1 ms |
@@ -133,7 +133,7 @@ Across five full runs (`experiments/lookup/evidence/replicates.json`), no struct
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
 | ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
-| dict-int | 125 ns | 375 ns | 84 ns | 83 ns | 108.6 MiB | 108.6 MiB |  |  | 218.2 ms |
+| dict-int | 125 ns | 375 ns | 84 ns | 83 ns | 108.6 MiB | — |  |  | 218.2 ms |
 | sorted-bisect | 375 ns | 708 ns | 333 ns | 334 ns | 49.6 MiB | 15.3 MiB |  |  | 100.2 ms |
 | prefix-directory | 208 ns | 292 ns | 167 ns | 208 ns | 50.6 MiB | 16.3 MiB |  |  | 242.1 ms |
 | uniform-interpolation | 667 ns | 1.2 µs | 375 ns | 375 ns | 49.6 MiB | 15.3 MiB |  | 1,135 | 235.8 ms |
@@ -145,7 +145,7 @@ Across five full runs (`experiments/lookup/evidence/replicates.json`), no struct
 
 | Structure | p50 uniform | p99 uniform | p50 skewed | p50 miss | Resident | Serialized | Segments | Proven error | Build |
 | ----------------------- | -----------: | -----------: | ----------: | --------: | ---------: | ----------: | --------: | ------------: | --------: |
-| dict-int | 166 ns | 458 ns | 84 ns | 83 ns | 108.7 MiB | 108.7 MiB |  |  | 102.5 ms |
+| dict-int | 166 ns | 458 ns | 84 ns | 83 ns | 108.7 MiB | — |  |  | 102.5 ms |
 | sorted-bisect | 416 ns | 750 ns | 291 ns | 208 ns | 49.6 MiB | 15.3 MiB |  |  | 40.7 ms |
 | prefix-directory | 458 ns | 958 ns | 292 ns | 333 ns | 50.6 MiB | 16.3 MiB |  |  | 111.6 ms |
 | uniform-interpolation | 541 ns | 1.1 µs | 334 ns | 333 ns | 49.6 MiB | 15.3 MiB |  | 993,998 | 110.2 ms |
@@ -200,7 +200,7 @@ Across five full runs (`experiments/lookup/evidence/replicates.json`), no struct
 
 ## Filters
 
-| Population | Negatives | Bits per key | Score AUC | Bloom target | Bloom observed | Prefix-score observed | Bloom probe | Dictionary miss | Mapped-file miss | Bloom then mapped file |
+| Population | Negatives | Bits per key | Train AUC | Bloom target | Bloom observed | Prefix-score observed | Bloom probe | Dictionary miss | Mapped-file miss | Bloom then mapped file |
 | ------------------ | ----------- | ------------: | ---------: | ------------: | --------------: | ---------------------: | -----------: | ---------------: | ----------------: | ----------------------: |
 | derived | uniform | 8 | 0.51 | 2.16% | 2.08% | 57.34% | 792 ns | 83 ns | 1.2 µs | 833 ns |
 | derived | uniform | 10 | 0.51 | 0.82% | 0.88% | 53.80% | 792 ns | 83 ns | 1.2 µs | 833 ns |
@@ -215,7 +215,7 @@ Across five full runs (`experiments/lookup/evidence/replicates.json`), no struct
 | assigned-clustered | near-member | 10 | 0.37 | 0.82% | 0.62% | 0.88% | 750 ns | 83 ns | 1.2 µs | 791 ns |
 | assigned-clustered | near-member | 16 | 0.37 | 0.05% | 0.10% | 0.00% | 750 ns | 83 ns | 1.2 µs | 791 ns |
 
-"Score AUC" is the area under the ROC curve of the prefix-density score on training negatives. Values at or below 0.5 mean the score carries no signal. False-positive rates are observed on held-out negatives.
+"Train AUC" is the area under the ROC curve of the prefix-density score on the training-negative split. Values at or below 0.5 indicate no useful discrimination in the intended score direction. Observed false-positive rates, probe latency, and miss latency use held-out negatives.
 
 ## Sidecar
 
