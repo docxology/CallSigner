@@ -105,8 +105,9 @@ read-only mappings. Loading from a caller-owned dictionary deep-isolates JSON
 values, so later caller mutation cannot change a snapshot or its digest.
 
 `Registry.verify_mapping(canonical_id, code)` checks **public local registry
-membership** and returns false for malformed, absent or context-mismatched
-inputs. It does not recompute the HMAC. Seed holders use the separate codec
+membership**. It compares canonical UUIDv7 text, including the underlying text
+of a string subclass, and returns false for malformed, absent or
+context-mismatched inputs. It does not recompute the HMAC. Seed holders use the separate codec
 verification API to recompute a derivation. Neither operation proves that a
 current speaker possesses a secret because static codes can be copied and
 replayed. The checksum detects some transcription damage; it is not a MAC.
