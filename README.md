@@ -56,3 +56,7 @@ The standard-library codec renders each scoped 128-bit value as proquints, z-bas
 ## Lookup stays a dictionary
 
 The registry resolves a value with a hash map. Sorted tables, learned rank models, and membership filters were built and measured against it in `experiments/lookup/`. None improved a real workload: the lookup is already the smallest cost between an envelope and a result, and decoding and snapshot validation dominate. The [decision record](docs/research/decision-record.md) gives the measurements and the reasoning.
+
+## License
+
+First-party CallSigner code and documentation are available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency, asset, and rendering-input terms.

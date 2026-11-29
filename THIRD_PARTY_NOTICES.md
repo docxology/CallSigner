@@ -60,5 +60,5 @@ package 4.0.0. Those inputs retain their own terms. See the
 [manuscript build guide](docs/manuscript-build.md) for their source and
 the export verification boundary.
 
-This notice records provenance. The first-party distribution license
-for CallSigner remains pending.
+First-party CallSigner code and documentation are available under the
+[MIT License](LICENSE). Third-party materials retain their own terms.
