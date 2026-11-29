@@ -41,4 +41,8 @@ A handoff receipt can record the envelope, both pins, and the evaluation instant
 
 ## Local resolution and application trust `(TAKEAWAY/85kg)` {#conclusion}
 
-The byte-level codec carries a deterministic, scoped value. The selected registry and graph turn it into typed project context. Worked examples expose the scope of the lookup, the dependencies of a smaller handoff, the distinction between a document and its citation, and the byte identity of a rendered portfolio. These inspected boundaries determine what the reader can reproduce and what remains an application decision.
+The codec carries a deterministic, scoped value in a text reference. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare several selections. The same operations can serve a catalog, a document system, or a task tracker. The application controls enrollment, trusted selection, access, and any evidence about revisions or counterparties.
+
+```{=latex}
+\clearpage
+```

@@ -6,11 +6,10 @@
     "date": "2026-11-18",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "CallSigner workflow from issuance to offline lookup and export. Harbor links tasks, documents, teams, and a citation. Workshop compares paired task views. Community Archive compares two packaging choices for the same typed records."
+      "alt": "CallSigner workflow from issuing and sharing an envelope to resolving it against selected registry and graph snapshots, then comparing and exporting results across views."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
-      "00_graphical_case.md",
       "00_graphical_verification.md"
     ]
   },

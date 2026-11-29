@@ -1,64 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" viewBox="0 0 1080 552" role="img" aria-labelledby="title description">
-  <title id="title">Observed flags partition the candidate set</title>
-  <desc id="description">Four bars each represent seven equally likely callsigns. Segment widths show the number of callsigns with a given typed or miss outcome. Full, typed 7, 0.000 bits and best single guess 1 in 7; Field, typed 4, miss 3, 0.985 bits and best single guess 2 in 7; Review, typed 6, miss 1, 0.592 bits and best single guess 2 in 7; Field + Review, typed/typed 3, typed/miss 1, miss/typed 3, 1.449 bits and best single guess 3 in 7.</desc>
-  <style>
-    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #2f2f2f;}
-    .title {font-size: 35px; font-weight: 700;}
-    .subtitle {font-size: 19px; fill: #565656;}
-    .header {font-size: 17px; font-weight: 700; fill: #565656;}
-    .row-label {font-size: 21px; font-weight: 700;}
-    .flags {font-size: 16px; font-weight: 700;}
-    .records {font-size: 16px; font-weight: 600;}
-    .bits {font-size: 31px; font-weight: 700; fill: #484848; font-variant-numeric: tabular-nums;}
-    .foot {font-size: 18px; fill: #565656;}
-  </style>
-  <rect width="1080" height="552" fill="#ffffff"/>
-  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f6f6f6"/>
-  <text x="31" y="49" class="title" text-anchor="start">Observed flags partition the candidate set</text>
-  <text x="31" y="82" class="subtitle" text-anchor="start">Each bar represents the same seven equally likely callsigns.</text>
-  <text x="40" y="126" class="header" text-anchor="start">Observed views</text>
-  <text x="216" y="126" class="header" text-anchor="start">Candidates compatible with each flag outcome</text>
-  <text x="875" y="126" class="header" text-anchor="middle">I (bits)</text>
-  <text x="994" y="126" class="header" text-anchor="middle">Best guess</text>
-  <text x="40" y="169" class="row-label" text-anchor="start">Full</text>
-  <text x="875" y="176" class="bits" text-anchor="middle">0.000</text>
-  <text x="994" y="176" class="bits" text-anchor="middle">1/7</text>
-  <rect x="216.000" y="132" width="608.000" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="154" class="flags" text-anchor="start" style="fill: #484848">TYPED · 7/7</text>
-  <text x="226" y="175" class="records" text-anchor="start">CHECKLIST · FIELD · GUIDE · HARBOR</text>
-  <text x="226" y="194" class="records" text-anchor="start">INSPECT · PUBLISH · REVIEW</text>
-  <text x="40" y="250" class="row-label" text-anchor="start">Field</text>
-  <text x="875" y="257" class="bits" text-anchor="middle">0.985</text>
-  <text x="994" y="257" class="bits" text-anchor="middle">2/7</text>
-  <rect x="216.000" y="213" width="347.429" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="235" class="flags" text-anchor="start" style="fill: #484848">TYPED · 4/7</text>
-  <text x="226" y="256" class="records" text-anchor="start">CHECKLIST · FIELD · HARBOR · INSPECT</text>
-  <rect x="563.429" y="213" width="260.571" height="72" fill="#f9ecec" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="575.429" y="235" class="flags" text-anchor="start" style="fill: #585858">MISS · 3/7</text>
-  <text x="573.429" y="256" class="records" text-anchor="start">GUIDE · PUBLISH · REVIEW</text>
-  <text x="40" y="331" class="row-label" text-anchor="start">Review</text>
-  <text x="875" y="338" class="bits" text-anchor="middle">0.592</text>
-  <text x="994" y="338" class="bits" text-anchor="middle">2/7</text>
-  <rect x="216.000" y="294" width="521.143" height="72" fill="#ececec" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="316" class="flags" text-anchor="start" style="fill: #484848">TYPED · 6/7</text>
-  <text x="226" y="337" class="records" text-anchor="start">CHECKLIST · FIELD · GUIDE · HARBOR</text>
-  <text x="226" y="356" class="records" text-anchor="start">PUBLISH · REVIEW</text>
-  <rect x="737.143" y="294" width="86.857" height="72" fill="#f9ecec" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="780.571" y="316" class="flags" text-anchor="middle" style="fill: #585858">MISS · 1/7</text>
-  <text x="780.571" y="338" class="records" text-anchor="middle">INSPECT</text>
-  <text x="40" y="412" class="row-label" text-anchor="start">Field + Review</text>
-  <text x="875" y="419" class="bits" text-anchor="middle">1.449</text>
-  <text x="994" y="419" class="bits" text-anchor="middle">3/7</text>
-  <rect x="216.000" y="375" width="260.571" height="72" fill="#e6e6e6" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="228" y="397" class="flags" text-anchor="start" style="fill: #484848">T/T · 3/7</text>
-  <text x="226" y="418" class="records" text-anchor="start">CHECKLIST · FIELD · HARBOR</text>
-  <rect x="476.571" y="375" width="86.857" height="72" fill="#e6e6e6" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="520" y="397" class="flags" text-anchor="middle" style="fill: #585858">T/M · 1/7</text>
-  <text x="520" y="419" class="records" text-anchor="middle">INSPECT</text>
-  <rect x="563.429" y="375" width="260.571" height="72" fill="#e7e7e7" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="575.429" y="397" class="flags" text-anchor="start" style="fill: #5d5d5d">M/T · 3/7</text>
-  <text x="573.429" y="418" class="records" text-anchor="start">GUIDE · PUBLISH · REVIEW</text>
-  <path d="M32 475H1048" stroke="#dcdcdc" stroke-width="1"/>
-  <text x="32" y="502" class="foot" text-anchor="start">T = typed, M = miss. Joint flags are ordered Field, then Review.</text>
-  <text x="32" y="528" class="foot" text-anchor="start">Uniform prior and flags only. Best guess is the posterior average one-try success.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
+<title id="title">Two flags identify three candidate groups</title>
+<desc id="desc">Full, 0.000 bits, one-guess success 1/7: Hit: CHECKLIST, FIELD, GUIDE, HARBOR, INSPECT, PUBLISH, REVIEW. Field, 0.985 bits, one-guess success 2/7: Hit: CHECKLIST, FIELD, HARBOR, INSPECT; Miss: GUIDE, PUBLISH, REVIEW. Review, 0.592 bits, one-guess success 2/7: Hit: CHECKLIST, FIELD, GUIDE, HARBOR, PUBLISH, REVIEW; Miss: INSPECT. Field + Review, 1.449 bits, one-guess success 3/7: Both hit: CHECKLIST, FIELD, HARBOR; Field only: INSPECT; Review only: GUIDE, PUBLISH, REVIEW.</desc>
+<rect x="0" y="0" width="1120" height="590" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Two flags identify three candidate groups</text>
+<text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">One uniform draw from seven Harbor identities. Read each row as a different report.</text>
+<text x="36" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Observed views</text>
+<text x="215" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Candidates that produce the same report</text>
+<text x="906" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Info (bits)</text>
+<text x="1028" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">One guess</text>
+<text x="36" y="196" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start">Full</text>
+<text x="906" y="196" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">0.000</text>
+<text x="1028" y="196" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">1/7</text>
+<rect x="216" y="151" width="628" height="78" rx="4" fill="#eaeaea" stroke="#d6d6d6"/>
+<text x="530" y="174" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Hit · 7</text>
+<text x="530" y="197" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">CHECKLIST · FIELD · GUIDE · HARBOR</text>
+<text x="530" y="216" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">INSPECT · PUBLISH · REVIEW</text>
+<text x="36" y="285" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start">Field</text>
+<text x="906" y="285" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">0.985</text>
+<text x="1028" y="285" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">2/7</text>
+<rect x="216" y="240" width="358" height="78" rx="4" fill="#eaeaea" stroke="#d6d6d6"/>
+<text x="395" y="263" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Hit · 4</text>
+<text x="395" y="286" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">CHECKLIST · FIELD</text>
+<text x="395" y="305" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">HARBOR · INSPECT</text>
+<rect x="576" y="240" width="268" height="78" rx="4" fill="#f9ecec" stroke="#a12427"/>
+<text x="710" y="263" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Miss · 3</text>
+<text x="710" y="286" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="middle">GUIDE · PUBLISH · REVIEW</text>
+<text x="36" y="374" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start">Review</text>
+<text x="906" y="374" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">0.592</text>
+<text x="1028" y="374" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">2/7</text>
+<rect x="216" y="329" width="538" height="78" rx="4" fill="#eaeaea" stroke="#d6d6d6"/>
+<text x="485" y="352" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Hit · 6</text>
+<text x="485" y="375" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">CHECKLIST · FIELD · GUIDE · HARBOR</text>
+<text x="485" y="394" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">PUBLISH · REVIEW</text>
+<rect x="756" y="329" width="88" height="78" rx="4" fill="#f9ecec" stroke="#a12427"/>
+<text x="800" y="352" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Miss</text>
+<text x="800" y="375" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">INSPECT</text>
+<text x="36" y="463" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start">Field + Review</text>
+<text x="906" y="463" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">1.449</text>
+<text x="1028" y="463" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle">3/7</text>
+<rect x="216" y="418" width="268" height="78" rx="4" fill="#eaeaea" stroke="#d6d6d6"/>
+<text x="350" y="441" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Both hit · 3</text>
+<text x="350" y="464" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="middle">CHECKLIST · FIELD · HARBOR</text>
+<rect x="486" y="418" width="88" height="78" rx="4" fill="#f9ecec" stroke="#a12427"/>
+<text x="530" y="441" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Field only</text>
+<text x="530" y="464" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">INSPECT</text>
+<rect x="576" y="418" width="268" height="78" rx="4" fill="#f9ecec" stroke="#a12427"/>
+<text x="710" y="441" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Review only · 3</text>
+<text x="710" y="464" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="400" text-anchor="middle">GUIDE · PUBLISH · REVIEW</text>
+<path d="M36 511H1084" stroke="#d6d6d6" stroke-width="2"/>
+<text x="36" y="541" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">A hit means typed resolution. Every failure stage gives one common miss.</text>
+<text x="36" y="568" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Block widths count identities. One guess is the mean probability of a correct guess.</text>
 </svg>

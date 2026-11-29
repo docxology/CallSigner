@@ -1,153 +1,184 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="683" viewBox="0 0 1080 683"
-     role="img" aria-labelledby="title desc">
-<title id="title">Resolution across five Harbor portfolio bundles</title>
-<desc id="desc">Each cell shows the result for one record across all three surfaces.
-HARBOR: typed, typed, typed, typed, typed.
-INSPECT: typed, typed, typed, registry only, absent.
-PUBLISH: typed, registry only, absent, typed, typed.
-CHECKLIST: typed, typed, typed, typed, typed.
-GUIDE: typed, registry only, absent, typed, typed.
-FIELD: typed, typed, typed, typed, typed.
-REVIEW: typed, registry only, absent, typed, typed.
-Columns: Full, Field graph only, Field paired, Review graph only, Review paired.</desc>
-<style>
-text{font-family:"DejaVu Sans",sans-serif;fill:#2f2f2f}
-.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#ffffff}
-.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#505050}
-.status{font-size:18px;font-weight:700}.count{font-size:20px;font-weight:700}
-</style>
-<rect width="1080" height="683" rx="17" fill="#f6f6f6"/>
-<text x="30" y="45" class="title">What five selected bundles return</text>
-<text x="30" y="75" class="detail">Harbor · epoch 7 · seven records · three surfaces · 105 checks</text>
-<text x="30" y="159" class="label">Callsign</text>
-<text x="176" y="159" class="detail">Kind</text>
-<rect x="275" y="96" width="149" height="36" rx="7" fill="#424242"/>
-<text x="349.5" y="121" class="group" text-anchor="middle">Full</text>
-<rect x="430" y="96" width="304" height="36" rx="7" fill="#484848"/>
-<text x="582.0" y="121" class="group" text-anchor="middle">Field</text>
-<rect x="740" y="96" width="304" height="36" rx="7" fill="#4f4f4f"/>
-<text x="892.0" y="121" class="group" text-anchor="middle">Review</text>
-<text x="350" y="159" class="detail" text-anchor="middle">Complete pair</text>
-<text x="505" y="159" class="detail" text-anchor="middle">Graph only</text>
-<text x="660" y="159" class="detail" text-anchor="middle">Paired</text>
-<text x="815" y="159" class="detail" text-anchor="middle">Graph only</text>
-<text x="970" y="159" class="detail" text-anchor="middle">Paired</text>
-<rect x="27" y="176" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="202" class="label">HARBOR</text>
-<text x="176" y="201" class="detail">project</text>
-<rect x="275" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="505" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="585" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="660" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="740" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="176" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="202" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="27" y="220" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="246" class="label">INSPECT</text>
-<text x="176" y="245" class="detail">task</text>
-<rect x="275" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="505" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="585" y="220" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="660" y="246" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="740" y="220" width="149" height="38" rx="7" fill="#f0f0f0"/>
-<text x="815" y="246" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
-<rect x="895" y="220" width="149" height="38" rx="7" fill="#ebebeb"/>
-<text x="970" y="246" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
-<rect x="27" y="264" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="290" class="label">PUBLISH</text>
-<text x="176" y="289" class="detail">task</text>
-<rect x="275" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="264" width="149" height="38" rx="7" fill="#f0f0f0"/>
-<text x="505" y="290" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
-<rect x="585" y="264" width="149" height="38" rx="7" fill="#ebebeb"/>
-<text x="660" y="290" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
-<rect x="740" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="264" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="290" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="27" y="308" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="334" class="label">CHECKLIST</text>
-<text x="176" y="333" class="detail">document</text>
-<rect x="275" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="505" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="585" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="660" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="740" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="308" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="334" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="27" y="352" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="378" class="label">GUIDE</text>
-<text x="176" y="377" class="detail">document</text>
-<rect x="275" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="352" width="149" height="38" rx="7" fill="#f0f0f0"/>
-<text x="505" y="378" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
-<rect x="585" y="352" width="149" height="38" rx="7" fill="#ebebeb"/>
-<text x="660" y="378" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
-<rect x="740" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="352" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="378" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="27" y="396" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="422" class="label">FIELD</text>
-<text x="176" y="421" class="detail">entity</text>
-<rect x="275" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="505" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="585" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="660" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="740" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="396" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="422" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="27" y="440" width="232" height="38" rx="7" fill="#ffffff"/>
-<text x="39" y="466" class="label">REVIEW</text>
-<text x="176" y="465" class="detail">entity</text>
-<rect x="275" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="350" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="430" y="440" width="149" height="38" rx="7" fill="#f0f0f0"/>
-<text x="505" y="466" class="status" text-anchor="middle" style="fill:#484848">Binding only</text>
-<rect x="585" y="440" width="149" height="38" rx="7" fill="#ebebeb"/>
-<text x="660" y="466" class="status" text-anchor="middle" style="fill:#525252">Absent</text>
-<rect x="740" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="815" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<rect x="895" y="440" width="149" height="38" rx="7" fill="#eaeaea"/>
-<text x="970" y="466" class="status" text-anchor="middle" style="fill:#3c3c3c">Typed</text>
-<path d="M29 492H1045" fill="none" stroke="#c0c0c0"/>
-<text x="32" y="521" class="label">Registry bindings</text>
-<text x="350" y="521" class="count" text-anchor="middle">7</text>
-<text x="505" y="521" class="count" text-anchor="middle">7</text>
-<text x="660" y="521" class="count" text-anchor="middle">4</text>
-<text x="815" y="521" class="count" text-anchor="middle">7</text>
-<text x="970" y="521" class="count" text-anchor="middle">6</text>
-<text x="32" y="552" class="label">Typed records</text>
-<text x="350" y="552" class="count" text-anchor="middle">7</text>
-<text x="505" y="552" class="count" text-anchor="middle">4</text>
-<text x="660" y="552" class="count" text-anchor="middle">4</text>
-<text x="815" y="552" class="count" text-anchor="middle">6</text>
-<text x="970" y="552" class="count" text-anchor="middle">6</text>
-<text x="32" y="583" class="label">Directed graph edges</text>
-<text x="350" y="583" class="count" text-anchor="middle">13</text>
-<text x="505" y="583" class="count" text-anchor="middle">6</text>
-<text x="660" y="583" class="count" text-anchor="middle">6</text>
-<text x="815" y="583" class="count" text-anchor="middle">10</text>
-<text x="970" y="583" class="count" text-anchor="middle">10</text>
-<text x="32" y="614" class="label">Typed envelopes</text>
-<text x="350" y="614" class="count" text-anchor="middle">21 / 21</text>
-<text x="505" y="614" class="count" text-anchor="middle">12 / 21</text>
-<text x="660" y="614" class="count" text-anchor="middle">12 / 21</text>
-<text x="815" y="614" class="count" text-anchor="middle">18 / 21</text>
-<text x="970" y="614" class="count" text-anchor="middle">18 / 21</text>
-<text x="30" y="643" class="detail">Typed: registry and graph hit. Binding only: registry hit. Absent: registry miss.</text>
-<text x="30" y="665" class="detail">The three surfaces agree for each cell. Edge totals include HARBOR containment.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="807" viewBox="0 0 1120 807" role="img" aria-labelledby="title desc">
+<title id="title">Same typed roster, different UUID exposure</title>
+<desc id="desc">Columns in order: Full, Field graph only, Field paired, Review graph only, Review paired. Each row compares one callsign across the three agreeing surfaces. HARBOR: Typed, Typed, Typed, Typed, Typed. INSPECT: Typed, Typed, Typed, UUID only, Absent. PUBLISH: Typed, UUID only, Absent, Typed, Typed. CHECKLIST: Typed, Typed, Typed, Typed, Typed. GUIDE: Typed, UUID only, Absent, Typed, Typed. FIELD: Typed, Typed, Typed, Typed, Typed. REVIEW: Typed, UUID only, Absent, Typed, Typed.</desc>
+<rect x="0" y="0" width="1120" height="807" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Same typed roster, different UUID exposure</text>
+<text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">harbor/7  ·  21 envelopes per pair  ·  All three surfaces agree</text>
+<rect x="237" y="114" width="163" height="37" rx="6" fill="#282828" stroke="none"/>
+<text x="318.5" y="140" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Full</text>
+<rect x="408" y="114" width="334" height="37" rx="6" fill="#282828" stroke="none"/>
+<text x="575" y="140" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Field</text>
+<rect x="750" y="114" width="334" height="37" rx="6" fill="#282828" stroke="none"/>
+<text x="917" y="140" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Review</text>
+<text x="36" y="177" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Callsign / kind</text>
+<text x="318.5" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Original pair</text>
+<text x="318.5" y="200" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Full registry</text>
+<text x="489.5" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Graph only</text>
+<text x="489.5" y="200" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Full registry</text>
+<text x="660.5" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Paired</text>
+<text x="660.5" y="200" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Reduced registry</text>
+<text x="831.5" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Graph only</text>
+<text x="831.5" y="200" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Full registry</text>
+<text x="1002.5" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Paired</text>
+<text x="1002.5" y="200" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Reduced registry</text>
+<text x="36" y="241" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">HARBOR</text>
+<text x="141" y="241" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">project</text>
+<rect x="237" y="215" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 233)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-harbor-0" x="272" y="240" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="215" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(426 233)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-harbor-1" x="443" y="240" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="579" y="215" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 233)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-harbor-2" x="614" y="240" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="750" y="215" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 233)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-harbor-3" x="785" y="240" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="215" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 233)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-harbor-4" x="956" y="240" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<text x="36" y="284" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">INSPECT</text>
+<text x="141" y="284" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">task</text>
+<rect x="237" y="258" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 276)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-inspect-0" x="272" y="283" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="258" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(426 276)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-inspect-1" x="443" y="283" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="579" y="258" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 276)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-inspect-2" x="614" y="283" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="750" y="258" width="163" height="37" rx="6" fill="#f9ecec" stroke="#a12427"/>
+<g aria-hidden="true" transform="translate(768 276)"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2" fill="white" stroke="#a12427" stroke-width="1.8"/><path d="M-4 -2h8m-8 4h8" stroke="#a12427" stroke-width="1.8"/></g>
+<text id="status-inspect-3" x="785" y="283" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">UUID only</text>
+<rect x="921" y="258" width="163" height="37" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 276)"><circle r="8.5" fill="none" stroke="#565656" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="#565656" stroke-width="1.7"/></g>
+<text id="status-inspect-4" x="956" y="283" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Absent</text>
+<text x="36" y="327" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">PUBLISH</text>
+<text x="141" y="327" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">task</text>
+<rect x="237" y="301" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 319)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-publish-0" x="272" y="326" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="301" width="163" height="37" rx="6" fill="#f9ecec" stroke="#a12427"/>
+<g aria-hidden="true" transform="translate(426 319)"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2" fill="white" stroke="#a12427" stroke-width="1.8"/><path d="M-4 -2h8m-8 4h8" stroke="#a12427" stroke-width="1.8"/></g>
+<text id="status-publish-1" x="443" y="326" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">UUID only</text>
+<rect x="579" y="301" width="163" height="37" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 319)"><circle r="8.5" fill="none" stroke="#565656" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="#565656" stroke-width="1.7"/></g>
+<text id="status-publish-2" x="614" y="326" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Absent</text>
+<rect x="750" y="301" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 319)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-publish-3" x="785" y="326" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="301" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 319)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-publish-4" x="956" y="326" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<text x="36" y="370" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">CHECKLIST</text>
+<text x="141" y="370" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">document</text>
+<rect x="237" y="344" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 362)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-checklist-0" x="272" y="369" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="344" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(426 362)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-checklist-1" x="443" y="369" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="579" y="344" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 362)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-checklist-2" x="614" y="369" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="750" y="344" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 362)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-checklist-3" x="785" y="369" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="344" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 362)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-checklist-4" x="956" y="369" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<text x="36" y="413" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">GUIDE</text>
+<text x="141" y="413" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">document</text>
+<rect x="237" y="387" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 405)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-guide-0" x="272" y="412" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="387" width="163" height="37" rx="6" fill="#f9ecec" stroke="#a12427"/>
+<g aria-hidden="true" transform="translate(426 405)"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2" fill="white" stroke="#a12427" stroke-width="1.8"/><path d="M-4 -2h8m-8 4h8" stroke="#a12427" stroke-width="1.8"/></g>
+<text id="status-guide-1" x="443" y="412" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">UUID only</text>
+<rect x="579" y="387" width="163" height="37" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 405)"><circle r="8.5" fill="none" stroke="#565656" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="#565656" stroke-width="1.7"/></g>
+<text id="status-guide-2" x="614" y="412" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Absent</text>
+<rect x="750" y="387" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 405)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-guide-3" x="785" y="412" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="387" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 405)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-guide-4" x="956" y="412" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<text x="36" y="456" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">FIELD</text>
+<text x="141" y="456" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">entity</text>
+<rect x="237" y="430" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 448)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-field-0" x="272" y="455" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="430" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(426 448)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-field-1" x="443" y="455" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="579" y="430" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 448)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-field-2" x="614" y="455" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="750" y="430" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 448)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-field-3" x="785" y="455" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="430" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 448)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-field-4" x="956" y="455" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<text x="36" y="499" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="start">REVIEW</text>
+<text x="141" y="499" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">entity</text>
+<rect x="237" y="473" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(255 491)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-review-0" x="272" y="498" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="408" y="473" width="163" height="37" rx="6" fill="#f9ecec" stroke="#a12427"/>
+<g aria-hidden="true" transform="translate(426 491)"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2" fill="white" stroke="#a12427" stroke-width="1.8"/><path d="M-4 -2h8m-8 4h8" stroke="#a12427" stroke-width="1.8"/></g>
+<text id="status-review-1" x="443" y="498" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">UUID only</text>
+<rect x="579" y="473" width="163" height="37" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(597 491)"><circle r="8.5" fill="none" stroke="#565656" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="#565656" stroke-width="1.7"/></g>
+<text id="status-review-2" x="614" y="498" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Absent</text>
+<rect x="750" y="473" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(768 491)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-review-3" x="785" y="498" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<rect x="921" y="473" width="163" height="37" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<g aria-hidden="true" transform="translate(939 491)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text id="status-review-4" x="956" y="498" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed</text>
+<path d="M36 528H1084" stroke="#d6d6d6" stroke-width="2"/>
+<text x="36" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Registry bindings</text>
+<text x="318.5" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="489.5" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="660.5" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<text x="831.5" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="1002.5" y="556" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<text x="36" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed graph records</text>
+<text x="318.5" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="489.5" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<text x="660.5" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<text x="831.5" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<text x="1002.5" y="584" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<text x="36" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Directed graph edges</text>
+<text x="318.5" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">13</text>
+<text x="489.5" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<text x="660.5" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<text x="831.5" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">10</text>
+<text x="1002.5" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">10</text>
+<text x="36" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Typed envelopes</text>
+<text x="318.5" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">21/21</text>
+<text x="489.5" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">12/21</text>
+<text x="660.5" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">12/21</text>
+<text x="831.5" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">18/21</text>
+<text x="1002.5" y="640" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">18/21</text>
+<path d="M36 656H1084" stroke="#d6d6d6" stroke-width="2"/>
+<text x="36" y="685" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start">Registry SHA-256</text>
+<text id="registry-pin-0" x="318.5" y="685" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">7c9652fef694</text>
+<text id="registry-pin-1" x="489.5" y="685" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">7c9652fef694</text>
+<text id="registry-pin-2" x="660.5" y="685" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">d8b57b92284a</text>
+<text id="registry-pin-3" x="831.5" y="685" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">7c9652fef694</text>
+<text id="registry-pin-4" x="1002.5" y="685" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">05a984cf6c48</text>
+<text x="36" y="712" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start">Graph SHA-256</text>
+<text id="graph-pin-0" x="318.5" y="712" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">3e9577aa550a</text>
+<text id="graph-pin-1" x="489.5" y="712" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">fe45758b7c0c</text>
+<text id="graph-pin-2" x="660.5" y="712" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">60fbb91dc0c9</text>
+<text id="graph-pin-3" x="831.5" y="712" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">b4903711650e</text>
+<text id="graph-pin-4" x="1002.5" y="712" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" text-anchor="middle">de0ccf9d4db9</text>
+<path d="M36 725H1084" stroke="#d6d6d6" stroke-width="2"/>
+<text x="36" y="753" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">UUID only means the registry resolves and the graph omits the record.</text>
+<text x="36" y="782" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Evaluation 2026-11-17T12:00:00Z  ·  SHA-256 prefixes  ·  Edge totals include contains links.</text>
 </svg>

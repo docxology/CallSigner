@@ -29,7 +29,7 @@ The receipt pins the two source files by SHA-256. The LISTING digest begins `865
 \clearpage
 ```
 
-![Seed Library Exchange at 2026-11-24 12:00 UTC. Rows are exact envelopes for the eight named records. FULL, GERMINATION, and CATALOG yield eight, four, and six typed rows. The superseded PROTOCOL1 revision is typed only in FULL. The listing citation verifies in FULL and CATALOG. The checked canonical PNG is 932 by 733 pixels with SHA-256 beginning 1f1e2436a16e.](../output/figures/supplement-seedbank.png){#fig:supplement-seedbank width=92%}
+![Seed Library Exchange at 2026-11-24 12:00 UTC. Rows are exact envelopes for the eight named records. FULL, GERMINATION, and CATALOG yield eight, four, and six typed rows. The superseded PROTOCOL1 revision is typed only in FULL. The listing citation verifies in FULL and CATALOG. The canonical replay PNG is 932 by 733 pixels with SHA-256 beginning 1f1e2436a16e.](../output/figures/supplement-seedbank-presentation.png){#fig:supplement-seedbank width=92%}
 
 **One lookup, four paths.** For each column, replay resolves all eight row envelopes four ways and writes `lookup-comparison.json`. The first path is the exact lookup of [@def:exact-membership]. The second and third use the experimental sidecars of [@def:candidate-window]: a sorted table, and a piecewise-linear rank model with its verified window. The fourth offers a sidecar that cannot be used for that registry. In this fixture it is the sidecar built for the neighbouring column's snapshot, and admission refuses it with the diagnostic `stale-parent`. The resolver then answers all eight lookups through the exact path, as [@prop:fallback-equivalence] requires. Replay fails unless the four paths return the same identity or the same miss for every row. The two admitted sidecars answer every lookup with no fallback and no audit mismatch. The index is experimental and outside the installed package, and [@tbl:lookup-decision] records why it stays there.
 
@@ -40,7 +40,7 @@ python examples/case_portfolios/replay.py seedbank --emit build/seedbank
 python examples/case_portfolios/replay.py seedbank --verify build/seedbank
 ~~~
 
-The exact catalog-task envelope is shown below. Its row is typed in FULL and CATALOG and absent in GERMINATION. The other seven envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. Use the canonical PNG in `manuscript/figures/supplement-seedbank.png` to check the image digest. The grayscale rendering in [@fig:supplement-seedbank] is for reading.
+The exact catalog-task envelope is shown below. Its row is typed in FULL and CATALOG and absent in GERMINATION. The other seven envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. Use the canonical PNG in `manuscript/figures/supplement-seedbank.png` to check the image digest. [@fig:supplement-seedbank] presents the checked JSON outcomes for reading.
 
 ~~~text
 cs1:seedbank:2:b:nhxk7ph5szx5dnj53zkkqg8jjw:2hjae5
