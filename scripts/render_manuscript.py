@@ -36,17 +36,16 @@ GRAPHICAL_ABSTRACT = "00_graphical_abstract.md"
 GRAPHICAL_ABSTRACT_LABEL = "fig:graphical-abstract"
 FRONTMATTER = (
     (GRAPHICAL_ABSTRACT, GRAPHICAL_ABSTRACT_LABEL),
-    ("00_graphical_case.md", "fig:graphical-case"),
     ("00_graphical_verification.md", "fig:graphical-verification"),
 )
 COVER_ASSET = "manuscript/figures/cover.png"
 COVER_WEB_PATH = "assets/paper-cover.png"
 COVER_WEB_MARKER = '<div id="paper-cover"'
 HEADING_INDEX = "examples/heading-index/heading-index.json"
-SUPPLEMENT_PREVIEWS = {
-    "supplement-closure.png", "supplement-packaging.png", "supplement-composition.png",
-    "supplement-workshop.png", "supplement-archive.png", "supplement-seedbank.png",
-}
+CANONICAL_PORTFOLIO_IMAGES = frozenset(
+    f"manuscript/figures/supplement-{case}.png"
+    for case in ("closure", "packaging", "composition", "workshop", "archive", "seedbank")
+)
 WEB_OPENING_IDS = (
     "paper-cover", *(f"paper-frontmatter-{index}" for index in range(1, len(FRONTMATTER) + 1)), "TOC",
 )
@@ -83,11 +82,12 @@ SECTIONS = (
     "03_codec.md",
     "03_information.md",
     "04_registry.md",
-    "04_project_case.md",
     "04_portfolios.md",
     "05_security.md",
     "06_evaluation.md",
     "07_discussion.md",
+    "00_graphical_case.md",
+    "04_project_case.md",
     "08_supplement.md",
     "08_supplement_workshop.md",
     "08_supplement_archive.md",
@@ -195,7 +195,8 @@ def manuscript_lines(source: str):
 
 
 def numbering_inventory(
-    sections: dict[str, str], manuscript: Path, *, cover_asset: str | None = None
+    sections: dict[str, str], manuscript: Path, *, cover_asset: str | None = None,
+    evidence_assets: frozenset[str] = frozenset(),
 ) -> tuple[dict, set[str]]:
     """Bind numbered objects, citations and image bytes in document order."""
     labels: dict[str, dict[str, Any]] = {}
@@ -256,8 +257,8 @@ def numbering_inventory(
     figure_dir = manuscript / "figures"
     ordinary_descendant(manuscript, figure_dir)
     inventory = {f"manuscript/figures/{path.name}" for path in figure_dir.iterdir()} if figure_dir.is_dir() else set()
-    admitted = assets | ({cover_asset} if cover_asset else set())
-    if cover_asset in assets or admitted != inventory or len(admitted) > 32:
+    admitted = assets | ({cover_asset} if cover_asset else set()) | evidence_assets
+    if cover_asset in assets or assets & evidence_assets or admitted != inventory or len(admitted) > 32:
         raise BuildError("figure inventory differs from the bounded set of named manuscript images")
     return {"labels": labels, "references": {name: sorted(keys) for name, keys in references.items()},
             "assets": sorted(assets)}, citations
@@ -309,17 +310,20 @@ def cover_example(index: dict[str, Any]) -> dict[str, str]:
 def cover_example_html(example: dict[str, str]) -> str:
     anchor, code, envelope = (escape(example[key]) for key in ("anchor", "callsign", "envelope"))
     return (
-        f'<p id="paper-cover-example" class="paper-cover-example">'
-        f'<a href="#{anchor}">Open {code}<code>{envelope}</code></a>'
-        '<a href="reading-demo.html">Replay the lookup</a> · '
-        '<a href="heading-index.html">Browse heading callsigns</a></p>'
         '<p class="paper-cover-example" id="paper-opening-links">'
-        f'<a href="{COVER_WEB_PATH}">Enlarge cover</a> · '
-        '<a href="#graphical-abstract">Read a code</a> · '
-        '<a href="#worked-example-harbor-access-survey">Follow a task and citation</a> · '
-        '<a href="#portfolio-comparison-and-export">Compare selected views</a> · '
-        '<a href="#supplement-workshop">Replay Workshop</a> · '
-        '<a href="#supplement-archive">Replay Archive</a></p>'
+        '<a href="#graphical-abstract">Read and resolve a reference</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare and export selected views</a> · '
+        '<a href="#TOC">Contents</a> · '
+        f'<a href="{COVER_WEB_PATH}">Enlarge cover</a></p>'
+        '<p class="paper-cover-example" id="paper-cover-example">'
+        'Optional reading replay · <a href="reading-demo.html">Replay the lookup</a> · '
+        '<a href="heading-index.html">Browse heading callsigns</a> · '
+        f'<a href="#{anchor}">Open the {code} subsection<code>{envelope}</code></a></p>'
+        '<p class="paper-cover-example" id="paper-worked-examples">'
+        'Worked examples · <a href="#worked-example-harbor-access-survey">Harbor Access Survey</a> · '
+        '<a href="#supplement-workshop">Workshop Calibration</a> · '
+        '<a href="#supplement-archive">Community Archive Release</a> · '
+        '<a href="#supplement-seedbank">Seed Library Exchange</a></p>'
     )
 
 
@@ -328,7 +332,7 @@ def check_frontmatter(
 ) -> list[dict[str, str]]:
     """Admit the same ordered single-figure plates as the pinned native template."""
     if paper.get("frontmatter") != [name for name, _ in FRONTMATTER]:
-        raise BuildError("paper.frontmatter must declare the graphical abstract, case and verification plates in order")
+        raise BuildError("paper.frontmatter must declare the graphical abstract and portfolio plates in order")
     plates = []
     for number, (section, label) in enumerate(FRONTMATTER, 1):
         lines = sections[section].rstrip().splitlines()
@@ -423,12 +427,14 @@ def check_sources(project: Path) -> dict[str, Any]:
             raise BuildError(f"remote manuscript image is forbidden: {name}")
         sections[name] = text
         words += len(text.split())
-    numbering, cited = numbering_inventory(sections, manuscript, cover_asset=COVER_ASSET)
+    numbering, cited = numbering_inventory(
+        sections, manuscript, cover_asset=COVER_ASSET, evidence_assets=CANONICAL_PORTFOLIO_IMAGES,
+    )
     unknown = cited.difference(entries)
     if unknown:
         raise BuildError("unknown manuscript citation keys: " + ", ".join(sorted(unknown)))
     frontmatter = check_frontmatter(paper, sections, numbering)
-    for asset in (*numbering["assets"], COVER_ASSET):
+    for asset in (*numbering["assets"], COVER_ASSET, *sorted(CANONICAL_PORTFOLIO_IMAGES)):
         path = project / asset
         ordinary_descendant(manuscript, path)
         if not path.is_file() or path.stat().st_size > MAX_SOURCE_BYTES:
@@ -789,7 +795,7 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
 def validate_opening(
     root: Path, pdf: Path, html: Path, preflight: dict[str, Any], tools: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    """Verify the native cover, three full plates and following contents."""
+    """Verify the native cover, two full plates and following contents."""
     web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
     parser = _ResourceParser()
     web = ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8")
@@ -1173,17 +1179,11 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_snapshot)
     staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
-    from PIL import Image
-
     for name in preflight["numbering"]["assets"]:
         staged_figure = stage / "output/figures" / Path(name).name
         digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
         if digest != staged_hashes[name]:
             raise BuildError(f"figure input changed during staging: {name}")
-        if staged_figure.name in SUPPLEMENT_PREVIEWS:
-            with Image.open(stage / name, formats=("PNG",)) as canonical:
-                canonical.convert("L").save(staged_figure)
-            digest = sha256(staged_figure)
         staged_hashes[staged_figure.relative_to(stage).as_posix()] = digest
     sections = [manuscript / name for name in SECTIONS[:-1]]
     sections += [appendix, manuscript / SECTIONS[-1]]

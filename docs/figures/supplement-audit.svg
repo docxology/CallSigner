@@ -1,59 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
-<title id="title">Audit the three published exports</title>
-<desc id="desc">Field closure: 9 Typed, 0 Registry only, 1 Absent, 0 Out of scope. Review packaging: 7 Typed, 1 Registry only, 1 Absent, 0 Out of scope. Harbor and Yard: 5 Typed, 0 Registry only, 2 Absent, 5 Out of scope.</desc>
-<style>text{font-family:DejaVu Sans,sans-serif;fill:#292929}.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#585858}.column{font-size:17px;font-weight:700;fill:#585858}.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}.note{font-size:20px;fill:#585858}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}.inverse{font-size:21px;fill:#ffffff}.section{font-size:23px;font-weight:700}</style>
-<rect width="1120" height="600" fill="white"/>
-<text x="30" y="51" class="heading">Audit the three published exports</text>
-<text x="30" y="85" class="sub">Fixed selection time 2026-11-17T12:00:00Z. Counts are matrix cells.</text>
-<text x="35" y="132" class="column">EXAMPLE AND INPUT SELECTION</text>
-<text x="552" y="132" class="column" text-anchor="middle">LOOKUP OUTCOMES</text>
-<text x="981" y="132" class="column" text-anchor="middle">SHA-256 PREFIXES</text>
-<rect x="29" y="147" width="1062" height="101" rx="9" fill="#f7f7f7"/>
-<text x="45" y="179" class="name">Field closure</text>
-<text x="45" y="207" class="note">Full and Field paired</text>
-<text x="45" y="234" class="note">5 × 2 queries × views</text>
-<rect x="356" y="161" width="107" height="70" rx="9" fill="#efefef"/>
-<text x="410" y="208" class="count" text-anchor="middle" style="fill:#4c4c4c">9</text>
-<rect x="472" y="161" width="107" height="70" rx="9" fill="#f2f2f2"/>
-<text x="526" y="208" class="count" text-anchor="middle" style="fill:#4e4e4e">0</text>
-<rect x="588" y="161" width="107" height="70" rx="9" fill="#ededed"/>
-<text x="642" y="208" class="count" text-anchor="middle" style="fill:#515151">1</text>
-<rect x="704" y="161" width="107" height="70" rx="9" fill="#ebebeb"/>
-<text x="758" y="208" class="count" text-anchor="middle" style="fill:#464646">0</text>
-<text x="838" y="186" class="mono">JSON 1e215752adc3</text>
-<text x="838" y="222" class="mono">PNG  ebb2f5e1c45c</text>
-<rect x="29" y="257" width="1062" height="101" rx="9" fill="#f7f7f7"/>
-<text x="45" y="289" class="name">Review packaging</text>
-<text x="45" y="317" class="note">Full and two Review packages</text>
-<text x="45" y="344" class="note">3 × 3 queries × views</text>
-<rect x="356" y="271" width="107" height="70" rx="9" fill="#efefef"/>
-<text x="410" y="318" class="count" text-anchor="middle" style="fill:#4c4c4c">7</text>
-<rect x="472" y="271" width="107" height="70" rx="9" fill="#f2f2f2"/>
-<text x="526" y="318" class="count" text-anchor="middle" style="fill:#4e4e4e">1</text>
-<rect x="588" y="271" width="107" height="70" rx="9" fill="#ededed"/>
-<text x="642" y="318" class="count" text-anchor="middle" style="fill:#515151">1</text>
-<rect x="704" y="271" width="107" height="70" rx="9" fill="#ebebeb"/>
-<text x="758" y="318" class="count" text-anchor="middle" style="fill:#464646">0</text>
-<text x="838" y="296" class="mono">JSON 038de7dd6caf</text>
-<text x="838" y="332" class="mono">PNG  6304b5110b61</text>
-<rect x="29" y="367" width="1062" height="101" rx="9" fill="#f7f7f7"/>
-<text x="45" y="399" class="name">Harbor and Yard</text>
-<text x="45" y="427" class="note">Field, Review and Yard</text>
-<text x="45" y="454" class="note">4 × 3 queries × views</text>
-<rect x="356" y="381" width="107" height="70" rx="9" fill="#efefef"/>
-<text x="410" y="428" class="count" text-anchor="middle" style="fill:#4c4c4c">5</text>
-<rect x="472" y="381" width="107" height="70" rx="9" fill="#f2f2f2"/>
-<text x="526" y="428" class="count" text-anchor="middle" style="fill:#4e4e4e">0</text>
-<rect x="588" y="381" width="107" height="70" rx="9" fill="#ededed"/>
-<text x="642" y="428" class="count" text-anchor="middle" style="fill:#515151">2</text>
-<rect x="704" y="381" width="107" height="70" rx="9" fill="#ebebeb"/>
-<text x="758" y="428" class="count" text-anchor="middle" style="fill:#464646">5</text>
-<text x="838" y="406" class="mono">JSON 7d6c1dd7e576</text>
-<text x="838" y="442" class="mono">PNG  9c40d4440e2c</text>
-<text x="410" y="493" class="column" text-anchor="middle" style="fill:#4c4c4c">Typed</text>
-<text x="526" y="493" class="column" text-anchor="middle" style="fill:#4e4e4e">Registry only</text>
-<text x="642" y="493" class="column" text-anchor="middle" style="fill:#515151">Absent</text>
-<text x="758" y="493" class="column" text-anchor="middle" style="fill:#464646">Out of scope</text>
-<rect x="29" y="521" width="1062" height="58" rx="9" fill="#303030"/>
-<text x="48" y="558" class="inverse">The full receipt records all 64 hex digits for the input, JSON and PNG.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="574" viewBox="0 0 1120 574" role="img" aria-labelledby="title desc">
+<title id="title">Audit 31 outcomes across three exports</title>
+<desc id="desc">Field closure, 5 queries by 2 views: 9 Typed, 0 UUID only, 1 Absent, 0 Out of scope. Review packaging, 3 queries by 3 views: 7 Typed, 1 UUID only, 1 Absent, 0 Out of scope. Harbor and Yard, 4 queries by 3 views: 5 Typed, 0 UUID only, 2 Absent, 5 Out of scope.</desc>
+<rect x="0" y="0" width="1120" height="574" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Audit 31 outcomes across three exports</text>
+<text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">Evaluation 2026-11-17T12:00:00Z  ·  Each count is a query × view cell.</text>
+<text x="36" y="145" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Selected views</text>
+<text x="827" y="145" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">SHA-256 prefixes</text>
+<g aria-hidden="true" transform="translate(385.5 120)"><circle r="9.5" fill="#282828"/><path d="M-5 0l3 3 6-6" stroke="white" stroke-width="1.8" fill="none"/></g>
+<text x="385.5" y="148" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Typed</text>
+<g aria-hidden="true" transform="translate(506.5 120)"><rect x="-8.5" y="-8.5" width="17" height="17" rx="2" fill="white" stroke="#a12427" stroke-width="1.8"/><path d="M-4 -2h8m-8 4h8" stroke="#a12427" stroke-width="1.8"/></g>
+<text x="506.5" y="148" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">UUID only</text>
+<g aria-hidden="true" transform="translate(627.5 120)"><circle r="8.5" fill="none" stroke="#565656" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="#565656" stroke-width="1.7"/></g>
+<text x="627.5" y="148" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Absent</text>
+<g aria-hidden="true" transform="translate(748.5 120)"><path d="M0 -9l9 9-9 9-9-9zM-4 4l8-8" fill="none" stroke="#565656" stroke-width="1.7"/></g>
+<text x="748.5" y="148" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Out of scope</text>
+<rect x="36" y="164" width="1048" height="104" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
+<text x="50" y="194" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start">Field closure</text>
+<text x="50" y="223" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Full and Field paired</text>
+<text x="50" y="251" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">5 queries × 2 views</text>
+<rect x="333" y="178" width="105" height="76" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<text id="closure-typed-count" x="385.5" y="227" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">9</text>
+<rect x="454" y="178" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="closure-registry-only-count" x="506.5" y="227" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400" text-anchor="middle">0</text>
+<rect x="575" y="178" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="closure-absent-count" x="627.5" y="227" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<rect x="696" y="178" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="closure-out-of-scope-count" x="748.5" y="227" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400" text-anchor="middle">0</text>
+<text x="827" y="193" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Input</text>
+<text id="closure-input-sha256" x="892" y="193" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">d53500029b4f</text>
+<text x="827" y="220" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">JSON</text>
+<text id="closure-json-sha256" x="892" y="220" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">1e215752adc3</text>
+<text x="827" y="247" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">PNG</text>
+<text id="closure-png-sha256" x="892" y="247" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">ebb2f5e1c45c</text>
+<rect x="36" y="280" width="1048" height="104" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
+<text x="50" y="310" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start">Review packaging</text>
+<text x="50" y="339" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Full and two Review packages</text>
+<text x="50" y="367" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">3 queries × 3 views</text>
+<rect x="333" y="294" width="105" height="76" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<text id="packaging-typed-count" x="385.5" y="343" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">7</text>
+<rect x="454" y="294" width="105" height="76" rx="6" fill="#f9ecec" stroke="#d6d6d6"/>
+<text id="packaging-registry-only-count" x="506.5" y="343" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<rect x="575" y="294" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="packaging-absent-count" x="627.5" y="343" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<rect x="696" y="294" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="packaging-out-of-scope-count" x="748.5" y="343" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400" text-anchor="middle">0</text>
+<text x="827" y="309" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Input</text>
+<text id="packaging-input-sha256" x="892" y="309" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">fc2f9b450bd2</text>
+<text x="827" y="336" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">JSON</text>
+<text id="packaging-json-sha256" x="892" y="336" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">038de7dd6caf</text>
+<text x="827" y="363" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">PNG</text>
+<text id="packaging-png-sha256" x="892" y="363" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">6304b5110b61</text>
+<rect x="36" y="396" width="1048" height="104" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
+<text x="50" y="426" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start">Harbor and Yard</text>
+<text x="50" y="455" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Field, Review and Yard</text>
+<text x="50" y="483" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">4 queries × 3 views</text>
+<rect x="333" y="410" width="105" height="76" rx="6" fill="#eaeaea" stroke="#d6d6d6"/>
+<text id="composition-typed-count" x="385.5" y="459" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">5</text>
+<rect x="454" y="410" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="composition-registry-only-count" x="506.5" y="459" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="400" text-anchor="middle">0</text>
+<rect x="575" y="410" width="105" height="76" rx="6" fill="#ffffff" stroke="#d6d6d6"/>
+<text id="composition-absent-count" x="627.5" y="459" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">2</text>
+<rect x="696" y="410" width="105" height="76" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
+<text id="composition-out-of-scope-count" x="748.5" y="459" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle">5</text>
+<text x="827" y="425" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Input</text>
+<text id="composition-input-sha256" x="892" y="425" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">ad9c7b4810b7</text>
+<text x="827" y="452" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">JSON</text>
+<text id="composition-json-sha256" x="892" y="452" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">7d6c1dd7e576</text>
+<text x="827" y="479" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">PNG</text>
+<text id="composition-png-sha256" x="892" y="479" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">9c40d4440e2c</text>
+<path d="M36 521H1084" stroke="#d6d6d6" stroke-width="2"/>
+<text x="36" y="551" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">UUID only is a registry binding. The receipt supplies complete hashes for replay and verification.</text>
 </svg>

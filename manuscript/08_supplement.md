@@ -6,9 +6,9 @@ Use a portfolio export to answer what different recipients can recover from the 
 - **Choose whether recipients can still resolve an omitted identity.** The Harbor Review handoff compares a smaller graph with either the full registry or a paired smaller registry.
 - **Compare independent scopes as well as views.** The joint example uses Harbor and the fictional Equipment Yard. Each has its own INSPECT task.
 
-The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts and pairs each JSON and PNG receipt for orientation. Outcome labels sit below the columns, so the counts can be read in grayscale.
+The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts with digest prefixes for each input, JSON and PNG file.
 
-![Audit summary derived from the three checked structured exports. Field closure has nine typed cells and one absent cell. Review packaging has seven typed, one registry-only, and one absent. Harbor and Yard has five typed, two absent, and five out of scope. Each row shows the matrix shape and shortened identifiers for distinct JSON and PNG files. Full SHA-256 values are in the receipt.](../output/figures/supplement-audit.png){#fig:supplement-audit width=96%}
+![Counts are individual query and view cells. Field closure has nine typed and one absent. Review packaging has seven typed, one registry-only, and one absent. Harbor and Yard has five typed, two absent, and five out of scope. The published receipt contains the complete SHA-256 digests of each input specification and both output files.](../output/figures/supplement-audit.png){#fig:supplement-audit width=96%}
 
 ## Read matrix outcomes and verify PNG bytes `(CELLS/bx5z)` {#read-one-cell-and-bind-one-image}
 
@@ -45,7 +45,7 @@ A task handoff needs enough context for the recipient to follow its declared lin
 
 **Export.** Select Full and Field paired as columns. Probe the project, task, document and entity using their Base32 envelopes. Use PUBLISH as the check for a record outside this handoff. Full returns all five typed records. Field paired returns the first four and misses at the registry for PUBLISH, as shown in [@fig:supplement-closure]. Both columns select the same HARBOR project UUID. Full returns six direct members and Field paired returns three.
 
-![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment.](../output/figures/supplement-closure.png){#fig:supplement-closure width=96%}
+![Field dependency closure across Full and Field paired. HARBOR, INSPECT, CHECKLIST and FIELD return typed records in both columns. PUBLISH returns a typed task in Full and is absent from the Field paired registry. The selected Field roster has three direct members and six edges including containment. The figure presents the checked JSON outcomes.](../output/figures/supplement-closure-presentation.png){#fig:supplement-closure width=96%}
 
 ```{=latex}
 \FloatBarrier
@@ -59,7 +59,7 @@ An omitted graph record can still have a binding in the selected registry. Use t
 
 **Export.** Compare Full, Review graph-only and Review paired. Probe the voice envelopes for `INSPECT`, `PUBLISH` and `FIELD` in that order. [@fig:supplement-packaging] shows that PUBLISH and FIELD survive both Review packages. For INSPECT, Full returns a task, Review graph-only returns a binding without a typed record, and Review paired misses at the registry. The two Review columns contain the same graph records and relations. Their different registry pins account for the distinct miss stages in [@prop:portfolio-resolution].
 
-![Review packaging across Full, Review graph-only and Review paired. INSPECT produces a typed task, registry-only binding and absence respectively. PUBLISH and FIELD stay typed in all three columns. The graph-only column retains every Full registry binding while selecting the reduced Review graph.](../output/figures/supplement-packaging.png){#fig:supplement-packaging width=96%}
+![Review packaging across Full, Review graph-only and Review paired. INSPECT produces a typed task, registry-only binding and absence respectively. PUBLISH and FIELD stay typed in all three columns. The graph-only column retains every Full registry binding while selecting the reduced Review graph. The figure presents the checked JSON outcomes.](../output/figures/supplement-packaging-presentation.png){#fig:supplement-packaging width=96%}
 
 ```{=latex}
 \FloatBarrier
@@ -73,7 +73,7 @@ When separate projects reuse a task label, group the probes by their actual name
 
 **Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the three Harbor probes, a typed result in either Harbor column covers all three callsigns. A typed result in both covers only CHECKLIST. All three Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes two in-scope misses from five scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
 
-![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all five cross-scope cells report out of scope. Harbor's two in-scope misses are shown as absent.](../output/figures/supplement-composition.png){#fig:supplement-composition width=96%}
+![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all five cross-scope cells report out of scope. Harbor's two in-scope misses are shown as absent. The figure presents the checked JSON outcomes.](../output/figures/supplement-composition-presentation.png){#fig:supplement-composition width=96%}
 
 ```{=latex}
 \FloatBarrier
@@ -92,7 +92,7 @@ cmp build/supplement/packaging/portfolio.png build/review-repeat/portfolio.png
 cmp build/supplement/packaging/portfolio.json build/review-repeat/portfolio.json
 ~~~
 
-Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. The PNG digest covers the displayed artifact. The JSON digest independently covers the complete exported rows, relations, context, and image digest. [@def:portfolio-evidence-verdict] separates byte agreement from an exact replay on supplied inputs. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
+Each case writes its ordered input specification, structured JSON and PNG. Input paths select locally generated snapshots. The PNG digest covers the exact exported file. The manuscript figures present the checked JSON outcomes for reading. The JSON digest independently covers the complete exported rows, relations, context, and image digest. [@def:portfolio-evidence-verdict] separates byte agreement from an exact replay on supplied inputs. [@tbl:supplement-export-receipts] gives short image digest prefixes for review. The emitted `receipt.json` supplies all 64 hexadecimal characters for each input, JSON, and PNG digest.
 
 | Example | Rows | Columns | PNG pixels | PNG SHA-256 prefix |
 | --- | ---: | ---: | ---: | --- |

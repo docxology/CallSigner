@@ -1,4 +1,4 @@
-"""Generate the portfolio manuscript's editable diagrams from the frozen replay."""
+"""Generate manuscript evidence diagrams from the frozen portfolio replays."""
 
 from __future__ import annotations
 
@@ -14,318 +14,287 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ROWS = ("HARBOR", "INSPECT", "PUBLISH", "CHECKLIST", "GUIDE", "FIELD", "REVIEW")
 COLUMNS = (
-    ("full", "full", "Complete pair"),
+    ("full", "full", "Original pair"),
     ("field", "graph-only", "Graph only"),
     ("field", "paired", "Paired"),
     ("review", "graph-only", "Graph only"),
     ("review", "paired", "Paired"),
 )
-STATUS = {
-    "typed": ("Typed", "#eaeaea", "#3c3c3c"),
-    "registry-only": ("Binding only", "#f0f0f0", "#484848"),
-    "absent": ("Absent", "#ebebeb", "#525252"),
-}
-
-
-def bundle_matrix_svg(replay):
-    """Display the five exact bundle outcomes without repeating the encodings."""
-    views = replay["portfolios"]
-    kinds = replay["kinds"]
-    if set(kinds) != set(ROWS):
-        raise ValueError("Harbor records differ from the figure layout")
-    aside = ["<desc id=\"desc\">Each cell shows the result for one record across all three surfaces."]
-    for name in ROWS:
-        descriptions = [
-            views[view]["bundles"][mode]["outcomes"][name].replace("-", " ")
-            for view, mode, _ in COLUMNS
-        ]
-        aside.append(f"{name}: {', '.join(descriptions)}.")
-    aside.append("Columns: Full, Field graph only, Field paired, Review graph only, Review paired.</desc>")
-    rows = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="683" viewBox="0 0 1080 683"',
-        '     role="img" aria-labelledby="title desc">',
-        '<title id="title">Resolution across five Harbor portfolio bundles</title>',
-        *aside,
-        '<style>',
-        'text{font-family:"DejaVu Sans",sans-serif;fill:#2f2f2f}',
-        '.title{font-size:30px;font-weight:700}.group{font-size:21px;font-weight:700;fill:#ffffff}',
-        '.label{font-size:19px;font-weight:700}.detail{font-size:17px;fill:#505050}',
-        '.status{font-size:18px;font-weight:700}.count{font-size:20px;font-weight:700}',
-        '</style>',
-        '<rect width="1080" height="683" rx="17" fill="#f6f6f6"/>',
-    ]
-
-    def label(x, y, value, style, centered=False, color=""):
-        anchor = ' text-anchor="middle"' if centered else ""
-        fill = f' style="fill:{color}"' if color else ""
-        return f'<text x="{x}" y="{y}" class="{style}"{anchor}{fill}>{escape(str(value))}</text>'
-
-    rows.extend([
-        label(30, 45, "What five selected bundles return", "title"),
-        label(30, 75, "Harbor · epoch 7 · seven records · three surfaces · 105 checks", "detail"),
-        label(30, 159, "Callsign", "label"),
-        label(176, 159, "Kind", "detail"),
-    ])
-    for start, span, name, fill in (
-        (0, 1, "Full", "#424242"), (1, 2, "Field", "#484848"), (3, 2, "Review", "#4f4f4f"),
-    ):
-        left = 275 + start * 155
-        width = span * 155 - 6
-        rows.append(f'<rect x="{left}" y="96" width="{width}" height="36" rx="7" fill="{fill}"/>')
-        rows.append(label(left + width / 2, 121, name, "group", True))
-
-    for index, (_, _, name) in enumerate(COLUMNS):
-        rows.append(label(350 + 155 * index, 159, name, "detail", True))
-
-    for number, name in enumerate(ROWS):
-        top = 176 + number * 44
-        rows.append(f'<rect x="27" y="{top}" width="232" height="38" rx="7" fill="#ffffff"/>')
-        rows.append(label(39, top + 26, name, "label"))
-        rows.append(label(176, top + 25, kinds[name], "detail"))
-        for index, (view, mode, _) in enumerate(COLUMNS):
-            outcome = views[view]["bundles"][mode]["outcomes"][name]
-            status, fill, foreground = STATUS[outcome]
-            left = 275 + index * 155
-            rows.append(f'<rect x="{left}" y="{top}" width="149" height="38" rx="7" fill="{fill}"/>')
-            rows.append(label(left + 75, top + 26, status, "status", True, foreground))
-
-    rows.append('<path d="M29 492H1045" fill="none" stroke="#c0c0c0"/>')
-    metrics = (
-        ("Registry bindings", lambda view, bundle: bundle["registry_entries"]),
-        ("Typed records", lambda view, bundle: len(view["visible_records"])),
-        ("Directed graph edges", lambda view, bundle: len(view["edges"])),
-        ("Typed envelopes", lambda view, bundle: f'{bundle["envelopes"]["typed"]} / 21'),
-    )
-    for index, (name, select) in enumerate(metrics):
-        y = 521 + 31 * index
-        rows.append(label(32, y, name, "label"))
-        for column, (view, mode, _) in enumerate(COLUMNS):
-            portfolio = views[view]
-            rows.append(label(350 + 155 * column, y, select(portfolio, portfolio["bundles"][mode]), "count", True))
-    rows.extend([
-        label(30, 643, "Typed: registry and graph hit. Binding only: registry hit. Absent: registry miss.", "detail"),
-        label(30, 665, "The three surfaces agree for each cell. Edge totals include HARBOR containment.", "detail"),
-        "</svg>",
-    ])
-    return "\n".join(rows) + "\n"
-
-
-def information_svg(status_model: dict) -> str:
-    """Return the printable partition and mutual-information figure."""
-    views = (
-        ("full", "Full"),
-        ("field", "Field"),
-        ("review", "Review"),
-        ("field+review", "Field + Review"),
-    )
-    colors = {
-        ("typed",): ("#ececec", "#484848"),
-        ("miss",): ("#f9ecec", "#585858"),
-        ("typed", "typed"): ("#e6e6e6", "#484848"),
-        ("typed", "miss"): ("#e6e6e6", "#585858"),
-        ("miss", "typed"): ("#e7e7e7", "#5d5d5d"),
-        ("miss", "miss"): ("#f0f0f0", "#565656"),
-    }
-    left, right, row_top = 216, 824, 132
-    unit = (right - left) / 7
-    summary = "; ".join(
-        f"{label}, "
-        + ", ".join(
-            "/".join(group["flags"]) + " " + str(len(group["records"]))
-            for group in status_model[key]["groups"]
-        )
-        + f", {status_model[key]['mutual_information_bits']:.3f} bits and "
-        + f"best single guess {len(status_model[key]['groups'])} in 7"
-        for key, label in views
-    )
-    parts = [
-        (
-            '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" '
-            'viewBox="0 0 1080 552" role="img" aria-labelledby="title description">'
-        ),
-        "  <title id=\"title\">Observed flags partition the candidate set</title>",
-        "  <desc id=\"description\">"
-        "Four bars each represent seven equally likely callsigns. Segment widths show "
-        "the number of callsigns with a given typed or miss outcome. "
-        + escape(summary) + ".</desc>",
-        "  <style>",
-        "    text {font-family: Arial, DejaVu Sans, sans-serif; fill: #2f2f2f;}",
-        "    .title {font-size: 35px; font-weight: 700;}",
-        "    .subtitle {font-size: 19px; fill: #565656;}",
-        "    .header {font-size: 17px; font-weight: 700; fill: #565656;}",
-        "    .row-label {font-size: 21px; font-weight: 700;}",
-        "    .flags {font-size: 16px; font-weight: 700;}",
-        "    .records {font-size: 16px; font-weight: 600;}",
-        (
-            "    .bits {font-size: 31px; font-weight: 700; fill: #484848; "
-            "font-variant-numeric: tabular-nums;}"
-        ),
-        "    .foot {font-size: 18px; fill: #565656;}",
-        "  </style>",
-        '  <rect width="1080" height="552" fill="#ffffff"/>',
-        '  <rect x="28" y="109" width="1024" height="354" rx="10" fill="#f6f6f6"/>',
-    ]
-
-    def add_text(x, y, value, css, *, anchor="start", color=None):
-        shade = "" if color is None else f' style="fill: {color}"'
-        parts.append(
-            f'  <text x="{x:g}" y="{y:g}" class="{css}" text-anchor="{anchor}"{shade}>'
-            f"{escape(str(value))}</text>"
-        )
-
-    add_text(31, 49, "Observed flags partition the candidate set", "title")
-    add_text(31, 82, "Each bar represents the same seven equally likely callsigns.", "subtitle")
-    add_text(40, 126, "Observed views", "header")
-    add_text(left, 126, "Candidates compatible with each flag outcome", "header")
-    add_text(875, 126, "I (bits)", "header", anchor="middle")
-    add_text(994, 126, "Best guess", "header", anchor="middle")
-
-    for index, (key, label) in enumerate(views):
-        view = status_model[key]
-        top = row_top + 81 * index
-        add_text(40, top + 37, label, "row-label")
-        add_text(
-            875, top + 44, f"{view['mutual_information_bits']:.3f}", "bits", anchor="middle"
-        )
-        add_text(994, top + 44, f"{len(view['groups'])}/7", "bits", anchor="middle")
-        count = 0
-        for group in view["groups"]:
-            flags = tuple(group["flags"])
-            records = group["records"]
-            size = len(records)
-            start, end = left + count * unit, left + (count + size) * unit
-            fill, ink = colors[flags]
-            parts.append(
-                f'  <rect x="{start:.3f}" y="{top}" width="{end - start:.3f}" height="72" '
-                f'fill="{fill}" stroke="#ffffff" stroke-width="1.5"/>'
-            )
-            outcome = (
-                flags[0].upper() if len(flags) == 1 else "/".join(flag[0].upper() for flag in flags)
-            )
-            anchor_x = (start + end) / 2
-            flag_label = f"{outcome} · {size}/7"
-            if size == 1:
-                add_text(anchor_x, top + 22, flag_label, "flags", anchor="middle", color=ink)
-                add_text(anchor_x, top + 44, records[0], "records", anchor="middle")
-            else:
-                add_text(start + 12, top + 22, flag_label, "flags", color=ink)
-                add_text(start + 10, top + 43, " · ".join(records[:4]), "records")
-                if len(records) > 4:
-                    add_text(start + 10, top + 62, " · ".join(records[4:]), "records")
-            count += size
-        if count != 7:
-            raise ValueError(f"{key} must partition the seven candidate callsigns")
-
-    parts.append('  <path d="M32 475H1048" stroke="#dcdcdc" stroke-width="1"/>')
-    add_text(32, 502, "T = typed, M = miss. Joint flags are ordered Field, then Review.", "foot")
-    add_text(
-        32, 528, "Uniform prior and flags only. Best guess is the posterior average one-try success.", "foot"
-    )
-    parts.append("</svg>")
-    return "\n".join(parts) + "\n"
-
-
-AUDIT_STATES = {
-    "typed": ("Typed", "#efefef", "#4c4c4c"),
-    "registry-only": ("Registry only", "#f2f2f2", "#4e4e4e"),
-    "absent": ("Absent", "#ededed", "#515151"),
-    "out-of-scope": ("Out of scope", "#ebebeb", "#464646"),
-}
+VIEWS = (("full", "Full"), ("field", "Field"), ("review", "Review"), ("field+review", "Field + Review"))
 AUDIT_CASES = (
     ("closure", "Field closure", "Full and Field paired"),
     ("packaging", "Review packaging", "Full and two Review packages"),
     ("composition", "Harbor and Yard", "Field, Review and Yard"),
 )
+INK, GRAY, LINE = "#282828", "#565656", "#d6d6d6"
+PAPER, PANEL, WHITE = "#f5f5f5", "#eaeaea", "#ffffff"
+RED, TINT = "#a12427", "#f9ecec"
+STATES = {
+    "typed": ("Typed", PANEL, INK),
+    "registry-only": ("UUID only", TINT, RED),
+    "absent": ("Absent", WHITE, GRAY),
+    "out-of-scope": ("Out of scope", PAPER, GRAY),
+}
 
 
-def audit_plate(title, description, content, height):
+def text(x, y, value, *, size=21, color=INK, bold=False, anchor="start", mono=False, label=None):
+    weight = 700 if bold else 400
+    font = "DejaVu Sans Mono, monospace" if mono else "DejaVu Sans, sans-serif"
+    identifier = f' id="{label}"' if label else ""
+    return (f'<text{identifier} x="{x:g}" y="{y:g}" fill="{color}" font-family="{font}" '
+            f'font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">'
+            f'{escape(str(value))}</text>')
+
+
+def box(x, y, width, height, fill=PAPER, *, radius=6, stroke="none"):
+    return (f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height:g}" rx="{radius}" '
+            f'fill="{fill}" stroke="{stroke}"/>')
+
+
+def line(x, y, end, *, color=LINE):
+    return f'<path d="M{x:g} {y:g}H{end:g}" stroke="{color}" stroke-width="2"/>'
+
+
+def opening(title, subtitle):
+    return [text(36, 54, title, size=38, bold=True), text(36, 91, subtitle, color=GRAY)]
+
+
+def plate(title, description, content, height):
     return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1120" '
-        f'height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" '
+        f'viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
-        '<style>text{font-family:DejaVu Sans,sans-serif;fill:#292929}'
-        '.heading{font-size:36px;font-weight:700}.sub{font-size:22px;fill:#585858}'
-        '.column{font-size:17px;font-weight:700;fill:#585858}'
-        '.name{font-size:26px;font-weight:700}.count{font-size:28px;font-weight:700}'
-        '.note{font-size:20px;fill:#585858}.mono{font-family:DejaVu Sans Mono,monospace;font-size:18px}'
-        '.inverse{font-size:21px;fill:#ffffff}.section{font-size:23px;font-weight:700}'
-        '</style>',
-        f'<rect width="1120" height="{height}" fill="white"/>',
+        box(0, 0, 1120, height, WHITE, radius=0),
         *content, '</svg>', '',
     ])
 
 
-def audit_label(x, y, text, style, *, center=False, color=None):
-    anchor = ' text-anchor="middle"' if center else ""
-    fill = f' style="fill:{color}"' if color else ""
-    return f'<text x="{x}" y="{y}" class="{style}"{anchor}{fill}>{escape(str(text))}</text>'
+def symbol(x, y, status):
+    shapes = {
+        "typed": f'<circle r="9.5" fill="{INK}"/><path d="M-5 0l3 3 6-6" '
+                 'stroke="white" stroke-width="1.8" fill="none"/>',
+        "registry-only": f'<rect x="-8.5" y="-8.5" width="17" height="17" rx="2" '
+                         f'fill="white" stroke="{RED}" stroke-width="1.8"/>'
+                         f'<path d="M-4 -2h8m-8 4h8" stroke="{RED}" stroke-width="1.8"/>',
+        "absent": f'<circle r="8.5" fill="none" stroke="{GRAY}" stroke-width="1.5" '
+                  f'stroke-dasharray="2 2"/><path d="M-3 -3l6 6m0-6-6 6" stroke="{GRAY}" stroke-width="1.7"/>',
+        "out-of-scope": f'<path d="M0 -9l9 9-9 9-9-9zM-4 4l8-8" fill="none" '
+                        f'stroke="{GRAY}" stroke-width="1.7"/>',
+    }
+    return f'<g aria-hidden="true" transform="translate({x:g} {y:g})">{shapes[status]}</g>'
 
 
-def audit_rect(x, y, width, height, fill, radius=9):
-    return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{fill}"/>'
+def bundle_matrix_svg(replay):
+    """Display the exact outcomes and selected canonical inputs for five views."""
+    views, kinds = replay["portfolios"], replay["kinds"]
+    if set(kinds) != set(ROWS):
+        raise ValueError("Harbor records differ from the figure layout")
+    bundles = [(views[view], views[view]["bundles"][mode]) for view, mode, _ in COLUMNS]
+    probes = sum(bundles[0][1]["envelopes"].values())
+    title = "Same typed roster, different UUID exposure"
+    scope = f'{replay["namespace"]}/{replay["epoch"]}'
+    parts = opening(title, f"{scope}  ·  {probes} envelopes per pair  ·  All three surfaces agree")
+    start, step, width = 237, 171, 163
+    for index, span, label in ((0, 1, "Full"), (1, 2, "Field"), (3, 2, "Review")):
+        x = start + index * step
+        group_width = span * step - (step - width)
+        parts.extend([
+            box(x, 114, group_width, 37, INK),
+            text(x + group_width / 2, 140, label, color=WHITE, bold=True, anchor="middle"),
+        ])
+    parts.append(text(36, 177, "Callsign / kind", size=19, color=GRAY, bold=True))
+    for index, (_, mode, description) in enumerate(COLUMNS):
+        x = start + index * step + width / 2
+        parts.extend([
+            text(x, 177, description, size=19, bold=True, anchor="middle"),
+            text(x, 200, "Reduced registry" if mode == "paired" else "Full registry", size=17,
+                 color=GRAY, anchor="middle"),
+        ])
+
+    summary = []
+    for row, name in enumerate(ROWS):
+        top = 215 + row * 43
+        parts.extend([
+            text(36, top + 26, name, size=18, bold=True, mono=True),
+            text(141, top + 26, kinds[name], size=18, color=GRAY),
+        ])
+        statuses = []
+        for index, (_, bundle) in enumerate(bundles):
+            status = bundle["outcomes"][name]
+            label, fill, ink = STATES[status]
+            x = start + index * step
+            parts.extend([
+                box(x, top, width, 37, fill, stroke=RED if status == "registry-only" else LINE),
+                symbol(x + 18, top + 18, status),
+                text(x + 35, top + 25, label, size=18, color=ink, bold=True,
+                     label=f"status-{name.lower()}-{index}"),
+            ])
+            statuses.append(label)
+        summary.append(f"{name}: {', '.join(statuses)}.")
+
+    parts.append(line(36, 528, 1084))
+    metrics = (
+        ("Registry bindings", lambda view, bundle: bundle["registry_entries"]),
+        ("Typed graph records", lambda view, bundle: len(view["visible_records"])),
+        ("Directed graph edges", lambda view, bundle: len(view["edges"])),
+        ("Typed envelopes", lambda view, bundle: f'{bundle["envelopes"]["typed"]}/{probes}'),
+    )
+    for index, (label, select) in enumerate(metrics):
+        y = 556 + index * 28
+        parts.append(text(36, y, label, size=18, bold=True))
+        for column, (view, bundle) in enumerate(bundles):
+            parts.append(text(start + column * step + width / 2, y, select(view, bundle),
+                              size=20, bold=True, anchor="middle"))
+    parts.append(line(36, 656, 1084))
+    for index, (label, key) in enumerate((("Registry SHA-256", "registry"), ("Graph SHA-256", "graph"))):
+        y = 685 + 27 * index
+        parts.append(text(36, y, label, size=17, color=GRAY, bold=True))
+        for column, (_, bundle) in enumerate(bundles):
+            parts.append(text(start + column * step + width / 2, y, bundle[f"{key}_sha256"][:12],
+                              size=17, mono=True, anchor="middle", label=f"{key}-pin-{column}"))
+    parts.extend([
+        line(36, 725, 1084),
+        text(36, 753, "UUID only means the registry resolves and the graph omits the record.", size=19, color=GRAY),
+        text(36, 782, f'Evaluation {replay["as_of"]}  ·  SHA-256 prefixes  ·  Edge totals include contains links.',
+             size=18, color=GRAY),
+    ])
+    description = ("Columns in order: Full, Field graph only, Field paired, Review graph only, Review paired. "
+                   "Each row compares one callsign across the three agreeing surfaces. " + " ".join(summary))
+    return plate(title, description, parts, 807)
+
+
+def information_svg(status_model):
+    """Show equally sized candidate units, grouped by the observed flag vector."""
+    title = "Two flags identify three candidate groups"
+    parts = opening(title, "One uniform draw from seven Harbor identities. Read each row as a different report.")
+    left, bar_width = 215, 630
+    total = len(ROWS)
+    unit = bar_width / total
+    parts.extend([
+        text(36, 136, "Observed views", size=18, color=GRAY, bold=True),
+        text(left, 136, "Candidates that produce the same report", size=18, color=GRAY, bold=True),
+        text(906, 136, "Info (bits)", size=18, color=GRAY, bold=True, anchor="middle"),
+        text(1028, 136, "One guess", size=18, color=GRAY, bold=True, anchor="middle"),
+    ])
+    summary = []
+    flag_labels = {
+        ("typed",): "Hit", ("miss",): "Miss", ("typed", "typed"): "Both hit",
+        ("typed", "miss"): "Field only", ("miss", "typed"): "Review only",
+        ("miss", "miss"): "Both miss",
+    }
+    for index, (key, label) in enumerate(VIEWS):
+        view = status_model[key]
+        top = 151 + index * 89
+        bits = f'{view["mutual_information_bits"]:.3f}'
+        guess = f'{len(view["groups"])}/{total}'
+        ink = RED if key == "field+review" else INK
+        parts.extend([
+            text(36, top + 45, label, size=20, bold=True, color=ink),
+            text(906, top + 45, bits, size=26, color=ink, bold=True, anchor="middle"),
+            text(1028, top + 45, guess, size=26, color=ink, bold=True, anchor="middle"),
+        ])
+        count = 0
+        summary_groups = []
+        for group in view["groups"]:
+            flags, records = tuple(group["flags"]), group["records"]
+            size = len(records)
+            x = left + count * unit
+            span = size * unit
+            per_line = 2 if size == 4 else 4
+            labels = [" · ".join(records[split:split + per_line]) for split in range(0, size, per_line)]
+            flag = flag_labels[flags]
+            summary_groups.append(f"{flag}: {', '.join(records)}")
+            parts.extend([
+                box(x + 1, top, span - 2, 78, TINT if "miss" in flags else PANEL,
+                    radius=4, stroke=RED if "miss" in flags else LINE),
+                text(x + span / 2, top + 23, f"{flag} · {size}" if size > 1 else flag, size=16,
+                     bold=True, color=RED if "miss" in flags else GRAY, anchor="middle"),
+            ])
+            for line_number, names in enumerate(labels):
+                parts.append(text(x + span / 2, top + 46 + line_number * 19, names,
+                                  size=16 if size == 3 else 17, anchor="middle", mono=True))
+            count += size
+        if count != total:
+            raise ValueError(f"{key} must partition the seven candidate callsigns")
+        summary.append(f"{label}, {bits} bits, one-guess success {guess}: " + "; ".join(summary_groups) + ".")
+    parts.extend([
+        line(36, 511, 1084),
+        text(36, 541, "A hit means typed resolution. Every failure stage gives one common miss.", size=19, color=GRAY),
+        text(36, 568, "Block widths count identities. One guess is the mean probability of a correct guess.",
+             size=19, color=GRAY),
+    ])
+    return plate(title, " ".join(summary), parts, 590)
 
 
 def prior_disclosure_svg(status_model):
-    """Compare the same Harbor outcome partitions under two exact priors."""
-    rows = (("full", "Full"), ("field", "Field"), ("review", "Review"), ("field+review", "Field + Review"))
-    uniform = dict.fromkeys(ROWS, Fraction(1, 7))
+    """Compare the same outcome partitions under two exact probability models."""
+    uniform = dict.fromkeys(ROWS, Fraction(1, len(ROWS)))
     inspection = dict.fromkeys(ROWS, Fraction(1, 20))
     inspection.update(INSPECT=Fraction(13, 20), CHECKLIST=Fraction(2, 20))
-    priors = ((uniform, "#4a4a4a"), (inspection, "#a12427"))
-    heading = "What the same status report reveals"
-    parts = [
-        audit_label(38, 54, heading, "heading"),
-        audit_label(38, 89, "Harbor hit/miss flags under two priors on the same seven records.", "sub"),
-        audit_rect(39, 112, 14, 14, priors[0][1], 2),
-        audit_label(63, 125, "Uniform prior", "note"),
-        audit_rect(295, 112, 14, 14, priors[1][1], 2),
-        audit_label(319, 125, "Inspection-heavy prior", "note"),
-        audit_label(229, 171, "Shannon information (bits)", "section"),
-        audit_label(709, 171, "Best single guess (probability)", "section"),
-    ]
-    for start, limit, ticks in ((229, 1.5, (0, .5, 1, 1.5)), (709, 1, (0, .25, .5, .75, 1))):
+    priors = (("Uniform", uniform, GRAY), ("Inspection-heavy", inspection, RED))
+    title = "The prior reverses which view gives more bits"
+    parts = opening(title, "The Harbor flags are identical. Only the probability of the queried identity changes.")
+    parts.extend([
+        box(36, 114, 18, 14, GRAY, radius=7), text(63, 127, "Uniform", size=19),
+        box(175, 114, 18, 14, RED, radius=0), text(202, 127, "Inspection-heavy", size=19),
+        text(262, 177, "Shannon information (bits)", size=22, bold=True),
+        text(711, 177, "One-guess probability", size=22, bold=True),
+    ])
+    panels = ((262, 285, 1.5, (0, .5, 1, 1.5)), (711, 285, 1, (0, .25, .5, .75, 1)))
+    for start, width, limit, ticks in panels:
         for tick in ticks:
-            x = start + 305 * tick / limit
-            parts.append(f'<path d="M{x:.2f} 191V459" stroke="#cfcfcf" stroke-width="1"/>')
-            parts.append(audit_label(round(x, 2), 482, f"{tick:g}", "column", center=True))
-    sentence = []
-    for position, (key, label) in enumerate(rows):
-        top = 202 + 64 * position
-        parts.append(audit_label(38, top + 26, label, "section"))
+            x = start + width * tick / limit
+            parts.extend([
+                f'<path d="M{x:g} 195V471" stroke="{LINE}"/>',
+                text(x, 497, f"{tick:g}", size=17, color=GRAY, anchor="middle"),
+            ])
+    summary = []
+    for index, (key, label) in enumerate(VIEWS):
+        top = 207 + index * 66
         groups = [group["records"] for group in status_model[key]["groups"]]
-        for series, (prior, color) in enumerate(priors):
+        parts.append(text(36, top + 27, label, size=22, bold=True))
+        for series, (prior_label, prior, color) in enumerate(priors):
             masses = [sum(prior[name] for name in group) for group in groups]
             entropy = -sum(float(mass) * log2(float(mass)) for mass in masses)
             guess = sum(max(prior[name] for name in group) for group in groups)
-            sentence.append(f"{label}, {entropy:.3f} bits and {float(guess):.3f} one-guess success.")
-            for start, value, label_text, limit in (
-                (229, entropy, f"{abs(entropy):.3f}", 1.5), (709, guess, f"{float(guess):.3f}", 1)
-            ):
-                y = top + 24 * series
-                length = round(float(value) / limit * 305, 2)
-                parts.append(audit_rect(start, y, max(length, 2), 16, color, 2))
-                parts.append(audit_label(start + length + 7, y + 14, label_text, "column", color=color))
-    parts.append(audit_label(38, 530, "Inspection-heavy weights: INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.", "note"))
-    description = "Paired values show the uniform prior first. " + " ".join(sentence)
-    return audit_plate(heading, description, parts, 553)
+            summary.append(f"{label}, {prior_label}: {abs(entropy):.3f} bits, {float(guess):.3f} one-guess success.")
+            for value, (start, width, limit, _) in zip((abs(entropy), float(guess)), panels, strict=True):
+                y, length = top + 24 * series, width * value / limit
+                if length:
+                    parts.append(box(start, y, length, 15, color, radius=7 if series == 0 else 0))
+                else:
+                    parts.append(f'<path d="M{start} {y}v15" stroke="{color}" stroke-width="2"/>')
+                parts.append(text(start + length + 9, y + 14, f"{value:.3f}", size=18, color=color, bold=True))
+    parts.extend([
+        line(36, 514, 1084),
+        text(36, 545, "Inspection-heavy weights  ·  INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.",
+             size=19, color=GRAY),
+    ])
+    return plate(title, " ".join(summary), parts, 568)
 
 
 def supplement_audit_svg(receipt, matrices):
-    """Display outcome totals and paired digests from the exact published exports."""
+    """Cross-check the dimensions, results and pins of the three published exports."""
     receipts = {row["case"]: row for row in receipt["cases"]}
     if len(receipt["cases"]) != len(AUDIT_CASES) or set(receipts) != {case for case, _, _ in AUDIT_CASES}:
         raise ValueError("unexpected supplement case inventory")
-    title = "Audit the three published exports"
-    description = []
-    parts = [
-        audit_label(30, 51, title, "heading"),
-        audit_label(30, 85, f'Fixed selection time {receipt["at"]}. Counts are matrix cells.', "sub"),
-        audit_label(35, 132, "EXAMPLE AND INPUT SELECTION", "column"),
-        audit_label(552, 132, "LOOKUP OUTCOMES", "column", center=True),
-        audit_label(981, 132, "SHA-256 PREFIXES", "column", center=True),
-    ]
-    for i, (key, example, columns) in enumerate(AUDIT_CASES):
+    total = sum(row["rows"] * row["columns"] for row in receipts.values())
+    title = f"Audit {total} outcomes across three exports"
+    parts = opening(title, f'Evaluation {receipt["at"]}  ·  Each count is a query × view cell.')
+    parts.extend([
+        text(36, 145, "Selected views", size=19, color=GRAY, bold=True),
+        text(827, 145, "SHA-256 prefixes", size=19, color=GRAY, bold=True),
+    ])
+    state_start, step = 333, 121
+    for index, (status, (label, _, ink)) in enumerate(STATES.items()):
+        x = state_start + index * step + 52.5
+        parts.extend([
+            symbol(x, 120, status),
+            text(x, 148, label, size=17, color=ink, bold=True, anchor="middle"),
+        ])
+    summary = []
+    for index, (key, example, columns) in enumerate(AUDIT_CASES):
         document_bytes = matrices[key]
         document = json.loads(document_bytes)
         row = receipts[key]
@@ -338,35 +307,43 @@ def supplement_audit_svg(receipt, matrices):
                 or any(len(item["cells"]) != row["columns"] for item in document["rows"])):
             raise ValueError(f"{key} receipt and portfolio differ")
         counts = Counter(cell["status"] for item in document["rows"] for cell in item["cells"])
-        if not counts.keys() <= AUDIT_STATES.keys():
+        if not counts.keys() <= STATES.keys():
             raise ValueError(f"{key} has an unknown lookup outcome")
-        y = 147 + i * 110
+        top = 164 + index * 116
         parts.extend([
-            audit_rect(29, y, 1062, 101, "#f7f7f7"),
-            audit_label(45, y + 32, example, "name"),
-            audit_label(45, y + 60, columns, "note"),
-            audit_label(45, y + 87, f'{row["rows"]} × {row["columns"]} queries × views', "note"),
+            box(36, top, 1048, 104, PAPER, stroke=LINE),
+            text(50, top + 30, example, size=24, bold=True),
+            text(50, top + 59, columns, size=18, color=GRAY),
+            text(50, top + 87, f'{row["rows"]} queries × {row["columns"]} views', size=19, color=GRAY),
         ])
-        for j, (state, (_, background, ink)) in enumerate(AUDIT_STATES.items()):
-            x = 356 + 116 * j
-            parts.append(audit_rect(x, y + 14, 107, 70, background))
-            parts.append(audit_label(x + 54, y + 61, counts[state], "count", center=True, color=ink))
-        parts.append(audit_label(838, y + 39, f'JSON {row["portfolio_sha256"][:12]}', "mono"))
-        parts.append(audit_label(838, y + 75, f'PNG  {row["png_sha256"][:12]}', "mono"))
-        description.append(f"{example}: " + ", ".join(
-            f"{counts[state]} {label}" for state, (label, _, _) in AUDIT_STATES.items()
-        ))
-    for i, (_, (label, _, ink)) in enumerate(AUDIT_STATES.items()):
-        parts.append(audit_label(410 + 116 * i, 493, label, "column", center=True, color=ink))
+        for offset, (status, (_, fill, ink)) in enumerate(STATES.items()):
+            x = state_start + offset * step
+            parts.extend([
+                box(x, top + 14, 105, 76, fill if counts[status] else WHITE, stroke=LINE),
+                text(x + 52.5, top + 63, counts[status], size=30,
+                     color=ink if counts[status] else GRAY, bold=bool(counts[status]), anchor="middle",
+                     label=f"{key}-{status}-count"),
+            ])
+        for offset, (label, field) in enumerate((
+            ("Input", "input_sha256"), ("JSON", "portfolio_sha256"), ("PNG", "png_sha256"),
+        )):
+            y = top + 29 + 27 * offset
+            parts.extend([
+                text(827, y, label, size=18, color=GRAY, bold=True),
+                text(892, y, row[field][:12], size=18, mono=True, label=f"{key}-{label.lower()}-sha256"),
+            ])
+        summary.append(f"{example}, {row['rows']} queries by {row['columns']} views: " + ", ".join(
+            f"{counts[status]} {label}" for status, (label, _, _) in STATES.items()))
     parts.extend([
-        audit_rect(29, 521, 1062, 58, "#303030"),
-        audit_label(48, 558, "The full receipt records all 64 hex digits for the input, JSON and PNG.", "inverse"),
+        line(36, 521, 1084),
+        text(36, 551, "UUID only is a registry binding. The receipt supplies complete hashes for replay and verification.",
+             size=19, color=GRAY),
     ])
-    return audit_plate(title, ". ".join(description) + ".", parts, 600)
+    return plate(title, ". ".join(summary) + ".", parts, 574)
 
 
 def citation_audit_svg(manifest):
-    """Follow the exact Harbor editorial fixture from lookup to quoted passage."""
+    """Follow the selected work records to the exact revisions and quotation."""
     selection = manifest["selection"]
     project = manifest["project"]
     task = manifest["publication_task"]
@@ -387,39 +364,53 @@ def citation_audit_svg(manifest):
     }
     if checks.keys() != expected or not all(value is True for value in checks.values()):
         raise ValueError("the published citation evidence has failing checks")
-    caption = "Audit one citation from the Harbor project"
-    parts = [
-        audit_label(30, 51, caption, "heading"),
-        audit_label(30, 86, f'{selection["namespace"]}, epoch {selection["epoch"]} · {selection["at"]}', "sub"),
-        audit_rect(30, 115, 1060, 122, "#303030"),
-        audit_label(52, 151, "1   SELECT PROJECT DATA", "inverse"),
-        audit_label(52, 189, f'{project["callsign"]} contains {task["callsign"]}, assigned to '
-                    f'{task["assigned_to"]["callsign"]}. Its two inputs follow below.', "inverse"),
-        audit_label(52, 220, f'Registry  {selection["registry_sha256"][:12]}', "mono", color="#e6e6e6"),
-        audit_label(528, 220, f'Graph  {selection["graph_sha256"][:12]}', "mono", color="#e6e6e6"),
-        audit_label(35, 283, "2   CHECK BOTH EXACT DOCUMENT REVISIONS", "section"),
-    ]
-    for x, label, document in ((30, "CITING", citing), (572, "CITED", source)):
+    title = "A quotation links two checked revisions"
+    scope = f'{selection["namespace"]}/{selection["epoch"]}'
+    parts = opening(title, f'{scope}  ·  Evaluation {selection["at"]}')
+    parts.extend([
+        box(36, 112, 1048, 61, PANEL),
+        text(52, 149, "Selected snapshot pins", size=19, bold=True),
+        text(355, 149, f'Registry  {selection["registry_sha256"][:12]}', size=18,
+             mono=True, label="selected-registry-sha256"),
+        text(745, 149, f'Graph  {selection["graph_sha256"][:12]}', size=18,
+             mono=True, label="selected-graph-sha256"),
+        box(36, 199, 257, 70, PAPER, stroke=LINE),
+        text(52, 229, project["callsign"], size=25, bold=True, label="citation-project"),
+        text(52, 252, "Project", size=18, color=GRAY),
+        '<path d="M294 234h95m-8-5 8 5-8 5" fill="none" stroke="#565656" stroke-width="2"/>',
+        text(342, 221, "contains", size=16, color=GRAY, anchor="middle"),
+        box(391, 199, 693, 70, INK),
+        text(411, 229, task["callsign"], size=25, bold=True, color=WHITE, label="citation-task"),
+        text(411, 252, "Publication task", size=18, color=WHITE),
+        text(1058, 240, f'Assigned to {task["assigned_to"]["callsign"]}', size=20, color=WHITE, anchor="end"),
+        '<path d="M738 270v27H291v26m-5-8 5 8 5-8m442-18h90v26m-5-8 5 8 5-8" '
+        'fill="none" stroke="#565656" stroke-width="2"/>',
+        text(480, 290, "uses", size=17, color=GRAY, anchor="middle"),
+        text(795, 289, "uses", size=17, color=GRAY, anchor="middle"),
+    ])
+    for x, role, document in ((36, "Citing revision", citing), (567, "Source revision", source)):
         parts.extend([
-            audit_rect(x, 308, 517, 148, "#f3f3f3"),
-            audit_label(x + 20, 340, f'{label} · {document["callsign"]}', "section"),
-            audit_label(x + 20, 372, document["heading"], "note"),
-            audit_label(x + 20, 400, f'Recorded author: {document["recorded_author"]["callsign"]}', "note"),
-            audit_label(x + 20, 432, f'SHA-256  {document["sha256"][:12]}', "mono"),
+            box(x, 326, 517, 147, PAPER, stroke=LINE),
+            text(x + 16, 354, role, size=18, color=GRAY, bold=True),
+            text(x + 16, 388, f'{document["callsign"]}  ·  {document["heading"]}', size=22, bold=True),
+            text(x + 16, 419, f'Recorded author {document["recorded_author"]["callsign"]}', size=19, color=GRAY),
+            text(x + 16, 453, f'SHA-256  {document["sha256"][:12]}', size=18, mono=True,
+                 label=f'{document["callsign"].lower()}-revision-sha256'),
         ])
     parts.extend([
-        audit_label(35, 500, "3   MATCH THE EDITORIAL OCCURRENCE", "section"),
-        audit_rect(30, 524, 1060, 101, "#f9ecec"),
-        audit_label(50, 564, f'“{citation["quotation"]}”', "section", color="#a12427"),
-        audit_label(50, 599, f'Purpose: {citation["purpose"]}. The quoted words and link match the two anchors.', "note"),
-        audit_label(34, 665, "Use the full pins in the sidecar. The citation links two documents in the application.", "note"),
+        box(36, 492, 1048, 99, TINT, stroke=RED),
+        text(54, 522, f'{citing["callsign"]} links to {source["callsign"]} as the {citation["purpose"]}.',
+             size=21, color=RED, bold=True),
+        text(54, 563, f'“{citation["quotation"]}”', size=26, bold=True, label="citation-quotation"),
+        text(36, 627, "The audit checks both revision digests, the recorded entities, the link target and the quoted text.",
+             size=19, color=GRAY),
     ])
     description = (
-        f'{project["callsign"]} contains {task["callsign"]}. The audit checks selected project bytes, '
-        f'both document digests, and an editorial occurrence from {citing["callsign"]} '
-        f'{citing["heading"]} to {source["callsign"]} {source["heading"]}.'
+        f'{project["callsign"]} contains {task["callsign"]}, which uses both documents. '
+        f'{citing["callsign"]} {citing["heading"]} links to {source["callsign"]} {source["heading"]}. '
+        f'The quotation reads: {citation["quotation"]} Complete hashes are in the checked evidence sidecar.'
     )
-    return audit_plate(caption, description, parts, 686)
+    return plate(title, description, parts, 649)
 
 
 def main():

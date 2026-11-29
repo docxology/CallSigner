@@ -474,181 +474,225 @@ def _text(x, y, value, px=22, fill=INK, anchor="start", weight=None) -> str:
             f'text-anchor="{anchor}"{bold}>{value}</text>\n')
 
 
+def _figure_heading(title, subtitle) -> str:
+    return (_text(36, 48, title, 35, weight=740) + _text(36, 85, subtitle, 22, MUTED)
+            + _line(36, 105, 1084, 105, GRID, 2) + _line(36, 105, 112, 105, RED, 4))
+
+
+def _line(x1, y1, x2, y2, fill, width=1, dash=None) -> str:
+    pattern = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'    <path d="M{x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}" fill="none" '
+            f'stroke="{fill}" stroke-width="{width}"{pattern}/>\n')
+
+
+def _rect(x, y, width, height, fill) -> str:
+    return (f'    <rect x="{x:.2f}" y="{y:.2f}" width="{width:.2f}" height="{height:.2f}" '
+            f'rx="7" fill="{fill}"/>\n')
+
+
+def _dot(x, y, fill, radius=6, stroke="#ffffff") -> str:
+    return (f'    <circle cx="{x:.2f}" cy="{y:.2f}" r="{radius}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="2"/>\n')
+
+
 def phases_figure(e: Evidence) -> str:
     rows = e.phase_rows()
-    left, right, top, step = 470, 900, 120, 40
-    ticks = {2: "100 ns", 3: "1 µs", 4: "10 µs", 5: "100 µs", 6: "1 ms", 7: "10 ms",
-             8: "100 ms", 9: "1 s", 10: "10 s"}
-    low, high = 2.0, 10.0  # log10 nanoseconds: 100 ns to 10 s
-    scale = lambda ns: left + (math.log10(ns) - low) / (high - low) * (right - left)  # noqa: E731
-    height = top + step * len(rows) + 120
-    body = _text(24, 46, "Lookup is the smallest cost from envelope to result", 31, weight=700)
-    body += _text(24, 82, "Median time per operation · log scale · one machine, CPython "
-                  + e.d["python"], 22, MUTED)
-    for power in range(2, 11):
-        x = scale(10 ** power)
-        body += f'    <path d="M{x:.1f} {top - 8} V{top + step * len(rows)}" stroke="{GRID}" stroke-width="2"/>\n'
-        body += _text(x, top + step * len(rows) + 28 + 20 * (power % 2), ticks[power], 16, MUTED,
-                      "middle")
+    left, right, top, step = 515, 1037, 155, 31
+    bottom = top + step * len(rows)
+    ticks = ((2, "100 ns"), (3, "1 µs"), (4, "10 µs"), (5, "100 µs"), (6, "1 ms"),
+             (7, "10 ms"), (8, "100 ms"), (9, "1 s"), (10, "10 s"))
+
+    def scale(ns):
+        return left + (math.log10(ns) - 2) / 8 * (right - left)
+
+    title = "Exact lookup is cheaper than decoding or loading"
+    body = _figure_heading(title, "Median per measured operation · logarithmic time axis · one machine")
+    body += _text(36, 140, "OPERATION", 17, MUTED, weight=740)
+    body += _text(left, 140, "TIME", 17, MUTED, weight=740)
+    for index in (0, len(rows) - 1):
+        body += _rect(28, top + index * step, 1064, step, "#f9ecec" if index == 0 else "#f2f2f2")
+    for exponent, tick in ticks:
+        x = scale(10 ** exponent)
+        body += _line(x, top - 4, x, bottom, GRID)
+        body += _text(x, bottom + 25, tick, 16, MUTED, "middle")
     for index, (label, value, _) in enumerate(rows):
-        y = top + step * index
-        color = (RED if index == 0 else PALE if label.startswith("Full schema")
-                 else INK if "Decode" in label or "Validate" in label else RULE)
-        body += _text(left - 14, y + 21, label, 20, INK, "end")
-        body += (f'    <rect x="{left}" y="{y + 4}" width="{max(2.0, scale(value) - left):.1f}" '
-                 f'height="24" fill="{color}"/>\n')
-        body += _text(scale(value) + 8, y + 22, duration(value), 18, MUTED)
-    body += _text(24, height - 28, "Red: the exact dictionary lookup. Black: decoding and "
-                  "snapshot admission.", 18, MUTED)
-    body += _text(24, height - 4, "Pale: full schema validation, now skipped for clearly "
-                  "valid input.", 18, MUTED)
-    return _svg(960, height, "Median cost of each step from envelope to result",
-                "Horizontal bars on a logarithmic time axis. " + "; ".join(
-                    f"{label}: {duration(value)}" for label, value, _ in rows) + ".", body)
+        y = top + index * step + 15
+        x = scale(value)
+        ink = RED if index == 0 else MUTED if index == len(rows) - 1 else INK
+        body += _text(36, y + 6, label, 19, ink, weight=700 if index == 0 else None)
+        body += _dot(x, y, ink, 7 if index == 0 else 5)
+        body += _text(x + 12, y + 6, duration(value), 17, ink, weight=700 if index == 0 else None)
+    body += _text(36, bottom + 52, f'CPython {e.d["python"]} · Sample counts and between-run spread are in the receipt.',
+                  17, MUTED)
+    return _svg(1120, bottom + 70, title,
+                "Each dot is a measured operation median on a logarithmic time axis. " + "; ".join(
+                    f"{label}: {duration(value)}" for label, value, _ in rows)
+                + ". The full schema validation row measures that component in isolation.", body)
 
 
 def residuals_figure(e: Evidence) -> str:
-    left, right, top, bottom = 120, 900, 120, 500
     points = {}
-    for g in e.d["geometry"]:
-        points.setdefault(g["population"], []).append((g["keys"], g["uniform_rank_residual"]["max"]))
-    sizes = sorted({g["keys"] for g in e.d["geometry"]})
-    lo_x, hi_x = math.log10(sizes[0]) - .3, math.log10(sizes[-1]) + .3
-    lo_y, hi_y = 0.5, math.log10(sizes[-1]) + .3
-    sx = lambda n: left + (math.log10(n) - lo_x) / (hi_x - lo_x) * (right - left)  # noqa: E731
-    sy = lambda v: bottom - (math.log10(max(v, 1)) - lo_y) / (hi_y - lo_y) * (bottom - top)  # noqa: E731
-    body = _text(24, 46, "A uniform rank guess fits derived values only", 31, weight=700)
-    body += _text(24, 82, "Largest rank error of position ≈ key × n / 2^128 · log scales", 22, MUTED)
-    for power in range(1, int(hi_y) + 1):
-        y = sy(10 ** power)
-        body += f'    <path d="M{left} {y:.1f} H{right}" stroke="{GRID}" stroke-width="2"/>\n'
-        body += _text(left - 12, y + 6, number(10 ** power), 18, MUTED, "end")
-    for n in sizes:
-        body += _text(sx(n), bottom + 30, number(n), 18, MUTED, "middle")
-    body += f'    <path d="M{left} {top} V{bottom} H{right}" fill="none" stroke="{RULE}" stroke-width="2.5"/>\n'
-    body += _text((left + right) / 2, bottom + 62, "Keys in the population (n)", 20, MUTED, "middle")
-    ends = (10 ** lo_x, 10 ** hi_x)
+    for row in e.d["geometry"]:
+        points.setdefault(row["population"], []).append(
+            (row["keys"], row["uniform_rank_residual"]["max"]))
+    sizes = sorted({n for series in points.values() for n, _ in series})
+    lo_x, hi_x = math.log10(sizes[0]), math.log10(sizes[-1])
+    lo_y, hi_y = 1, math.ceil(hi_x)
     k = math.sqrt(math.pi / 2) * math.log(2)
-    body += (f'    <path d="M{sx(ends[0]):.1f} {sy(k * math.sqrt(ends[0])):.1f} '
-             f'L{sx(ends[1]):.1f} {sy(k * math.sqrt(ends[1])):.1f}" stroke="{RED}" '
-             f'stroke-width="3" stroke-dasharray="10 7"/>\n')
-    body += (f'    <path d="M{sx(ends[0]):.1f} {sy(ends[0]):.1f} L{sx(ends[1]):.1f} '
-             f'{sy(ends[1]):.1f}" stroke="{PALE}" stroke-width="3"/>\n')
-    styles = {"derived": (RED, "circle"), "assigned-clustered": (INK, "square"),
-              "assigned-dense": (RULE, "square"), "assigned-timestamped": (RULE, "circle")}
-    legend_x, legend_y = left + 18, top + 20  # the empty region above the upper reference line
-    for population, series in sorted(points.items()):
-        color, shape = styles[population]
-        for n, value in series:
+    title = "Uniform rank prediction fits derived values"
+    body = _figure_heading(title, "Largest absolute rank error in positions · identical log scales in each panel")
+    populations = (("derived", "Derived"), ("assigned-clustered", "Assigned clustered"),
+                   ("assigned-dense", "Assigned dense"), ("assigned-timestamped", "Assigned timestamped"))
+
+    for index, (population, label) in enumerate(populations):
+        left = 110 + (index % 2) * 551
+        right = left + 399
+        top = 160 + (index // 2) * 202
+        bottom = top + 133
+
+        def sx(n, left=left, right=right):
+            return left + (math.log10(n) - lo_x) / (hi_x - lo_x) * (right - left)
+
+        def sy(value, top=top, bottom=bottom):
+            return bottom - (math.log10(value) - lo_y) / (hi_y - lo_y) * (bottom - top)
+
+        body += _text(left, top - 18, label, 22, weight=740)
+        for power in range(lo_y, hi_y + 1):
+            y = sy(10 ** power)
+            body += _line(left, y, right, y, GRID)
+            if power in (lo_y, 3, hi_y):
+                body += _text(left - 11, y + 6, number(10 ** power), 16, MUTED, "end")
+        for n in sizes:
+            x = sx(n)
+            body += _line(x, top, x, bottom, GRID)
+            body += _text(x, bottom + 23, number(n), 16, MUTED, "middle")
+        body += _line(left, top, left, bottom, RULE, 1.5) + _line(left, bottom, right, bottom, RULE, 1.5)
+        body += _line(left, sy(sizes[0]), right, sy(sizes[-1]), RULE, 2)
+        body += _line(left, sy(k * math.sqrt(sizes[0])), right, sy(k * math.sqrt(sizes[-1])),
+                      RED, 2, "7 5")
+        for n, value in sorted(points[population]):
             x, y = sx(n), sy(value)
-            if shape == "circle":
-                body += f'    <circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{color}"/>\n'
+            high = y - top < 21
+            if n == sizes[-1]:
+                x_label, align = x - 10, "end"
             else:
-                body += f'    <rect x="{x - 7:.1f}" y="{y - 7:.1f}" width="14" height="14" fill="{color}"/>\n'
-        if shape == "circle":
-            body += f'    <circle cx="{legend_x + 12}" cy="{legend_y - 6}" r="7" fill="{color}"/>\n'
-        else:
-            body += f'    <rect x="{legend_x + 5}" y="{legend_y - 13}" width="14" height="14" fill="{color}"/>\n'
-        body += _text(legend_x + 30, legend_y, population + " (measured)", 16, INK)
-        legend_y += 22
-    body += f'    <path d="M{legend_x} {legend_y - 6} h24" stroke="{RED}" stroke-width="3" stroke-dasharray="10 7"/>\n'
-    body += _text(legend_x + 30, legend_y, "0.87 √n: uniform model (theory)", 16, INK)
-    body += f'    <path d="M{legend_x} {legend_y + 16} h24" stroke="{PALE}" stroke-width="3"/>\n'
-    body += _text(legend_x + 30, legend_y + 22, "n: no information", 16, INK)
-    listing = "; ".join(f"{population} " + ", ".join(f"n {number(n)} error {number(v)}"
-                                                    for n, v in series)
+                x_label, align = x + 10, "start"
+            body += _dot(x, y, INK)
+            body += _text(x_label, y + (-9 if not high else 19), number(value), 16, INK, align, 700)
+
+    body += _text(560, 553, "Keys in the population (n)", 19, MUTED, "middle")
+    body += _dot(47, 580, INK) + _text(61, 586, "One deterministic population", 18, MUTED)
+    body += _line(365, 580, 394, 580, RED, 2, "7 5")
+    body += _text(403, 586, "0.87 √n: independent uniform model", 18, MUTED)
+    body += _line(845, 580, 874, 580, RULE, 2)
+    body += _text(885, 586, "n: no-information scale", 18, MUTED)
+    listing = "; ".join(f"{population} " + ", ".join(f"n {number(n)} error {number(value)}"
+                                                    for n, value in series)
                         for population, series in sorted(points.items()))
-    return _svg(960, 590, "Largest rank error of a uniform predictor by population",
-                "Log-log plot of the largest rank residual against population size. " + listing
-                + ". The dashed line is the theoretical expectation for independent uniform values.",
-                body)
+    return _svg(1120, 606, title, "Four log-log panels use identical scales. The dashed curve is the "
+                "theoretical expectation for independent uniform values. " + listing + ".", body)
 
 
 def tradeoff_figure(e: Evidence) -> str:
-    panels = [("derived", e.registry_size), ("derived", e.research_size)]
-    body = _text(24, 46, "Compact structures save bytes, not time", 31, weight=700)
-    body += _text(24, 82, "Serialized bytes per key against p99 lookup time · held-out uniform trace",
-                  22, MUTED)
-    width, top, bottom = 360, 130, 470
-    for index, (population, keys) in enumerate(panels):
-        left = 100 + index * 460
-        rows = [row for row in e.comparison[(population, keys)]["backends"]
-                if row.get("epsilon") in (None, MODEL_EPSILON)]
-        xs = [row["serialized_bytes"] / keys for row in rows]
-        ys = [row["nanoseconds"]["uniform"]["p99"] for row in rows]
-        hi_x, hi_y = max(xs) * 1.1, max(ys) * 1.15
-        sx = lambda v, left=left, hi_x=hi_x: left + v / hi_x * width  # noqa: E731
-        sy = lambda v, hi_y=hi_y: bottom - v / hi_y * (bottom - top)  # noqa: E731
-        body += f'    <path d="M{left} {top} V{bottom} H{left + width}" fill="none" stroke="{RULE}" stroke-width="2.5"/>\n'
-        body += _text(left + width / 2, top - 14, f"{number(keys)} {population} keys", 20, INK,
-                      "middle", 700)
-        for fraction in (0.5, 1.0):
-            body += _text(left - 8, sy(max(ys) * fraction) + 6, duration(max(ys) * fraction), 16,
-                          MUTED, "end")
-            body += _text(sx(max(xs) * fraction), bottom + 24, f"{max(xs) * fraction:.0f} B", 16,
-                          MUTED, "middle")
-        for row, x, y in zip(rows, xs, ys, strict=True):
-            color = RED if row["backend"].startswith("dict") else INK
-            body += f'    <circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="7" fill="{color}"/>\n'
-        # Labels are listed beside the panel in latency order to avoid overlap.
-        order = sorted(zip(rows, ys, strict=True), key=lambda pair: pair[1])
-        for rank, (row, y) in enumerate(order):
-            body += _text(left + 8, bottom + 56 + 22 * rank,
-                          f"{rank + 1}. {row['backend']}: {duration(y)}, "
-                          f"{row['serialized_bytes'] / keys:.0f} B per key", 16,
-                          RED if row["backend"].startswith("dict") else MUTED)
-    return _svg(960, 720, "Bytes per key against tail lookup latency for each structure",
-                "Two scatter panels. Each point is one exact structure built on the same keys. "
-                "Dictionaries are red. Rank models use a declared error of "
-                f"{MODEL_EPSILON} positions.", body)
+    sizes = (e.registry_size, e.research_size)
+    values = []
+    for keys in sizes:
+        values.append({
+            row["backend"]: (row["serialized_bytes"] / keys, row["nanoseconds"]["uniform"]["p99"])
+            for row in e.comparison[("derived", keys)]["backends"]
+            if row.get("epsilon") in (None, MODEL_EPSILON)
+        })
+    names = list(dict.fromkeys(name for panel in values for name in panel))
+    size_max = math.ceil(max(size for panel in values for size, _ in panel.values()) / 32) * 32
+    time_max = math.ceil(max(ns for panel in values for _, ns in panel.values()) / 500) * 500
+    title = "Tail latency and size favor different structures"
+    body = _figure_heading(title, "Derived keys · held-out uniform trace · one machine · identical scales")
+    top, row_height = 207, 41
+    bottom = top + len(names) * row_height
+    body += _text(37, 189, "EXACT STRUCTURE", 17, MUTED, weight=740)
+    starts = ((275, 477), (687, 889))
+    for (size_x, time_x), keys, size_label in zip(starts, sizes, ("registry-sized", "research array"), strict=True):
+        body += _text(size_x, 142, f"{number(keys)} KEYS", 22, weight=740)
+        body += _text(648 if keys == sizes[0] else 1084, 142, size_label, 17, MUTED, "end")
+        body += _text(size_x, 175, "Bytes per key", 18, weight=700)
+        body += _text(time_x, 175, "p99 latency (ns)", 18, weight=700)
+        for x, high in ((size_x, size_max), (time_x, time_max)):
+            body += _text(x, 196, "0", 15, MUTED)
+            body += _text(x + 132, 196, number(high), 15, MUTED, "end")
+            body += _line(x, top, x, bottom, GRID, 2)
+            body += _line(x + 132, top, x + 132, bottom, GRID)
+    body += _line(658, 121, 658, bottom, GRID, 2)
+    for index, name in enumerate(names):
+        y = top + index * row_height + 22
+        body += _line(36, y + 19, 1084, y + 19, GRID)
+        body += _text(36, y + 6, name, 19, RED if name == "dict-hex" else INK, weight=700)
+        for (size_x, time_x), panel in zip(starts, values, strict=True):
+            if name not in panel:
+                for x in (size_x, time_x):
+                    body += _text(x + 6, y + 6, "—", 18, MUTED)
+                continue
+            size, ns = panel[name]
+            for x, value, max_value, label in (
+                (size_x, size, size_max, f"{size:.2f}"),
+                (time_x, ns, time_max, number(ns)),
+            ):
+                end = x + 132 * value / max_value
+                color = RED if name == "dict-hex" else INK
+                body += _line(x, y, end, y, color, 2)
+                body += _dot(end, y, color, 5)
+                body += _text(end + 9, y + 6, label, 16, color)
+    body += _text(36, bottom + 32, f"Red: shipped hex dictionary. Rank models use ε = {MODEL_EPSILON} positions. "
+                  "Dash: unmeasured.", 18, MUTED)
+    body += _text(36, bottom + 60, "Latencies are medians of the runs’ p99 values. Sizes describe serialized representations.",
+                  18, MUTED)
+    listing = "; ".join(f"{number(keys)} keys: " + ", ".join(
+        f"{name}, {size:.2f} bytes per key and {number(ns)} nanoseconds"
+        for name, (size, ns) in panel.items()) for keys, panel in zip(sizes, values, strict=True))
+    return _svg(1120, bottom + 81, title, "Two panels on common scales compare serialized bytes per "
+                "key and tail latency for exact lookup structures. " + listing + ".", body)
 
 
 def authority_figure() -> str:
-    body = _text(24, 46, "The registry decides. An index may only shorten the search.", 31, weight=700)
-    body += _text(24, 82, "Authority and fallback for one lookup · proposed experiment, not shipped", 22, MUTED)
+    title = "The validated registry determines the result"
+    body = _figure_heading(title, "The installed package uses the exact dictionary. The sidecar is experimental.")
+    body += _rect(36, 130, 1048, 100, "#f2f2f2")
+    body += _text(55, 163, "BEFORE ANY LOOKUP", 17, MUTED, weight=740)
+    body += _text(55, 195, "Decode and check the envelope. Select a validated, pinned registry.", 22, weight=680)
+    body += _text(55, 218, "A different namespace or epoch ends the lookup at the scope check.", 18, MUTED)
+    body += _line(560, 230, 560, 247, RULE, 2)
+    body += _line(290, 247, 830, 247, RULE, 2)
 
-    def box(x, y, w, h, lines, color=INK, fill="#ffffff", dash=False):
-        style = ' stroke-dasharray="9 6"' if dash else ""
-        out = (f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill}" '
-               f'stroke="{color}" stroke-width="2.5"{style}/>\n')
-        for index, line in enumerate(lines):
-            out += _text(x + w / 2, y + 30 + 24 * index, line, 18 if index else 20,
-                         INK if index == 0 else MUTED, "middle", 700 if index == 0 else None)
-        return out
+    def arrow_down(x, start, end):
+        return (_line(x, start, x, end, RULE, 2.5) + _line(x - 5, end - 6, x, end, RULE, 2.5)
+                + _line(x + 5, end - 6, x, end, RULE, 2.5))
 
-    def arrow(path, color=RULE, dash=False):
-        style = ' stroke-dasharray="9 6"' if dash else ""
-        return (f'    <path d="{path}" fill="none" stroke="{color}" stroke-width="2.5"{style} '
-                f'marker-end="url(#head-{"red" if color == RED else "gray"})"/>\n')
+    body += arrow_down(290, 247, 269) + arrow_down(830, 247, 269)
+    for x, label, heading, first, second, color, fill in (
+        (36, "SHIPPED PATH", "Exact dictionary", "Search by the complete 128-bit value.",
+         "Read the binding from the validated registry.", RED, "#f9ecec"),
+        (576, "EXPERIMENTAL PATH", "Optional sidecar", "Bind it to the registry digest and check coverage.",
+         "Compare the full value in the admitted window.", INK, "#f2f2f2"),
+    ):
+        body += _rect(x, 274, 508, 133, fill)
+        body += _text(x + 18, 302, label, 17, color, weight=740)
+        body += _text(x + 18, 337, heading, 27, color, weight=740)
+        body += _text(x + 18, 365, first, 19)
+        body += _text(x + 18, 391, second, 19, MUTED)
 
-    body += ('    <defs><marker id="head-gray" markerWidth="10" markerHeight="8" refX="9" refY="4" '
-             f'orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="{RULE}"/></marker>'
-             '<marker id="head-red" markerWidth="10" markerHeight="8" refX="9" refY="4" '
-             f'orient="auto"><path d="M0 0 L10 4 L0 8 z" fill="{RED}"/></marker></defs>\n')
-    body += box(30, 130, 200, 84, ["Envelope", "decode, checksum"])
-    body += box(280, 130, 200, 84, ["Scope", "namespace, epoch"])
-    body += box(530, 130, 400, 84, ["Validated registry snapshot", "pinned canonical SHA-256"], INK, "#f3f3f3")
-    body += box(280, 290, 300, 110, ["Optional sidecar", "bound to the registry digest", "window proven for all members"], RULE, "#ffffff", True)
-    body += box(650, 290, 280, 110, ["Exact dictionary", "full 128-bit equality", "the only authority"], RED)
-    body += box(650, 470, 280, 84, ["Identity or exact miss", "same result on every path"])
-    body += box(280, 470, 300, 84, ["Graph join by UUID", "graph pinned separately"])
-    body += arrow("M230 172 H278") + arrow("M480 172 H528")
-    body += arrow("M380 214 V288", RULE, True) + arrow("M790 214 V288", RED)
-    body += arrow("M580 330 H648", RULE, True)
-    body += arrow("M580 372 H648", RED, True)
-    body += _text(614, 316, "narrowed", 15, MUTED, "middle")
-    body += _text(614, 392, "fallback", 15, RED, "middle")
-    body += arrow("M790 400 V468", RED) + arrow("M650 512 H582")
-    body += _text(30, 300, "Stale, damaged, over", 17, MUTED)
-    body += _text(30, 322, "budget, or absent:", 17, MUTED)
-    body += _text(30, 344, "a reason code, then", 17, MUTED)
-    body += _text(30, 366, "the exact path.", 17, RED)
-    return _svg(960, 590, "Authority and fallback for one lookup",
-                "Flow diagram. An envelope is decoded and its scope compared. The validated "
-                "registry snapshot feeds the exact dictionary, which is the only authority. An "
-                "optional sidecar bound to the registry digest may narrow the search. When the "
-                "sidecar is unavailable the exact path answers. The identity then joins the "
-                "separately pinned graph by UUID.", body)
+    body += _line(952, 407, 952, 456, RED, 2, "6 4")
+    body += _line(168, 456, 952, 456, RED, 2, "6 4")
+    body += _line(168, 407, 168, 456, RED, 2, "6 4")
+    body += _line(163, 414, 168, 407, RED, 2)
+    body += _line(173, 414, 168, 407, RED, 2)
+    body += _text(560, 440, "Unavailable sidecar → record a reason and use the dictionary", 17, RED, "middle", 700)
+    body += _rect(36, 486, 1048, 95, "#f2f2f2")
+    body += _text(54, 514, "SAME RESULT ON EITHER PATH", 17, MUTED, weight=740)
+    body += _text(54, 542, "Both paths return a registry binding or an exact miss.", 22, weight=680)
+    body += _text(54, 566, "A resolved UUID can join a separately pinned graph.", 18, MUTED)
+    return _svg(1120, 601, title, "A scope match precedes the shipped exact dictionary or the "
+                "experimental sidecar. An admitted sidecar checks coverage and the full value. "
+                "If unavailable, the resolver records a reason and uses the dictionary. A registry "
+                "hit can join a separately pinned graph by UUID.", body)
 
 
 # ----- outputs ----------------------------------------------------------------------------
