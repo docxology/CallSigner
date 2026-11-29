@@ -6,5 +6,6 @@
 - [Python API](python-api.md) and [CLI](cli.md)
 - [Design decisions](design-decisions.md) and [trust and disclosure](research/trust-and-disclosure.md)
 - [Testing and source checks](testing.md)
+- [1.0.0 release and migration notes](../CHANGELOG.md)
 - [Figure source and regeneration](figures/README.md)
 - [Manuscript abstract](../manuscript/00_abstract.md) and [pinned build](manuscript-build.md)
