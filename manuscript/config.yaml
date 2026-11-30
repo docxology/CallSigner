@@ -21,7 +21,6 @@
   ],
   "publication": {
     "release_status": "unreleased",
-    "doi": null,
     "doi_status": "Not assigned",
     "repository_url": "https://github.com/docxology/CallSigner",
     "repository_label": "docxology/CallSigner",
