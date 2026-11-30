@@ -14,7 +14,9 @@ python scripts/render_manuscript.py --check
 
 `manuscript/config.yaml` intentionally uses JSON syntax, which is valid YAML, so the independent preflight can parse it with the Python standard library. The native renderer reads it through its usual YAML loader.
 
-## Cover and DOI metadata
+## Edition and DOI metadata
+
+The edition is 1.0.0, dated 2026-11-29. The `paper.version` and `paper.date` fields identify the edition. Set `publication.release_status` to `published` once the edition is publicly available. Until then it is `unreleased`.
 
 The cover takes its publication identifier from `publication.doi` in `manuscript/config.yaml`. Leave it as `null` and set `publication.doi_status` to the display text for an unassigned DOI. After assignment, place the bare DOI in `publication.doi`. The cover uses the assigned value and links to the DOI Foundation resolver, and the combined HTML adds `citation_doi` metadata. This renderer accepts ASCII suffixes made of letters, digits, dashes, periods, underscores, slashes, semicolons, parentheses, colons, and plus signs, up to 100 characters. [DOI Foundation handbook](https://www.doi.org/doi-handbook/html/)
 
