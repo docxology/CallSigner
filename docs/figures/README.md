@@ -37,6 +37,6 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The manuscript figure PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The four lookup PNGs for the 1.0.0 candidate were regenerated with librsvg 2.54.7, Cairo 1.16.0, Pango 1.50.12, and DejaVu 2.37. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+The manuscript figure PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The four lookup PNGs for the 1.0.0 edition were regenerated with librsvg 2.54.7, Cairo 1.16.0, Pango 1.50.12, and DejaVu 2.37. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.
