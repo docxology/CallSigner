@@ -89,7 +89,9 @@ def test_canonical_digest_ignores_order_not_title_spelling(bundle):
     assert original.record(title["canonical_id"]).title == "Caf\u00e9 Harbor"
 
 
-@pytest.mark.parametrize("character", ["\u00e9", "\U0002ebf0", "\U0001fae9", "\U0001faea", "\u200d"])
+@pytest.mark.parametrize(
+    "character", ["\u00e9", "\U0002ebf0", "\U0001fae9", "\U0001faea", "\u200d"]
+)
 def test_title_admission_follows_the_runtime_printable_table(bundle, character):
     manifest, registry, document = bundle
     project = row(document, manifest, "HARBOR")

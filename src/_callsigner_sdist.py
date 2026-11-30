@@ -32,7 +32,9 @@ class ReproducibleSdist(sdist):
         archive_path.parent.mkdir(parents=True, exist_ok=True)
         with (
             archive_path.open("wb") as output,
-            gzip.GzipFile(filename="", mode="wb", fileobj=output, mtime=timestamp) as compressed,
+            gzip.GzipFile(
+                filename="", mode="wb", fileobj=output, compresslevel=9, mtime=timestamp
+            ) as compressed,
             tarfile.open(fileobj=compressed, mode="w|", format=tarfile.PAX_FORMAT) as archive,
         ):
             archive.add(
