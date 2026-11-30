@@ -21,7 +21,7 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 | Supplement audit | The 31 outcomes tabulated from the three released JSON matrices, with paired full-receipt digest prefixes. |
 | Lookup phases | Thirteen median timing observations on a shared logarithmic axis, grouped by where each step occurs in lookup. |
 | Lookup residuals | Four populations on matched log–log panels show maximum absolute rank error, with a square-root reference for uniform values. |
-| Lookup tradeoff | Paired panels report serialized bytes per key and measured p99 lookup time for each structure at two sizes. Each metric uses a shared scale across the two sizes. |
+| Lookup tradeoff | Paired panels report bytes per key and measured p99 lookup time at two sizes. Dictionary sizes are resident bytes and compact structure sizes are serialized bytes. Each metric uses a shared scale across the two sizes. |
 | Lookup authority | The experimental design: the validated registry is the only authority, an optional sidecar may narrow the search, and the exact path is the fallback. |
 | Harbor citation audit | An installed fixture binds a PUBLISH dependency check, two exact text revisions, and a quoted sentence at the selected anchors. |
 
@@ -37,6 +37,6 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The manuscript figure PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+The manuscript figure PNGs use librsvg 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu fonts. The four lookup PNGs for the 1.0.0 edition were regenerated with librsvg 2.54.7, Cairo 1.16.0, Pango 1.50.12, and DejaVu 2.37. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.

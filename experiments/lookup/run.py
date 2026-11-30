@@ -4,9 +4,11 @@ Usage, from the repository root with the package importable::
 
     python -m experiments.lookup.run --profile full --output build/experiments/lookup
 
-Every probe's result is asserted while it is timed. Timings are unprofiled
-local observations from one interpreter on one machine: they support the
-decision record in ``docs/research/`` and make no production claim.
+Lookup results are checked against the dictionary oracle before timing.
+The Harbor graph workload checks the resolved record kinds before timing,
+and the reused CLI workload checks the exit status during each timed
+invocation. Timings are unprofiled local observations from one interpreter
+on one machine and support the decision record in ``docs/research/``.
 """
 
 from __future__ import annotations
