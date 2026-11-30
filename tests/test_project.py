@@ -89,6 +89,24 @@ def test_canonical_digest_ignores_order_not_title_spelling(bundle):
     assert original.record(title["canonical_id"]).title == "Caf\u00e9 Harbor"
 
 
+@pytest.mark.parametrize(
+    "character", ["\u00e9", "\U0002ebf0", "\U0001fae9", "\U0001faea", "\u200d"]
+)
+def test_title_admission_follows_the_runtime_printable_table(bundle, character):
+    manifest, registry, document = bundle
+    project = row(document, manifest, "HARBOR")
+    project["title"] = f"Harbor {character} survey"
+    if character.isprintable():
+        graph = load(document, registry)
+        assert graph.record(project["canonical_id"]).title == project["title"]
+        assert ProjectGraph.from_dict(document, registry=registry).sha256 == graph.sha256
+    else:
+        with pytest.raises(ProjectGraphError, match="printable"):
+            load(document, registry)
+        with pytest.raises(ProjectGraphError, match="printable"):
+            ProjectGraph.from_dict(document, registry=registry)
+
+
 def test_graph_from_dict_matches_json_and_isolates_the_mapping(bundle):
     manifest, registry, document = bundle
     from_json = load(document, registry, manifest["graph_sha256"])

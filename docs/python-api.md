@@ -28,7 +28,7 @@ Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `di
 | `registry.check_freshness(now)` | Requires a timezone-aware UTC `datetime` and the snapshot validity interval. Returns `None` or raises `RegistryError`. |
 | `registry.expand(code)` | Validates and resolves the exact envelope to a frozen `Identity`. Invalid envelopes, wrong scope and missing values raise `RegistryError`. |
 | `registry.expand_decoded(parsed)` | Resolves a `Code` that `decode` already returned, with the same scope test, result, and errors as `expand`. Use it to decode an envelope once and probe several snapshots. `Code` validates its own fields; only `decode` checks the transcription checksum. |
-| `registry.verify_mapping(canonical_id, code)` | Checks local binding equality. Returns false for a malformed, out-of-scope, or missing value or an identity mismatch. |
+| `registry.verify_mapping(canonical_id, code)` | Compares the validated canonical UUIDv7 text with the local binding. Accepts strings (including subclasses by their underlying text). Returns false for an invalid UUID, malformed or out-of-scope envelope, missing binding, or identity mismatch. |
 | `diff_registries(old, new)` | Reports changes and both snapshots' identities. Requires matching namespaces. |
 | `validate_update(old, new)` | Enforces update policy on this pair. Returns `None` or raises `RegistryError`. |
 | `registry_schema()`, `registry_format_checker()` | An independent copy of the bundled schema and the exact registry date/time check for independent inspection. Runtime validation additionally applies semantic checks. |
@@ -41,8 +41,6 @@ Admission first runs a check compiled from the bundled schema that can only conf
 
 ## Project graph
 
-`graph.resolve_decoded(parsed)` is the graph counterpart of `registry.expand_decoded`.
-
 Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_schema` from `callsigner.project`.
 
 | API | Inputs and result |
@@ -52,6 +50,7 @@ Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_sc
 | `graph.to_json()` | Returns canonical graph bytes without a final newline. `graph.sha256` identifies them and `graph.registry_sha256` identifies the bound registry. |
 | `graph.record(canonical_id)` | Returns the matching record or raises `ProjectGraphError`. |
 | `graph.resolve(code)` | Joins the registry binding to a typed record. A registry miss raises `RegistryError`, and a missing graph record raises `ProjectGraphError`. |
+| `graph.resolve_decoded(parsed)` | Joins an already decoded envelope to a typed record via `registry.expand_decoded`, with the same scope, membership and graph lookup errors as `resolve`. |
 | `graph.members(project_id)` | Returns the project's directly contained records in canonical UUID order. A missing or nonproject identifier raises `ProjectGraphError`. |
 | `project_graph_schema()` | Returns an independent copy of the bundled graph schema. |
 

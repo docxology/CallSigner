@@ -1,6 +1,6 @@
 # Lookup structure, measured cost, and the decision to keep the dictionary `(LOOKUP)` {#supplement-lookup}
 
-A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at commit `873b902da29c` on CPython 3.15.2.
+A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at the historical pre-1.0.0 commit `873b902da29c` on macOS with CPython 3.15.2.
 
 ## Rank, window, and exact membership `(RANK/exib)` {#lookup-formalisms}
 
@@ -58,7 +58,7 @@ and never when $e\le a$.
 
 ## What each step costs `(COSTS/xsyp)` {#lookup-measurements}
 
-The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The timings are medians from one machine. Each sub-microsecond row has 7 independent runs of 5,000 probes, each probe's result is asserted against the dictionary, and the clock resolves 42 ns, so values near that size are quantized. The full report gives p95, p99, and the spread across runs.
+The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The timings are medians from one machine. The Samples column lists the exact run and probe counts for each operation. Timed lookups are checked against the dictionary. The clock resolves 42 ns, so values near that size are quantized. The full report gives p95, p99, and the spread across runs.
 
 | Operation | Median | Samples |
 | -------------------------------------------- | --------: | --------------- |
@@ -148,7 +148,7 @@ Derived values follow the uniform model: at 1,000,000 keys the measured maximum 
 
 Each structure below is built on the same sorted keys and checked against the dictionary on every probe, including both ends of the range and values adjacent to members. The rank models are a greedy piecewise-linear fit with exact integer slope bounds, a recursive index over those segments in the manner of the PGM-index [@ferragina2020pgm], and an error-bounded spline behind a radix table in the manner of RadixSpline [@kipf2020radixspline]. The declared error of eight positions is the setting Bourbon reports using [@dai2020bourbon]. These are pure-Python implementations compared with CPython's built-in dictionary and binary search, which run in C. The comparison is the one that matters for this package and says nothing about native implementations.
 
-| Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
+| Structure | p50 | p99 | p50 miss | Index size | Segments | Proven error |
 | ----------------------- | ------: | ------: | --------: | ----------: | --------: | ------------: |
 | dict hex | 208 ns | 292 ns | 167 ns | 1.2 MiB |  |  |
 | dict int | 83 ns | 166 ns | 83 ns | 991.0 KiB |  |  |
@@ -159,9 +159,9 @@ Each structure below is built on the same sorted keys and checked against the di
 | recursive linear, ε = 8 | 708 ns | 917 ns | 708 ns | 158.4 KiB | 50 | 8 |
 | radix spline, ε = 8 | 458 ns | 584 ns | 500 ns | 174.6 KiB | 118 | 8 |
 
-: Structures on 10,000 derived keys, measured on the held-out uniform trace. "Serialized" is 16 bytes per key plus model parameters. Dictionaries have no compact form, so their resident size is shown. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
+: Structures on 10,000 derived keys, measured on the held-out uniform trace. Index size is 16 serialized bytes per key plus model parameters for compact structures. The dictionaries have no compact serialized form, so the table gives their resident sizes. Skewed-trace latency, resident size, and build time are in `docs/research/lookup-evidence.md`. {#tbl:lookup-backends}
 
-| Structure | p50 | p99 | p50 miss | Serialized | Segments | Proven error |
+| Structure | p50 | p99 | p50 miss | Index size | Segments | Proven error |
 | ----------------------- | ------: | ------: | --------: | ----------: | --------: | ------------: |
 | dict int | 125 ns | 375 ns | 83 ns | 108.6 MiB |  |  |
 | sorted bisect | 375 ns | 708 ns | 334 ns | 15.3 MiB |  |  |
@@ -173,26 +173,26 @@ Each structure below is built on the same sorted keys and checked against the di
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
-![Serialized bytes per key and p99 lookup latency for each exact structure at two derived population sizes, drawn on shared scales. Red marks the shipped hex dictionary. The research-size trace omits that dictionary. Rank models use a declared error of eight positions. Latencies are the medians of per-run p99 values from 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=95%}
+![Bytes per key and p99 lookup latency for each exact structure at two derived population sizes, drawn on shared scales. The dict-hex and dict-int sizes are resident bytes per key. The other sizes are serialized bytes per key. Red marks the shipped hex dictionary. The research-size trace omits that dictionary. Rank models use a declared error of eight positions. Latencies are the medians of per-run p99 values from 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=95%}
 
 ```{=latex}
 \FloatBarrier
 ```
 
-At registry size the hexadecimal dictionary answers in 208 ns and a dictionary keyed by the integer value in 83 ns. Binary search over the sorted table takes 167 ns and the piecewise-linear model 333 ns. The model needs only 50 segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from 1.2 MiB to 156.2 KiB. That saving is small beside the rest of the snapshot: loading the same registry adds 16.0 MiB of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save 125 ns per lookup, which is 2.5% of one decode, so the shipped key stays. At 1,000,000 keys the models keep their error bound with one segment per 193 keys. In five full runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size.
+At registry size the hexadecimal dictionary answers in 208 ns and a dictionary keyed by the integer value in 83 ns. Binary search over the sorted table takes 167 ns and the piecewise-linear model 333 ns. The model needs only 50 segments, but predicting a position costs a segment search and a wide multiplication, and the search it saves is a handful of comparisons. A sorted table does shrink the index from 1.2 MiB to 156.2 KiB. That saving is small beside the rest of the snapshot: loading the same registry adds 16.0 MiB of resident memory, and the validated records stay resident either way. Keying the dictionary by the integer value instead of hexadecimal text would save 125 ns per lookup, which is 2.5% of one decode, so the shipped key stays. At 1,000,000 keys the models keep their error bound with one segment per 193 keys. The five full runs in `experiments/lookup/evidence/replicates.json` span the historical commits `5bf7eef1`, `df91e78d`, `4cb38242`, `54636b9d`, `873b902d` on macOS with CPython 3.15.2. The last run supplies this supplement's pre-1.0.0 measurements. Across those runs, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. On the research array, the ordering was not stable: in one of the runs the piecewise linear and the prefix directory beat the integer-keyed dictionary on median or tail latency, so no ordering is claimed at that size.
 
 A filter in front of the lookup fares no better.
 
-| Population | Negatives | AUC | Bloom rate | Prefix-score rate | Bloom probe | Dictionary miss |
-| ------------------ | ----------- | ----: | ----------: | -----------------: | -----------: | ---------------: |
+| Population | Negatives | Train AUC | Bloom rate | Prefix-score rate | Bloom probe | Dictionary miss |
+| ------------------ | ----------- | ---------: | ----------: | -----------------: | -----------: | ---------------: |
 | derived | uniform | 0.51 | 0.88% | 53.80% | 792 ns | 83 ns |
 | derived | near-member | 0.33 | 0.90% | 61.10% | 791 ns | 83 ns |
 | assigned-clustered | uniform | 1.00 | 0.84% | 0.00% | 750 ns | 83 ns |
 | assigned-clustered | near-member | 0.37 | 0.62% | 0.88% | 750 ns | 83 ns |
 
-: Membership filters at ten bits per key, measured on held-out negatives. AUC is the score AUC. The two rate columns are observed false-positive rates. "Prefix-score" is a partitioned learned filter whose model is the member density of each 12-bit value prefix. A score AUC at or below 0.5 means no signal. {#tbl:lookup-filters}
+: Membership filters at ten bits per key. AUC uses the training-negative split. Observed false-positive rates, probe latency, and miss latency use held-out negatives. The prefix-score filter models the member density of each 12-bit value prefix. An AUC at or below 0.5 indicates no useful discrimination in the intended score direction. {#tbl:lookup-filters}
 
-A Bloom filter [@bloom1970] probe takes 792 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.2 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51: the model spends its byte budget and learns nothing, which is the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
+A Bloom filter [@bloom1970] probe takes 792 ns and the dictionary miss it would avoid takes 83 ns. In front of a memory-mapped sorted file the filter does save time, 833 ns against 1.2 µs, but that file is not an admitted snapshot. The learned variant follows the partitioned design [@vaidya2021plbf; @mitzenmacher2018model] with a density score that is cheap to compute exactly. For derived values the score has an AUC of 0.51, consistent with the expected null result for the output of a pseudorandom function. For clustered assigned values against uniform negatives the AUC is 1.00 and the false-positive rate falls to 0.00%. Against negatives adjacent to members the AUC is 0.37 and the rate is 0.88%, no better than the plain filter's 0.62%. The gain depends on the query distribution, which a registry does not control.
 
 | Sidecar | Bytes | Build | Admit | Via sidecar | Exact | Break-even |
 | ---------------- | ---------: | ------: | ------: | -----------: | ------: | ----------: |

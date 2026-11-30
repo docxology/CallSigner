@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="616" viewBox="0 0 1120 616" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="643" viewBox="0 0 1120 643" role="img" aria-labelledby="title desc">
   <title id="title">Tail latency and size favor different structures</title>
-  <desc id="desc">Two panels on common scales compare serialized bytes per key and tail latency for exact lookup structures. 10,000 keys: dict-hex, 121.76 bytes per key and 292 nanoseconds, dict-int, 101.48 bytes per key and 166 nanoseconds, sorted-bisect, 16.00 bytes per key and 250 nanoseconds, prefix-directory, 17.64 bytes per key and 250 nanoseconds, uniform-interpolation, 16.00 bytes per key and 334 nanoseconds, piecewise-linear, 16.22 bytes per key and 500 nanoseconds, recursive-linear, 16.22 bytes per key and 917 nanoseconds, radix-spline, 17.88 bytes per key and 584 nanoseconds; 1,000,000 keys: dict-int, 113.93 bytes per key and 375 nanoseconds, sorted-bisect, 16.00 bytes per key and 708 nanoseconds, prefix-directory, 17.05 bytes per key and 292 nanoseconds, uniform-interpolation, 16.00 bytes per key and 1,167 nanoseconds, piecewise-linear, 16.23 bytes per key and 958 nanoseconds, recursive-linear, 16.23 bytes per key and 1,375 nanoseconds, radix-spline, 16.25 bytes per key and 959 nanoseconds.</desc>
-  <rect width="1120" height="616" fill="#ffffff"/>
+  <desc id="desc">Two panels on common scales compare bytes per key and tail latency for exact lookup structures. Dictionary sizes are resident bytes per key. Other sizes are serialized bytes per key. 10,000 keys: dict-hex, 121.76 bytes per key and 292 nanoseconds, dict-int, 101.48 bytes per key and 166 nanoseconds, sorted-bisect, 16.00 bytes per key and 250 nanoseconds, prefix-directory, 17.64 bytes per key and 250 nanoseconds, uniform-interpolation, 16.00 bytes per key and 334 nanoseconds, piecewise-linear, 16.22 bytes per key and 500 nanoseconds, recursive-linear, 16.22 bytes per key and 917 nanoseconds, radix-spline, 17.88 bytes per key and 584 nanoseconds; 1,000,000 keys: dict-int, 113.93 bytes per key and 375 nanoseconds, sorted-bisect, 16.00 bytes per key and 708 nanoseconds, prefix-directory, 17.05 bytes per key and 292 nanoseconds, uniform-interpolation, 16.00 bytes per key and 1,167 nanoseconds, piecewise-linear, 16.23 bytes per key and 958 nanoseconds, recursive-linear, 16.23 bytes per key and 1,375 nanoseconds, radix-spline, 16.25 bytes per key and 959 nanoseconds.</desc>
+  <rect width="1120" height="643" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <text x="36.0" y="48.0" font-size="35" fill="#232323" text-anchor="start" font-weight="740">Tail latency and size favor different structures</text>
     <text x="36.0" y="85.0" font-size="22" fill="#4f4f4f" text-anchor="start">Derived keys · held-out uniform trace · one machine · identical scales</text>
@@ -142,6 +142,7 @@
     <circle cx="973.39" cy="516.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
     <text x="982.4" y="522.0" font-size="16" fill="#232323" text-anchor="start">959</text>
     <text x="36.0" y="567.0" font-size="18" fill="#4f4f4f" text-anchor="start">Red: shipped hex dictionary. Rank models use ε = 8 positions. Dash: unmeasured.</text>
-    <text x="36.0" y="595.0" font-size="18" fill="#4f4f4f" text-anchor="start">Latencies are medians of the runs’ p99 values. Sizes describe serialized representations.</text>
+    <text x="36.0" y="595.0" font-size="18" fill="#4f4f4f" text-anchor="start">Sizes are resident for dictionaries and serialized for other structures.</text>
+    <text x="36.0" y="621.0" font-size="18" fill="#4f4f4f" text-anchor="start">Latencies are medians of the runs’ p99 values.</text>
   </g>
 </svg>
