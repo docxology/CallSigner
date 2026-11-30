@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone, tzinfo
 import hashlib
 import json
 from traceback import format_exception
+from uuid import UUID
 
 import pytest
 
@@ -81,6 +82,18 @@ def test_membership_is_public_and_does_not_require_a_seed(document):
     assert not registry.verify_mapping(ID_A, "not-a-code")
     assert not registry.verify_mapping(ID_A, code(namespace="other"))
     assert not registry.verify_mapping(ID_A, code(epoch=8))
+
+
+def test_membership_compares_the_validated_uuid_text(document):
+    class IdentityText(str):
+        def __eq__(self, other):
+            raise AssertionError("membership must compare validated UUID text")
+
+    registry = Registry.from_dict(document)
+    assert registry.verify_mapping(IdentityText(ID_A), code())
+    assert not registry.verify_mapping(IdentityText(ID_B), code())
+    assert not registry.verify_mapping(UUID(ID_A), code())
+    assert not registry.verify_mapping(ID_A.upper(), code())
 
 
 @pytest.mark.parametrize("kwargs", [{"namespace": "other"}, {"epoch": 8}, {"value": VALUE_C}])

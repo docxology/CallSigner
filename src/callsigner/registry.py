@@ -390,8 +390,8 @@ class Registry:
     def verify_mapping(self, canonical_id: str, code: str) -> bool:
         """Check public snapshot membership only, never HMAC or live identity."""
         try:
-            validate_identity(canonical_id)
-            return self.expand(code).canonical_id == canonical_id
+            validated_id = str(validate_identity(canonical_id))
+            return self.expand(code).canonical_id == validated_id
         except (CallSignerError, TypeError, ValueError):
             return False
 

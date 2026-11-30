@@ -157,7 +157,6 @@ class Evidence:
             "source_commit": d["source_commit"][:12], "python": d["python"],
             "platform": d["platform"], "clock_resolution": f"{d['clock_resolution_nanoseconds']:.0f}",
             "runs": str(surface["decode"]["runs"]),
-            "samples": number(surface["decode"]["samples_per_run"]),
             "registry_size": number(self.registry_size), "research_size": number(self.research_size),
             "capacity_entries": number(self.largest[0]),
             "capacity_min": number(min(c["admitted_entries"] for c in d["capacity"])),
@@ -186,6 +185,7 @@ class Evidence:
             "linear_p50": duration(linear["nanoseconds"]["uniform"]["p50"]),
             "dict_hex_bytes": size(dictionary["resident_bytes"]),
             "replicates": {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(replicates), str(len(replicates))),
+            "replicate_commits": ", ".join(f"`{run['source_commit'][:8]}`" for run in replicates),
             "research_order": research_order,
             "dict_key_saving": duration(key_saving),
             "dict_key_saving_share": f"{100 * key_saving / decode:.1f}",
@@ -328,12 +328,20 @@ class Evidence:
                 continue
             ns = row["nanoseconds"]
             label = row["backend"] + (f", ε = {row['epsilon']}" if row.get("epsilon") else "")
-            rows.append([label, duration(ns["uniform"]["p50"]), duration(ns["uniform"]["p99"]),
-                         duration(ns["zipf"]["p50"]), duration(ns["misses_only"]["p50"]),
-                         size(row["resident_bytes"]), size(row["serialized_bytes"]),
-                         "" if row["segments"] is None else number(row["segments"]),
-                         "" if row["proven_error"] is None else number(row["proven_error"]),
-                         duration(row["build_milliseconds"] * 1e6)])
+            rows.append(
+                [
+                    label,
+                    duration(ns["uniform"]["p50"]),
+                    duration(ns["uniform"]["p99"]),
+                    duration(ns["zipf"]["p50"]),
+                    duration(ns["misses_only"]["p50"]),
+                    size(row["resident_bytes"]),
+                    "—" if row["backend"].startswith("dict-") else size(row["serialized_bytes"]),
+                    "" if row["segments"] is None else number(row["segments"]),
+                    "" if row["proven_error"] is None else number(row["proven_error"]),
+                    duration(row["build_milliseconds"] * 1e6),
+                ]
+            )
         return table(["Structure", "p50 uniform", "p99 uniform", "p50 skewed", "p50 miss",
                       "Resident", "Serialized", "Segments", "Proven error", "Build"],
                      rows, "lrrrrrrrrr")
@@ -349,12 +357,25 @@ class Evidence:
             # Spaces let a long structure name wrap inside its table cell.
             label = row["backend"].replace("-", " ") + (
                 f", ε = {row['epsilon']}" if row.get("epsilon") else "")
-            rows.append([label, duration(ns["uniform"]["p50"]), duration(ns["uniform"]["p99"]),
-                         duration(ns["misses_only"]["p50"]), size(row["serialized_bytes"]),
-                         "" if row["segments"] is None else number(row["segments"]),
-                         "" if row["proven_error"] is None else number(row["proven_error"])])
-        return table(["Structure", "p50", "p99", "p50 miss", "Serialized", "Segments",
-                      "Proven error"], rows, "lrrrrrr")
+            size_field = (
+                "resident_bytes" if row["backend"].startswith("dict-") else "serialized_bytes"
+            )
+            rows.append(
+                [
+                    label,
+                    duration(ns["uniform"]["p50"]),
+                    duration(ns["uniform"]["p99"]),
+                    duration(ns["misses_only"]["p50"]),
+                    size(row[size_field]),
+                    "" if row["segments"] is None else number(row["segments"]),
+                    "" if row["proven_error"] is None else number(row["proven_error"]),
+                ]
+            )
+        return table(
+            ["Structure", "p50", "p99", "p50 miss", "Index size", "Segments", "Proven error"],
+            rows,
+            "lrrrrrr",
+        )
 
     def geometry_table_compact(self) -> str:
         rows = [[g["population"], number(g["keys"]), number(g["uniform_rank_residual"]["max"]),
@@ -372,9 +393,19 @@ class Evidence:
                  duration(row["bloom"]["probe_nanoseconds"]["p50"]),
                  duration(row["miss_nanoseconds"]["in_memory_dictionary"]["p50"])]
                 for row in self.d["filters"]["rows"] if row["bits_per_key"] == 10]
-        return table(["Population", "Negatives", "AUC", "Bloom rate",
-                      "Prefix-score rate", "Bloom probe", "Dictionary miss"],
-                     rows, "llrrrrr")
+        return table(
+            [
+                "Population",
+                "Negatives",
+                "Train AUC",
+                "Bloom rate",
+                "Prefix-score rate",
+                "Bloom probe",
+                "Dictionary miss",
+            ],
+            rows,
+            "llrrrrr",
+        )
 
     def sidecar_table_compact(self) -> str:
         rows = [[row["algorithm"], size(row["sidecar_bytes"]),
@@ -417,9 +448,23 @@ class Evidence:
                          duration(miss["in_memory_dictionary"]["p50"]),
                          duration(miss["mapped_file_sorted"]["p50"]),
                          duration(miss["bloom_then_mapped_file"]["p50"])])
-        return table(["Population", "Negatives", "Bits per key", "Score AUC", "Bloom target",
-                      "Bloom observed", "Prefix-score observed", "Bloom probe", "Dictionary miss",
-                      "Mapped-file miss", "Bloom then mapped file"], rows, "llrrrrrrrrr")
+        return table(
+            [
+                "Population",
+                "Negatives",
+                "Bits per key",
+                "Train AUC",
+                "Bloom target",
+                "Bloom observed",
+                "Prefix-score observed",
+                "Bloom probe",
+                "Dictionary miss",
+                "Mapped-file miss",
+                "Bloom then mapped file",
+            ],
+            rows,
+            "llrrrrrrrrr",
+        )
 
     def sidecar_table(self) -> str:
         rows = [[row["algorithm"], size(row["sidecar_bytes"]), number(row["segments"]),
@@ -597,11 +642,21 @@ def tradeoff_figure(e: Evidence) -> str:
     sizes = (e.registry_size, e.research_size)
     values = []
     for keys in sizes:
-        values.append({
-            row["backend"]: (row["serialized_bytes"] / keys, row["nanoseconds"]["uniform"]["p99"])
-            for row in e.comparison[("derived", keys)]["backends"]
-            if row.get("epsilon") in (None, MODEL_EPSILON)
-        })
+        values.append(
+            {
+                row["backend"]: (
+                    row[
+                        "resident_bytes"
+                        if row["backend"].startswith("dict-")
+                        else "serialized_bytes"
+                    ]
+                    / keys,
+                    row["nanoseconds"]["uniform"]["p99"],
+                )
+                for row in e.comparison[("derived", keys)]["backends"]
+                if row.get("epsilon") in (None, MODEL_EPSILON)
+            }
+        )
     names = list(dict.fromkeys(name for panel in values for name in panel))
     size_max = math.ceil(max(size for panel in values for size, _ in panel.values()) / 32) * 32
     time_max = math.ceil(max(ns for panel in values for _, ns in panel.values()) / 500) * 500
@@ -643,13 +698,26 @@ def tradeoff_figure(e: Evidence) -> str:
                 body += _text(end + 9, y + 6, label, 16, color)
     body += _text(36, bottom + 32, f"Red: shipped hex dictionary. Rank models use ε = {MODEL_EPSILON} positions. "
                   "Dash: unmeasured.", 18, MUTED)
-    body += _text(36, bottom + 60, "Latencies are medians of the runs’ p99 values. Sizes describe serialized representations.",
-                  18, MUTED)
+    body += _text(
+        36,
+        bottom + 60,
+        "Sizes are resident for dictionaries and serialized for other structures.",
+        18,
+        MUTED,
+    )
+    body += _text(36, bottom + 86, "Latencies are medians of the runs’ p99 values.", 18, MUTED)
     listing = "; ".join(f"{number(keys)} keys: " + ", ".join(
         f"{name}, {size:.2f} bytes per key and {number(ns)} nanoseconds"
         for name, (size, ns) in panel.items()) for keys, panel in zip(sizes, values, strict=True))
-    return _svg(1120, bottom + 81, title, "Two panels on common scales compare serialized bytes per "
-                "key and tail latency for exact lookup structures. " + listing + ".", body)
+    return _svg(
+        1120,
+        bottom + 108,
+        title,
+        "Two panels on common scales compare bytes per key "
+        "and tail latency for exact lookup structures. Dictionary sizes are resident bytes "
+        "per key. Other sizes are serialized bytes per key. " + listing + ".",
+        body,
+    )
 
 
 def authority_figure() -> str:
@@ -713,7 +781,7 @@ Generated by `scripts/generate_lookup_evidence.py` from `experiments/lookup/evid
 | Cache policy | {d['cache_policy']} |
 | Wall time | {d['wall_seconds']} s |
 
-These are unprofiled observations from one machine and one interpreter. Each timed probe's result is asserted against the dictionary oracle. Sub-microsecond values are quantized by the clock resolution. Nothing here is a service-level claim. Rerun with `python -m experiments.lookup.run --profile full` from a clean checkout.
+These are unprofiled observations from one machine and one interpreter. Lookup probes with a dictionary oracle are checked against that oracle. Harbor graph and reused CLI timings use operation-specific checks. Sub-microsecond values are quantized by the clock resolution. Nothing here is a service-level claim. Rerun with `python -m experiments.lookup.run --profile full` from a clean checkout.
 
 ## Workloads
 
@@ -749,7 +817,7 @@ The residual is the distance between a key's true rank and `floor(key * n / 2^12
 
 ## Structures on {t['registry_size']} keys
 
-Across {t['replicates']} full runs (`experiments/lookup/evidence/replicates.json`), no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. At {t['research_size']} keys {t['research_order']}. The tables below are the last run.
+The {t["replicates"]} full runs recorded in `experiments/lookup/evidence/replicates.json` span the historical commits {t["replicate_commits"]} on macOS with CPython {t["python"]}. This series is a pre-1.0.0 baseline. The tables below use the final run at `{t["source_commit"]}`. Across the series, no structure beat the integer-keyed dictionary on median or p99 latency for any registry-size population. At {t["research_size"]} keys {t["research_order"]}.
 
 ### Derived values
 
@@ -777,7 +845,7 @@ Across {t['replicates']} full runs (`experiments/lookup/evidence/replicates.json
 
 {e.filter_table()}
 
-"Score AUC" is the area under the ROC curve of the prefix-density score on training negatives. Values at or below 0.5 mean the score carries no signal. False-positive rates are observed on held-out negatives.
+"Train AUC" is the area under the ROC curve of the prefix-density score on the training-negative split. Values at or below 0.5 indicate no useful discrimination in the intended score direction. Observed false-positive rates, probe latency, and miss latency use held-out negatives.
 
 ## Sidecar
 
