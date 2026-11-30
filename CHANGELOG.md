@@ -1,6 +1,6 @@
 # CallSigner release notes
 
-## 1.0.0 candidate
+## 1.0.0
 
 The distribution, `callsigner.__version__`, and `callsigner --version` report
 `1.0.0`. The [Python API](docs/python-api.md) and [CLI](docs/cli.md) describe
@@ -9,6 +9,8 @@ requires Python 3.12 or newer and `jsonschema>=4.25.1,<5` for snapshot admission
 First-party CallSigner code and documentation are available under the
 [MIT License](LICENSE). The wheel and source archive include the license
 and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+The [paper edition](docs/manuscript-build.md) is 1.0.0, dated 2026-11-29.
 
 ### Migrating from 0.1.0
 
