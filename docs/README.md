@@ -10,4 +10,4 @@
 - [MIT License for first-party code and documentation](../LICENSE) and
   [third-party notices](../THIRD_PARTY_NOTICES.md)
 - [Figure source and regeneration](figures/README.md)
-- [Manuscript abstract](../manuscript/00_abstract.md) and [pinned build](manuscript-build.md)
+- [Manuscript guide](manuscript/README.md), [abstract](../manuscript/00_abstract.md), and [pinned build](manuscript-build.md)

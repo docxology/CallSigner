@@ -1,6 +1,6 @@
 # Build the CallSigner manuscript
 
-The paper presents the codec, information bounds, registry, and graph method. Its Harbor case follows an executable project across tasks, documents, and entities. Source sections and bibliography live in `manuscript/`.
+The paper presents the codec, information bounds, registry, and graph method. Its Harbor case follows an executable project across tasks, documents, and entities. The [manuscript guide](manuscript/README.md) links the native sections, edition configuration and bibliography.
 
 The manuscript has no dependency on the template at codec runtime. Rendering uses the supported combined PDF and HTML APIs from a separately selected, clean `docxology/template` scratch worktree. Do not modify or reset a canonical template checkout to obtain a rendering environment. Use a reviewed Git worktree and pin the exact template commit. The producer creates a bounded disposable project under that scratch worktree's explicitly Git-ignored `projects/working/` lane, copies the manuscript inputs independently, and uses the template's conventional project layout. It does not modify tracked template files or the canonical template checkout. Source rendering fails when either worktree is dirty, an expected commit differs, a required dependency is missing, a supplied report has the wrong source commit, or source changes during the build.
 
