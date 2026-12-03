@@ -1,6 +1,6 @@
 # When a code helps `(SCOPE)` {#scope-and-contribution}
 
-A code copied from a catalogue into a review note can still be used after the note leaves the catalogue. Each reader looks it up against their own copy of the project files. One copy may have the document record and its links. Another may have only the record ID. A third may lack the registry entry for that code.
+A code copied from a catalogue into a review note can still be used after the note leaves the catalogue. Each reader looks it up against their own copy of the project files. One copy may have the document record and its links. Another may have only the record ID. A third may lack the registry entry for that code. [@fig:graphical-handoff] shows the files and expected digests a sender can provide for a lookup.
 
 CallSigner uses a UUIDv7 for record identity and a SHA-256 digest for snapshot identity. An envelope carries a scoped value derived from the UUID. The selected registry binds that value back to the UUID, and a project graph adds typed relations keyed by the UUID. These roles draw on different standards for identifiers, hash names, and canonical representation. The snapshot format uses the project-specific normalization in [@def:canonical-snapshot]. [@rfc9562; @rfc6920; @rfc8785]
 

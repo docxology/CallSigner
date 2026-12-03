@@ -27,6 +27,7 @@ class Heading(NamedTuple):
 # Keep the original HTML fragments and identity paths when wording changes.
 HEADINGS = (
     Heading("00_graphical_abstract.md", "GRAPHICAL", "graphical-abstract", "Graphical abstract"),
+    Heading("00_graphical_handoff.md", "FILES", "what-to-send-for-offline-lookup", "What to send for offline lookup"),
     Heading("00_graphical_verification.md", "MATRIX", "portfolio-comparison-and-export",
             "Portfolio comparison and export", "Same code, three results"),
     Heading("00_abstract.md", "ABSTRACT", "abstract", "Abstract"),

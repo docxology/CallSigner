@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-labelledby="title description">
+<title id="title">What to send for offline lookup</title>
+<desc id="description">Send the Harbor inspection code cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg with matching registry.json and graph.json files and the lookup time 2026-11-17T12:00:00Z. Obtain the full expected canonical SHA-256 hashes from a trusted source: registry 7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b, graph 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756. The secret seed stays with its issuer. After checking the files, the recipient can look up Inspect the landing and follow its links to Field checklist and Field team offline. The code alone reveals the scope and value. Check the sender separately.</desc>
+<rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
+<text x="40" y="90" fill="#252b33" font-family="DejaVu Serif, serif" font-size="56" font-weight="750">What to send for offline lookup</text>
+<text x="42" y="141" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="500">The Harbor inspection uses a code, two files, and a lookup time.</text>
+<path d="M42 175H1078" stroke="#594075" stroke-width="3"/>
+<text x="42" y="221" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">SENDER</text>
+<text x="499" y="221" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">The secret seed stays with its issuer.</text>
+<rect x="42" y="246" width="1036" height="125" fill="#f2ecf7" stroke="none"/>
+<text x="64" y="292" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Paste this code into the inspection note</text>
+<text id="handoff-envelope" x="64" y="342" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<text x="42" y="419" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Provide these matching files</text>
+<path d="M42 444H553" stroke="#b7a6c9" stroke-width="1"/>
+<text id="handoff-registry-file" x="42" y="491" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="35" font-weight="750">registry.json</text>
+<text x="42" y="531" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Finds the record ID and callsign</text>
+<text x="42" y="571" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Canonical SHA-256 prefix</text>
+<text id="handoff-registry-prefix" x="42" y="611" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">7c9652fef694</text>
+<path d="M567 444H1078" stroke="#b7a6c9" stroke-width="1"/>
+<text id="handoff-graph-file" x="567" y="491" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="35" font-weight="750">graph.json</text>
+<text x="567" y="531" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Gives task titles and links</text>
+<text x="567" y="571" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Canonical SHA-256 prefix</text>
+<text id="handoff-graph-prefix" x="567" y="611" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">3e9577aa550a</text>
+<text x="42" y="660" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Obtain both full expected hashes from a trusted source.</text>
+<path d="M42 683H1078" stroke="#b7a6c9" stroke-width="1"/>
+<text x="42" y="728" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">LOOKUP TIME</text>
+<text id="handoff-as-of" x="245" y="728" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">2026-11-17T12:00:00Z</text>
+<path d="M60 752V807m-9 -14 9 14 9-14" fill="none" stroke="#594075" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="790" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">RECIPIENT  /  CHECK BOTH FILES AND LOOK UP THE CODE</text>
+<text id="handoff-task-title" x="88" y="857" fill="#252b33" font-family="DejaVu Serif, serif" font-size="54" font-weight="750">Inspect the landing</text>
+<text x="89" y="898" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Checklist</text>
+<text id="handoff-checklist" x="89" y="935" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="750">Field checklist</text>
+<text x="475" y="898" fill="#594075" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Assigned team</text>
+<text id="handoff-team" x="475" y="935" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="750">Field team</text>
+<path d="M42 957H1078" stroke="#b7a6c9" stroke-width="1"/>
+<text x="42" y="997" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Code alone gives the scope and value. Check the sender separately.</text>
+</svg>

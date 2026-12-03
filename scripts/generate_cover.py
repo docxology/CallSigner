@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the cover and three manuscript plates from checked inputs."""
+"""Regenerate the cover and four manuscript plates from checked inputs."""
 
 from __future__ import annotations
 
@@ -26,6 +26,9 @@ BLUE_LINE = "#96a8c8"
 OCHRE = "#75431f"
 OCHRE_PAPER = "#faf5e9"
 OCHRE_LINE = "#b09578"
+PLUM = "#594075"
+PLUM_PAPER = "#f2ecf7"
+PLUM_LINE = "#b7a6c9"
 
 
 def text(x, y, value, *, size=24, color=INK, weight=500, face="sans", label=None):
@@ -119,7 +122,7 @@ def abstract_svg(codes, records):
     title = "What the inspection code returns"
     content = [
         text(40, 93, title, size=53, weight=750),
-        text(42, 147, "The same code gives the teammate more detail as files are added.", size=29),
+        text(42, 147, "Start with the code. Add the registry, then its matching graph.", size=29),
         box(40, 187, 1040, 124, TEAL),
         text(65, 227, "FROM THE FIELD NOTE", size=23, color=WHITE, weight=750),
         text(65, 281, envelope, size=32, color=WHITE, face="mono", label="abstract-envelope"),
@@ -149,7 +152,7 @@ def abstract_svg(codes, records):
         text(499, 881, "Assigned to", size=25, color=TEAL),
         text(683, 881, team, size=30, weight=750, label="abstract-assigned-to"),
         box(40, 926, 1040, 72, TEAL_PAPER),
-        text(64, 971, "Use files whose hashes you trust. Check the sender separately.", size=23),
+        text(64, 971, "The graph gives the checklist title. Read the checklist in its own file.", size=23),
     ])
     return svg(
         1034, title,
@@ -157,6 +160,61 @@ def abstract_svg(codes, records):
         "128-bit value. At the selected evaluation time, the pinned registry adds the INSPECT callsign "
         f"and UUID {inspect['canonical_id']}. The matching graph identifies the task {task['title']}, "
         f"its {checklist}, and the assigned {team}. The application separately authenticates the sender.",
+        content,
+    )
+
+
+def handoff_svg(fixture, records):
+    codes = fixture["codes"]
+    task, checklist, team = inspection_links(codes, records)
+    envelope = codes["INSPECT"]["surfaces"]["b"]
+    title = "What to send for offline lookup"
+    content = [
+        text(40, 90, title, size=56, weight=750, face="serif"),
+        text(42, 141, "The Harbor inspection uses a code, two files, and a lookup time.", size=27),
+        rule(42, 175, 1078, color=PLUM, width=3),
+        text(42, 221, "SENDER", size=24, color=PLUM, weight=750),
+        text(499, 221, "The secret seed stays with its issuer.", size=25, color=PLUM),
+        box(42, 246, 1036, 125, PLUM_PAPER),
+        text(64, 292, "Paste this code into the inspection note", size=28, weight=750),
+        text(64, 342, envelope, size=31, face="mono", label="handoff-envelope"),
+        text(42, 419, "Provide these matching files", size=29, weight=750),
+    ]
+    for x, name, role, kind in (
+        (42, "registry.json", "Finds the record ID and callsign", "registry"),
+        (567, "graph.json", "Gives task titles and links", "graph"),
+    ):
+        digest = fixture[f"{kind}_sha256"]
+        content.extend([
+            rule(x, 444, x + 511, color=PLUM_LINE, width=1),
+            text(x, 491, name, size=35, weight=750, face="mono", label=f"handoff-{kind}-file"),
+            text(x, 531, role, size=24, color=GRAY_TEXT),
+            text(x, 571, "Canonical SHA-256 prefix", size=22, color=PLUM, weight=750),
+            text(x, 611, digest[:12], size=27, face="mono", label=f"handoff-{kind}-prefix"),
+        ])
+    content.extend([
+        text(42, 660, "Obtain both full expected hashes from a trusted source.", size=25),
+        rule(42, 683, 1078, color=PLUM_LINE, width=1),
+        text(42, 728, "LOOKUP TIME", size=22, color=PLUM, weight=750),
+        text(245, 728, fixture["at"], size=27, face="mono", label="handoff-as-of"),
+        arrow("M60 752V807m-9 -14 9 14 9-14", color=PLUM),
+        text(88, 790, "RECIPIENT  /  CHECK BOTH FILES AND LOOK UP THE CODE", size=22, color=PLUM, weight=750),
+        text(88, 857, task["title"], size=54, weight=750, face="serif", label="handoff-task-title"),
+        text(89, 898, "Checklist", size=21, color=PLUM),
+        text(89, 935, checklist, size=31, weight=750, label="handoff-checklist"),
+        text(475, 898, "Assigned team", size=21, color=PLUM),
+        text(475, 935, team, size=31, weight=750, label="handoff-team"),
+        rule(42, 957, 1078, color=PLUM_LINE, width=1),
+        text(42, 997, "Code alone gives the scope and value. Check the sender separately.", size=23),
+    ])
+    return svg(
+        1040, title,
+        f"Send the Harbor inspection code {envelope} with matching registry.json and graph.json "
+        f"files and the lookup time {fixture['at']}. Obtain the full expected canonical SHA-256 "
+        f"hashes from a trusted source: registry {fixture['registry_sha256']}, graph "
+        f"{fixture['graph_sha256']}. The secret seed stays with its issuer. After checking the "
+        f"files, the recipient can look up {task['title']} and follow its links to {checklist} "
+        f"and {team} offline. The code alone reveals the scope and value. Check the sender separately.",
         content,
     )
 
@@ -195,7 +253,8 @@ def harbor_svg(codes, evidence, records):
         arrow("M64 609V690m-9 -14 9 14 9-14", color=OCHRE),
         text(91, 657, "cites", size=23, color=OCHRE, weight=750),
         rule(54, 905, 1066, color=OCHRE_LINE, width=1),
-        text(55, 950, "The same sentence appears in both selected document revisions.", size=27),
+        text(55, 945, "Follow the guide’s link to checklist section 1.", size=26),
+        text(55, 983, "Check that both exact files contain the quoted line.", size=26),
     ])
     return svg(
         1053, title,
@@ -227,7 +286,7 @@ def portfolio_svg(codes, report, records):
         "record. The smaller Field registry and its bound graph have no matching binding for the code.",
         [
             text(39, 104, title, size=54, weight=750, face="serif"),
-            text(41, 160, "Try the same publication code with three sets of local files.", size=29),
+            text(41, 160, "One publication code and one lookup time. Only the files change.", size=28),
             box(40, 194, 1040, 127, BLUE_PAPER),
             text(62, 237, "PUBLICATION CODE  /  PUBLISH", size=23, color=BLUE, weight=750),
             text(62, 294, envelope, size=31, face="mono", label="portfolio-envelope"),
@@ -244,6 +303,7 @@ def portfolio_svg(codes, report, records):
             rule(40, 619, 1080, color=BLUE_LINE, width=1),
             text(40, 682, "Smaller graph", size=36, weight=750),
             text(40, 726, "Full registry and Field graph", size=24, color=GRAY_TEXT),
+            text(40, 766, "Publication task missing from graph", size=19, color=GRAY_TEXT),
             text(450, 682, "UUID and callsign", size=37, weight=750, label="portfolio-graph-only-result"),
             text(450, 727, "PUBLISH", size=25, color=BLUE, weight=750, label="portfolio-graph-only-callsign"),
             text(450, 769, publish["canonical_id"], size=25, face="mono", label="portfolio-graph-only-uuid"),
@@ -266,13 +326,15 @@ def main() -> int:
     def read(path):
         return json.loads((ROOT / path).read_bytes())
 
-    codes = read("examples/project/codes.json")["codes"]
+    fixture = read("examples/project/codes.json")
+    codes = fixture["codes"]
     graph = read("examples/project/graph.json")
     records = {record["canonical_id"]: record for record in graph["records"]}
     citation = read("examples/project/citation-evidence.json")
     figures = {
         "cover": overview_svg(codes, records),
         "graphical-abstract": abstract_svg(codes, records),
+        "graphical-handoff": handoff_svg(fixture, records),
         "graphical-case": harbor_svg(codes, citation, records),
         "graphical-verification": portfolio_svg(codes, read("examples/portfolios/results.json"), records),
     }
