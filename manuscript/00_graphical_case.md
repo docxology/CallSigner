@@ -1,8 +1,8 @@
 # Worked example: Harbor Access Survey `(CASE)` {#worked-example-harbor-access-survey}
 
-This fictional fixture applies [typed graph lookup](#typed-graph-resolution) and [citation evidence](#citation-evidence-method) to the same project. The [walkthrough](#worked-example-and-typed-project-context) gives the selected files, commands, and expected results.
+In this fictional project, a field team uses [typed graph lookup](#typed-graph-resolution) to find its inspection checklist. A publication reviewer then checks a quoted instruction against the [exact cited revision](#citation-evidence-method). The [walkthrough](#worked-example-and-typed-project-context) gives the files, commands, and expected results.
 
-![At the fixture instant, the full Harbor pair resolves INSPECT to the inspection task and its UUID. The graph shows its checklist and assigned team, and the publication task's two document inputs. The citation audit checks the two selected revisions and the tide-stage quotation from Field checklist section 1 in Access guide section 2.](../output/figures/graphical-case.png){#fig:graphical-case width=96% height=68%}
+![The INSPECT reference resolves to the inspection task and its UUID. The graph identifies the checklist the task uses and the team assigned to it. Before publishing the Access guide, a reviewer checks the quotation about the tide stage against Field checklist section 1, using the exact revisions identified by their SHA-256 digests.](../output/figures/graphical-case.png){#fig:graphical-case width=96% height=68%}
 
 ```{=latex}
 \clearpage
