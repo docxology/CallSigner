@@ -17,7 +17,9 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OPENING_ARTWORK = {"cover", "graphical-abstract", "graphical-verification", "graphical-case"}
+NARRATIVE_ARTWORK = {
+    "cover", "graphical-abstract", "graphical-handoff", "graphical-verification", "graphical-field-copy", "graphical-case",
+}
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SPEC = importlib.util.spec_from_file_location("callsigner_manuscript_build", ROOT / "scripts/render_manuscript.py")
 assert SPEC is not None and SPEC.loader is not None
@@ -44,7 +46,7 @@ def test_committed_manuscript_preflight_is_complete() -> None:
         assert result["cover_doi"] == {"name": None, "label": publication.get("doi_status", "Not assigned"), "url": None}
     assert metadata["paper"]["title"] == "CallSigner for Offline Task and Document Lookup"
     for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
-        if diagram.stem in OPENING_ARTWORK:
+        if diagram.stem in NARRATIVE_ARTWORK:
             continue  # The cover and narrative plates have individual palettes.
         for digits in re.findall(r"(?<![\w-])#([0-9a-fA-F]{6})(?![\w-])", diagram.read_text()):
             red, green, blue = (int(digits[index:index + 2], 16) for index in (0, 2, 4))
@@ -61,18 +63,20 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert result["numbering"]["labels"][RENDER.GRAPHICAL_ABSTRACT_LABEL]["number"] == "1"
     assert [(plate["label"], plate["number"]) for plate in result["frontmatter"]] == [
         ("fig:graphical-abstract", "1"),
-        ("fig:graphical-verification", "2"),
+        ("fig:graphical-handoff", "2"),
+        ("fig:graphical-verification", "3"),
     ]
     start = RENDER.SECTIONS.index("07_discussion.md")
     assert RENDER.SECTIONS[start:start + 4] == (
         "07_discussion.md", "00_graphical_case.md", "04_project_case.md", "08_supplement.md",
     )
-    assert int(result["numbering"]["labels"]["fig:graphical-case"]["number"]) > 2
-    assert RENDER.WEB_OPENING_IDS == ("paper-cover", "paper-frontmatter-1", "paper-frontmatter-2", "TOC")
+    assert result["numbering"]["labels"]["fig:graphical-field-copy"]["section"] == "04_portfolios.md"
+    assert int(result["numbering"]["labels"]["fig:graphical-case"]["number"]) > 3
+    assert RENDER.WEB_OPENING_IDS == ("paper-cover", "paper-frontmatter-1", "paper-frontmatter-2", "paper-frontmatter-3", "TOC")
 
 
-def test_opening_artwork_has_local_labeled_svg_sources() -> None:
-    for name in sorted(OPENING_ARTWORK):
+def test_narrative_artwork_has_local_labeled_svg_sources() -> None:
+    for name in sorted(NARRATIVE_ARTWORK):
         svg = ET.parse(ROOT / "docs/figures" / f"{name}.svg").getroot()
         assert svg.attrib["role"] == "img"
         title, description = (svg.find(SVG_NS + tag) for tag in ("title", "desc"))
@@ -90,6 +94,45 @@ def test_opening_artwork_has_local_labeled_svg_sources() -> None:
 def artwork_labels(name: str) -> dict[str, str | None]:
     figure = ET.parse(ROOT / "docs/figures" / f"{name}.svg")
     return {node.attrib["id"]: node.text for node in figure.iter(SVG_NS + "text") if "id" in node.attrib}
+
+
+def test_handoff_plate_identifies_the_exact_harbor_files_and_time() -> None:
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+    labels = artwork_labels("graphical-handoff")
+    assert labels["handoff-envelope"] == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+    assert labels["handoff-as-of"] == fixture["at"]
+    figure = ET.parse(ROOT / "docs/figures/graphical-handoff.svg")
+    description = figure.findtext(SVG_NS + "desc") or ""
+    for kind in ("registry", "graph"):
+        digest = fixture[f"{kind}_sha256"]
+        assert labels[f"handoff-{kind}-file"] == f"{kind}.json"
+        assert labels[f"handoff-{kind}-prefix"] == digest[:12]
+        assert digest in description
+
+
+def test_field_copy_plate_agrees_with_checked_harbor_rosters() -> None:
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+    graph = json.loads((ROOT / "examples/project/graph.json").read_bytes())
+    titles = {record["canonical_id"]: record["title"] for record in graph["records"]}
+    replay = json.loads((ROOT / "examples/portfolios/results.json").read_bytes())["portfolios"]
+    labels = artwork_labels("graphical-field-copy")
+    assert labels["field-copy-variant"] == "Field paired copy"
+    for view, bundle in (("full", "full"), ("field", "paired")):
+        count = replay[view]["bundles"][bundle]["registry_entries"]
+        assert labels[f"{view}-record-count"] == f'{len(replay[view]["visible_records"])} records'
+        assert labels[f"{view}-binding-count"] == f"{count} registry entries"
+    retained = set(replay["field"]["visible_records"])
+    omitted = set(replay["full"]["visible_records"]) - retained
+    for prefix, callsigns in (("node", retained), ("excluded", omitted)):
+        for callsign in callsigns:
+            identity = fixture["codes"][callsign]["canonical_id"]
+            assert labels[f"{prefix}-{callsign.lower()}"] == titles[identity]
+    figure = ET.parse(ROOT / "docs/figures/graphical-field-copy.svg")
+    edges = {
+        (node.attrib["data-from"], node.attrib["data-relation"], node.attrib["data-to"])
+        for node in figure.iter(SVG_NS + "g") if "data-relation" in node.attrib
+    }
+    assert edges == {tuple(edge) for edge in replay["field"]["edges"] if edge[1] != "contains"}
 
 
 def test_comparison_and_citation_plates_show_checked_harbor_results() -> None:
@@ -124,7 +167,7 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     assert RENDER.cover_example(data) == example
     links = RENDER.cover_example_html(example)
     assert re.findall(r'href="([^"]+)"', links) == [
-        "#graphical-abstract", "#portfolio-comparison-and-export", "#TOC", "assets/paper-cover.png",
+        "#graphical-abstract", "#what-to-send-for-offline-lookup", "#portfolio-comparison-and-export", "#TOC", "assets/paper-cover.png",
         "#worked-example-harbor-access-survey", "#supplement-workshop", "#supplement-archive",
         "#supplement-seedbank", "reading-demo.html", "heading-index.html", "#" + leak["anchor"],
     ]

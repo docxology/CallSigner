@@ -1,8 +1,10 @@
 # Portfolio closure and comparisons across views `(PORTFOLIO)` {#callsign-portfolios}
 
-A portfolio starts with an admitted registry and graph, a focal project, and the direct members requested for a handoff. Following their outgoing dependencies determines the smallest retained roster. A separate packaging decision determines which UUID bindings travel with that roster. Record the two snapshot pins for each packaged view and choose a common evaluation instant.
+The Field team needs the landing inspection. Start with the INSPECT task and follow its links to the checklist and the assigned team. The Field copy keeps those records and the Harbor project record. The other three records stay in the full copy. [@fig:graphical-field-copy] shows how the four retained records fit together.
 
-To compare selections, hold the query envelopes fixed and put the selected pairs in columns. Read each result in the context of its column. A graph-only selection can preserve a UUID binding when it omits the typed record. Export the matrix for inspection, then verify the exact output pair against the digests approved for the handoff. The worked example at the end of this chapter applies the workflow to one project.
+![Starting with Inspect the landing keeps two records it links to, the Field checklist and Field team. The Harbor project record lists the retained members. The guide, its publication task, and the Review desk stay in the full copy. The Field paired files carry four graph records and four registry entries, compared with seven of each in the full files.](../output/figures/graphical-field-copy.png){#fig:graphical-field-copy width=96%}
+
+A smaller graph can go with either the full registry or a registry restricted to the same records. With the full registry, readers can still get a UUID and callsign for a task outside the smaller graph. [@fig:graphical-verification] compares that result with the Field paired files. Use the expected digests for each pair and one evaluation time when you compare the same code across file sets.
 
 ## Smallest roster preserving dependencies `(CLOSURE/yuyt)` {#construct-a-complete-handoff-from-requested-members}
 

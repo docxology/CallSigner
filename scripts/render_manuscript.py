@@ -36,6 +36,7 @@ GRAPHICAL_ABSTRACT = "00_graphical_abstract.md"
 GRAPHICAL_ABSTRACT_LABEL = "fig:graphical-abstract"
 FRONTMATTER = (
     (GRAPHICAL_ABSTRACT, GRAPHICAL_ABSTRACT_LABEL),
+    ("00_graphical_handoff.md", "fig:graphical-handoff"),
     ("00_graphical_verification.md", "fig:graphical-verification"),
 )
 COVER_ASSET = "manuscript/figures/cover.png"
@@ -263,7 +264,7 @@ def numbering_inventory(
     ordinary_descendant(manuscript, figure_dir)
     inventory = {f"manuscript/figures/{path.name}" for path in figure_dir.iterdir()} if figure_dir.is_dir() else set()
     admitted = assets | ({cover_asset} if cover_asset else set()) | evidence_assets
-    if cover_asset in assets or assets & evidence_assets or admitted != inventory or len(admitted) > 32:
+    if cover_asset in assets or assets & evidence_assets or admitted != inventory or len(admitted) > 34:
         raise BuildError("figure inventory differs from the bounded set of named manuscript images")
     return {"labels": labels, "references": {name: sorted(keys) for name, keys in references.items()},
             "assets": sorted(assets)}, citations
@@ -344,6 +345,7 @@ def cover_example_html(example: dict[str, str]) -> str:
     return (
         '<p class="paper-cover-example" id="paper-opening-links">'
         '<a href="#graphical-abstract">How the code works</a> · '
+        '<a href="#what-to-send-for-offline-lookup">What to send</a> · '
         '<a href="#portfolio-comparison-and-export">Compare three results</a> · '
         '<a href="#TOC">Contents</a> · '
         f'<a href="{COVER_WEB_PATH}">Enlarge cover</a></p>'
@@ -364,7 +366,7 @@ def check_frontmatter(
 ) -> list[dict[str, str]]:
     """Admit the same ordered single-figure plates as the pinned native template."""
     if paper.get("frontmatter") != [name for name, _ in FRONTMATTER]:
-        raise BuildError("paper.frontmatter must declare the graphical abstract and portfolio plates in order")
+        raise BuildError("paper.frontmatter must declare the lookup, handoff, and comparison plates in order")
     plates = []
     for number, (section, label) in enumerate(FRONTMATTER, 1):
         lines = sections[section].rstrip().splitlines()
@@ -832,7 +834,7 @@ def validate_derivatives(pdf: Path, html: Path, tools: dict[str, dict[str, str]]
 def validate_opening(
     root: Path, pdf: Path, html: Path, preflight: dict[str, Any], tools: dict[str, dict[str, str]]
 ) -> dict[str, Any]:
-    """Verify the native cover, two full plates and following contents."""
+    """Verify the native cover, full-page figures, and following contents."""
     web_cover = ordinary_bytes(html.parent / COVER_WEB_PATH, MAX_SOURCE_BYTES)
     parser = _ResourceParser()
     web = ordinary_bytes(html, MAX_DIAGNOSTIC_BYTES).decode("utf-8")

@@ -3,7 +3,7 @@
 <desc id="description">With the field code alone, the reader checks the checksum and gets harbor / epoch 7 and the 128-bit value. At the selected evaluation time, the pinned registry adds the INSPECT callsign and UUID 01a1e6cd-a800-7000-8000-000000000002. The matching graph identifies the task Inspect the landing, its Field checklist, and the assigned Field team. The application separately authenticates the sender.</desc>
 <rect x="0" y="0" width="1120" height="1034" fill="#ffffff" stroke="none"/>
 <text x="40" y="93" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="53" font-weight="750">What the inspection code returns</text>
-<text x="42" y="147" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="500">The same code gives the teammate more detail as files are added.</text>
+<text x="42" y="147" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="500">Start with the code. Add the registry, then its matching graph.</text>
 <rect x="40" y="187" width="1040" height="124" fill="#155c56" stroke="none"/>
 <text x="65" y="227" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">FROM THE FIELD NOTE</text>
 <text id="abstract-envelope" x="65" y="281" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="32" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
@@ -30,5 +30,5 @@
 <text x="499" y="881" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Assigned to</text>
 <text id="abstract-assigned-to" x="683" y="881" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Field team</text>
 <rect x="40" y="926" width="1040" height="72" fill="#e6f3ef" stroke="none"/>
-<text x="64" y="971" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Use files whose hashes you trust. Check the sender separately.</text>
+<text x="64" y="971" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">The graph gives the checklist title. Read the checklist in its own file.</text>
 </svg>
