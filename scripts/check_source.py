@@ -19,6 +19,7 @@ SOURCE_CHECKS = (
     ("examples/portfolios/replay.py", "--check"),
     ("examples/supplement/replay.py", "--check"),
     ("scripts/generate_cover.py", "--check"),
+    ("scripts/generate_field_copy_figure.py", "--check"),
     ("scripts/generate_portfolio_figures.py", "--check"),
     ("scripts/generate_supplement_presentations.py", "--check"),
     ("examples/case_portfolios/replay.py", "workshop", "--check"),

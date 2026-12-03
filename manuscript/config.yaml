@@ -10,6 +10,7 @@
     },
     "frontmatter": [
       "00_graphical_abstract.md",
+      "00_graphical_handoff.md",
       "00_graphical_verification.md"
     ]
   },

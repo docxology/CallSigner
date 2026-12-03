@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "9c510a5095f4c05736145f0f21013ce22b62a386821ba6928bca80e80031ca61",
+  "graph_sha256": "190583152048d6c81792774988776d68b87e97e48917784482e1982538937cf6",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -237,6 +237,15 @@
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
       "title": "Field case with a dependency-closed roster"
+    },
+    "FILES": {
+      "anchor": "what-to-send-for-offline-lookup",
+      "canonical_id": "01a1f640-bc00-7e94-8905-024f75b2033a",
+      "envelope": "cs1:manuscript:1:b:sztux5edjkw8gdg9hmktyszzpc:jrhrz3",
+      "level": 1,
+      "parent": null,
+      "source": "manuscript/00_graphical_handoff.md",
+      "title": "What to send for offline lookup"
     },
     "FLAGS": {
       "anchor": "information-in-the-reported-outcome",
@@ -616,5 +625,5 @@
     "title": "CallSigner manuscript"
   },
   "public_seed_hex": "19a7ab7290c9a4c9bdb8ebf045c34e198fea1c4506ea73b44f316c5f255b24e4",
-  "registry_sha256": "d64682c64782ffcbf6ab06d960ebe2d8d47cdbf5047e20ee758bbfc2f63eb5da"
+  "registry_sha256": "eef77ebf69ce1764ea7b87c757e2869da0d8049dbe7fac557093248fbc18cdaa"
 }

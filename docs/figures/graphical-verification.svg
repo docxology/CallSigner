@@ -3,7 +3,7 @@
 <desc id="description">The same PUBLISH code is checked at 2026-11-17T12:00:00Z with three selections of files. The full registry and graph resolve Publish the access guide. The full registry with the smaller Field graph returns the PUBLISH callsign and UUID 01a1e6cd-a800-7000-8000-000000000003, with no graph record. The smaller Field registry and its bound graph have no matching binding for the code.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
 <text x="39" y="104" fill="#252b33" font-family="DejaVu Serif, serif" font-size="54" font-weight="750">What can the field team look up?</text>
-<text x="41" y="160" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="500">Try the same publication code with three sets of local files.</text>
+<text x="41" y="160" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="500">One publication code and one lookup time. Only the files change.</text>
 <rect x="40" y="194" width="1040" height="127" fill="#eaf0fa" stroke="none"/>
 <text x="62" y="237" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">PUBLICATION CODE  /  PUBLISH</text>
 <text id="portfolio-envelope" x="62" y="294" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="500">cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq</text>
@@ -20,6 +20,7 @@
 <path d="M40 619H1080" stroke="#96a8c8" stroke-width="1"/>
 <text x="40" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">Smaller graph</text>
 <text x="40" y="726" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Full registry and Field graph</text>
+<text x="40" y="766" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Publication task missing from graph</text>
 <text id="portfolio-graph-only-result" x="450" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="37" font-weight="750">UUID and callsign</text>
 <text id="portfolio-graph-only-callsign" x="450" y="727" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">PUBLISH</text>
 <text id="portfolio-graph-only-uuid" x="450" y="769" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">01a1e6cd-a800-7000-8000-000000000003</text>

@@ -24,5 +24,6 @@
 <path d="M64 609V690m-9 -14 9 14 9-14" fill="none" stroke="#75431f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="91" y="657" fill="#75431f" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">cites</text>
 <path d="M54 905H1066" stroke="#b09578" stroke-width="1"/>
-<text x="55" y="950" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="500">The same sentence appears in both selected document revisions.</text>
+<text x="55" y="945" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="500">Follow the guide’s link to checklist section 1.</text>
+<text x="55" y="983" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="500">Check that both exact files contain the quoted line.</text>
 </svg>

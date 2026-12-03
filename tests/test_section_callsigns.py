@@ -25,9 +25,9 @@ def test_all_authored_headings_and_exact_envelopes_match():
     assert forms["heading_index_sha256"] == sha256(built[REPLAY["MANIFEST"]]).hexdigest()
     assert forms["headings"].keys() == headings.keys()
     assert sorted(form["number"] for form in forms["headings"].values()) == list(TOOLS["heading_numbers"]().values())
-    assert len({form["emoji_prefix"] for form in forms["headings"].values()}) == 58
+    assert len({form["emoji_prefix"] for form in forms["headings"].values()}) == 59
     assert forms["headings"]["ABSTRACT"]["emoji_prefix"] == forms["headings"]["CITING"]["emoji_prefix"] == "⚓🔑"
-    assert Counter(heading["level"] for heading in headings.values()) == {1: 17, 2: 50}
+    assert Counter(heading["level"] for heading in headings.values()) == {1: 18, 2: 50}
     assert {record["source"] for record in headings.values()} == {
         f"manuscript/{item.name}" for item in TOOLS["HEADINGS"]
     }
@@ -57,7 +57,7 @@ def test_all_authored_headings_and_exact_envelopes_match():
             assert entry["canonical_id"] == REPLAY["fixture_identity"](entry["source"])
     project = REPLAY["resolve"](manifest["project"]["envelope"])
     assert project["kind"] == "project" and set(project["members"]) == set(headings)
-    assert len(graph.records) == 68
+    assert len(graph.records) == 69
     info = headings["INFO"]
     assert info["envelope"] == "cs1:manuscript:1:b:c345a4qhxihgikggc9nug91gre:6tg0ra"
     assert info["canonical_id"] == "01a1f640-bc00-75a8-be4c-de2a61e25792"
@@ -131,11 +131,11 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
         TOOLS["publish_web_index"](ROOT, tmp_path)
     edition.write_text(start + "\n".join(headings) + end)
     summary = TOOLS["publish_web_index"](ROOT, tmp_path)
-    assert summary["sections"] == 67 and summary["index"] == "heading-index.html"
-    assert (summary["major_sections"], summary["subsections"]) == (17, 50)
+    assert summary["sections"] == 68 and summary["index"] == "heading-index.html"
+    assert (summary["major_sections"], summary["subsections"]) == (18, 50)
     assert 'href="heading-index.html"' in edition.read_text()
     assert 'href="heading-index.html#heading-leak"' in edition.read_text()
-    assert edition.read_text().count('class="heading-form"') == 67
+    assert edition.read_text().count('class="heading-form"') == 68
     assert "<code>(LEAK/whyt)</code>" in edition.read_text()
     assert 'class="heading-reading-number">07.04</span>' in edition.read_text()
     assert 'class="heading-emoji" aria-hidden="true">🎈🌻</span>' in edition.read_text()
@@ -151,7 +151,7 @@ def test_portable_crosswalk_keeps_anchors_hierarchy_and_exact_downloads(tmp_path
     assert 'data-callsign="LEAK" data-level="2" data-parent="INFO"' in index
     assert '<small class="heading-parent">In <a href="index.html#information-' in index
     assert "cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7" in index
-    assert index.count('<summary>Voice and emoji</summary>') == 67
+    assert index.count('<summary>Voice and emoji</summary>') == 68
     assert 'data-surface="e">cs1:manuscript:1:e:🎈🌻' in index
     for name, output in TOOLS["DOWNLOADS"].items():
         assert (tmp_path / "assets" / output).read_bytes() == (FIXTURE / name).read_bytes()
