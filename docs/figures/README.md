@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. Most tec
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | A teammate’s review note carries a reference to the manuscript heading they want checked. The exact LEAK example shows the checked output of the recipient’s offline lookup. |
-| Graphical abstract | The shared reference connects the sender’s issuance to the recipient’s local lookup. The keyed derivation verdict and application identity checks have their own labels. |
-| Portfolio comparison and export | Replay one handoff against three pinned file selections. A ruled table shows what each lookup returns, and the follow-up shows how to verify the exported JSON and PNG pair. |
-| Harbor worked example | Follow a task’s checklist before publishing a quotation. The document ledger identifies both exact revisions and locates the cited text. |
+| Cover | A field note carries the Harbor INSPECT code. Its offline lookup finds the inspection task, checklist, and assigned team. |
+| Graphical abstract | The same INSPECT code reveals its scope and value alone, its identity with a pinned registry, and its task record and links with the bound graph. |
+| Portfolio comparison | The same Harbor PUBLISH code returns a task in the full files, a registry binding in the Field graph-only files, and a registry miss in the Field paired files. |
+| Harbor worked example | The guide quotes a sentence from the checklist. Both exact document references, section headings, and revision hashes appear beside the quotation. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. An outline identifies the first Proquint word and the padding has its own label. |
@@ -27,7 +27,7 @@ The SVGs are editable vector figures with titles and text alternatives. Most tec
 
 The six supplement presentation figures show the checked JSON outcomes with direct labels and the canonical PNG digest prefix. Each SVG describes the selected columns, their typed row counts, and the result of every cell, including the kind of each typed record. The exact `supplement-*.png` replay artifacts retain their original bytes and digests. The labeled `supplement-*-presentation.png` figures are rasterized from separate SVGs. The generator verifies the canonical PNG and JSON bytes against each fixture receipt. Its `--check` mode verifies the deterministic SVG and its recorded presentation PNG digest without invoking a rasterizer. To regenerate the two presentation files together, run `python scripts/generate_supplement_presentations.py` with librsvg and DejaVu fonts available. Use `--rasterizer` to pass an explicit `rsvg-convert` executable. [Supplement replay](../../examples/supplement/README.md) · [Standalone replays](../../examples/case_portfolios/README.md)
 
-Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. Run `python scripts/generate_cover.py` to regenerate the cover and three plates. The worked illustrations use checked heading, reading comparison, and Harbor fixtures. Use `--check` to compare with the checked-in SVGs. The manuscript opens with the cover and two capability plates on PDF pages 1–3. The Harbor plate appears with its worked case.
+Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Regenerate diagram PNGs with librsvg from the repository root. Run `python scripts/generate_cover.py` to regenerate the cover and three plates from the Harbor codes, graph, portfolio replay, and citation sidecar. Use `--check` to compare with the checked-in SVGs. The manuscript opens with the cover, lookup, and file comparison on PDF pages 1–3. The citation plate appears with the Harbor worked case.
 
 ```sh
 for figure in docs/figures/*.svg; do

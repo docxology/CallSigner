@@ -15,7 +15,7 @@
   "license": "MIT",
   "preferred-citation": {
     "type": "report",
-    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
+    "title": "CallSigner for Offline Task and Document Lookup",
     "authors": [
       {
         "family-names": "Friedman",

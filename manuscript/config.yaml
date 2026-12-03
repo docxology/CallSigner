@@ -1,12 +1,12 @@
 {
   "paper": {
-    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
-    "subtitle": "An offline reference protocol for projects, tasks, documents, and teams",
+    "title": "CallSigner for Offline Task and Document Lookup",
+    "subtitle": "Put a code in a note. Find the record in your local files.",
     "version": "1.0.0",
     "date": "auto",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "Share task and document references in notes with CallSigner. In this example, a teammate resolves LEAK to the manuscript heading Disclosure from lookup outcomes using pinned local files."
+      "alt": "A field note carries a CallSigner code. Looking it up in the local Harbor files finds the task Inspect the landing, with links to the Field checklist and the assigned Field team."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
