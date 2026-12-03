@@ -1,6 +1,6 @@
 # Harbor Access Survey
 
-The Harbor Access Survey is a fictional project that coordinates a landing inspection and publishes an access guide. The coordinator needs to find the work, the documents it uses, and the teams responsible. The seven records below are the roster used by the executable examples.
+The Harbor Access Survey is a fictional project that inspects a boat landing, a place on the shore where people board and leave boats, and publishes an access guide. The seven records below identify the jobs, the documents they use, and the teams responsible.
 
 | Kind | Callsign | Role in this project |
 | --- | --- | --- |

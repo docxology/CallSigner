@@ -4,7 +4,7 @@ Harbor Access Survey follows one reference from field inspection to editorial re
 
 ## The Harbor roster and its dependencies `(ROSTER/ewe6)` {#read-the-harbor-handoff}
 
-The Harbor Access Survey is a fictional project with one inspection job and one publication job. The Field team carries out INSPECT at the landing and works from CHECKLIST, a document it authored. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it authored. CHECKLIST supplies the field procedure. GUIDE communicates it to readers and cites the checklist so they can locate its source.
+In the fictional Harbor Access Survey, the Field team inspects a place on the shore where people board and leave boats. The INSPECT task points to CHECKLIST, which the Field team wrote. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it wrote. The checklist supplies the field procedure. The guide cites it so readers can find the source.
 
 `HARBOR` is the callsign for the project record. Under the Full selection its envelope resolves to that record and all six members. An INSPECT envelope selects the task and its links to CHECKLIST and FIELD. A CHECKLIST envelope selects a document record, and a FIELD envelope selects the team entity. These four envelopes all carry namespace `harbor` and epoch `7`, written `harbor/7` here. Field and Review describe smaller handoffs of records in that same scope [@def:callsign-portfolio]. Read the full roster in [@tbl:project-catalog] or follow the directed links in [@fig:project-workflow].
 

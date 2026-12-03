@@ -1,6 +1,6 @@
 # CallSigner
 
-Put a CallSigner code in a note or report so someone else can look up the task or document record in their local files. In the Harbor example, the code finds *Inspect the landing* and shows its links to the Field checklist and assigned team. A separate citation check confirms which checklist revision the Access guide quotes. [Try the Harbor example](examples/project/README.md)
+Put a CallSigner code in a note or report so someone else can look up the task or document record in their local files. In the fictional Harbor survey, the code finds the task *Inspect the landing* and its links to the Field checklist and assigned team. A boat landing is where people board and leave boats. A separate check traces a quotation in the Access guide to the exact checklist revision. [Try the Harbor example](examples/project/README.md)
 
 CallSigner is a Python package and command-line tool. A code carries a scoped value and a transcription checksum. The registry maps the value to a UUID and callsign. Its matching project graph adds the record type, title, and links. You can try the same code with different sets of files before sharing them. [Compare lookup results](docs/portfolio-export.md)
 

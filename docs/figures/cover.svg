@@ -1,22 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-labelledby="title description">
-<title id="title">CallSigner. Look up tasks and documents offline.</title>
-<desc id="description">A Harbor field note gives the teammate the reference cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg. Using the matching local registry and graph, the teammate looks up the task Inspect the landing, which uses the Field checklist and is assigned to the Field team.</desc>
+<title id="title">CallSigner. Python library and CLI for offline record lookup.</title>
+<desc id="description">Derive a code from a 32-byte secret seed, UUIDv7, namespace and epoch using the first 128 bits of HMAC-SHA-256. The envelope carries the encoded value and a public checksum. Decode checks the checksum and returns the scope, surface and value. Expand uses a digest-pinned registry and UTC lookup time to find a UUID and callsign. Project resolve adds the matching pinned graph to get a record&#x27;s kind, title and links. Portfolio export writes results JSON and a deterministic PNG. Portfolio verify checks their exact bytes against trusted digests and the JSON-to-PNG binding. Verify checks derivation given a seed and expected UUID and scope. The application checks sender identity. In the fictional Harbor survey, the code cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg finds Inspect the landing, the Field checklist, and the assigned Field team. A boat landing is where people board and leave boats.</desc>
 <rect x="0" y="0" width="1120" height="870" fill="#f8f4ea" stroke="none"/>
-<rect x="0" y="0" width="1120" height="235" fill="#172639" stroke="none"/>
-<path d="M56 42H142" stroke="#f2cb82" stroke-width="5"/>
-<text x="50" y="142" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="101" font-weight="750">CallSigner</text>
-<text id="cover-package-purpose" x="57" y="199" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="41" font-weight="750">Look up tasks and documents offline</text>
-<rect x="56" y="282" width="1008" height="216" fill="#ffffff" stroke="#b09578"/>
-<rect x="56" y="282" width="7" height="216" fill="#77531b" stroke="none"/>
-<text x="86" y="331" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">EXAMPLE FIELD NOTE</text>
-<text x="86" y="391" fill="#252b33" font-family="DejaVu Serif, serif" font-size="39" font-weight="500">Which checklist goes with this inspection?</text>
-<text id="cover-example-envelope" x="86" y="457" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
-<path d="M92 515V576m-9 -14 9 14 9-14" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="123" y="552" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">With the matching local registry and graph</text>
-<text id="cover-example-title" x="79" y="660" fill="#172639" font-family="DejaVu Serif, serif" font-size="72" font-weight="750">Inspect the landing</text>
-<path d="M82 699H1038" stroke="#b09578" stroke-width="2"/>
-<text x="82" y="746" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Checklist</text>
-<text id="cover-uses" x="82" y="804" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Field checklist</text>
-<text x="595" y="746" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Assigned team</text>
-<text id="cover-assigned-to" x="595" y="804" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Field team</text>
+<rect x="0" y="0" width="1120" height="238" fill="#172639" stroke="none"/>
+<text x="43" y="90" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="78" font-weight="750">CallSigner</text>
+<text id="cover-package-purpose" x="47" y="132" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Python library and CLI for offline record lookup</text>
+<path d="M46 151H1074" stroke="#f2cb82" stroke-width="1"/>
+<text id="cover-derive" x="47" y="192" fill="#f2cb82" font-family="DejaVu Sans Mono, monospace" font-size="29" font-weight="750">derive</text>
+<text id="cover-derive-inputs" x="228" y="185" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">32-byte secret seed · UUIDv7 · namespace · epoch</text>
+<text id="cover-derive-method" x="228" y="218" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">HMAC-SHA-256 → first 128 bits → encode with a public checksum</text>
+<text x="46" y="281" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">ENVELOPE</text>
+<text id="cover-envelope-format" x="211" y="281" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:&lt;namespace&gt;:&lt;epoch&gt;:&lt;surface&gt;:&lt;payload&gt;:&lt;checksum&gt;</text>
+<path d="M46 308H1074" stroke="#b09578" stroke-width="1"/>
+<text x="46" y="341" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">CLI COMMAND</text>
+<text x="325" y="341" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">INPUTS AND CHECKS</text>
+<text x="741" y="341" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">RESULT</text>
+<path d="M46 356H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-decode" x="46" y="387" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">decode</text>
+<text x="325" y="387" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Code and public checksum check</text>
+<text x="741" y="387" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">Scope, surface, 128-bit value</text>
+<path d="M46 402H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-expand" x="46" y="433" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">expand</text>
+<text x="325" y="433" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Code, pinned registry, UTC time</text>
+<text x="741" y="433" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">UUID and callsign</text>
+<path d="M46 448H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-project-resolve" x="46" y="479" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">project resolve</text>
+<text x="325" y="479" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Add the matching pinned graph</text>
+<text x="741" y="479" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">Record kind, title and links</text>
+<path d="M46 494H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-portfolio-export" x="46" y="525" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">portfolio export</text>
+<text x="325" y="525" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Codes, pinned pairs, one UTC time</text>
+<text x="741" y="525" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">Results JSON and PNG</text>
+<path d="M46 540H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-portfolio-verify" x="46" y="571" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">portfolio verify</text>
+<text x="325" y="571" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">JSON, PNG, trusted file SHA-256</text>
+<text x="741" y="571" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">Bytes and JSON→PNG binding</text>
+<path d="M46 586H1074" stroke="#b09578" stroke-width="1"/>
+<text id="cover-verify" x="46" y="617" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">verify</text>
+<text x="325" y="617" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Code, seed, expected UUID + scope</text>
+<text x="741" y="617" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="19.5" font-weight="750">Derivation match</text>
+<path d="M46 632H1074" stroke="#b09578" stroke-width="1"/>
+<text x="46" y="660" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Registry and graph pins use canonical SHA-256.</text>
+<text x="588" y="660" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The application checks sender identity.</text>
+<rect x="46" y="684" width="1028" height="161" fill="#ffffff" stroke="#b09578"/>
+<rect x="46" y="684" width="5" height="161" fill="#77531b" stroke="none"/>
+<text x="64" y="714" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">FICTIONAL HARBOR SURVEY</text>
+<text id="cover-landing-definition" x="471" y="714" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">A boat landing is where people board and leave boats.</text>
+<text id="cover-example-envelope" x="64" y="754" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<text x="64" y="797" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Task</text>
+<text id="cover-example-title" x="64" y="828" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Inspect the landing</text>
+<text x="480" y="797" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Checklist</text>
+<text id="cover-uses" x="480" y="828" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field checklist</text>
+<text x="785" y="797" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Assigned team</text>
+<text id="cover-assigned-to" x="785" y="828" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field team</text>
 </svg>

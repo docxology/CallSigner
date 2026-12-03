@@ -1,10 +1,10 @@
 # CallSigner manuscript figure sources
 
-The SVGs are editable vector figures with titles and text alternatives. Most technical figures use grayscale with red for emphasis. The Harbor sequence uses navy and ivory for the cover, teal for the inspection lookup, plum for the sender and recipient, cobalt for the file comparison, and ochre for the quotation. Direct labels, arrows, and rules preserve their reading order and comparisons in grayscale. The manuscript uses local PNG editions for identical artwork in the PDF and offline HTML. Captions provide text alternatives, and the surrounding prose gives the detailed interpretation.
+The SVGs are editable vector figures with titles and text alternatives. Most technical figures use grayscale with red for emphasis. The cover uses navy and ivory for the command overview. The Harbor plates use teal for the inspection lookup, plum for the sender and recipient, cobalt for the file comparison, and ochre for the quotation. Direct labels, arrows, and rules preserve their reading order and comparisons in grayscale. The manuscript uses local PNG editions for identical artwork in the PDF and offline HTML. Captions provide text alternatives, and the surrounding prose gives the detailed interpretation.
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | A field note carries the Harbor INSPECT code. Its offline lookup finds the inspection task, checklist, and assigned team. |
+| Cover | The Python library and CLI overview shows code derivation, the envelope, and the inputs and results of each lookup and verification step. The fictional Harbor INSPECT specimen defines the boat landing and shows the task, checklist, and team. |
 | Graphical abstract | The same INSPECT code reveals its scope and value alone, its identity with a pinned registry, and its task record and links with the bound graph. |
 | Offline handoff | The sender provides the INSPECT code, `registry.json`, `graph.json`, and the UTC lookup time. The recipient checks the files against full expected canonical SHA-256 digests from a trusted source. The plate shows 12-character digest prefixes. |
 | Portfolio comparison | The same Harbor PUBLISH code returns a task in the full files, a registry binding in the Field graph-only files, and a registry miss in the Field paired files. |
