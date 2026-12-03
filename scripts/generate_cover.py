@@ -152,108 +152,118 @@ def overview_svg(codes, records):
     )
 
 
-def abstract_svg(codes, records):
+def abstract_svg(codes, records, registry):
     inspect = codes["INSPECT"]
     task, checklist, team = inspection_links(codes, records)
     envelope = inspect["surfaces"]["b"]
-    _, namespace, epoch, _, encoded, _ = envelope.split(":")
+    _, namespace, epoch, surface, encoded, checksum = envelope.split(":")
+    binding = next(entry for entry in registry["entries"] if entry["canonical_id"] == inspect["canonical_id"])
     scope = f"{namespace} / epoch {epoch}"
+    value = binding["code_value"]
     title = "What the inspection code returns"
-    content = [
-        text(40, 93, title, size=53, weight=750),
-        text(42, 147, "Start with the code. Add the registry, then its matching graph.", size=29),
-        box(40, 187, 1040, 124, TEAL),
-        text(65, 227, "FROM THE FIELD NOTE", size=23, color=WHITE, weight=750),
-        text(65, 281, envelope, size=32, color=WHITE, face="mono", label="abstract-envelope"),
-        arrow("M72 311V888m-9 -14 9 14 9-14", color=TEAL),
-    ]
-    for y, label, explanation in (
-        (401, "Code alone", "Check the public checksum."),
-        (580, "Add the project registry", "Find the record ID."),
-        (765, "Add the matching graph", "Look up the task and its links."),
-    ):
-        content.extend([
-            f'<circle cx="72" cy="{y - 10}" r="9" fill="{WHITE}" stroke="{TEAL}" stroke-width="3"/>',
-            text(111, y, label, size=26, color=TEAL, weight=750),
-            text(111, y + 42, explanation, size=23, color=GRAY_TEXT),
-        ])
-    content.extend([
-        rule(111, 491, 1080, color=TEAL_LINE, width=1),
-        rule(111, 687, 1080, color=TEAL_LINE, width=1),
-        text(499, 401, scope, size=35, weight=750, label="abstract-code-scope"),
-        text(499, 441, "128-bit value in z-base-32", size=21, color=TEAL),
-        text(499, 473, encoded, size=27, face="mono", label="abstract-code-value"),
-        text(499, 580, "INSPECT", size=39, weight=750, label="abstract-registry-callsign"),
-        text(499, 627, inspect["canonical_id"], size=24, face="mono", label="abstract-registry-uuid"),
-        text(499, 765, task["title"], size=44, weight=750, label="abstract-task-title"),
-        text(499, 825, "Uses", size=25, color=TEAL),
-        text(683, 825, checklist, size=30, weight=750, label="abstract-uses"),
-        text(499, 881, "Assigned to", size=25, color=TEAL),
-        text(683, 881, team, size=30, weight=750, label="abstract-assigned-to"),
-        box(40, 926, 1040, 72, TEAL_PAPER),
-        text(64, 971, "The graph gives the checklist title. Read the checklist in its own file.", size=23),
-    ])
     return svg(
         1034, title,
-        f"With the field code alone, the reader checks the checksum and gets {scope} and the "
-        "128-bit value. At the selected evaluation time, the pinned registry adds the INSPECT callsign "
-        f"and UUID {inspect['canonical_id']}. The matching graph identifies the task {task['title']}, "
-        f"its {checklist}, and the assigned {team}. The application separately authenticates the sender.",
-        content,
+        f"Decode checks the public checksum {checksum} and reads the namespace {namespace}, "
+        f"epoch {epoch}, surface {surface}, and 128-bit value {value}. Expand matches "
+        f"the value in the selected registry to INSPECT and UUID {inspect['canonical_id']}. Project "
+        f"resolve joins that UUID to the matching graph to find the {task['kind']} {task['title']}, "
+        f"its checklist {checklist}, and its assigned team {team}. Decoding alone reads only the code. "
+        "If the registry has no value, the lookup has no binding. If the graph lacks the UUID, "
+        "the registry binding remains available.",
+        [
+            text(40, 82, title, size=49, weight=750),
+            text(42, 128, "decode → expand → project resolve", size=24, color=TEAL, face="mono"),
+            box(40, 154, 1040, 102, TEAL),
+            text(62, 188, "INSPECT CODE FROM THE FIELD NOTE", size=21, color=WHITE, weight=750),
+            text(62, 232, envelope, size=30, color=WHITE, face="mono", label="abstract-envelope"),
+            text(42, 303, "01  DECODE", size=26, color=TEAL, weight=750),
+            text(469, 303, "Check syntax and the public checksum.", size=23),
+            rule(42, 318, 1080, color=TEAL_LINE, width=1),
+            text(42, 351, "NAMESPACE / EPOCH", size=20, color=TEAL, weight=750),
+            text(455, 351, "SURFACE", size=20, color=TEAL, weight=750),
+            text(812, 351, "CHECKSUM · VALID", size=20, color=TEAL, weight=750),
+            text(42, 382, scope, size=27, weight=750, label="abstract-code-scope"),
+            text(455, 382, f"{surface} · z-base-32", size=24, face="mono", label="abstract-code-surface"),
+            text(812, 382, checksum, size=24, face="mono", label="abstract-code-checksum"),
+            text(42, 423, "ENCODED PAYLOAD", size=20, color=TEAL, weight=750),
+            text(527, 423, "DECODED 128-BIT VALUE · HEX", size=20, color=TEAL, weight=750),
+            text(42, 453, encoded, size=23, face="mono", label="abstract-code-value"),
+            text(527, 453, value, size=23, face="mono", label="abstract-code-hex"),
+            text(42, 500, "02  EXPAND", size=26, color=TEAL, weight=750),
+            text(469, 500, "Match the decoded value in the registry.", size=23),
+            rule(42, 515, 1080, color=TEAL_LINE, width=1),
+            text(42, 552, "Inputs: code, registry file, expected canonical SHA-256, UTC time", size=23),
+            text(42, 590, "CALLSIGN", size=20, color=TEAL, weight=750),
+            text(347, 590, "UUIDv7 · GRAPH JOIN KEY", size=20, color=TEAL, weight=750),
+            text(42, 626, "INSPECT", size=33, weight=750, label="abstract-registry-callsign"),
+            text(347, 626, inspect["canonical_id"], size=26, face="mono", label="abstract-registry-uuid"),
+            text(42, 678, "03  PROJECT RESOLVE", size=26, color=TEAL, weight=750),
+            text(469, 678, "Find that UUID in the matching graph.", size=23),
+            rule(42, 693, 1080, color=TEAL_LINE, width=1),
+            text(42, 730, "Inputs: add the graph and its trusted canonical digest", size=23),
+            text(42, 784, task["kind"], size=25, face="mono", label="abstract-graph-kind"),
+            text(170, 784, task["title"], size=40, weight=750, label="abstract-task-title"),
+            text(42, 827, "uses", size=24, color=TEAL, face="mono"),
+            text(275, 827, checklist, size=27, weight=750, label="abstract-uses"),
+            text(42, 869, "assigned-to", size=24, color=TEAL, face="mono"),
+            text(275, 869, team, size=27, weight=750, label="abstract-assigned-to"),
+            box(40, 905, 1040, 95, TEAL_PAPER),
+            text(62, 945, "A registry miss stops at the code. A graph miss still leaves the registry binding.", size=22),
+            text(62, 977, "A successful graph lookup gives record titles and links. Read documents in their own files.", size=21),
+        ],
     )
 
 
 def handoff_svg(fixture, records):
     codes = fixture["codes"]
+    inspect = codes["INSPECT"]
     task, checklist, team = inspection_links(codes, records)
-    envelope = codes["INSPECT"]["surfaces"]["b"]
+    envelope = inspect["surfaces"]["b"]
     title = "What to send for offline lookup"
     content = [
-        text(40, 90, title, size=56, weight=750, face="serif"),
-        text(42, 141, "The Harbor inspection uses a code, two files, and a lookup time.", size=27),
-        rule(42, 175, 1078, color=PLUM, width=3),
-        text(42, 221, "SENDER", size=24, color=PLUM, weight=750),
-        text(499, 221, "The secret seed stays with its issuer.", size=25, color=PLUM),
-        box(42, 246, 1036, 125, PLUM_PAPER),
-        text(64, 292, "Paste this code into the inspection note", size=28, weight=750),
-        text(64, 342, envelope, size=31, face="mono", label="handoff-envelope"),
-        text(42, 419, "Provide these matching files", size=29, weight=750),
+        text(40, 75, title, size=52, weight=750, face="serif"),
+        text(42, 124, "Harbor Full files · commands to run from", size=24),
+        text(606, 124, "examples/project", size=24, color=PLUM, face="mono"),
+        rule(42, 153, 1078, color=PLUM, width=3),
+        text(42, 190, "Share the whole code, both files, and the UTC time. The issuer keeps the seed.", size=23),
+        box(42, 213, 1036, 345, PLUM_PAPER),
+        text(64, 249, "RECIPIENT COMMAND", size=21, color=PLUM, weight=750),
+        text(64, 292, "callsigner project resolve \\", size=24, weight=750, face="mono"),
+        text(64, 330, envelope, size=23, face="mono", label="handoff-envelope"),
+        text(76, 368, "--registry", size=22, color=PLUM, face="mono"),
+        text(280, 368, "registry.json", size=22, face="mono", label="handoff-registry-file"),
+        text(76, 406, "--sha256", size=22, color=PLUM, face="mono"),
+        text(280, 406, fixture["registry_sha256"], size=19.5, face="mono", label="handoff-registry-sha256"),
+        text(76, 444, "--graph", size=22, color=PLUM, face="mono"),
+        text(280, 444, "graph.json", size=22, face="mono", label="handoff-graph-file"),
+        text(76, 482, "--graph-sha256", size=22, color=PLUM, face="mono"),
+        text(280, 482, fixture["graph_sha256"], size=19.5, face="mono", label="handoff-graph-sha256"),
+        text(76, 520, "--at", size=22, color=PLUM, face="mono"),
+        text(280, 520, fixture["at"], size=22, face="mono", label="handoff-as-of"),
+        text(42, 613, "EXPECTED HASHES AND TIME", size=23, color=PLUM, weight=750),
+        text(42, 650, "Get both full canonical SHA-256 digests from a trusted source.", size=24),
+        text(42, 684, "Raw JSON file hashes can differ. The graph must name the selected registry digest.", size=23),
+        text(42, 718, "Use the stated UTC instant to reproduce the lookup and its registry freshness check.", size=23),
+        rule(42, 744, 1078, color=PLUM_LINE, width=1),
+        text(42, 782, "RESULT WITH THESE FILES", size=23, color=PLUM, weight=750),
+        text(42, 835, task["title"], size=44, weight=750, face="serif", label="handoff-task-title"),
+        text(42, 872, inspect["canonical_id"], size=23, face="mono", label="handoff-task-uuid"),
+        text(42, 922, "Checklist", size=21, color=PLUM),
+        text(171, 922, checklist, size=25, weight=750, label="handoff-checklist"),
+        text(562, 922, "Assigned team", size=21, color=PLUM),
+        text(760, 922, team, size=25, weight=750, label="handoff-team"),
+        rule(42, 949, 1078, color=PLUM_LINE, width=1),
+        text(42, 990, "Lookup matches local records. Check the sender separately.", size=23),
     ]
-    for x, name, role, kind in (
-        (42, "registry.json", "Finds the record ID and callsign", "registry"),
-        (567, "graph.json", "Gives task titles and links", "graph"),
-    ):
-        digest = fixture[f"{kind}_sha256"]
-        content.extend([
-            rule(x, 444, x + 511, color=PLUM_LINE, width=1),
-            text(x, 491, name, size=35, weight=750, face="mono", label=f"handoff-{kind}-file"),
-            text(x, 531, role, size=24, color=GRAY_TEXT),
-            text(x, 571, "Canonical SHA-256 prefix", size=22, color=PLUM, weight=750),
-            text(x, 611, digest[:12], size=27, face="mono", label=f"handoff-{kind}-prefix"),
-        ])
-    content.extend([
-        text(42, 660, "Obtain both full expected hashes from a trusted source.", size=25),
-        rule(42, 683, 1078, color=PLUM_LINE, width=1),
-        text(42, 728, "LOOKUP TIME", size=22, color=PLUM, weight=750),
-        text(245, 728, fixture["at"], size=27, face="mono", label="handoff-as-of"),
-        arrow("M60 752V807m-9 -14 9 14 9-14", color=PLUM),
-        text(88, 790, "RECIPIENT  /  CHECK BOTH FILES AND LOOK UP THE CODE", size=22, color=PLUM, weight=750),
-        text(88, 857, task["title"], size=54, weight=750, face="serif", label="handoff-task-title"),
-        text(89, 898, "Checklist", size=21, color=PLUM),
-        text(89, 935, checklist, size=31, weight=750, label="handoff-checklist"),
-        text(475, 898, "Assigned team", size=21, color=PLUM),
-        text(475, 935, team, size=31, weight=750, label="handoff-team"),
-        rule(42, 957, 1078, color=PLUM_LINE, width=1),
-        text(42, 997, "Code alone gives the scope and value. Check the sender separately.", size=23),
-    ])
+    for y, x in ((330, 820), (368, 481), (406, 1054), (444, 448), (482, 1054)):
+        content.append(text(x, y, "\\", size=22, color=PLUM, face="mono"))
     return svg(
         1040, title,
-        f"Send the Harbor inspection code {envelope} with matching registry.json and graph.json "
-        f"files and the lookup time {fixture['at']}. Obtain the full expected canonical SHA-256 "
-        f"hashes from a trusted source: registry {fixture['registry_sha256']}, graph "
-        f"{fixture['graph_sha256']}. The secret seed stays with its issuer. After checking the "
-        f"files, the recipient can look up {task['title']} and follow its links to {checklist} "
-        f"and {team} offline. The code alone reveals the scope and value. Check the sender separately.",
+        f"From examples/project, run callsigner project resolve with {envelope}, --registry registry.json, "
+        f"--sha256 {fixture['registry_sha256']}, --graph graph.json, --graph-sha256 "
+        f"{fixture['graph_sha256']}, and --at {fixture['at']}. Use the full expected canonical hashes "
+        f"from a trusted source. Keep the issuer seed private and check the sender separately. "
+        f"The lookup returns {task['title']} with UUID {inspect['canonical_id']} and links to {checklist} and {team}.",
         content,
     )
 
@@ -305,55 +315,87 @@ def harbor_svg(codes, evidence, records):
 
 
 def portfolio_svg(codes, report, records):
-    title = "What can the field team look up?"
+    title = "Which records can each team look up?"
     publish = codes["PUBLISH"]
     envelope = publish["surfaces"]["b"]
     task = records[publish["canonical_id"]]
     views = report["portfolios"]
-    selections = (
-        views["full"]["bundles"]["full"],
-        views["field"]["bundles"]["graph-only"],
-        views["field"]["bundles"]["paired"],
+    columns = (
+        ("full", "full", "full", "Full", "Full pair"),
+        ("field", "graph-only", "field-graph-only", "Field", "Graph only"),
+        ("field", "paired", "field-paired", "Field", "Paired"),
+        ("review", "graph-only", "review-graph-only", "Review", "Graph only"),
+        ("review", "paired", "review-paired", "Review", "Paired"),
     )
-    if tuple(bundle["outcomes"]["PUBLISH"] for bundle in selections) != ("typed", "registry-only", "absent"):
+    rows = ("INSPECT", "CHECKLIST", "PUBLISH", "GUIDE")
+    number_cells = (209, 382, 555, 728, 901)
+    selections = tuple(views[view]["bundles"][bundle] for view, bundle, *_ in columns)
+    if tuple(bundle["outcomes"]["PUBLISH"] for bundle in selections[:3]) != ("typed", "registry-only", "absent"):
         raise ValueError("the Harbor PUBLISH comparison differs from the checked portfolio outcomes")
+    content = [
+        text(39, 80, title, size=46, weight=750, face="serif"),
+        text(42, 127, "Use the same row code and UTC lookup time across all five file pairs.", size=24),
+        text(42, 169, "LOOKUP TIME", size=20, color=BLUE, weight=750),
+        text(219, 169, report["as_of"], size=23, face="mono", label="portfolio-evaluation-time"),
+        box(42, 197, 1038, 147, BLUE_PAPER),
+        text(56, 240, "FILES", size=22, color=BLUE, weight=750),
+        text(56, 293, "Registry entries", size=18, color=GRAY_TEXT),
+        text(56, 321, "/ graph records", size=18, color=GRAY_TEXT),
+        rule(42, 344, 1080, color=BLUE, width=2),
+    ]
+    for x, (view, _, key, group, variant), bundle in zip(number_cells, columns, selections, strict=True):
+        counts = f'{bundle["registry_entries"]} / {len(views[view]["visible_records"])}'
+        content.extend([
+            text(x + 13, 239, group, size=25, color=BLUE, weight=750),
+            text(x + 13, 270, variant, size=21, weight=750),
+            text(x + 13, 319, counts, size=26, weight=750, label=f"portfolio-count-{key}"),
+        ])
+
+    descriptions = []
+    for y, callsign in zip((397, 463, 529, 595), rows, strict=True):
+        record = records[codes[callsign]["canonical_id"]]
+        content.append(text(56, y, callsign, size=23, face="mono", weight=750))
+        labels = []
+        for x, (_, _, key, _, _), bundle in zip(number_cells, columns, selections, strict=True):
+            status = bundle["outcomes"][callsign]
+            label = {"typed": record["kind"].capitalize(), "registry-only": "ID only", "absent": "Miss"}[status]
+            labels.append(label)
+            if status == "registry-only":
+                content.append(box(x, y - 42, 173, 66, BLUE_PAPER))
+            content.append(text(x + 13, y, label, size=23, weight=750, label=f"portfolio-{callsign.lower()}-{key}"))
+        content.append(rule(42, y + 24, 1080, color=BLUE_LINE, width=1))
+        descriptions.append(f"{callsign}: {', '.join(labels)}")
+    content.extend([
+        '<path d="M209 197V619M382 197V619M555 197V619M728 197V619M901 197V619M1080 197V619" '
+        f'stroke="{BLUE_LINE}"/>',
+        text(42, 667, "Task / Document", size=22, weight=750, color=BLUE),
+        text(42, 697, "Typed graph record", size=21),
+        text(400, 667, "ID only", size=22, weight=750, color=BLUE),
+        text(400, 697, "UUID and callsign from registry", size=21),
+        text(795, 667, "Miss", size=22, weight=750, color=BLUE),
+        text(795, 697, "No binding in that registry", size=21),
+        rule(42, 727, 1080, color=BLUE, width=2),
+        text(42, 765, "WORKED EXAMPLE", size=21, color=BLUE, weight=750),
+        text(274, 765, "PUBLISH", size=21, color=BLUE, weight=750, label="portfolio-graph-only-callsign"),
+        text(42, 808, envelope, size=25, face="mono", label="portfolio-envelope"),
+        text(42, 850, "Full", size=22, color=BLUE, weight=750),
+        text(330, 850, task["title"], size=25, weight=750, label="portfolio-full-result"),
+        text(42, 895, "Field graph only", size=22, color=BLUE, weight=750),
+        text(330, 895, "UUID and callsign", size=24, weight=750, label="portfolio-graph-only-result"),
+        text(330, 929, publish["canonical_id"], size=23, face="mono", label="portfolio-graph-only-uuid"),
+        text(42, 974, "Field paired", size=22, color=BLUE, weight=750),
+        text(330, 974, "No match in these files", size=24, weight=750, label="portfolio-paired-result"),
+    ])
     return svg(
         1040, title,
-        f"The same PUBLISH code is checked at {report['as_of']} with three selections of files. "
-        f"The full registry and graph resolve {task['title']}. The full registry with the smaller "
-        f"Field graph returns the PUBLISH callsign and UUID {publish['canonical_id']}, with no graph "
-        "record. The smaller Field registry and its bound graph have no matching binding for the code.",
-        [
-            text(39, 104, title, size=54, weight=750, face="serif"),
-            text(41, 160, "One publication code and one lookup time. Only the files change.", size=28),
-            box(40, 194, 1040, 127, BLUE_PAPER),
-            text(62, 237, "PUBLICATION CODE  /  PUBLISH", size=23, color=BLUE, weight=750),
-            text(62, 294, envelope, size=31, face="mono", label="portfolio-envelope"),
-            text(40, 366, "Checked at", size=23, color=BLUE, weight=750),
-            text(198, 366, report["as_of"], size=23, face="mono", label="portfolio-evaluation-time"),
-            rule(40, 398, 1080, color=BLUE, width=3),
-            text(40, 438, "FILES", size=22, color=BLUE, weight=750),
-            text(450, 438, "LOOKUP RESULT", size=22, color=BLUE, weight=750),
-            rule(40, 460, 1080, color=BLUE_LINE, width=1),
-            text(40, 528, "Full files", size=36, weight=750),
-            text(40, 573, "Full registry and full graph", size=24, color=GRAY_TEXT),
-            text(450, 528, task["title"], size=38, weight=750, label="portfolio-full-result"),
-            text(450, 573, "Task record", size=24, color=GRAY_TEXT),
-            rule(40, 619, 1080, color=BLUE_LINE, width=1),
-            text(40, 682, "Smaller graph", size=36, weight=750),
-            text(40, 726, "Full registry and Field graph", size=24, color=GRAY_TEXT),
-            text(40, 766, "Publication task missing from graph", size=19, color=GRAY_TEXT),
-            text(450, 682, "UUID and callsign", size=37, weight=750, label="portfolio-graph-only-result"),
-            text(450, 727, "PUBLISH", size=25, color=BLUE, weight=750, label="portfolio-graph-only-callsign"),
-            text(450, 769, publish["canonical_id"], size=25, face="mono", label="portfolio-graph-only-uuid"),
-            rule(40, 812, 1080, color=BLUE_LINE, width=1),
-            text(40, 864, "Smaller registry", size=34, weight=750),
-            text(40, 904, "and graph", size=34, weight=750),
-            text(40, 946, "Field registry and Field graph", size=24, color=GRAY_TEXT),
-            text(450, 878, "No match in these files", size=36, weight=750, label="portfolio-paired-result"),
-            text(450, 923, "No registry entry for this code", size=24, color=GRAY_TEXT),
-            rule(40, 977, 1080, color=BLUE, width=3),
-        ],
+        f"Replay the same row codes at {report['as_of']} against Full, Field graph-only, Field paired, "
+        f"Review graph-only, and Review paired files. {'; '.join(descriptions)}. Task and Document mean "
+        "a typed graph record. ID only means the registry supplies a UUID and callsign. Miss means "
+        "there is no matching binding in the selected registry. "
+        f"The PUBLISH code {envelope} resolves to {task['title']} with the Full pair, returns UUID "
+        f"{publish['canonical_id']} and the PUBLISH callsign with the Field graph-only pair, "
+        "and misses in the Field paired registry.",
+        content,
     )
 
 
@@ -372,7 +414,7 @@ def main() -> int:
     citation = read("examples/project/citation-evidence.json")
     figures = {
         "cover": overview_svg(codes, records),
-        "graphical-abstract": abstract_svg(codes, records),
+        "graphical-abstract": abstract_svg(codes, records, read("examples/project/registry.json")),
         "graphical-handoff": handoff_svg(fixture, records),
         "graphical-case": harbor_svg(codes, citation, records),
         "graphical-verification": portfolio_svg(codes, read("examples/portfolios/results.json"), records),

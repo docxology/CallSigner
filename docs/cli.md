@@ -19,9 +19,9 @@ The following synopsis uses uppercase placeholders. Square brackets denote optio
 | `callsigner registry diff OLD NEW` | `[--old-sha256 PIN] [--new-sha256 PIN] [--check-update]` | Added, removed and changed bindings, epoch-change indicator, and both snapshot identities. |
 | `callsigner project schema` | No input | Bundled project graph JSON Schema. |
 | `callsigner project canonicalize FILE` | `--registry FILE --sha256 PIN [--graph-sha256 PIN]` | Validated canonical UTF-8 graph bytes without a final newline. |
-| `callsigner project validate` | `--registry FILE --sha256 PIN --graph FILE --graph-sha256 PIN [--at UTC]` | Record and relation counts, scope, and verified file pins. |
-| `callsigner project resolve CODE` | Same pinned inputs as `project validate` | Record with callsign, kind, title and outgoing relations. A project result also includes all direct members. |
-| `callsigner portfolio export SPEC.json` | `--output-dir NEW_DIRECTORY` | A new directory containing `portfolio.json` and `portfolio.png`. The UTC time and trusted file pins come from the specification. |
+| `callsigner project validate` | `--registry FILE --sha256 PIN --graph FILE --graph-sha256 PIN [--at UTC]` | Record and relation counts, scope, and both canonical snapshot digests. |
+| `callsigner project resolve CODE` | Same pinned inputs as `project validate` | Scope, both canonical snapshot digests, and a record with UUID, callsign, kind, title, and outgoing relations. A project result also includes all direct members. |
+| `callsigner portfolio export SPEC.json` | `--output-dir NEW_DIRECTORY` | A new directory containing `portfolio.json` and `portfolio.png`. The UTC time and snapshot pins come from the specification. Stdout reports the exact output file digests and layout. |
 | `callsigner portfolio verify DIRECTORY` | `--metadata-sha256 PIN --png-sha256 PIN` | Successful integrity check with `verified: true`, both exact file digests, and the reported dimensions and grid size. |
 
 Supply the seed through `--seed-file`, the path to a regular file containing exactly 32 raw bytes. Hexadecimal and Base64 text require application-side conversion before writing a raw seed file. These commands accept canonical UUIDv7 strings, namespace strings matching `[a-z][a-z0-9-]{0,31}`, and positive epochs through 4,294,967,295. The surface parameters choose eight proquints (`v`), z-base-32 (`b`), or the fixed experimental emoji alphabet (`e`). Quote envelopes when using a shell, particularly the emoji surface. [Protocol](protocol.md)
@@ -44,7 +44,18 @@ Use `project canonicalize` with the selected registry pin to prepare a graph for
 - `1` means the top-level `verify` command completed with a negative result. Its standard output contains `"verified": false`. A malformed envelope also produces a negative verification when the trusted verification inputs are valid.
 - `2` means a command usage or input failure. Command validation errors have an `error` name and a short `message` as JSON on standard error. Argument parsing can emit text usage instead.
 
-A false `verify` result identifies a failed static comparison, while errors in the trusted seed, UUID, or expected scope use exit 2. `decode`, `verify`, and `expand` report `counterparty_authenticated: false`. Registry and graph lookup errors include out-of-scope or missing values. In an export, graph and registry misses are data cells, so a successful output can include them. The surrounding application handles live counterparty authentication. [Assurance model](design-decisions.md)
+A false `verify` result identifies a failed static comparison, while errors in the trusted seed, UUID, or expected scope use exit 2. `portfolio verify` uses exit 2 for a file or digest mismatch. `decode`, `verify`, `expand`, `project validate`, and `project resolve` report `counterparty_authenticated: false`. Registry and graph lookup errors include out-of-scope or missing values. In an export, graph and registry misses are data cells, so a successful output can include them. The surrounding application handles live counterparty authentication. [Assurance model](design-decisions.md)
+
+## Inspect a registry
+
+Run these commands from the checkout or source archive root with CallSigner installed.
+
+~~~sh
+callsigner registry validate examples/registry-v1.json
+callsigner registry diff examples/registry-v1.json examples/registry-v1.json --check-update
+~~~
+
+Validation reports the public fixture's canonical digest and `freshness: "not-checked"` because no evaluation time was supplied. Comparing an identical snapshot passes the update rule and returns empty `added`, `removed`, and `changed` arrays. To compare snapshots selected elsewhere, supply their expected digests and inspect the changes before applying the surrounding application's update policy. [Snapshot updates](registry-format.md#snapshot-comparison-and-updates)
 
 ## Try a pinned graph lookup
 

@@ -31,13 +31,13 @@ The guarantee concerns a filter's false-positive rate under adaptive probing. It
 
 ## Human-label discovery
 
-`experiments/lookup/discovery.py` is a sorted directory of `(label, namespace, epoch)` rows with prefix search. It demonstrates the properties a real feature would need.
+`experiments/lookup/discovery.py` is a sorted directory of label, namespace, epoch, and UUID rows with prefix search. It demonstrates the properties a real feature would need.
 
-- **Scope is explicit.** The same label can exist in two namespaces. Results carry their scope, and a caller filters by scope. A candidate becomes an identity only through the exact lookup in that scope.
+- **Scope is explicit.** The same label can exist in two namespaces. A caller may scope the search, and each candidate includes its namespace, epoch, label, and UUID. Use exact lookup to check an envelope's binding in a selected snapshot.
 - **Bounded results.** A page holds at most fifty candidates. A prefix shorter than three characters is refused, because it would enumerate the directory.
-- **Deterministic pagination.** The cursor is the last row returned. Pages are stable for one directory.
+- **Deterministic pagination.** The cursor is the last label, namespace, and epoch returned. Choose one registry per scope and reuse the same directory and search parameters between pages.
 - **No normalization.** Matching is byte-for-byte. A lower-case prefix finds nothing among upper-case labels.
-- **Disclosure.** A prefix query reveals every label under that prefix in every included scope. Whoever can run discovery can enumerate labels by walking prefixes, at the page size. Discovery over a registry therefore needs the same access as reading the registry.
+- **Disclosure.** Results can reveal labels and UUIDs across all included scopes. Give a discovery consumer access only to the registries they may already read.
 
 [The measurement](lookup-evidence.md#label-discovery) compares the sorted search with a linear scan on fictional labels. A corpus of external identifiers would need its own provenance and use review before entering any experiment. Decision: not adopted. Labels are for people to read after a lookup. No workflow in this repository searches by label.
 
@@ -49,9 +49,9 @@ A CallSigner entry is a UUID, a short label, a value, and a few tags. [The capac
 
 Two results matter. A new process that opens the local store instead of admitting the registry JSON skips admission. Before admission gained its fast acceptance check that was most of a cold lookup on a large registry; it is now a modest saving, as the table shows. And value separation changes little for a point lookup but a great deal for a scan over keys when records are large, which is the WiscKey observation at small scale. The package does no key scans.
 
-The store skips validation, which is the property the registry format exists to provide. It is acceptable only as a cache that is built locally from a snapshot admitted once, bound to that snapshot's digest, and rebuilt when damaged, which is the same trust position as the [sidecar](sidecar-format.md).
+The store relies on local construction from a previously admitted snapshot. Its reader compares the parent digest in the header and checks the file trailer by default. It does not recheck all stored values against the registry on open. A received file needs to be rebuilt from the caller's trusted snapshot. The [sidecar](sidecar-format.md) performs a separate semantic check against a live validated registry.
 
-Decision: defer adoption. The measured gain was the admission cost, and making admission itself cheaper has since removed most of it without a second storage format or any cached trust. Crash-safe installation is covered by write, sync, and rename.
+Decision: defer adoption. Cheaper package admission removed much of the measured gain. The prototype stages, syncs, and renames a completed file so readers see a complete image. Its interrupted-write fixture covers a leftover pending file.
 
 ## Mutable registry service and LSM tree
 

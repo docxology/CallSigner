@@ -56,6 +56,14 @@ The [registry format](registry-format.md) maps a raw code value to one canonical
 
 The CLI requires a trusted snapshot digest for `expand` and checks freshness at an explicit `--at` instant or current UTC. Library expansion is pure and does not consult a clock; freshness is a separate operation with an explicit aware UTC argument. The caller supplies the registry and decides how to manage distribution authenticity, rollback state, and updates.
 
+To inspect a code without loading a snapshot, run `decode` with the complete envelope. The checked Harbor example yields namespace `harbor`, epoch `7`, surface `b`, and the hexadecimal value `6ba495e68bab3552452b67b673f2b52b`.
+
+```sh
+callsigner decode cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg
+```
+
+The example's pinned registry maps that value to the callsign `INSPECT` and the task UUID. The matching graph then uses the UUID to return the task title and outgoing links. [Harbor files and lookup commands](../examples/project/README.md)
+
 ## Collision and update policy
 
 Registries reject duplicate UUIDs, callsigns, and raw code values, including duplicates rendered through different surfaces. Issuance must check the target registry before accepting a new binding. On a collision, refuse; selecting a new identity or rotating a seed/epoch requires an explicit owner decision. Nothing silently truncates a value, chooses a candidate, or reassigns an existing binding.

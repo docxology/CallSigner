@@ -1,3 +1,3 @@
 # Same code, three results `(MATRIX)` {#portfolio-comparison-and-export}
 
-![Look up the same PUBLISH code with three sets of Harbor files. The full files return the task Publish the access guide. Keeping the full registry with a smaller graph returns just the UUID and callsign. With a smaller registry and its matching graph, the code has no match in those files.](../output/figures/graphical-verification.png){#fig:graphical-verification width=96%}
+![Four Harbor codes run against five checked file pairs at one UTC instant. Counts give registry entries and graph records. Task and Document mean that both files supply the record. ID only means the registry supplies a UUID and callsign. Miss means the code has no registry entry in those files. The PUBLISH example shows the underlying result.](../output/figures/graphical-verification.png){#fig:graphical-verification width=96%}

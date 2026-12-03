@@ -1,34 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-labelledby="title description">
-<title id="title">What can the field team look up?</title>
-<desc id="description">The same PUBLISH code is checked at 2026-11-17T12:00:00Z with three selections of files. The full registry and graph resolve Publish the access guide. The full registry with the smaller Field graph returns the PUBLISH callsign and UUID 01a1e6cd-a800-7000-8000-000000000003, with no graph record. The smaller Field registry and its bound graph have no matching binding for the code.</desc>
+<title id="title">Which records can each team look up?</title>
+<desc id="description">Replay the same row codes at 2026-11-17T12:00:00Z against Full, Field graph-only, Field paired, Review graph-only, and Review paired files. INSPECT: Task, Task, Task, ID only, Miss; CHECKLIST: Document, Document, Document, Document, Document; PUBLISH: Task, ID only, Miss, Task, Task; GUIDE: Document, ID only, Miss, Document, Document. Task and Document mean a typed graph record. ID only means the registry supplies a UUID and callsign. Miss means there is no matching binding in the selected registry. The PUBLISH code cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq resolves to Publish the access guide with the Full pair, returns UUID 01a1e6cd-a800-7000-8000-000000000003 and the PUBLISH callsign with the Field graph-only pair, and misses in the Field paired registry.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
-<text x="39" y="104" fill="#252b33" font-family="DejaVu Serif, serif" font-size="54" font-weight="750">What can the field team look up?</text>
-<text x="41" y="160" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="500">One publication code and one lookup time. Only the files change.</text>
-<rect x="40" y="194" width="1040" height="127" fill="#eaf0fa" stroke="none"/>
-<text x="62" y="237" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">PUBLICATION CODE  /  PUBLISH</text>
-<text id="portfolio-envelope" x="62" y="294" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="500">cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq</text>
-<text x="40" y="366" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Checked at</text>
-<text id="portfolio-evaluation-time" x="198" y="366" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">2026-11-17T12:00:00Z</text>
-<path d="M40 398H1080" stroke="#264782" stroke-width="3"/>
-<text x="40" y="438" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">FILES</text>
-<text x="450" y="438" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">LOOKUP RESULT</text>
-<path d="M40 460H1080" stroke="#96a8c8" stroke-width="1"/>
-<text x="40" y="528" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">Full files</text>
-<text x="40" y="573" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Full registry and full graph</text>
-<text id="portfolio-full-result" x="450" y="528" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="750">Publish the access guide</text>
-<text x="450" y="573" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Task record</text>
-<path d="M40 619H1080" stroke="#96a8c8" stroke-width="1"/>
-<text x="40" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">Smaller graph</text>
-<text x="40" y="726" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Full registry and Field graph</text>
-<text x="40" y="766" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">Publication task missing from graph</text>
-<text id="portfolio-graph-only-result" x="450" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="37" font-weight="750">UUID and callsign</text>
-<text id="portfolio-graph-only-callsign" x="450" y="727" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">PUBLISH</text>
-<text id="portfolio-graph-only-uuid" x="450" y="769" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">01a1e6cd-a800-7000-8000-000000000003</text>
-<path d="M40 812H1080" stroke="#96a8c8" stroke-width="1"/>
-<text x="40" y="864" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="750">Smaller registry</text>
-<text x="40" y="904" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="750">and graph</text>
-<text x="40" y="946" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Field registry and Field graph</text>
-<text id="portfolio-paired-result" x="450" y="878" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">No match in these files</text>
-<text x="450" y="923" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">No registry entry for this code</text>
-<path d="M40 977H1080" stroke="#264782" stroke-width="3"/>
+<text x="39" y="80" fill="#252b33" font-family="DejaVu Serif, serif" font-size="46" font-weight="750">Which records can each team look up?</text>
+<text x="42" y="127" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Use the same row code and UTC lookup time across all five file pairs.</text>
+<text x="42" y="169" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">LOOKUP TIME</text>
+<text id="portfolio-evaluation-time" x="219" y="169" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">2026-11-17T12:00:00Z</text>
+<rect x="42" y="197" width="1038" height="147" fill="#eaf0fa" stroke="none"/>
+<text x="56" y="240" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">FILES</text>
+<text x="56" y="293" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Registry entries</text>
+<text x="56" y="321" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">/ graph records</text>
+<path d="M42 344H1080" stroke="#264782" stroke-width="2"/>
+<text x="222" y="239" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Full</text>
+<text x="222" y="270" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Full pair</text>
+<text id="portfolio-count-full" x="222" y="319" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">7 / 7</text>
+<text x="395" y="239" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Field</text>
+<text x="395" y="270" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Graph only</text>
+<text id="portfolio-count-field-graph-only" x="395" y="319" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">7 / 4</text>
+<text x="568" y="239" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Field</text>
+<text x="568" y="270" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Paired</text>
+<text id="portfolio-count-field-paired" x="568" y="319" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">4 / 4</text>
+<text x="741" y="239" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Review</text>
+<text x="741" y="270" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Graph only</text>
+<text id="portfolio-count-review-graph-only" x="741" y="319" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">7 / 6</text>
+<text x="914" y="239" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Review</text>
+<text x="914" y="270" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Paired</text>
+<text id="portfolio-count-review-paired" x="914" y="319" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">6 / 6</text>
+<text x="56" y="397" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">INSPECT</text>
+<text id="portfolio-inspect-full" x="222" y="397" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<text id="portfolio-inspect-field-graph-only" x="395" y="397" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<text id="portfolio-inspect-field-paired" x="568" y="397" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<rect x="728" y="355" width="173" height="66" fill="#eaf0fa" stroke="none"/>
+<text id="portfolio-inspect-review-graph-only" x="741" y="397" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">ID only</text>
+<text id="portfolio-inspect-review-paired" x="914" y="397" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Miss</text>
+<path d="M42 421H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="56" y="463" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">CHECKLIST</text>
+<text id="portfolio-checklist-full" x="222" y="463" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<text id="portfolio-checklist-field-graph-only" x="395" y="463" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<text id="portfolio-checklist-field-paired" x="568" y="463" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<text id="portfolio-checklist-review-graph-only" x="741" y="463" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<text id="portfolio-checklist-review-paired" x="914" y="463" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<path d="M42 487H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="56" y="529" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">PUBLISH</text>
+<text id="portfolio-publish-full" x="222" y="529" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<rect x="382" y="487" width="173" height="66" fill="#eaf0fa" stroke="none"/>
+<text id="portfolio-publish-field-graph-only" x="395" y="529" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">ID only</text>
+<text id="portfolio-publish-field-paired" x="568" y="529" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Miss</text>
+<text id="portfolio-publish-review-graph-only" x="741" y="529" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<text id="portfolio-publish-review-paired" x="914" y="529" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Task</text>
+<path d="M42 553H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="56" y="595" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="750">GUIDE</text>
+<text id="portfolio-guide-full" x="222" y="595" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<rect x="382" y="553" width="173" height="66" fill="#eaf0fa" stroke="none"/>
+<text id="portfolio-guide-field-graph-only" x="395" y="595" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">ID only</text>
+<text id="portfolio-guide-field-paired" x="568" y="595" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Miss</text>
+<text id="portfolio-guide-review-graph-only" x="741" y="595" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<text id="portfolio-guide-review-paired" x="914" y="595" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Document</text>
+<path d="M42 619H1080" stroke="#96a8c8" stroke-width="1"/>
+<path d="M209 197V619M382 197V619M555 197V619M728 197V619M901 197V619M1080 197V619" stroke="#96a8c8"/>
+<text x="42" y="667" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Task / Document</text>
+<text x="42" y="697" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Typed graph record</text>
+<text x="400" y="667" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">ID only</text>
+<text x="400" y="697" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">UUID and callsign from registry</text>
+<text x="795" y="667" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Miss</text>
+<text x="795" y="697" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">No binding in that registry</text>
+<path d="M42 727H1080" stroke="#264782" stroke-width="2"/>
+<text x="42" y="765" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">WORKED EXAMPLE</text>
+<text id="portfolio-graph-only-callsign" x="274" y="765" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">PUBLISH</text>
+<text id="portfolio-envelope" x="42" y="808" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq</text>
+<text x="42" y="850" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Full</text>
+<text id="portfolio-full-result" x="330" y="850" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Publish the access guide</text>
+<text x="42" y="895" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Field graph only</text>
+<text id="portfolio-graph-only-result" x="330" y="895" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">UUID and callsign</text>
+<text id="portfolio-graph-only-uuid" x="330" y="929" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">01a1e6cd-a800-7000-8000-000000000003</text>
+<text x="42" y="974" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Field paired</text>
+<text id="portfolio-paired-result" x="330" y="974" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">No match in these files</text>
 </svg>

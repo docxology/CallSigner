@@ -1,6 +1,6 @@
 # Interpreting the evidence and choosing a deployment `(DEPLOY)` {#interpretation-and-deployment}
 
-## Published foundations and their roles `(SOURCES/y96s)` {#relationship-to-the-literature}
+## What CallSigner builds on `(SOURCES/y96s)` {#relationship-to-the-literature}
 
 The contribution lies in how the pieces compose. Established primitives give a deterministic scoped value, reversible representations, and content digests. CallSigner specifies how a recipient combines a code with independently selected snapshots and compares what different handoffs expose. [@tbl:scholarly-boundaries] connects the existing literature to the question each component addresses.
 
@@ -17,13 +17,13 @@ The contribution lies in how the pieces compose. Established primitives give a d
 
 An application that needs a proof of keyed evaluation for a verifier without the seed faces a different primitive choice. A verifiable random function supports proof verification under a public key [@rfc9381]. An oblivious PRF addresses a client's need to hide its input from the key holder during interactive evaluation [@rfc9497]. The reference CallSigner derivation runs locally with both the seed and frame available. A reader given only the envelope and snapshots checks an enrolled mapping. These are three different distributions of input knowledge and verification authority.
 
-## Deployment budgets and disclosure policy `(POLICY/8xo4)` {#what-the-deployment-has-to-count-and-disclose}
+## Count issuances and check what files disclose `(POLICY/8xo4)` {#what-the-deployment-has-to-count-and-disclose}
 
 For issuance, count distinct framed inputs within each lookup scope. Budget the reserve term over the total. [@eq:scope-collision-budget] explains why the number of potential collisions can fall when separate dictionaries receive separate scopes, while the number of potential reserved outputs scales with the whole issuance workload. This relation concerns scoped storage. Authorization requires the application's own credentials and policy.
 
 For disclosure, inventory the data delivered with each handoff. A bare envelope supplies its public context and a linkable key. The same envelope plus a full selected registry can identify its UUID. A graph can disclose task relationships, authorship or assignment. A report that combines several handoffs can expose distinctions absent from an isolated report. [@tbl:prior-sensitive-disclosure] shows why even a fixed pair of handoff files admits different information estimates for readers with different prior knowledge. The privacy guidance in [@rfc6973] connects such exposure analysis to minimization, correlation, and separation of applications.
 
-## Persistent IDs and revision evidence `(REVISION/rsjm)` {#persistent-identity-and-document-evidence}
+## One document ID can span several revisions `(REVISION/rsjm)` {#persistent-identity-and-document-evidence}
 
 The graph records that PUBLISH uses GUIDE and CHECKLIST. The citation occurrence identifies where GUIDE cites CHECKLIST and why. The exact published checklist bytes require a third piece of information about the source revision. [@def:editorial-citation] and [@def:pin-authority] specify the related identity and digest inputs.
 
@@ -33,13 +33,13 @@ Suppose an application assigns two external file revisions to the same document 
 
 **Argument.** The derivation takes the frame in [@eq:derivation-frame], which contains the UUID and public scope. Neither the derivation nor the selected lookup consumes the external file. Both revisions therefore induce the same inputs to [@eq:keyed-verdict] and [@def:scoped-lookup]. An exact file digest obtained through the caller's chosen authority gives a reproducible byte check at that boundary. The application separately verifies a locator or a quotation against those bytes.
 
-## Choose a surface for the channel `(CHANNEL/9uss)` {#channel-choice-and-interpretation}
+## Choose an encoding for voice, text, or display `(CHANNEL/9uss)` {#channel-choice-and-interpretation}
 
 The three encodings let an application choose among a short ASCII payload, pronounceable groups, and pictographic rendering. Current evidence covers length, canonical decoding, and behavior under the specified mutations. A usability study could give participants the same underlying values in different surfaces and measure transcription time and correction rates. Its protocol would also specify language, typography, noise, and assistive technology, since a surface's behavior depends on the channel.
 
 A handoff receipt can record the envelope, both pins, and the evaluation instant. It can also record exact export bytes or a trusted PNG digest when the display artifact matters. Reader claims remain bounded by those choices. Opening a source, granting access, or authenticating a speaker requires the evidence and policy for that action.
 
-## Local resolution and application trust `(TAKEAWAY/85kg)` {#conclusion}
+## Choose files to share with a reference `(TAKEAWAY/85kg)` {#conclusion}
 
 The same text reference can remain useful as a catalogue, document system, or task tracker exchanges different snapshots. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare views. Carry the relevant pins and evaluation instant with each handoff. Give revision, access, and counterparty decisions their own evidence and authority.
 

@@ -27,7 +27,7 @@ Import `Registry`, `Identity`, `registry_schema`, `registry_format_checker`, `di
 | `registry.to_json()` | Returns canonical UTF-8 bytes without a final newline. `registry.sha256` is the digest of these exact bytes. |
 | `registry.check_freshness(now)` | Requires a timezone-aware UTC `datetime` and the snapshot validity interval. Returns `None` or raises `RegistryError`. |
 | `registry.expand(code)` | Validates and resolves the exact envelope to a frozen `Identity`. Invalid envelopes, wrong scope and missing values raise `RegistryError`. |
-| `registry.expand_decoded(parsed)` | Resolves a `Code` that `decode` already returned, with the same scope test, result, and errors as `expand`. Use it to decode an envelope once and probe several snapshots. `Code` validates its own fields; only `decode` checks the transcription checksum. |
+| `registry.expand_decoded(parsed)` | Resolves a `Code` with the same scope and membership checks as `expand`. Decode the envelope once to check its spelling and checksum, then pass the result to several selected snapshots. Constructing a `Code` directly validates its fields. |
 | `registry.verify_mapping(canonical_id, code)` | Compares the validated canonical UUIDv7 text with the local binding. Accepts strings (including subclasses by their underlying text). Returns false for an invalid UUID, malformed or out-of-scope envelope, missing binding, or identity mismatch. |
 | `diff_registries(old, new)` | Reports changes and both snapshots' identities. Requires matching namespaces. |
 | `validate_update(old, new)` | Enforces update policy on this pair. Returns `None` or raises `RegistryError`. |
@@ -48,8 +48,8 @@ Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_sc
 | `ProjectGraph.from_json(payload, *, registry, expected_sha256=None)` | Validates bounded UTF-8 graph bytes or text against a validated registry. An expected graph digest is optional at the API boundary. |
 | `ProjectGraph.from_dict(mapping, *, registry, expected_sha256=None)` | Validates a caller-owned mapping with the same graph fields and canonical byte limit. Returns a frozen snapshot isolated from later mutations. |
 | `graph.to_json()` | Returns canonical graph bytes without a final newline. `graph.sha256` identifies them and `graph.registry_sha256` identifies the bound registry. |
-| `graph.record(canonical_id)` | Returns the matching record or raises `ProjectGraphError`. |
-| `graph.resolve(code)` | Joins the registry binding to a typed record. A registry miss raises `RegistryError`, and a missing graph record raises `ProjectGraphError`. |
+| `graph.record(canonical_id)` | Takes the exact canonical UUID text as a built-in `str`. Returns the matching record or raises `ProjectGraphError`. |
+| `graph.resolve(code)` | Joins the registry binding to a typed record. An invalid envelope, scope mismatch, or registry miss raises `RegistryError`. A missing graph record raises `ProjectGraphError`. |
 | `graph.resolve_decoded(parsed)` | Joins an already decoded envelope to a typed record via `registry.expand_decoded`, with the same scope, membership and graph lookup errors as `resolve`. |
 | `graph.members(project_id)` | Returns the project's directly contained records in canonical UUID order. A missing or nonproject identifier raises `ProjectGraphError`. |
 | `project_graph_schema()` | Returns an independent copy of the bundled graph schema. |

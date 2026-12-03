@@ -5,9 +5,9 @@ The SVGs are editable vector figures with titles and text alternatives. Most tec
 | Figure | Source and scope |
 | --- | --- |
 | Cover | The Python library and CLI overview shows code derivation, the envelope, and the inputs and results of each lookup and verification step. The fictional Harbor INSPECT specimen defines the boat landing and shows the task, checklist, and team. |
-| Graphical abstract | The same INSPECT code reveals its scope and value alone, its identity with a pinned registry, and its task record and links with the bound graph. |
-| Offline handoff | The sender provides the INSPECT code, `registry.json`, `graph.json`, and the UTC lookup time. The recipient checks the files against full expected canonical SHA-256 digests from a trusted source. The plate shows 12-character digest prefixes. |
-| Portfolio comparison | The same Harbor PUBLISH code returns a task in the full files, a registry binding in the Field graph-only files, and a registry miss in the Field paired files. |
+| Graphical abstract | Decode INSPECT into its scope, surface, checksum, and 128-bit value. Follow the value to the registry binding and the UUID to the task and its links in the graph. |
+| Offline handoff | A complete `callsigner project resolve` command gives the INSPECT code, matching JSON files, both full expected canonical SHA-256 digests, and the UTC lookup time. The plate shows the verified local result and the sender trust boundary. |
+| Portfolio comparison | Four Harbor codes are replayed at one instant against five checked Full, Field, and Review file pairs. The matrix gives both file counts and distinguishes a typed record, a registry-only binding, and a registry miss. |
 | Field copy | The smaller files keep the Harbor project, inspection task, checklist, and team, with four records and four registry entries. The full files still contain all seven. |
 | Harbor worked example | The guide quotes a sentence from the checklist. Both exact document references, section headings, and revision hashes appear beside the quotation. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |

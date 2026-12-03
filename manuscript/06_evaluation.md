@@ -1,6 +1,6 @@
 # Testing, performance, and reproducible builds `(EVALUATION)` {#evaluation-and-reproducibility}
 
-## Conformance claims and test evidence `(CONFORM/xn4r)` {#conformance-questions}
+## How tests check the protocol `(CONFORM/xn4r)` {#conformance-questions}
 
 The evaluation covers independent byte agreement, exact inversion, predictable rejection, and replay under fixed selection. [@tbl:conformance-evidence] links those questions to their test evidence and distinguishes package and edition checks. Claims about recall, visual confusion, or conversation in noise require a separate study with participants and predefined outcomes.
 
@@ -22,7 +22,7 @@ Property checks use a bounded deterministic corpus. They test each surface's rou
 
 Boundary parser cases include wrong UUID versions and variants, Boolean epochs, leading zeros, whitespace, alternate case, extra or missing fields, unsupported alphabets, invalid checksum lengths, corrupted checksums, and reserved values. Registry tests add duplicate keys, malformed UTF-8, non-finite JSON extensions, unknown properties, duplicate bindings, unsorted or duplicate tags, invalid timestamp relationships, oversized inputs, count limits, absent lookups, and incompatible transitions. Each case specifies an invariant and its corresponding admitted or rejected outcome.
 
-## Timing costs by operation and scale `(TIMING/wobx)` {#performance-method}
+## How lookup and export costs were measured `(TIMING/wobx)` {#performance-method}
 
 The optional local reference benchmark uses a default fixture of 10,000 entries with consecutive UUIDv7 integers and a public seed. It times construction from an in-memory mapping, including schema checks, canonicalization, and index creation. JSON file I/O and parsing are outside that interval. For each surface the benchmark precomputes envelopes, warms 200 checked lookups, and records 1,000 unprofiled samples per operation. The end-to-end lookup includes decoding and checks the returned identity. Separate samples measure decoding, encoding, and derivation.
 
@@ -68,7 +68,7 @@ The alternative term includes verification of the candidate value and any fallba
 
 Let $f$ be the share of one workflow spent on the registry probes in [@eq:export-phase-cost]. Holding the other phases fixed, a perfect lookup shortcut would save at most fraction $f$ of the total time. Independent stage medians in [@tbl:lookup-phases] diagnose which work to investigate. To estimate end-to-end savings or tail latency, time the whole selected workload repeatedly under the same inputs, process policy, and output requirements.
 
-## Pinned builds and edition checks `(BUILDS/zire)` {#manuscript-production}
+## Reproduce a manuscript edition `(BUILDS/zire)` {#manuscript-production}
 
 The manuscript build requires a clean CallSigner source tree and a clean, exact `docxology/template` commit. Its preflight checks the section roster, citation keys, metadata, and unresolved tokens without importing the template. The rendering command supplies the template path and expected commit explicitly. It uses the template's supported combined PDF and HTML APIs and local web assets, with slides and online review features disabled.
 
@@ -78,7 +78,7 @@ The producer records the original and staged source hashes, source and template 
 
 The governed offline runner enforces the network policy. The render process consumes local assets. Manuscript, template, and native toolchain are trusted build inputs under the recorded runtime.
 
-## Bind measured results to exact inputs `(MEASURE/1x7o)` {#evidence-reporting-rule}
+## Tie a measurement report to its source commit `(MEASURE/1x7o)` {#evidence-reporting-rule}
 
 ::: {.definition #def:evidence-binding title="Measured evidence binding"}
 The renderer admits a bounded, strict JSON report whose declared source commit matches the rendered source. It includes the submitted content in the execution appendix and records the report's SHA-256 digest. The receipt also binds the staged sources and exported files. The observations in the report derive their authority from the run and review that produced them.

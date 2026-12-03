@@ -8,6 +8,10 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 
 ## Shape
 
+This excerpt illustrates the fields. A verifiable manifest uses full
+digests, a column count matching the listed columns, and a complete
+inventory from an emitted bundle.
+
 ```json
 {
   "format": "callsigner-evidence-manifest-v1",
@@ -27,12 +31,36 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 }
 ```
 
-`manifest.from_receipt` restates a `callsigner-standalone-example-v1` receipt and its export in this form. Emit a reference bundle with `python examples/case_portfolios/replay.py CASE --emit DIR` from the source root. The replay writes its case receipt. The helper can build canonical manifest bytes from that receipt and the export, then verify the listed files. [Standalone replays](../../examples/case_portfolios/README.md)
+`manifest.from_receipt` restates a `callsigner-standalone-example-v1`
+receipt and its export in this form. From the source root, emit a reference
+bundle into a new directory, then build and check its canonical manifest.
+[Standalone replays](../../examples/case_portfolios/README.md)
+
+```sh
+python examples/case_portfolios/replay.py seedbank --emit build/manifest-seedbank
+python - <<'PY'
+import json
+from pathlib import Path
+
+from examples._common import manifest
+
+bundle = Path("build/manifest-seedbank")
+receipt = json.loads((bundle / "receipt.json").read_bytes())
+export = json.loads((bundle / "portfolio.json").read_bytes())
+payload = manifest.canonical(manifest.from_receipt(receipt, export))
+(bundle / "manifest.json").write_bytes(payload)
+print(manifest.verify(bundle, payload))
+PY
+```
+
+The local check prints the manifest digest and `pinned: False`. For a
+received bundle, pass the trusted digest as `expected_sha256` to
+`manifest.verify`.
 
 ## Rules
 
 - **Paths** identify regular files inside the bundle and use `/` between components. The verifier rejects absolute paths, dot segments, symlinks, and trailing slashes.
-- **Limits.** The manifest is at most 64 KiB. A bundle lists at most 64 files. Each registry and graph keeps its own package limit. Documents are at most 1 MiB each.
+- **Limits.** The manifest is at most 64 KiB and lists at most 64 files. The two pinned citation documents are at most 1 MiB each. The generic file limit is 8 MiB. Registry and graph files must also pass their smaller package admission limits.
 - **Canonical form.** Sorted keys, compact separators, UTF-8, no trailing newline in the digested form.
 - **Inventory.** The manifest pins every file it makes a claim about and omits its own filename.
 - **Pins.** A column's registry and graph digests are canonical digests, as the package defines them. A document digest is over raw bytes.
@@ -50,7 +78,13 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 | PNG and JSON digests of an export | No | They are functions of the selected columns, rows, and time |
 | Freshness | No | It depends on the evaluation time and each registry's validity interval |
 
-The generic manifest verifier checks the listed file hashes, each column's snapshot pins and scope, and registry freshness at the stated UTC instant. The reported citation statuses are claims carried by the manifest. The standalone replay also checks the locator, quotation, source link, typed roles and edges, and reproduces the portfolio JSON and PNG. A full view reports `verified` where a reduced view can report `unavailable`.
+The generic manifest verifier checks the listed raw file hashes, each
+column's canonical snapshot pins and scope, and registry freshness at the
+stated UTC instant. It carries through the manifest's citation statuses as
+claims. To recheck citation content and reproduce the export bytes, use the
+standalone replay's `--verify DIR` mode. It checks the locator, quotation,
+source link, typed roles, and edges. A full view reports `verified` where
+a reduced view can report `unavailable`.
 
 ## Failure vectors
 
