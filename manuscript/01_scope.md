@@ -1,6 +1,6 @@
 # Compact codes for work handoffs and selected lookup `(SCOPE)` {#scope-and-contribution}
 
-A document reference can pass from a catalogue to an editorial note and then to an offline review package. Each recipient may hold different files from the same namespace and epoch. One can recover the document and its recorded relationships. Another can recover only its identity. A third encounters a missing registry binding. The question is how to keep the text reference stable while stating exactly what each set of files establishes.
+A document reference can pass from a catalogue to an editorial note and then to an offline review package. Each recipient may hold different files from the same namespace and epoch. One can look up the document record and its relationships. Another can recover only its identity. A third encounters a missing registry binding. The question is how to keep the text reference stable while stating exactly what each set of files establishes.
 
 CallSigner uses a UUIDv7 for record identity and a SHA-256 digest for snapshot identity. An envelope carries a scoped value derived from the UUID. The selected registry binds that value back to the UUID, and a project graph adds typed relations keyed by the UUID. These roles draw on different standards for identifiers, hash names, and canonical representation. The snapshot format uses the project-specific normalization in [@def:canonical-snapshot]. [@rfc9562; @rfc6920; @rfc8785]
 
