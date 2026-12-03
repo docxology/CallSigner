@@ -1,14 +1,15 @@
 # Validation, packaging, and reproducibility
 
-Use a Python 3.12 or later virtual environment. Install from the source root with `python -m pip install '.[dev]'`, then run the local source gates.
+Use a Python 3.12 or later virtual environment. From the source root, install the package and test tools, then run the source gates.
 
 ```sh
+python -m pip install '.[dev]'
 python scripts/check_source.py
 ```
 
-The runner prints each command, uses the current checkout's `src/` and the selected interpreter, and stops at the first failed check with that command's exit status. It checks the generated fixtures and research evidence, runs the manuscript source preflight and Ruff, and runs the test suite. Each run gets its own directory in `build/checks/` for the coverage JSON and JUnit XML reports. The [runner](../scripts/check_source.py) lists the individual commands.
+The runner prints each command, uses the current checkout's `src/` and the selected interpreter, and stops at the first failed check with that command's exit status. It checks the generated fixtures and research evidence, runs the manuscript source preflight, checks the publication metadata, and runs Ruff and the test suite. Each run gets its own `build/checks/py<major>.<minor>-*/` directory containing `coverage.json` and `junit.xml`. The [runner](../scripts/check_source.py) lists the individual commands.
 
-The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls. Run the same source gates locally on Python 3.12 through 3.15, then build and check the distributions as described below. Once dependencies are provisioned, the source checks and distribution smoke check run offline.
+The coverage gate is at least 90% of the combined statement and branch opportunities reported by coverage.py for the Python package. Coverage's supported subprocess patch measures the real CLI child processes as well as in-process calls. For release qualification, run the source gates in separate Python 3.12, 3.13, 3.14, and 3.15 environments and retain the reports for the selected source commit and interpreter versions. Once dependencies are provisioned, the source checks and distribution smoke check run offline.
 
 The [public codec vectors](../vectors/codec-v1.json) are checked against a standalone oracle. The oracle is independent of package imports and emits message bytes, full HMAC-SHA-256 values, truncations, and complete envelopes. Its `--check` mode detects fixture drift. Codec tests additionally use external primitive examples, exhaustive proquint word coverage, deterministic multi-surface round trips, noncanonical padding, malformed Unicode/metadata, and checksum mutations. Registry tests distinguish JSON Schema assertions from cross-entry and cross-snapshot semantic invariants, including duplicate JSON keys, digest pins, timestamp ordering, resource bounds, immutable indexes, ambiguity, and prohibited reassignment. CLI tests exercise real process arguments, errors, exit statuses, pinned expansion, and bounded seed reads without secret echo.
 
@@ -18,7 +19,7 @@ python scripts/benchmark_reference.py --entries 10000 --samples 1000 --output bu
 
 This optional unprofiled benchmark records actual source hashes, Python/platform details, workload size, warmup policy, and nearest-rank latency quantiles. It validates each lookup result while measuring. It is a finite local observation with no hard timing assertion, comparison baseline, or 100,000-entry SLA. Registry construction and validation are measured separately from in-memory lookup. Machine-readable output is an input to the methods discussion, not a production capacity certificate.
 
-The manuscript build binds its sources, template commit, runtime/tools, validation evidence, and PDF/HTML hashes in a receipt. See [the rendering workflow](manuscript-build.md). Generated outputs belong in ignored `build/`; do not check in cache trees, logs, private seeds, or machine-specific environments.
+The manuscript build binds its sources, template commit, runtime and tools, supplied validation evidence, and PDF and HTML hashes in a receipt. To include test results in the appendix, prepare a separate JSON object with the exact `source_commit`, selected results, and their provenance. Keep the coverage and JUnit reports as supporting records. Generated outputs belong in ignored `build/`. Keep cache trees, logs, private seeds, and machine-specific environments out of tracked source. [Rendering and evidence binding](manuscript-build.md#binding-test-and-benchmark-evidence)
 
 The Harbor fixture has complete matching registry and graph pins. Its deterministic generator derives all 21 fixture envelopes independently of the package. Graph tests exercise kind constraints, missing and duplicate identities, dangling relations, project closure, digest pins, and CLI projection. The distribution smoke check installs the wheel and resolves the Harbor project outside the checkout using the fixture's explicit as-of time. The [portfolio replay](../examples/portfolios/README.md) checks every published envelope against five selected bundles and confirms that the three representations agree. Its frozen results drive the portfolio comparison and information diagrams. The [Harbor example](../examples/project/README.md) also checks the editor-owned citation sidecar against the pinned graph, the exact source revisions, and the quoted sentence. Both evidence diagrams derive their labels and short digest values from tracked receipts. The [supplement replay](../examples/supplement/README.md) checks the selected pins, structured output, and exact PNG bytes of three worked exports. Run the same replay and the Harbor citation check from an unpacked source distribution to verify that their scripts, fixtures, and document revisions are present.
 
@@ -44,17 +45,29 @@ The first command needs a clean committed tree. It writes `measurements.json`, b
 
 ## Distribution contents and smoke check
 
-`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, and bundled schemas. The source archive also carries the documentation, examples, experiments, source gates, and manuscript assets. The console version and distribution metadata both come from `callsigner.__version__`.
+`python -m build` writes a wheel and source archive under `dist/`. The wheel provides the installed console command, Python modules, bundled schemas, and license files. Use a source checkout or the source archive for the documentation, examples, experiments, source gates, manuscript assets, and citation metadata. The console version and distribution metadata both come from `callsigner.__version__`.
 
-To build offline, install the requirements from `[build-system]` in `pyproject.toml` into the active environment, then run `python -m build --no-isolation`.
+For an offline build, provision the build frontend and the backend requirements from `[build-system]` in [`pyproject.toml`](../pyproject.toml), then use `python -m build --no-isolation`.
 
-Use an interpreter with `venv` and bundled `ensurepip` available. Prepare a local directory of runtime dependency wheels for that Python version and platform. Build requirements are separate and needed only when producing the artifacts. If you still need the runtime wheels, run the first command while provisioning. Select one exact wheel and its matching source archive if several builds share `dist/`.
+Use an interpreter with `venv` and bundled `ensurepip` available. Select one exact wheel and its matching source archive. If you still need compatible runtime dependency wheels, run the download while provisioning for the Python version and platform that will run the smoke check. The filenames below select the version 1.0.0 artifacts.
 
 ```sh
-python -m pip download --only-binary=:all: --dest build/wheelhouse dist/*.whl
-python scripts/check_distribution.py dist/*.whl dist/*.tar.gz --wheelhouse build/wheelhouse
+wheel=dist/callsigner-1.0.0-py3-none-any.whl
+sdist=dist/callsigner-1.0.0.tar.gz
+python -m pip download --only-binary=:all: --dest build/wheelhouse "$wheel"
+python scripts/check_distribution.py "$wheel" "$sdist" --wheelhouse build/wheelhouse
 ```
 
-The smoke check compares the packaged runtime files byte for byte, then installs the built wheel and its dependencies in a temporary environment using only the local wheel directory. It checks the console version, both packaged schemas, and the pinned Harbor lookup from outside the source tree. It runs the citation, portfolio, and heading replays against inputs unpacked from the source archive. Native PDF and HTML builds use the separate [manuscript toolchain](manuscript-build.md).
+The smoke check compares package and license file bytes across the wheel and source archive, installs the built wheel using the local wheel directory with package indexes disabled, then checks the console and artifact versions, both bundled schemas, and the pinned Harbor lookup from outside the source tree. It runs the publication metadata check from the unpacked archive. It uses the installed wheel to replay Harbor citation evidence, the supplement and all three standalone portfolios, and the heading index and reading comparison from that archive. It also checks the packaged supplement presentation assets. Native PDF and HTML builds use the separate [manuscript toolchain](manuscript-build.md). [Smoke check implementation](../scripts/check_distribution.py)
+
+## Reproducible distributions
+
+Build the selected release commit in two independent clean checkouts, one with umask `022` and one with `077`. Use the same Python, setuptools, wheel, and zlib versions and locally provisioned build requirements for both. Set `SOURCE_DATE_EPOCH` to the commit timestamp in each build environment.
+
+```sh
+SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" python -m build --no-isolation
+```
+
+The source builder normalizes gzip and tar timestamps, ownership, and file modes while retaining executability. It uses sorted traversal and fixed gzip compression. The wheel command normalizes its staged file modes before setuptools writes the ZIP, and the backend uses `SOURCE_DATE_EPOCH` for ZIP timestamps. Compare each artifact's SHA-256 digest across the two builds. Run the offline smoke check and `python -m twine check --strict "$wheel" "$sdist"` on the selected pair with Twine provisioned separately. [Source builder](../src/_callsigner_sdist.py) · [Wheel builder](../src/_callsigner_wheel.py) · [Release checklist](publication/README.md)
 
 For GitVault-managed checkouts, use its intent-governed repository runner for edits and its bounded offline test classification for tests, builds, and rendering. Native Git integration uses repository leases. Ordinary commands here describe reproducible project entry points, not an exception to the host's execution policy.

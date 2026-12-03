@@ -2,7 +2,7 @@
 
 ## Published foundations and their roles `(SOURCES/y96s)` {#relationship-to-the-literature}
 
-The method combines a deterministic keyed value, a representation, and the reader's explicit choice of local data. [@tbl:scholarly-boundaries] identifies which external ideas support each component.
+The contribution lies in how the pieces compose. Established primitives give a deterministic scoped value, reversible representations, and content digests. CallSigner specifies how a recipient combines a code with independently selected snapshots and compares what different handoffs expose. [@tbl:scholarly-boundaries] connects the existing literature to the question each component addresses.
 
 | Literature | Question it addresses | Role in CallSigner |
 | --- | --- | --- |
@@ -35,13 +35,13 @@ Suppose an application assigns two external file revisions to the same document 
 
 ## Choose a surface for the channel `(CHANNEL/9uss)` {#channel-choice-and-interpretation}
 
-The three encodings allow readers to choose ASCII length, pronounceable groups, or pictographic rendering. The implementation measures representation properties and tests exact decoding. A human usability study can hold the underlying information constant and compare transcription time and error rates under specified typography, language, noise, and assistive technology.
+The three encodings let an application choose among a short ASCII payload, pronounceable groups, and pictographic rendering. Current evidence covers length, canonical decoding, and behavior under the specified mutations. A usability study could give participants the same underlying values in different surfaces and measure transcription time and correction rates. Its protocol would also specify language, typography, noise, and assistive technology, since a surface's behavior depends on the channel.
 
 A handoff receipt can record the envelope, both pins, and the evaluation instant. It can also record exact export bytes or a trusted PNG digest when the display artifact matters. Reader claims remain bounded by those choices. Opening a source, granting access, or authenticating a speaker requires the evidence and policy for that action.
 
 ## Local resolution and application trust `(TAKEAWAY/85kg)` {#conclusion}
 
-The codec carries a deterministic, scoped value in a text reference. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare several selections. The same operations can serve a catalog, a document system, or a task tracker. The application controls enrollment, trusted selection, access, and any evidence about revisions or counterparties.
+The same text reference can remain useful as a catalogue, document system, or task tracker exchanges different snapshots. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare views. Carry the relevant pins and evaluation instant with each handoff. Give revision, access, and counterparty decisions their own evidence and authority.
 
 ```{=latex}
 \clearpage

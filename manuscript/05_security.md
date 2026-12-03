@@ -1,6 +1,6 @@
 # Cryptographic evidence for derivation, selection, and authentication `(TRUST)` {#cryptographic-evidence-and-trust-boundaries}
 
-A reader may establish that an envelope decodes, a seed reproduces its value, or selected data contains the value. These decisions have distinct inputs and authorities. Digital signatures and fresh proof of key possession address two further questions: who approved selected bytes, and who is participating in this exchange. CallSigner provides the first three decisions. The other two are application-layer choices. This placement follows the separation of privilege and end-to-end arguments in [@saltzer1975; @saltzer1984].
+Begin by asking which claim the application needs to support. A canonical decode establishes the envelope's spelling and scoped value. A seed holder can reproduce the keyed value, and a snapshot reader can check membership in selected data. Publisher attestation and a live proof of key possession answer further questions about the authority for the selected bytes and participation in a fresh exchange. The application supplies those checks under its own policy. [@saltzer1975; @saltzer1984]
 
 | Evidence | Checked material | Claim supported on success |
 | --- | --- | --- |
@@ -48,9 +48,7 @@ This is a determinism argument on identical inputs. A freshness interval can cha
 Let $b$ be admitted canonical bytes and $h$ an expected digest selected by the caller. Digest verification checks $H(b)=h$ for $H=\operatorname{SHA256}$. A verifier interprets this equality through a trusted association between $h$ and the intended artifact.
 :::
 
-Hash names give content a stable reference [@rfc6920].
-
-The security experiments have distinct goals [@rogaway2004]. In a second-preimage experiment, the intended bytes are fixed and the search is for a distinct candidate with the same digest. In a collision experiment, both candidates can be chosen. A source that supplies both content and the expected digest can compute a consistent pair for its own content.
+Hash naming lets a caller refer to canonical content by digest. The associated assurance depends on how the expected digest was selected. Second-preimage and collision experiments formalize different conditions for choosing the compared inputs. A single source can supply content together with its computed digest, so independent pin selection matters when the application seeks confirmation about a particular artifact. [@rfc6920; @rogaway2004]
 
 ::: {.proposition #prop:trusted-pair-commitment title="Selected pair consistency"}
 Let $B_R$ and $B_G$ be the canonical bytes of the admitted registry and graph. Let $h_R$ and $h_G$ be the two caller-selected pins. Write $\operatorname{regpin}(G)$ for the graph's declared registry digest. The pin part of successful paired resolution establishes
@@ -68,7 +66,7 @@ At the caller's instant $t$, CLI success additionally requires registry freshnes
 
 In [@eq:trusted-pair-pins], the digest of the graph covers its registry cross-pin together with its titles and edges. A trusted registry pin by itself leaves the choice of a compatible graph open. Both trusted pins, plus $t$, select the evidence for a reproducible result. The graph's record for a document commits to the graph fields describing the document. A claim about its external file bytes needs a separate digest selected for that file. Read an authored graph relation as a recorded assertion. A record naming an entity or a source citation alone does not establish its truth.
 
-The validity predicate in [@eq:registry-validity] tests signed or unsigned metadata at a caller-selected time. The update predicate in [@eq:registry-transition] compares two supplied candidates. A distribution authority needs a persisted trusted baseline to reject a rollback. Split views need additional observation or consistency mechanisms. For example, The Update Framework defines trusted signing roles, delegated authority, version checks, expiry, and file length and digest checks [@tuf]. Certificate Transparency illustrates consistency proofs relative to previously observed tree heads [@rfc9162]. These mechanisms address distribution histories beyond a local pair of snapshots.
+The validity predicate in [@eq:registry-validity] evaluates the recorded interval at a caller-selected time. Replay can use the original fixture instant. A deployment that needs a current decision also needs a trusted source of time. The update predicate in [@eq:registry-transition] compares the previous and proposed snapshots supplied by the caller. A persisted trusted baseline supports rollback detection, and additional consistency evidence can help detect split views. The Update Framework specifies roles, expiry, version, and digest checks for software updates. Certificate Transparency illustrates consistency proofs against previously observed tree heads. Both address distributions with history beyond a local snapshot pair. [@tuf; @rfc9162]
 
 ## Publisher attestation and live proof `(ATTEST/tsd9)` {#external-attestation-and-live-exchanges}
 

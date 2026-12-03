@@ -8,7 +8,7 @@ Let $n$ be the length of $N$ in ASCII octets, and let $\Vert$ denote concatenati
 ~~~text
 43 61 6c 6c 53 69 67 6e 65 72 00 4d 30 00 64 65 72 69 76 65 00
 ~~~
- The message is
+The resulting message is
 
 $$
 M(N,E,U)=D\;\Vert\;\operatorname{u8}(n)\;\Vert\;\operatorname{ASCII}(N)
@@ -29,14 +29,14 @@ The serialization in [@def:framed-message] is injective on valid $(N,E,U)$ tuple
 **Argument.** Equal serialized messages have equal namespace-length bytes at the fixed offset after $D$. Those lengths locate the namespace bytes and the two fixed-width fields that follow. Equality of the ASCII strings, unsigned big-endian epoch bytes, and UUID network bytes then implies equality of all three inputs. The equality argument concerns the complete input to the keyed function. The output range is finite. The PRF and truncation analysis in [@prop:prf-issuance-bound] quantifies a different event, equality of outputs for distinct admitted frames.
 
 ::: {.definition #def:derived-value title="Truncated keyed value"}
-Take the first 16 bytes of the HMAC-SHA-256 digest in standard digest order [@fips1804]. A reserved result fails as described in [@def:issuance-input].
+Compute HMAC using SHA-256, then take the first 16 bytes in standard digest order. A reserved result fails as described in [@def:issuance-input]. RFC 2104 specifies HMAC and FIPS 180-4 specifies SHA-256. [@rfc2104; @fips1804]
 
 $$
 V_K(N,E,U)=\operatorname{HMAC}_{\mathrm{SHA256}}\bigl(K,M(N,E,U)\bigr)[0:16].
 $$ {#eq:derived-value}
 :::
 
-The reference delegates HMAC to Python's standard library. Published HMAC-SHA-256 vectors exercise that primitive [@rfc4231]. The CallSigner fixtures exercise the framing and the truncation in [@eq:derived-value] as well. In the public codec fixture, $N$ is `cogsec`, $E=1$, the namespace-length byte is `06`, and the epoch bytes are `00000001`. The 48-byte message produces the allowed value `c3d5394f2d6df19fe8e893a880855f6d`. Its complete public seed, UUID, digest, and envelopes are stored in `vectors/codec-v1.json`.
+The reference delegates HMAC to Python's standard library. Published known-answer vectors exercise the primitive, and the independent CallSigner fixture additionally exercises framing and truncation. The public fixture uses `cogsec` at epoch 1. Its namespace-length byte is `06` and its epoch bytes are `00000001`. The 48-byte message produces the allowed value `c3d5394f2d6df19fe8e893a880855f6d`. The public seed, UUID, full digest, and all three envelopes are in `vectors/codec-v1.json`. [@rfc4231]
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
@@ -78,7 +78,7 @@ This procedure returns one interpretation or an error. Fuzzy suggestions, if pro
 
 : Canonical payload widths. Proquint length includes its seven ASCII hyphens. {#tbl:codec-surfaces}
 
-![Three reversible layouts aligned on the same 128 data bits. Proquint adds hyphens between words. Z-base-32 appends two mandatory low zero bits. Emoji16-v1 maps the high nibble of each byte first.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
+![Three reversible layouts aligned on the same 128 data bits. The outlined proquint word groups the first 16 bits. Hyphens separate the words. Z-base-32 appends two mandatory low zero bits. Emoji16-v1 maps the high nibble of each byte first.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
 
 For proquints, the alphabets $C$ and $A$ are `bdfghjklmnprstvz` and `aiou`, respectively. For one big-endian 16-bit word, the five fields $(c_0,a_0,c_1,a_1,c_2)$ occupy 4, 2, 4, 2, and 4 bits. They address alphabet positions in the output $C[c_0]A[a_0]C[c_1]A[a_1]C[c_2]$. The input word is reconstructed by
 

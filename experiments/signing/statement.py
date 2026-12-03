@@ -18,7 +18,7 @@ from . import ed25519
 FORMAT = "callsigner-signed-manifest-v1"
 FIELDS = {"format", "namespace", "sequence", "issued", "expires", "registry_sha256",
           "graph_sha256", "evidence_manifest_sha256", "key_id", "next_key"}
-_DIGEST = re.compile(r"[0-9a-f]{64}")
+_HEX_32_BYTES = re.compile(r"[0-9a-f]{64}")
 _TIME = "%Y-%m-%dT%H:%M:%SZ"
 
 
@@ -51,8 +51,9 @@ class Recipient:
     """Trust anchors and rollback state for one recipient."""
 
     def __init__(self, anchors: dict[str, dict[str, str]]):
-        # namespace -> key id -> {"public": hex, "retired_from": sequence or None}
-        self.anchors = {namespace: {identifier: {"public": public, "retired_from": None}
+        # namespace -> key id -> public key and inclusive activation/retirement bounds
+        self.anchors = {namespace: {identifier: {"public": public, "active_from": 1,
+                                                  "retired_from": None}
                                     for identifier, public in keys.items()}
                         for namespace, keys in anchors.items()}
         self.highest: dict[str, int] = {}
@@ -64,14 +65,16 @@ class Recipient:
         if (not isinstance(statement, dict) or not set(statement) <= FIELDS
                 or not FIELDS - {"next_key"} <= set(statement) or statement["format"] != FORMAT
                 or type(statement["sequence"]) is not int or statement["sequence"] < 1
-                or any(_DIGEST.fullmatch(str(statement[k])) is None
+                or any(_HEX_32_BYTES.fullmatch(str(statement[k])) is None
                        for k in ("registry_sha256", "graph_sha256", "evidence_manifest_sha256"))):
             raise Rejected("malformed")
         try:
             issued, expires = _instant(statement["issued"]), _instant(statement["expires"])
         except (TypeError, ValueError) as error:
             raise Rejected("malformed") from error
-        keys = self.anchors.get(statement["namespace"])
+        namespace = statement["namespace"]
+        sequence = statement["sequence"]
+        keys = self.anchors.get(namespace)
         anchor = None if keys is None else keys.get(statement["key_id"])
         if anchor is None:
             # Includes a valid key that is an anchor for some other namespace.
@@ -82,28 +85,37 @@ class Recipient:
             raise Rejected("bad-signature") from error
         if not ed25519.verify(bytes.fromhex(anchor["public"]), canonical(statement), raw):
             raise Rejected("bad-signature")
-        if anchor["retired_from"] is not None and statement["sequence"] >= anchor["retired_from"]:
+        if anchor["retired_from"] is not None and sequence >= anchor["retired_from"]:
             raise Rejected("retired-key")
         if not issued <= now < expires:
             raise Rejected("expired" if now >= expires else "not-yet-valid")
-        if statement["sequence"] <= self.highest.get(statement["namespace"], 0):
+        if sequence <= self.highest.get(namespace, 0):
             raise Rejected("rollback")
+        if sequence < anchor["active_from"]:
+            raise Rejected("key-not-yet-active")
         if (statement["registry_sha256"] != registry_sha256
                 or statement["graph_sha256"] != graph_sha256):
             raise Rejected("digest-mismatch")
         if (evidence_manifest_sha256 is not None
                 and statement["evidence_manifest_sha256"] != evidence_manifest_sha256):
             raise Rejected("evidence-mismatch")
-        self.highest[statement["namespace"]] = statement["sequence"]
         successor = statement.get("next_key")
         if successor is not None:
-            # The current key introduces its successor and retires itself from that sequence on.
-            if (not isinstance(successor, dict) or set(successor) != {"key_id", "public", "from_sequence"}
+            if (not isinstance(successor, dict)
+                    or set(successor) != {"key_id", "public", "from_sequence"}
+                    or not isinstance(successor["key_id"], str)
+                    or not isinstance(successor["public"], str)
+                    or _HEX_32_BYTES.fullmatch(successor["public"]) is None
+                    or successor["key_id"] in keys
                     or type(successor["from_sequence"]) is not int
-                    or successor["from_sequence"] <= statement["sequence"]):
+                    or successor["from_sequence"] <= sequence):
                 raise Rejected("malformed")
-            keys[successor["key_id"]] = {"public": successor["public"], "retired_from": None}
-            anchor["retired_from"] = successor["from_sequence"]
-        return {"namespace": statement["namespace"], "sequence": statement["sequence"],
+            # Both keys change authority at the same inclusive sequence.
+            handover = successor["from_sequence"]
+            keys[successor["key_id"]] = {"public": successor["public"], "active_from": handover,
+                                         "retired_from": None}
+            anchor["retired_from"] = handover
+        self.highest[namespace] = sequence
+        return {"namespace": namespace, "sequence": sequence,
                 "vouched": ["registry_sha256", "graph_sha256", "evidence_manifest_sha256"],
                 "authenticates_records": False}

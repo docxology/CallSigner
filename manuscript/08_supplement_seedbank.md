@@ -2,7 +2,7 @@
 
 A fictional seed library tests each lot for germination before listing it in a shared catalog. The grower circle owns the germination protocol, which has two revisions. The catalog stewards own the listing rules, which quote the current revision. This example asks two questions. Which records travel with each task? And does a lookup give the same answer when it runs through an optional index as when it runs through the registry's own dictionary?
 
-The project has scope `seedbank/2`. Its eight records are in [@tbl:seedbank-records]. The two protocol revisions are separate documents with separate UUIDs and callsigns. A reference to revision 1 can never resolve to revision 2.
+The project has scope `seedbank/2`. Its eight records are in [@tbl:seedbank-records]. This fixture assigns separate UUIDs and callsigns to the two protocol revisions. Within the selected Seed Library views, the revision 1 envelope resolves to its own record in FULL and misses in both task views. The listing's citation names revision 2 and binds its exact file bytes.
 
 | Callsign | Record kind | Role and outgoing links |
 | --- | --- | --- |

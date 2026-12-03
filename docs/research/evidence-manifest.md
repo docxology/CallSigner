@@ -1,6 +1,6 @@
-# Proposal: a portable portfolio evidence manifest
+# Portable portfolio evidence manifests
 
-Status: implemented at example level. `examples/_common/evidence-manifest-v1.schema.json` is the schema and `examples/_common/manifest.py` builds a manifest from a standalone receipt and verifies one against a bundle directory. Version 1 exports are unchanged, and no package API is added.
+The source examples include a schema and helper for building a manifest from a standalone receipt and verifying its listed files against a bundle directory. Use the package's portfolio verifier for the version 1 JSON and PNG pair. [Example schema](../../examples/_common/evidence-manifest-v1.schema.json) · [Example helper](../../examples/_common/manifest.py) · [Package handoff verification](../portfolio-export.md#verify-a-handoff)
 
 ## What a manifest is
 
@@ -27,7 +27,7 @@ A manifest is one canonical JSON document that lists the files of a bundle with 
 }
 ```
 
-This is the shape of the existing `callsigner-standalone-example-v1` receipts with a general name and an `inputs` block. `manifest.from_receipt` restates a receipt and its export in this form. The three standalone cases in `examples/case_portfolios/` are the reference bundles: emit one with `replay.py <case> --emit DIR`, and the files it writes verify against the manifest built from its receipt.
+`manifest.from_receipt` restates a `callsigner-standalone-example-v1` receipt and its export in this form. Emit a reference bundle with `python examples/case_portfolios/replay.py CASE --emit DIR` from the source root. The replay writes its case receipt. The helper can build canonical manifest bytes from that receipt and the export, then verify the listed files. [Standalone replays](../../examples/case_portfolios/README.md)
 
 ## Rules
 
@@ -69,11 +69,11 @@ The manifest verifier and standalone replay exercise the following cases.
 
 ## Relation to existing receipts
 
-| Fixture | Receipt today | Under this proposal |
+| Fixture | Checked evidence | Manifest support |
 | --- | --- | --- |
-| Harbor project | `examples/project/citation-evidence.json` plus `codes.json` | The citation block and pins; no export |
-| Harbor supplement | `examples/supplement/receipt.json` | Three manifests, one per export |
-| Workshop, Archive, Seed Library | `receipt.json` per case | Already this shape |
-| Manuscript heading index | `heading-index.json` | Out of scope: it indexes headings, with no citation |
+| Harbor project | [Citation evidence](../../examples/project/citation-evidence.json) and [snapshot pins](../../examples/project/codes.json) | Separate citation replay |
+| Harbor supplement | [Export receipt](../../examples/supplement/receipt.json) | Separate byte and snapshot replay |
+| Workshop, Archive, Seed Library | [Case receipts](../../examples/case_portfolios/README.md) | `manifest.from_receipt` builds a manifest for each emitted bundle |
+| Manuscript heading index | [Heading index](../../examples/heading-index/heading-index.json) | Separate document and heading replay |
 
-No package API is proposed. The shared checks live in `examples/_common/`. A package-level verifier would be justified by a second consumer outside this repository.
+The source-level checks live with the examples. Package-level adoption would require a second consumer outside this repository. [Shared example helpers](../../examples/_common/README.md)

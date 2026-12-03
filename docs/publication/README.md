@@ -1,0 +1,58 @@
+# CallSigner publication
+
+The software and manuscript are version 1.0.0. The manuscript's edition date
+is 2026-11-29. The public release date and DOI belong to the approved
+publication. Keep the exact software commit, manuscript edition, and
+rendering provenance together so readers can identify the artifact cited.
+[Release notes](../../CHANGELOG.md) · [Manuscript source](../../manuscript/config.yaml)
+
+## Prepare the review
+
+1. Inspect the proposed source diff, the release metadata, notices, sample
+   inputs, and the exact files intended for publication. A GitHub visibility
+   change exposes repository history and associated material. Review that
+   history before approving the visibility change. The manuscript can be
+   deposited manually while the development repository is private.
+   [Third-party notices](../../THIRD_PARTY_NOTICES.md) ·
+   [Zenodo GitHub integration](https://support.zenodo.org/help/en-gb/24-github-gitlab-integration/127-which-github-permissions-do-you-request-and-why)
+2. Qualify one clean source commit. Run the source gates across the supported
+   Python versions. Build the wheel and sdist from two independent clean
+   checkouts under umasks `022` and `077`. Use the release commit's
+   `SOURCE_DATE_EPOCH` and the same recorded toolchain. Compare both SHA-256
+   digests across builds. Run strict Twine and the offline installed and
+   unpacked-source replays. [Software validation](../testing.md)
+3. Render the exact committed edition with the reviewed Template pin and its
+   offline inputs. Check every PDF page, the combined HTML, section links, and
+   offline assets. Retain the producer receipt and the separate visual
+   review. [Rendering guide](../manuscript-build.md) ·
+   [Portfolio publication qualification](https://github.com/docxology/CallSigner/issues/66)
+4. Assemble the review files. Include the PDF, complete offline HTML if
+   approved, selected supplementary material, and a SHA-256 manifest. Keep
+   host paths, raw logs, local environments, and private attestations in the
+   review workspace. Review third-party asset and font terms before including
+   redistributable web assets.
+
+## Publish the approved edition
+
+1. Review the [draft Zenodo preprint metadata](zenodo-preprint.json). Confirm
+   the creator, title, version, access, and rights on the exact deposited
+   files. The draft specifies MIT for CallSigner first-party material.
+   Preserve attribution and terms for any redistributed third-party
+   material. Set the actual publication date in Zenodo at deposit.
+   [Zenodo deposit metadata](https://developers.zenodo.org/#representation)
+2. If the edition should carry its DOI, reserve the **version DOI** in the
+   approved Zenodo draft. Enter the bare value in `publication.doi` in
+   `manuscript/config.yaml` and in the manuscript entry of `CITATION.cff`.
+   Build and review the DOI-bearing PDF and HTML from the resulting clean
+   source. Retain the final hashes. A reserved DOI resolves once the record
+   is published. [Reserve a DOI](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) ·
+   [Zenodo DOI versioning](https://zenodo.org/help/versioning)
+3. Publish the approved software commit and release artifacts under the
+   intended GitHub visibility and release tag. Publish the manuscript record
+   with the approved PDF and supplementary files. Add the exact public
+   software release URL as a related identifier where applicable.
+4. Read back both public records. Verify the release tag's source commit,
+   downloadable hashes, manuscript version DOI, and links between paper and
+   software. Record public availability in the manuscript metadata and
+   requalify any artifact that changes. Future manuscript citations should
+   use the version DOI when they depend on specific files.

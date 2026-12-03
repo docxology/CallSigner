@@ -1,13 +1,13 @@
-<!-- Presentation PNG SHA-256 e3f0e215966f5f081aa2e00223bdbb9811336dcf314c18941c8db83c0d26b2e6 -->
+<!-- Presentation PNG SHA-256 637d791b71efee5940db00e19e57c86c578cb8ce38d59a1e308540c2e16c291b -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="381" viewBox="0 0 1120 381"
      role="img" aria-labelledby="title desc">
 <title id="title">Review packaging</title>
-<desc id="desc">2026-11-17 12:00 UTC. Columns in order are FULL, REVIEW GRAPH, REVIEW PAIRED. INSPECT reads Typed, Binding only, Absent. PUBLISH reads Typed, Typed, Typed. FIELD reads Typed, Typed, Typed. The Review graph-only view still carries the INSPECT binding. Canonical PNG SHA-256 6304b5110b61e73b619110ed32860f3f88f2308186ef879765313d9e422ea22e. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-17 12:00 UTC. The selected views, in column order, are FULL (harbor/7), 3 of 3 rows typed; REVIEW GRAPH (harbor/7), 2 of 3 rows typed; REVIEW PAIRED (harbor/7), 2 of 3 rows typed. INSPECT reads Typed task, Registry only, Absent. PUBLISH reads Typed task, Typed task, Typed task. FIELD reads Typed entity, Typed entity, Typed entity. The Review graph-only view still carries the INSPECT binding. Canonical PNG SHA-256 6304b5110b61e73b619110ed32860f3f88f2308186ef879765313d9e422ea22e. This figure is a separate presentation.</desc>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 .title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
 .detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
 .evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
 .rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
 </style>
@@ -26,8 +26,8 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 132H1088" class="rule"/>
 <text x="45" y="162" class="label focus">INSPECT</text>
 <text x="449" y="162" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="162" class="value" text-anchor="middle">Binding only</text>
-<text x="959" y="162" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="162" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="959" y="162" class="value absent" text-anchor="middle">Absent</text>
 <path d="M32 177H1088" class="rule"/>
 <text x="45" y="207" class="label">PUBLISH</text>
 <text x="449" y="207" class="value typed" text-anchor="middle">Typed task</text>

@@ -55,7 +55,18 @@ The standard-library codec renders each scoped 128-bit value as proquints, z-bas
 
 ## Lookup stays a dictionary
 
-The registry resolves a value with a hash map. Sorted tables, learned rank models, and membership filters were built and measured against it in `experiments/lookup/`. None improved a real workload: the lookup is already the smallest cost between an envelope and a result, and decoding and snapshot validation dominate. The [decision record](docs/research/decision-record.md) gives the measurements and the reasoning.
+The registry resolves a value with a hash map. The experiments compare sorted
+tables, learned rank models, and membership filters with that exact lookup.
+The measured workloads did not justify replacing the dictionary. The decision
+record describes each workload, where decoding and admission cost more than
+lookup, and when the result should be revisited. [Lookup decision and evidence](docs/research/decision-record.md)
+
+## Manuscript and citation
+
+The CallSigner paper describes the protocol, its assurance boundaries, the Harbor
+case, and the evidence behind the reference implementation. The paper and
+software use separate citation entries. [Manuscript guide](docs/manuscript/README.md) ·
+[Citation metadata](CITATION.cff) · [Publication checklist](docs/publication/README.md)
 
 ## License
 

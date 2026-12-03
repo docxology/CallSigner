@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "version": "1.0.0",
+    "creators": [
+      {
+        "name": "Friedman, D. A.",
+        "orcid": "0000-0001-6232-9096"
+      }
+    ],
+    "description": "<p>CallSigner is an offline reference protocol for carrying scoped UUIDv7-derived record references across projects, tasks, documents, and teams. This manuscript describes the codec, canonical registry and graph snapshots, and lookup against selected snapshot digests. It distinguishes transcription checks, keyed derivation, snapshot membership, and application-level trust. The Harbor case and worked supplements illustrate how the same references resolve across selected views. The accompanying evidence describes the workloads and limits of the reference implementation.</p>",
+    "keywords": [
+      "identity codes",
+      "HMAC",
+      "registry integrity",
+      "canonical encoding",
+      "reference implementation"
+    ],
+    "language": "eng",
+    "access_right": "open",
+    "license": "mit"
+  }
+}

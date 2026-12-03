@@ -25,6 +25,10 @@ def check_wheel(wheel: Path, source: Path) -> None:
         for name in ("registry-v1", "project-graph-v1"):
             if f"callsigner/schemas/{name}.schema.json" not in paths:
                 raise ValueError(f"wheel is missing the {name} schema")
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+            license_path = f"{next(iter(metadata))}/licenses/{name}"
+            if archive.read(license_path) != (source / name).read_bytes():
+                raise ValueError(f"wheel and source archive contain different bytes for {name}")
 
         source_files = {
             path.relative_to(package_source).as_posix()
@@ -107,6 +111,7 @@ def check_distribution(wheel: Path, sdist: Path, wheelhouse: Path, work: Path) -
     ):
         raise ValueError("installed CLI returned the wrong Harbor project")
 
+    run(python, "-I", source / "scripts/check_publication.py")
     run(python, "-I", source / "scripts/generate_supplement_presentations.py", "--check")
 
     for script, arguments in (

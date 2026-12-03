@@ -56,6 +56,38 @@ Import `ProjectGraph`, `ProjectRecord`, `ProjectRelation`, and `project_graph_sc
 
 `graph.records` is a UUID-ordered tuple. The frozen record fields are `canonical_id`, `kind`, `title`, `callsign`, and `relations`. Each frozen relation has a `relation` type and `target` UUID. `ProjectRecord.to_dict()` emits graph fields, so the callsign from the registry is excluded. `ProjectRelation.to_dict()` returns a detached wire-format dictionary. Check freshness on the selected registry at the application's decision time before using library lookup. [Project graph contract](project-graph.md)
 
+### Resolve a selected project
+
+Run from the checkout or unpacked source archive root with CallSigner installed. The public Harbor fixture supplies the expected pins, evaluation instant, and envelope.
+
+```python
+from datetime import datetime
+import json
+from pathlib import Path
+
+from callsigner import decode
+from callsigner.project import ProjectGraph
+from callsigner.registry import Registry
+
+root = Path("examples/project")
+fixture = json.loads((root / "codes.json").read_bytes())
+registry = Registry.from_json(
+    (root / "registry.json").read_bytes(), expected_sha256=fixture["registry_sha256"]
+)
+registry.check_freshness(datetime.fromisoformat(fixture["at"]))
+graph = ProjectGraph.from_json(
+    (root / "graph.json").read_bytes(), registry=registry,
+    expected_sha256=fixture["graph_sha256"],
+)
+
+parsed = decode(fixture["codes"]["HARBOR"]["surfaces"]["b"])
+project = graph.resolve_decoded(parsed)
+assert project.callsign == "HARBOR"
+assert len(graph.members(project.canonical_id)) == 6
+```
+
+The registry and graph share an exact snapshot binding. Reuse a decoded envelope across separately selected views after admitting their snapshots and checking freshness. [Harbor example](../examples/project/README.md) · [Lookup invariants](lookup-invariants.md)
+
 ## Portfolio export
 
 Use `ExportColumn`, `ExportRow`, and `build_export` from `callsigner.portfolio` to obtain the same structured JSON and PNG bytes that the command writes. The API takes validated snapshots and a caller-supplied UTC time, with row and column labels constrained by the display profile. It returns both serializations without selecting files or writing them. [Export arguments, statuses and output bytes](portfolio-export.md)

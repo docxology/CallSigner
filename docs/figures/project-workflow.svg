@@ -88,7 +88,7 @@
       <text x="861" y="463" font-size="21" fill="#4b4b4b">Review desk</text>
     </g>
 
-    <text x="36" y="552" fill="#a12427" font-size="20" font-weight="750">LOOKUP BY UUID</text>
+    <text x="36" y="552" fill="#a12427" font-size="20" font-weight="750">LOOKUP AND UUID JOIN</text>
     <g fill="#f6f6f6" stroke="#d8d8d8">
       <rect x="36" y="565" width="302" height="75" rx="8"/>
       <rect x="409" y="565" width="302" height="75" rx="8"/>

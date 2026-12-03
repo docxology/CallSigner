@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
-<title id="title">Two flags identify three candidate groups</title>
+<title id="title">Two flags yield three candidate groups</title>
 <desc id="desc">Full, 0.000 bits, one-guess success 1/7: Hit: CHECKLIST, FIELD, GUIDE, HARBOR, INSPECT, PUBLISH, REVIEW. Field, 0.985 bits, one-guess success 2/7: Hit: CHECKLIST, FIELD, HARBOR, INSPECT; Miss: GUIDE, PUBLISH, REVIEW. Review, 0.592 bits, one-guess success 2/7: Hit: CHECKLIST, FIELD, GUIDE, HARBOR, PUBLISH, REVIEW; Miss: INSPECT. Field + Review, 1.449 bits, one-guess success 3/7: Both hit: CHECKLIST, FIELD, HARBOR; Field only: INSPECT; Review only: GUIDE, PUBLISH, REVIEW.</desc>
 <rect x="0" y="0" width="1120" height="590" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Two flags identify three candidate groups</text>
+<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Two flags yield three candidate groups</text>
 <text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">One uniform draw from seven Harbor identities. Read each row as a different report.</text>
 <text x="36" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Observed views</text>
 <text x="215" y="136" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Candidates that produce the same report</text>

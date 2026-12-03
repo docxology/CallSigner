@@ -1,6 +1,6 @@
 # The Harbor workflow from task lookup to citation verification `(HARBOR)` {#worked-example-and-typed-project-context}
 
-This optional worked example applies the typed graph rules in [@def:project-context], the pinned lookup in [@eq:project-resolution], and the editorial citation model in [@def:editorial-citation]. The runnable fixtures under `examples/project` supply the complete records, selected digests, and two document revisions.
+Harbor Access Survey follows one reference from field inspection to editorial review. The same pair of files provides the inspection roster and the records used by the publication task. A separate editorial receipt binds two exact document revisions. The executable fixtures under `examples/project` let a reader check those stages independently. [@def:project-context; @eq:project-resolution; @def:editorial-citation]
 
 ## The Harbor roster and its dependencies `(ROSTER/ewe6)` {#read-the-harbor-handoff}
 
@@ -20,7 +20,7 @@ The Harbor Access Survey is a fictional project with one inspection job and one 
 
 : Complete roster and outgoing links for the pinned Harbor registry and graph in namespace harbor and epoch 7. The suffixes abbreviate the full UUIDs for print. Records join on the canonical UUID, and the callsigns and titles provide display context. {#tbl:project-catalog}
 
-![The Harbor project contains six named members. Directed links show the documents each task uses, the assignees, and the recorded document authors. The lower strip follows the decoded INSPECT value through the selected registry to the UUID and then through the graph join to the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
+![The Harbor project contains six named members. Directed links show task inputs, assignees, and the recorded document authors. The lower strip uses the decoded INSPECT value to find its UUID in the registry. The graph join uses that UUID to return the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
 
 ## Typed links and closed project rosters `(EDGES/rd97)` {#type-the-edges-and-close-the-roster}
 
@@ -67,7 +67,7 @@ The source projected by [@eq:citation-source-projection] is the CHECKLIST UUID r
 
 ## Verify exact revisions and quoted text `(QUOTES/exts)` {#verify-the-cited-revision}
 
-The editorial exercise ships two small UTF-8 documents and an application-side citation evidence sidecar. It pins the registry and graph separately from the document bytes. First resolve the graph records and PUBLISH's inputs. Then match the source bytes, locate the stipulated sections, and compare the quoted sentence under the cited section with the quoting paragraph. [@fig:citation-audit] shows the three checks on the same worked occurrence.
+The editorial exercise supplies two UTF-8 documents and a citation evidence file. The registry and graph pins identify the selected task and document records. The document digests identify the exact revisions used to check the occurrence. The replay resolves PUBLISH's inputs, verifies both document files, and checks the link and quotation at their recorded locators. [@fig:citation-audit] follows those checks for a single occurrence.
 
 > Record the tide stage before inspecting the landing.
 

@@ -10,8 +10,8 @@ envelopes to the digest of the [heading index](heading-index.json). The index
 supplies the UUID, source path, and stable HTML fragment for each label. It also
 names the parent main section of each subsection. The selected
 [registry](registry.json) and [graph](graph.json) contain 68 records, including
-the project. Workshop and Archive carry their own project callsign prefixes
-in their [standalone supplements](../case_portfolios/README.md).
+the project. Workshop, Archive, and Seed Library carry their own project
+callsign prefixes and scopes in their [standalone supplements](../case_portfolios/README.md).
 
 Install CallSigner, then run from the checkout or unpacked source distribution.
 
@@ -77,4 +77,4 @@ python examples/heading-index/replay.py emit build/manuscript-heading-fixture
 
 The fixture uses its published pins as expected values. Applications supply
 independently trusted pins, select the registry and graph, and decide what a
-resolved document identity permits.
+resolved document identity permits. [Manuscript guide](../../docs/manuscript/README.md)

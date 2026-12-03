@@ -1,0 +1,29 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Cite this record for the CallSigner software. Use the preferred citation for the manuscript.",
+  "title": "CallSigner",
+  "type": "software",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Friedman",
+      "given-names": "D. A.",
+      "orcid": "https://orcid.org/0000-0001-6232-9096"
+    }
+  ],
+  "repository-code": "https://github.com/docxology/CallSigner",
+  "license": "MIT",
+  "preferred-citation": {
+    "type": "report",
+    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
+    "authors": [
+      {
+        "family-names": "Friedman",
+        "given-names": "D. A.",
+        "orcid": "https://orcid.org/0000-0001-6232-9096"
+      }
+    ],
+    "version": "1.0.0",
+    "year": 2026
+  }
+}

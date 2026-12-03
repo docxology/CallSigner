@@ -29,6 +29,7 @@ SOURCE_CHECKS = (
     ("scripts/generate_lookup_evidence.py", "--check"),
     ("-m", "experiments.signing.vectors", "--check"),
     ("scripts/render_manuscript.py", "--check"),
+    ("scripts/check_publication.py",),
     ("-m", "ruff", "check", "src", "tests", "scripts", "examples", "experiments"),
 )
 

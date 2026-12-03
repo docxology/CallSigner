@@ -1,13 +1,13 @@
-<!-- Presentation PNG SHA-256 41b59cafd2a8dd396edf708770396c9c88c59d95ee5b89e23753d1c080c7bcab -->
+<!-- Presentation PNG SHA-256 3b766e516139bb99c18cfb36cc657fa1b9660875dd00284cf33193eb2c7576a9 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="595" viewBox="0 0 1120 595"
      role="img" aria-labelledby="title desc">
 <title id="title">Community Archive Release</title>
-<desc id="desc">2026-11-21 12:00 UTC. Columns in order are FULL, CURATE GRAPH, CURATE PAIRED. ARCHIVE reads Typed, Typed, Typed. CURATE reads Typed, Typed, Typed. PUBLISH reads Typed, Binding only, Absent. TRANSCRIPT reads Typed, Typed, Typed. EXHIBIT reads Typed, Binding only, Absent. ARCHIVISTS reads Typed, Typed, Typed. CURATORS reads Typed, Binding only, Absent. The custody graph-only view still carries the PUBLISH binding. Citation verifies in FULL. Canonical PNG SHA-256 fd2e376594f6b7460365e04c70c8d04cfb04a8db350bf99a9ab764d623e31a85. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-21 12:00 UTC. The selected views, in column order, are FULL (archive/4), 7 of 7 rows typed; CURATE GRAPH (archive/4), 4 of 7 rows typed; CURATE PAIRED (archive/4), 4 of 7 rows typed. ARCHIVE reads Typed project, Typed project, Typed project. CURATE reads Typed task, Typed task, Typed task. PUBLISH reads Typed task, Registry only, Absent. TRANSCRIPT reads Typed document, Typed document, Typed document. EXHIBIT reads Typed document, Registry only, Absent. ARCHIVISTS reads Typed entity, Typed entity, Typed entity. CURATORS reads Typed entity, Registry only, Absent. The custody graph-only view still carries the PUBLISH binding. Citation verifies in FULL. Canonical PNG SHA-256 fd2e376594f6b7460365e04c70c8d04cfb04a8db350bf99a9ab764d623e31a85. This figure is a separate presentation.</desc>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 .title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
 .detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
 .evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
 .rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
 </style>
@@ -36,8 +36,8 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 222H1088" class="rule"/>
 <text x="45" y="252" class="label focus">PUBLISH</text>
 <text x="449" y="252" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="252" class="value" text-anchor="middle">Binding only</text>
-<text x="959" y="252" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="252" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="959" y="252" class="value absent" text-anchor="middle">Absent</text>
 <path d="M32 267H1088" class="rule"/>
 <text x="45" y="297" class="label">TRANSCRIPT</text>
 <text x="449" y="297" class="value typed" text-anchor="middle">Typed document</text>
@@ -46,8 +46,8 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 312H1088" class="rule"/>
 <text x="45" y="342" class="label">EXHIBIT</text>
 <text x="449" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="342" class="value" text-anchor="middle">Binding only</text>
-<text x="959" y="342" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="342" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="959" y="342" class="value absent" text-anchor="middle">Absent</text>
 <path d="M32 357H1088" class="rule"/>
 <text x="45" y="387" class="label">ARCHIVISTS</text>
 <text x="449" y="387" class="value typed" text-anchor="middle">Typed entity</text>
@@ -56,8 +56,8 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 402H1088" class="rule"/>
 <text x="45" y="432" class="label">CURATORS</text>
 <text x="449" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="432" class="value" text-anchor="middle">Binding only</text>
-<text x="959" y="432" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="432" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="959" y="432" class="value absent" text-anchor="middle">Absent</text>
 <path d="M32 447H1088" class="rule"/>
 <text x="32" y="480" class="evidence">The custody graph-only view still carries the PUBLISH binding.</text>
 <text x="32" y="511" class="detail">Citation verifies in FULL.</text>

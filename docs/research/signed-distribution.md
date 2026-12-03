@@ -1,6 +1,6 @@
 # Proposal: authenticated distribution of snapshots and evidence
 
-Status: proposal with executable vectors; adoption deferred. The package gains no signature code and no cryptographic dependency. `experiments/signing/` holds the acceptance logic and a vector file so the proposal can be checked, using a plain-arithmetic Ed25519 that is for vectors only. A deployment that needs publisher authority decides first, and chooses a vetted implementation then.
+The proposal has executable source examples and remains deferred for package adoption. The experimental recipient and plain-arithmetic Ed25519 serve the public vectors. A deployment needs its own reviewed signing implementation and trust policy. [Experimental recipient](../../experiments/signing/statement.py) · [Checked vectors](../../experiments/signing/vectors.json)
 
 ## The gap this would close
 
@@ -30,11 +30,11 @@ A publisher signs a small statement and distributes it beside the files.
 | Who accepts it? | A recipient who configured that key as a trust anchor for that namespace. |
 | Signer authority | One or more keys per namespace, listed in recipient-side configuration. A key for one namespace has no authority over another. |
 | Key separation | Signing keys are independent of derivation seeds. Compromise of a seed lets an attacker derive values. It does not let them publish. Compromise of a signing key does the reverse. |
-| Rollover | A statement signed by the current key names the next key and the sequence number from which it applies. Recipients keep both during the overlap. |
-| Rollback | A recipient stores the highest sequence number accepted per namespace and refuses a lower one. |
+| Rollover | A statement signed by the current key names the successor and an activation sequence above the statement's own sequence. The successor becomes active at that boundary, and the predecessor retires at the same boundary. |
+| Rollback | A recipient stores the highest sequence number accepted per namespace and requires subsequent statements to have a higher number. |
 | Freshness | `expires` on the statement bounds how long a withheld update can go unnoticed. It is separate from the registry's own validity interval. |
 | Threshold and roles | Out of scope for version 1. The Update Framework separates root, targets, snapshot, and timestamp roles; a deployment that needs them should use it directly. |
-| Digest checks | Unchanged. The signature covers digests, and the package still recomputes every digest it uses. |
+| Digest checks | The statement covers the selected digests. The recipient compares the registry and graph digest values supplied by its caller, and compares the evidence digest when the caller supplies one. |
 
 ## Vectors
 
@@ -52,7 +52,7 @@ A publisher signs a small statement and distributes it beside the files.
 | A rollover statement naming the next key, then that key signing | `accepted` twice |
 | The retired key signing at or after the handover | `retired-key` |
 
-The scheme is Ed25519 over the canonical JSON of the statement. The implementation in `experiments/signing/ed25519.py` follows RFC 8032 in plain integer arithmetic and reproduces two of its published test vectors. It is variable-time and unreviewed. The vector keys are derived from public labels, so the signatures authenticate nothing. A refused statement never changes the recipient's rollback state.
+The scheme is Ed25519 over the canonical JSON of the statement. The vector implementation follows RFC 8032 in plain integer arithmetic and reproduces two published test vectors. It is variable-time and unreviewed. The fixture keys come from public labels and support repeatable test signatures. The unit tests exercise successor activation and refusal without changes to the recipient's accepted sequence or authorized keys. The prototype stores state in memory. A deployment needs durable, transactionally updated trust and rollback state. [Vector implementation](../../experiments/signing/ed25519.py) · [Unit tests](../../tests/test_extensions.py)
 
 ## Decision
 

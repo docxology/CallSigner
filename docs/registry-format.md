@@ -53,12 +53,13 @@ byte budget. Each occurrence of a shared value counts toward the copied tree's
 size. The copy stops when the tree is already too large to encode within the
 limit, and an exact byte check follows for completed copies.
 
-The runtime applies the bundled schema with `Draft202012Validator` and an
-explicit `FormatChecker`. `registry_format_checker()` supplies the exact UTC
-timestamp assertion through the standard library, so correctness does not depend
-on an optional RFC 3339 package being installed. A consumer using the schema
-independently must enable date/time and UUID format assertions: Draft 2020-12
-implementations may otherwise treat `format` as annotation.
+Admission uses a fast acceptance check compiled from the bundled schema.
+Inconclusive results go to `Draft202012Validator` with an explicit
+`FormatChecker`. `registry_format_checker()` supplies the exact UTC timestamp
+assertion through the standard library. An independent schema consumer must
+enable date/time and UUID assertions because Draft 2020-12 implementations may
+treat `format` as annotation. Package admission also applies the semantic checks
+below.
 
 These additional semantic checks are required:
 

@@ -1,13 +1,13 @@
-<!-- Presentation PNG SHA-256 319bcbd1afd349e582f837f9f19321d8906c2641d8547e6fa384b77a7819452b -->
+<!-- Presentation PNG SHA-256 fb8cfed0e2323f9f23ced7a06d59f93ae227bda2a4459fbc8c1a1adc67eb0770 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="595" viewBox="0 0 1120 595"
      role="img" aria-labelledby="title desc">
 <title id="title">Workshop Calibration</title>
-<desc id="desc">2026-11-21 12:00 UTC. Columns in order are FULL, CALIBRATION, RELEASE. WORKSHOP reads Typed, Typed, Typed. CALIBRATE reads Typed, Typed, Absent. RELEASE reads Typed, Absent, Typed. CERTIFICATE reads Typed, Typed, Typed. MEMO reads Typed, Absent, Typed. LAB reads Typed, Typed, Typed. OPERATIONS reads Typed, Absent, Typed. Both task handoffs include CERTIFICATE and LAB. Citation verifies in FULL and RELEASE. Canonical PNG SHA-256 30c4aa64c362c5a7a865c945a0274ab31eb15137193f82ba0fe16e2599a0f6e5. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-21 12:00 UTC. The selected views, in column order, are FULL (workshop/3), 7 of 7 rows typed; CALIBRATION (workshop/3), 4 of 7 rows typed; RELEASE (workshop/3), 6 of 7 rows typed. WORKSHOP reads Typed project, Typed project, Typed project. CALIBRATE reads Typed task, Typed task, Absent. RELEASE reads Typed task, Absent, Typed task. CERTIFICATE reads Typed document, Typed document, Typed document. MEMO reads Typed document, Absent, Typed document. LAB reads Typed entity, Typed entity, Typed entity. OPERATIONS reads Typed entity, Absent, Typed entity. Both task handoffs include CERTIFICATE and LAB. Citation verifies in FULL and RELEASE. Canonical PNG SHA-256 30c4aa64c362c5a7a865c945a0274ab31eb15137193f82ba0fe16e2599a0f6e5. This figure is a separate presentation.</desc>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 .title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
 .detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
 .evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
 .rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
 </style>
@@ -30,13 +30,13 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <text x="45" y="207" class="label">CALIBRATE</text>
 <text x="449" y="207" class="value typed" text-anchor="middle">Typed task</text>
 <text x="704" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="959" y="207" class="value" text-anchor="middle">Absent</text>
+<text x="959" y="207" class="value absent" text-anchor="middle">Absent</text>
 <rect x="32" y="222" width="1056" height="45" class="row-focus"/>
 <rect x="32" y="222" width="5" height="45" fill="#a12427"/>
 <path d="M32 222H1088" class="rule"/>
 <text x="45" y="252" class="label focus">RELEASE</text>
 <text x="449" y="252" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="252" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="252" class="value absent" text-anchor="middle">Absent</text>
 <text x="959" y="252" class="value typed" text-anchor="middle">Typed task</text>
 <path d="M32 267H1088" class="rule"/>
 <text x="45" y="297" class="label">CERTIFICATE</text>
@@ -46,7 +46,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 312H1088" class="rule"/>
 <text x="45" y="342" class="label">MEMO</text>
 <text x="449" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="342" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="342" class="value absent" text-anchor="middle">Absent</text>
 <text x="959" y="342" class="value typed" text-anchor="middle">Typed document</text>
 <path d="M32 357H1088" class="rule"/>
 <text x="45" y="387" class="label">LAB</text>
@@ -56,7 +56,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 402H1088" class="rule"/>
 <text x="45" y="432" class="label">OPERATIONS</text>
 <text x="449" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="432" class="value" text-anchor="middle">Absent</text>
+<text x="704" y="432" class="value absent" text-anchor="middle">Absent</text>
 <text x="959" y="432" class="value typed" text-anchor="middle">Typed entity</text>
 <path d="M32 447H1088" class="rule"/>
 <text x="32" y="480" class="evidence">Both task handoffs include CERTIFICATE and LAB.</text>

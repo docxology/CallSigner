@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
@@ -241,3 +242,89 @@ def test_signed_statement_vectors_replay_and_stay_in_step_with_the_generator(cap
     # The publisher's signing key is unrelated to the fixture's derivation seed.
     harbor = json.loads((ROOT / "examples/project/codes.json").read_text(encoding="utf-8"))
     assert all(harbor["public_seed_hex"] not in json.dumps(step) for step in data["steps"])
+
+
+@pytest.fixture
+def signing_rollover():
+    namespace = "rollover-test"
+    keys = {role: vectors._key(f"rollover test {role}") for role in ("current", "successor")}
+    _, public, identifier = keys["current"]
+    recipient = statement.Recipient({namespace: {identifier: public}})
+    now = vectors.datetime(2026, 11, 25, tzinfo=vectors.timezone.utc)
+    digests = {
+        "registry_sha256": "1" * 64,
+        "graph_sha256": "2" * 64,
+        "evidence_manifest_sha256": "3" * 64,
+    }
+
+    def accept(role, sequence, **changes):
+        secret, _, signer_id = keys[role]
+        body = {
+            "format": statement.FORMAT,
+            "namespace": namespace,
+            "sequence": sequence,
+            "issued": "2026-11-24T00:00:00Z",
+            "expires": "2026-12-24T00:00:00Z",
+            "key_id": signer_id,
+            **digests,
+            **changes,
+        }
+        return recipient.accept(body, statement.sign(secret, body), now=now, **digests)
+
+    def next_key(role, sequence):
+        _, public, identifier = keys[role]
+        return {"key_id": identifier, "public": public, "from_sequence": sequence}
+
+    return recipient, accept, next_key
+
+
+@pytest.mark.parametrize(("role", "from_sequence"), [("successor", 11), ("current", 12)])
+def test_signed_rollover_refusal_leaves_recipient_state_unchanged(
+    signing_rollover, role, from_sequence
+):
+    recipient, accept, next_key = signing_rollover
+    accept("current", 10)
+    original_anchors = deepcopy(recipient.anchors)
+    original_highest = recipient.highest.copy()
+
+    with pytest.raises(statement.Rejected, match="^malformed$"):
+        accept("current", 11, next_key=next_key(role, from_sequence))
+
+    assert recipient.anchors == original_anchors
+    assert recipient.highest == original_highest
+    assert accept("current", 11)["sequence"] == 11
+
+
+@pytest.mark.parametrize(
+    "public", ["z" * 64, "a" * 62, "a" * 66, "A" * 64],
+    ids=["non-hex", "too-short", "too-long", "uppercase"],
+)
+def test_signed_rollover_rejects_malformed_successor_public_key(signing_rollover, public):
+    recipient, accept, next_key = signing_rollover
+    accept("current", 10)
+    original_anchors = deepcopy(recipient.anchors)
+    original_highest = recipient.highest.copy()
+
+    with pytest.raises(statement.Rejected, match="^malformed$"):
+        accept("current", 11, next_key={**next_key("successor", 12), "public": public})
+
+    assert recipient.anchors == original_anchors
+    assert recipient.highest == original_highest
+    assert accept("current", 11, next_key=next_key("successor", 12))["sequence"] == 11
+
+
+def test_signed_rollover_activates_the_successor_at_the_handover(signing_rollover):
+    recipient, accept, next_key = signing_rollover
+    accept("current", 10, next_key=next_key("successor", 13))
+    original_anchors = deepcopy(recipient.anchors)
+    original_highest = recipient.highest.copy()
+
+    with pytest.raises(statement.Rejected, match="^key-not-yet-active$"):
+        accept("successor", 11)
+
+    assert recipient.anchors == original_anchors
+    assert recipient.highest == original_highest
+    assert accept("current", 12)["sequence"] == 12
+    with pytest.raises(statement.Rejected, match="^retired-key$"):
+        accept("current", 13)
+    assert accept("successor", 13)["sequence"] == 13
