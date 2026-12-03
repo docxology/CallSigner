@@ -9,7 +9,7 @@ description = "Offline CallSigner codec, typed project graphs, and reproducible 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["jsonschema>=4.25.1,<5"]
-authors = [{name = "D. A. Friedman"}]
+authors = [{name = "Daniel Ari Friedman"}]
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 

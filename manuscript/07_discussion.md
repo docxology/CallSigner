@@ -1,4 +1,4 @@
-# Interpreting the evidence and choosing a deployment `(DEPLOY)` {#interpretation-and-deployment}
+# Use CallSigner in an application `(DEPLOY)` {#interpretation-and-deployment}
 
 ## What CallSigner builds on `(SOURCES/y96s)` {#relationship-to-the-literature}
 

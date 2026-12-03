@@ -1,122 +1,121 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="606" viewBox="0 0 1120 606" role="img" aria-labelledby="title desc">
-  <title id="title">Uniform rank prediction fits derived values</title>
+  <title id="title">Uniform prediction is closest on derived keys</title>
   <desc id="desc">Four log-log panels use identical scales. The dashed curve is the theoretical expectation for independent uniform values. assigned-clustered n 1,000 error 333, n 10,000 error 3,556, n 1,000,000 error 359,702; assigned-dense n 1,000 error 999, n 10,000 error 9,999, n 1,000,000 error 999,994; assigned-timestamped n 1,000 error 994, n 10,000 error 9,940, n 1,000,000 error 993,998; derived n 1,000 error 20, n 10,000 error 68, n 1,000,000 error 1,135.</desc>
   <rect width="1120" height="606" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
-    <text x="36.0" y="48.0" font-size="35" fill="#232323" text-anchor="start" font-weight="740">Uniform rank prediction fits derived values</text>
-    <text x="36.0" y="85.0" font-size="22" fill="#4f4f4f" text-anchor="start">Largest absolute rank error in positions · identical log scales in each panel</text>
-    <path d="M36.00 105.00L1084.00 105.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M36.00 105.00L112.00 105.00" fill="none" stroke="#b3261e" stroke-width="4"/>
-    <text x="110.0" y="142.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">Derived</text>
-    <path d="M110.00 293.00L509.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="299.0" font-size="16" fill="#4f4f4f" text-anchor="end">10</text>
-    <path d="M110.00 266.40L509.00 266.40" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 239.80L509.00 239.80" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="245.8" font-size="16" fill="#4f4f4f" text-anchor="end">1,000</text>
-    <path d="M110.00 213.20L509.00 213.20" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 186.60L509.00 186.60" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 160.00L509.00 160.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="166.0" font-size="16" fill="#4f4f4f" text-anchor="end">1,000,000</text>
-    <path d="M110.00 160.00L110.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="110.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000</text>
-    <path d="M243.00 160.00L243.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="243.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10,000</text>
-    <path d="M509.00 160.00L509.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="509.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000,000</text>
-    <path d="M110.00 160.00L110.00 293.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M110.00 293.00L509.00 293.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M110.00 239.80L509.00 160.00" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <path d="M110.00 281.33L509.00 241.43" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
-    <circle cx="110.00" cy="284.99" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="120.0" y="276.0" font-size="16" fill="#232323" text-anchor="start" font-weight="700">20</text>
-    <circle cx="243.00" cy="270.86" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="253.0" y="261.9" font-size="16" fill="#232323" text-anchor="start" font-weight="700">68</text>
-    <circle cx="509.00" cy="238.34" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="499.0" y="229.3" font-size="16" fill="#232323" text-anchor="end" font-weight="700">1,135</text>
-    <text x="661.0" y="142.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">Assigned clustered</text>
-    <path d="M661.00 293.00L1060.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="299.0" font-size="16" fill="#4f4f4f" text-anchor="end">10</text>
-    <path d="M661.00 266.40L1060.00 266.40" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 239.80L1060.00 239.80" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="245.8" font-size="16" fill="#4f4f4f" text-anchor="end">1,000</text>
-    <path d="M661.00 213.20L1060.00 213.20" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 186.60L1060.00 186.60" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 160.00L1060.00 160.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="166.0" font-size="16" fill="#4f4f4f" text-anchor="end">1,000,000</text>
-    <path d="M661.00 160.00L661.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="661.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000</text>
-    <path d="M794.00 160.00L794.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="794.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10,000</text>
-    <path d="M1060.00 160.00L1060.00 293.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="1060.0" y="316.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000,000</text>
-    <path d="M661.00 160.00L661.00 293.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M661.00 293.00L1060.00 293.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M661.00 239.80L1060.00 160.00" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <path d="M661.00 281.33L1060.00 241.43" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
-    <circle cx="661.00" cy="252.50" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="671.0" y="243.5" font-size="16" fill="#232323" text-anchor="start" font-weight="700">333</text>
-    <circle cx="794.00" cy="225.14" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="804.0" y="216.1" font-size="16" fill="#232323" text-anchor="start" font-weight="700">3,556</text>
-    <circle cx="1060.00" cy="171.81" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="1050.0" y="190.8" font-size="16" fill="#232323" text-anchor="end" font-weight="700">359,702</text>
-    <text x="110.0" y="344.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">Assigned dense</text>
-    <path d="M110.00 495.00L509.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="501.0" font-size="16" fill="#4f4f4f" text-anchor="end">10</text>
-    <path d="M110.00 468.40L509.00 468.40" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 441.80L509.00 441.80" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="447.8" font-size="16" fill="#4f4f4f" text-anchor="end">1,000</text>
-    <path d="M110.00 415.20L509.00 415.20" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 388.60L509.00 388.60" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M110.00 362.00L509.00 362.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="99.0" y="368.0" font-size="16" fill="#4f4f4f" text-anchor="end">1,000,000</text>
-    <path d="M110.00 362.00L110.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="110.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000</text>
-    <path d="M243.00 362.00L243.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="243.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10,000</text>
-    <path d="M509.00 362.00L509.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="509.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000,000</text>
-    <path d="M110.00 362.00L110.00 495.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M110.00 495.00L509.00 495.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M110.00 441.80L509.00 362.00" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <path d="M110.00 483.33L509.00 443.43" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
-    <circle cx="110.00" cy="441.81" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="120.0" y="432.8" font-size="16" fill="#232323" text-anchor="start" font-weight="700">999</text>
-    <circle cx="243.00" cy="415.20" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="253.0" y="406.2" font-size="16" fill="#232323" text-anchor="start" font-weight="700">9,999</text>
-    <circle cx="509.00" cy="362.00" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="499.0" y="381.0" font-size="16" fill="#232323" text-anchor="end" font-weight="700">999,994</text>
-    <text x="661.0" y="344.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">Assigned timestamped</text>
-    <path d="M661.00 495.00L1060.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="501.0" font-size="16" fill="#4f4f4f" text-anchor="end">10</text>
-    <path d="M661.00 468.40L1060.00 468.40" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 441.80L1060.00 441.80" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="447.8" font-size="16" fill="#4f4f4f" text-anchor="end">1,000</text>
-    <path d="M661.00 415.20L1060.00 415.20" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 388.60L1060.00 388.60" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M661.00 362.00L1060.00 362.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="650.0" y="368.0" font-size="16" fill="#4f4f4f" text-anchor="end">1,000,000</text>
-    <path d="M661.00 362.00L661.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="661.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000</text>
-    <path d="M794.00 362.00L794.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="794.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10,000</text>
-    <path d="M1060.00 362.00L1060.00 495.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="1060.0" y="518.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1,000,000</text>
-    <path d="M661.00 362.00L661.00 495.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M661.00 495.00L1060.00 495.00" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
-    <path d="M661.00 441.80L1060.00 362.00" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <path d="M661.00 483.33L1060.00 443.43" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
-    <circle cx="661.00" cy="441.87" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="671.0" y="432.9" font-size="16" fill="#232323" text-anchor="start" font-weight="700">994</text>
-    <circle cx="794.00" cy="415.27" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="804.0" y="406.3" font-size="16" fill="#232323" text-anchor="start" font-weight="700">9,940</text>
-    <circle cx="1060.00" cy="362.07" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="1050.0" y="381.1" font-size="16" fill="#232323" text-anchor="end" font-weight="700">993,998</text>
-    <text x="560.0" y="553.0" font-size="19" fill="#4f4f4f" text-anchor="middle">Keys in the population (n)</text>
-    <circle cx="47.00" cy="580.00" r="6" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="61.0" y="586.0" font-size="18" fill="#4f4f4f" text-anchor="start">One deterministic population</text>
-    <path d="M365.00 580.00L394.00 580.00" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
-    <text x="403.0" y="586.0" font-size="18" fill="#4f4f4f" text-anchor="start">0.87 √n: independent uniform model</text>
-    <path d="M845.00 580.00L874.00 580.00" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <text x="885.0" y="586.0" font-size="18" fill="#4f4f4f" text-anchor="start">n: no-information scale</text>
+    <text x="36.0" y="47.0" font-size="35" fill="#172639" text-anchor="start" font-weight="700">Uniform prediction is closest on derived keys</text>
+    <text x="36.0" y="82.0" font-size="22" fill="#485260" text-anchor="start">Largest absolute rank error (positions) · shared logarithmic scales</text>
+    <path d="M36.00 104.00L1084.00 104.00" fill="none" stroke="#a6b8b5" stroke-width="1.5"/>
+    <text x="110.0" y="142.0" font-size="22" fill="#172639" text-anchor="start" font-weight="740">Derived</text>
+    <path d="M110.00 293.00L509.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="299.0" font-size="16" fill="#485260" text-anchor="end">10</text>
+    <path d="M110.00 266.40L509.00 266.40" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 239.80L509.00 239.80" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="245.8" font-size="16" fill="#485260" text-anchor="end">1,000</text>
+    <path d="M110.00 213.20L509.00 213.20" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 186.60L509.00 186.60" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 160.00L509.00 160.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="166.0" font-size="16" fill="#485260" text-anchor="end">1,000,000</text>
+    <path d="M110.00 160.00L110.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="110.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">1,000</text>
+    <path d="M243.00 160.00L243.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="243.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">10,000</text>
+    <path d="M509.00 160.00L509.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="509.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">1,000,000</text>
+    <path d="M110.00 160.00L110.00 293.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M110.00 293.00L509.00 293.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M110.00 239.80L509.00 160.00" fill="none" stroke="#8c2231" stroke-width="2"/>
+    <path d="M110.00 281.33L509.00 241.43" fill="none" stroke="#485260" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="110.00" cy="284.99" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="120.0" y="276.0" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">20</text>
+    <circle cx="243.00" cy="270.86" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="253.0" y="261.9" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">68</text>
+    <circle cx="509.00" cy="238.34" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="499.0" y="229.3" font-size="17" fill="#155c56" text-anchor="end" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">1,135</text>
+    <text x="661.0" y="142.0" font-size="22" fill="#172639" text-anchor="start" font-weight="740">Assigned clustered</text>
+    <path d="M661.00 293.00L1060.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="299.0" font-size="16" fill="#485260" text-anchor="end">10</text>
+    <path d="M661.00 266.40L1060.00 266.40" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 239.80L1060.00 239.80" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="245.8" font-size="16" fill="#485260" text-anchor="end">1,000</text>
+    <path d="M661.00 213.20L1060.00 213.20" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 186.60L1060.00 186.60" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 160.00L1060.00 160.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="166.0" font-size="16" fill="#485260" text-anchor="end">1,000,000</text>
+    <path d="M661.00 160.00L661.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="661.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">1,000</text>
+    <path d="M794.00 160.00L794.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="794.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">10,000</text>
+    <path d="M1060.00 160.00L1060.00 293.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="1060.0" y="316.0" font-size="16" fill="#485260" text-anchor="middle">1,000,000</text>
+    <path d="M661.00 160.00L661.00 293.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M661.00 293.00L1060.00 293.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M661.00 239.80L1060.00 160.00" fill="none" stroke="#8c2231" stroke-width="2"/>
+    <path d="M661.00 281.33L1060.00 241.43" fill="none" stroke="#485260" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="661.00" cy="252.50" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="671.0" y="243.5" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">333</text>
+    <circle cx="794.00" cy="225.14" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="804.0" y="216.1" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">3,556</text>
+    <circle cx="1060.00" cy="171.81" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1050.0" y="190.8" font-size="17" fill="#155c56" text-anchor="end" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">359,702</text>
+    <text x="110.0" y="344.0" font-size="22" fill="#172639" text-anchor="start" font-weight="740">Assigned dense</text>
+    <path d="M110.00 495.00L509.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="501.0" font-size="16" fill="#485260" text-anchor="end">10</text>
+    <path d="M110.00 468.40L509.00 468.40" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 441.80L509.00 441.80" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="447.8" font-size="16" fill="#485260" text-anchor="end">1,000</text>
+    <path d="M110.00 415.20L509.00 415.20" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 388.60L509.00 388.60" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M110.00 362.00L509.00 362.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="99.0" y="368.0" font-size="16" fill="#485260" text-anchor="end">1,000,000</text>
+    <path d="M110.00 362.00L110.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="110.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">1,000</text>
+    <path d="M243.00 362.00L243.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="243.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">10,000</text>
+    <path d="M509.00 362.00L509.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="509.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">1,000,000</text>
+    <path d="M110.00 362.00L110.00 495.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M110.00 495.00L509.00 495.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M110.00 441.80L509.00 362.00" fill="none" stroke="#8c2231" stroke-width="2"/>
+    <path d="M110.00 483.33L509.00 443.43" fill="none" stroke="#485260" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="110.00" cy="441.81" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="120.0" y="432.8" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">999</text>
+    <circle cx="243.00" cy="415.20" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="253.0" y="406.2" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">9,999</text>
+    <circle cx="509.00" cy="362.00" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="499.0" y="381.0" font-size="17" fill="#155c56" text-anchor="end" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">999,994</text>
+    <text x="661.0" y="344.0" font-size="22" fill="#172639" text-anchor="start" font-weight="740">Assigned timestamped</text>
+    <path d="M661.00 495.00L1060.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="501.0" font-size="16" fill="#485260" text-anchor="end">10</text>
+    <path d="M661.00 468.40L1060.00 468.40" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 441.80L1060.00 441.80" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="447.8" font-size="16" fill="#485260" text-anchor="end">1,000</text>
+    <path d="M661.00 415.20L1060.00 415.20" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 388.60L1060.00 388.60" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M661.00 362.00L1060.00 362.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="368.0" font-size="16" fill="#485260" text-anchor="end">1,000,000</text>
+    <path d="M661.00 362.00L661.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="661.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">1,000</text>
+    <path d="M794.00 362.00L794.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="794.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">10,000</text>
+    <path d="M1060.00 362.00L1060.00 495.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="1060.0" y="518.0" font-size="16" fill="#485260" text-anchor="middle">1,000,000</text>
+    <path d="M661.00 362.00L661.00 495.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M661.00 495.00L1060.00 495.00" fill="none" stroke="#485260" stroke-width="1.5"/>
+    <path d="M661.00 441.80L1060.00 362.00" fill="none" stroke="#8c2231" stroke-width="2"/>
+    <path d="M661.00 483.33L1060.00 443.43" fill="none" stroke="#485260" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="661.00" cy="441.87" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="671.0" y="432.9" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">994</text>
+    <circle cx="794.00" cy="415.27" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="804.0" y="406.3" font-size="17" fill="#155c56" text-anchor="start" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">9,940</text>
+    <circle cx="1060.00" cy="362.07" r="7" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1050.0" y="381.1" font-size="17" fill="#155c56" text-anchor="end" font-weight="700" font-family="DejaVu Sans Mono,monospace" stroke="#ffffff" stroke-width="3" paint-order="stroke">993,998</text>
+    <text x="560.0" y="553.0" font-size="19" fill="#485260" text-anchor="middle">Keys in the population (n)</text>
+    <circle cx="47.00" cy="580.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="61.0" y="586.0" font-size="18" fill="#485260" text-anchor="start">Measured maximum</text>
+    <path d="M300.00 580.00L329.00 580.00" fill="none" stroke="#485260" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="339.0" y="586.0" font-size="18" fill="#485260" text-anchor="start">0.87 √n: uniform-model expectation</text>
+    <path d="M779.00 580.00L808.00 580.00" fill="none" stroke="#8c2231" stroke-width="2"/>
+    <text x="818.0" y="586.0" font-size="18" fill="#485260" text-anchor="start">n: full rank scale</text>
   </g>
 </svg>

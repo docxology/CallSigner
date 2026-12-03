@@ -1,4 +1,4 @@
-# Worked example: Harbor Access Survey `(CASE)` {#worked-example-harbor-access-survey}
+# The guide quotes the Field checklist `(CASE)` {#worked-example-harbor-access-survey}
 
 In the fictional Harbor survey, the Field checklist explains how to inspect a boat landing, where people board and leave boats. The Access guide quotes the checklist. The [worked example](#worked-example-and-typed-project-context) shows the record lookup and the [citation check](#citation-evidence-method) of the two local documents.
 

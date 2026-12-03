@@ -1,4 +1,4 @@
-# Testing, performance, and reproducible builds `(EVALUATION)` {#evaluation-and-reproducibility}
+# How we tested and measured CallSigner `(EVALUATION)` {#evaluation-and-reproducibility}
 
 ## How tests check the protocol `(CONFORM/xn4r)` {#conformance-questions}
 

@@ -2,43 +2,43 @@
 <title id="title">What the inspection code returns</title>
 <desc id="description">Decode checks the public checksum n7dxgg and reads the namespace harbor, epoch 7, surface b, and 128-bit value 6ba495e68bab3552452b67b673f2b52b. Expand matches the value in the selected registry to INSPECT and UUID 01a1e6cd-a800-7000-8000-000000000002. Project resolve joins that UUID to the matching graph to find the task Inspect the landing, its checklist Field checklist, and its assigned team Field team. Decoding alone reads only the code. If the registry has no value, the lookup has no binding. If the graph lacks the UUID, the registry binding remains available.</desc>
 <rect x="0" y="0" width="1120" height="1034" fill="#ffffff" stroke="none"/>
-<text x="40" y="82" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="49" font-weight="750">What the inspection code returns</text>
+<text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="49" font-weight="750">What the inspection code returns</text>
 <text x="42" y="128" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">decode → expand → project resolve</text>
 <rect x="40" y="154" width="1040" height="102" fill="#155c56" stroke="none"/>
 <text x="62" y="188" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">INSPECT CODE FROM THE FIELD NOTE</text>
 <text id="abstract-envelope" x="62" y="232" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
 <text x="42" y="303" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">01  DECODE</text>
-<text x="469" y="303" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Check syntax and the public checksum.</text>
-<path d="M42 318H1080" stroke="#84aea6" stroke-width="1"/>
+<text x="469" y="303" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Check syntax and the public checksum.</text>
+<path d="M42 318H1080" stroke="#a6b8b5" stroke-width="1"/>
 <text x="42" y="351" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">NAMESPACE / EPOCH</text>
 <text x="455" y="351" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">SURFACE</text>
 <text x="812" y="351" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">CHECKSUM · VALID</text>
-<text id="abstract-code-scope" x="42" y="382" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">harbor / epoch 7</text>
-<text id="abstract-code-surface" x="455" y="382" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">b · z-base-32</text>
-<text id="abstract-code-checksum" x="812" y="382" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">n7dxgg</text>
+<text id="abstract-code-scope" x="42" y="382" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">harbor / epoch 7</text>
+<text id="abstract-code-surface" x="455" y="382" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">b · z-base-32</text>
+<text id="abstract-code-checksum" x="812" y="382" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">n7dxgg</text>
 <text x="42" y="423" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">ENCODED PAYLOAD</text>
 <text x="527" y="423" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">DECODED 128-BIT VALUE · HEX</text>
-<text id="abstract-code-value" x="42" y="453" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">pq1jm3wmic4irtjmc6588hiifc</text>
-<text id="abstract-code-hex" x="527" y="453" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">6ba495e68bab3552452b67b673f2b52b</text>
+<text id="abstract-code-value" x="42" y="453" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">pq1jm3wmic4irtjmc6588hiifc</text>
+<text id="abstract-code-hex" x="527" y="453" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">6ba495e68bab3552452b67b673f2b52b</text>
 <text x="42" y="500" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">02  EXPAND</text>
-<text x="469" y="500" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Match the decoded value in the registry.</text>
-<path d="M42 515H1080" stroke="#84aea6" stroke-width="1"/>
-<text x="42" y="552" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: code, registry file, expected canonical SHA-256, UTC time</text>
+<text x="469" y="500" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Match the decoded value in the registry.</text>
+<path d="M42 515H1080" stroke="#a6b8b5" stroke-width="1"/>
+<text x="42" y="552" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: code, registry file, expected canonical SHA-256, UTC time</text>
 <text x="42" y="590" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">CALLSIGN</text>
 <text x="347" y="590" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">UUIDv7 · GRAPH JOIN KEY</text>
-<text id="abstract-registry-callsign" x="42" y="626" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="750">INSPECT</text>
-<text id="abstract-registry-uuid" x="347" y="626" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">01a1e6cd-a800-7000-8000-000000000002</text>
+<text id="abstract-registry-callsign" x="42" y="626" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="750">INSPECT</text>
+<text id="abstract-registry-uuid" x="347" y="626" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">01a1e6cd-a800-7000-8000-000000000002</text>
 <text x="42" y="678" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">03  PROJECT RESOLVE</text>
-<text x="469" y="678" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Find that UUID in the matching graph.</text>
-<path d="M42 693H1080" stroke="#84aea6" stroke-width="1"/>
-<text x="42" y="730" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: add the graph and its trusted canonical digest</text>
-<text id="abstract-graph-kind" x="42" y="784" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">task</text>
-<text id="abstract-task-title" x="170" y="784" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Inspect the landing</text>
+<text x="469" y="678" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Find that UUID in the matching graph.</text>
+<path d="M42 693H1080" stroke="#a6b8b5" stroke-width="1"/>
+<text x="42" y="730" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: add the graph and its trusted canonical digest</text>
+<text id="abstract-graph-kind" x="42" y="784" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">task</text>
+<text id="abstract-task-title" x="170" y="784" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Inspect the landing</text>
 <text x="42" y="827" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">uses</text>
-<text id="abstract-uses" x="275" y="827" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field checklist</text>
+<text id="abstract-uses" x="275" y="827" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field checklist</text>
 <text x="42" y="869" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">assigned-to</text>
-<text id="abstract-assigned-to" x="275" y="869" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field team</text>
+<text id="abstract-assigned-to" x="275" y="869" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field team</text>
 <rect x="40" y="905" width="1040" height="95" fill="#e6f3ef" stroke="none"/>
-<text x="62" y="945" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">A registry miss stops at the code. A graph miss still leaves the registry binding.</text>
-<text x="62" y="977" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">A successful graph lookup gives record titles and links. Read documents in their own files.</text>
+<text x="62" y="945" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">A registry miss stops at the code. A graph miss still leaves the registry binding.</text>
+<text x="62" y="977" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">A successful graph lookup gives record titles and links. Read documents in their own files.</text>
 </svg>

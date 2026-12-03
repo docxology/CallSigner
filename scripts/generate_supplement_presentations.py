@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 from html import escape
+from itertools import pairwise
 import json
 from pathlib import Path
 import re
@@ -67,17 +68,19 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
     """Lay out ordered states with direct text labels and a separate evidence note."""
     title, focus, takeaway = CASES[key]
     columns, rows = export["columns"], export["rows"]
-    width, margin, label_width, table_y, row_height = 1120, 32, 290, 132, 45
-    column_width = (width - 2 * margin - label_width) // len(columns)
-    footer_y = table_y + len(rows) * row_height + 26
-    height = footer_y + (122 if verified else 88)
+    width, margin, label_width, table_y, row_height = 1120, 32, 250, 144, 40
+    table_width = width - 2 * margin
+    columns_width = table_width - label_width
+    last = table_y + len(rows) * row_height
+    footer_y = last + 16
+    height = footer_y + (104 if verified else 78) + 24
     time = export["at"][:16].replace("T", " ") + " UTC"
     digest = export["png"]["sha256"]
     scopes = [f'{item["namespace"]}/{item["epoch"]}' for item in columns]
     typed_totals = [sum(row["cells"][index]["status"] == "typed" for row in rows) for index in range(len(columns))]
     one_scope = len(set(scopes)) == 1
     context = f"Checked portfolio at {time}" + (f" · {scopes[0]}" if one_scope else "")
-    citation = "Citation verifies in " + " and ".join(verified) + "." if verified else ""
+    citation = "Citation replay passed in " + " and ".join(verified) + "." if verified else ""
     description = [f"{time}. The selected views, in column order, are " + "; ".join(
         f"{column['label']} ({scope}), {typed} of {len(rows)} rows typed"
         for column, scope, typed in zip(columns, scopes, typed_totals, strict=True)
@@ -89,9 +92,8 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
         description.append(citation)
     description.append(f"Canonical PNG SHA-256 {digest}. This figure is a separate presentation.")
 
-    def text(x, y, value, style, *, center=False):
-        anchor = ' text-anchor="middle"' if center else ""
-        return f'<text x="{x}" y="{y}" class="{style}"{anchor}>{escape(str(value))}</text>'
+    def text(x, y, value, style, *, anchor="start"):
+        return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}"',
@@ -99,48 +101,56 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(" ".join(description))}</desc>',
         '<style>',
-        'text{font-family:"DejaVu Sans",sans-serif;fill:#242424}',
-        '.title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}',
-        '.detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}',
-        '.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}',
-        '.evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}',
-        '.rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}',
+        'text{font-family:"DejaVu Sans",sans-serif;fill:#172639}',
+        '.title{font-size:38px;font-weight:700}.column{font-size:22px;font-weight:700}',
+        '.detail{fill:#485260;font-size:19px}.label{font-size:21px;font-weight:700}',
+        '.value{font-size:22px}.typed,.citation{fill:#155c56;font-weight:700}',
+        '.absent,.out-of-scope{fill:#485260}',
+        '.evidence{font-size:22px;font-weight:700}.citation{font-size:19px}',
+        '.digest{fill:#485260;font-family:"DejaVu Sans Mono",monospace;font-size:18px}',
+        '.rule{stroke:#a6b8b5;stroke-width:1}.panel{fill:#f8f4ea}.row-focus{fill:#e6f3ef}',
         '</style>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         text(margin, 48, title, "title"),
         text(margin, 78, context, "detail"),
-        text(margin, 121, "Envelope row", "column"),
+        f'<rect x="{margin}" y="94" width="{table_width}" height="50" class="panel"/>',
+        text(margin + 14, 123, "Envelope row", "column"),
     ]
-    centers = [margin + label_width + column_width * (2 * index + 1) // 2 for index in range(len(columns))]
+    boundaries = [margin + label_width + columns_width * index // len(columns) for index in range(len(columns) + 1)]
+    centers = [(left + right) // 2 for left, right in pairwise(boundaries)]
     for index, (column, center, typed) in enumerate(zip(columns, centers, typed_totals, strict=True)):
         detail = f"{typed} of {len(rows)} typed"
         if not one_scope:
             detail = f"{scopes[index]} · {detail}"
         svg.extend([
-            text(center, 101, column["label"], "column", center=True),
-            text(center, 125, detail, "detail", center=True),
+            text(center, 116, column["label"], "column", anchor="middle"),
+            text(center, 136, detail, "detail", anchor="middle"),
         ])
 
     for index, row in enumerate(rows):
         y = table_y + index * row_height
         selected = row["label"] == focus
         if selected:
-            svg.append(f'<rect x="{margin}" y="{y}" width="{width - 2 * margin}" height="{row_height}" class="row-focus"/>')
-            svg.append(f'<rect x="{margin}" y="{y}" width="5" height="{row_height}" fill="#a12427"/>')
+            svg.append(f'<rect x="{margin}" y="{y}" width="{table_width}" height="{row_height}" class="row-focus"/>')
+            svg.append(f'<rect x="{margin}" y="{y}" width="5" height="{row_height}" fill="#155c56"/>')
         svg.append(f'<path d="M{margin} {y}H{width - margin}" class="rule"/>')
-        svg.append(text(margin + 13, y + 30, row["label"], "label focus" if selected else "label"))
+        svg.append(text(margin + 14, y + 27, row["label"], "label"))
         for cell, center in zip(row["cells"], centers, strict=True):
-            svg.append(text(center, y + 30, cell_label(cell), f"value {cell['status']}", center=True))
+            svg.append(text(center, y + 27, cell_label(cell), f"value {cell['status']}", anchor="middle"))
 
-    last = table_y + len(rows) * row_height
     svg.append(f'<path d="M{margin} {last}H{width - margin}" class="rule"/>')
-    svg.append(text(margin, footer_y + 7, takeaway, "evidence"))
+    for boundary in boundaries[:-1]:
+        svg.append(f'<path d="M{boundary} 94V{last}" class="rule"/>')
+
+    svg.append(f'<rect x="{margin}" y="{footer_y}" width="{table_width}" height="{height - footer_y - 24}" class="panel"/>')
+    svg.append(text(margin + 14, footer_y + 29, takeaway, "evidence"))
+    digest_y = footer_y + 58
     if citation:
-        svg.append(text(margin, footer_y + 38, citation, "detail"))
-        footer_y += 34
+        svg.append(text(margin + 14, digest_y, citation, "citation"))
+        digest_y += 26
     svg.extend([
-        text(margin, footer_y + 46, f"Canonical PNG SHA-256 begins {digest[:16]}", "digest"),
-        text(margin, footer_y + 73, "Presentation derived from checked JSON. The fixture receipt gives the full canonical digest.", "detail"),
+        text(margin + 14, digest_y, f"Canonical PNG SHA-256 prefix  {digest[:16]}", "digest"),
+        text(width - margin - 14, digest_y, "Full digest in the fixture receipt", "detail", anchor="end"),
         '</svg>',
     ])
     return ("\n".join(svg) + "\n").encode("utf-8")

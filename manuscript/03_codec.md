@@ -1,4 +1,4 @@
-# Deterministic derivation and reversible envelope formats `(CODEC)` {#codec-methods}
+# How a UUID becomes a shareable code `(CODEC)` {#codec-methods}
 
 ## Frame the inputs and derive 128 bits `(FRAME/e85p)` {#derivation-message}
 

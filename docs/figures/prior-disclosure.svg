@@ -2,68 +2,69 @@
 <title id="title">The prior reverses the Field–Review ranking</title>
 <desc id="desc">Field yields more bits for a uniform draw. Review yields more bits for the inspection-heavy draw. Under the inspection-heavy prior, INSPECT has probability 13/20, CHECKLIST 2/20, and the other five identities 1/20 each. Full, Uniform: 0.000 bits, 0.143 one-guess success. Full, Inspection-heavy: 0.000 bits, 0.650 one-guess success. Field, Uniform: 0.985 bits, 0.286 one-guess success. Field, Inspection-heavy: 0.610 bits, 0.700 one-guess success. Review, Uniform: 0.592 bits, 0.286 one-guess success. Review, Inspection-heavy: 0.934 bits, 0.750 one-guess success. Field + Review, Uniform: 1.449 bits, 0.429 one-guess success. Field + Review, Inspection-heavy: 1.279 bits, 0.800 one-guess success.</desc>
 <rect x="0" y="0" width="1120" height="568" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">The prior reverses the Field–Review ranking</text>
-<text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">The Harbor flags are identical. Only the probability of the queried identity changes.</text>
-<rect x="36" y="114" width="18" height="14" rx="7" fill="#565656" stroke="none"/>
-<text x="63" y="127" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Uniform</text>
-<rect x="175" y="114" width="18" height="14" rx="0" fill="#a12427" stroke="none"/>
-<text x="202" y="127" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Inspection-heavy</text>
-<text x="262" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Shannon information (bits)</text>
-<text x="711" y="177" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">One-guess probability</text>
-<path d="M262 195V471" stroke="#d6d6d6"/>
-<text x="262" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
-<path d="M357 195V471" stroke="#d6d6d6"/>
-<text x="357" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.5</text>
-<path d="M452 195V471" stroke="#d6d6d6"/>
-<text x="452" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1</text>
-<path d="M547 195V471" stroke="#d6d6d6"/>
-<text x="547" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1.5</text>
-<path d="M711 195V471" stroke="#d6d6d6"/>
-<text x="711" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
-<path d="M782.25 195V471" stroke="#d6d6d6"/>
-<text x="782.25" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.25</text>
-<path d="M853.5 195V471" stroke="#d6d6d6"/>
-<text x="853.5" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.5</text>
-<path d="M924.75 195V471" stroke="#d6d6d6"/>
-<text x="924.75" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.75</text>
-<path d="M996 195V471" stroke="#d6d6d6"/>
-<text x="996" y="497" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1</text>
-<text x="36" y="234" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Full</text>
-<path d="M262 207v15" stroke="#565656" stroke-width="2"/>
-<text x="271" y="221" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.000</text>
-<rect x="711" y="207" width="40.7143" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="760.714" y="221" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.143</text>
-<path d="M262 231v15" stroke="#a12427" stroke-width="2"/>
-<text x="271" y="245" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.000</text>
-<rect x="711" y="231" width="185.25" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="905.25" y="245" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.650</text>
-<text x="36" y="300" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Field</text>
-<rect x="262" y="273" width="187.193" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="458.193" y="287" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.985</text>
-<rect x="711" y="273" width="81.4286" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="801.429" y="287" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.286</text>
-<rect x="262" y="297" width="115.87" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="386.87" y="311" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.610</text>
-<rect x="711" y="297" width="199.5" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="919.5" y="311" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.700</text>
-<text x="36" y="366" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Review</text>
-<rect x="262" y="339" width="112.418" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="383.418" y="353" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.592</text>
-<rect x="711" y="339" width="81.4286" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="801.429" y="353" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.286</text>
-<rect x="262" y="363" width="177.473" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="448.473" y="377" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.934</text>
-<rect x="711" y="363" width="213.75" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="933.75" y="377" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.750</text>
-<text x="36" y="432" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Field + Review</text>
-<rect x="262" y="405" width="275.275" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="546.275" y="419" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">1.449</text>
-<rect x="711" y="405" width="122.143" height="15" rx="7" fill="#565656" stroke="none"/>
-<text x="842.143" y="419" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.429</text>
-<rect x="262" y="429" width="242.991" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="513.991" y="443" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">1.279</text>
-<rect x="711" y="429" width="228" height="15" rx="0" fill="#a12427" stroke="none"/>
-<text x="948" y="443" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.800</text>
-<path d="M36 514H1084" stroke="#d6d6d6" stroke-width="2"/>
-<text x="36" y="545" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Inspection-heavy weights  ·  INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.</text>
+<rect x="36" y="24" width="5" height="64" rx="0" fill="#155c56" stroke="none"/>
+<text x="52" y="54" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">The prior reverses the Field–Review ranking</text>
+<text x="52" y="86" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">The Harbor flags are identical. Only the probability of the queried identity changes.</text>
+<rect x="36" y="114" width="18" height="14" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="63" y="127" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Uniform</text>
+<rect x="175" y="114" width="18" height="14" rx="0" fill="#155c56" stroke="none"/>
+<text x="202" y="127" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Inspection-heavy</text>
+<text x="262" y="177" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Shannon information (bits)</text>
+<text x="711" y="177" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">One-guess probability</text>
+<path d="M262 195V471" stroke="#a6b8b5"/>
+<text x="262" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<path d="M357 195V471" stroke="#a6b8b5"/>
+<text x="357" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M452 195V471" stroke="#a6b8b5"/>
+<text x="452" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1</text>
+<path d="M547 195V471" stroke="#a6b8b5"/>
+<text x="547" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1.5</text>
+<path d="M711 195V471" stroke="#a6b8b5"/>
+<text x="711" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<path d="M782.25 195V471" stroke="#a6b8b5"/>
+<text x="782.25" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.25</text>
+<path d="M853.5 195V471" stroke="#a6b8b5"/>
+<text x="853.5" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M924.75 195V471" stroke="#a6b8b5"/>
+<text x="924.75" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0.75</text>
+<path d="M996 195V471" stroke="#a6b8b5"/>
+<text x="996" y="497" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1</text>
+<text x="36" y="234" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Full</text>
+<path d="M262 207v15" stroke="#485260" stroke-width="2"/>
+<text x="271" y="221" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.000</text>
+<rect x="711" y="207" width="40.7143" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="760.714" y="221" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.143</text>
+<path d="M262 231v15" stroke="#155c56" stroke-width="2"/>
+<text x="271" y="245" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.000</text>
+<rect x="711" y="231" width="185.25" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="905.25" y="245" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.650</text>
+<text x="36" y="300" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Field</text>
+<rect x="262" y="273" width="187.193" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="458.193" y="287" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.985</text>
+<rect x="711" y="273" width="81.4286" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="801.429" y="287" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.286</text>
+<rect x="262" y="297" width="115.87" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="386.87" y="311" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.610</text>
+<rect x="711" y="297" width="199.5" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="919.5" y="311" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.700</text>
+<text x="36" y="366" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Review</text>
+<rect x="262" y="339" width="112.418" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="383.418" y="353" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.592</text>
+<rect x="711" y="339" width="81.4286" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="801.429" y="353" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.286</text>
+<rect x="262" y="363" width="177.473" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="448.473" y="377" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.934</text>
+<rect x="711" y="363" width="213.75" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="933.75" y="377" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.750</text>
+<text x="36" y="432" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">Field + Review</text>
+<rect x="262" y="405" width="275.275" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="546.275" y="419" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">1.449</text>
+<rect x="711" y="405" width="122.143" height="15" rx="7" fill="#ffffff" stroke="#485260"/>
+<text x="842.143" y="419" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.429</text>
+<rect x="262" y="429" width="242.991" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="513.991" y="443" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">1.279</text>
+<rect x="711" y="429" width="228" height="15" rx="0" fill="#155c56" stroke="#155c56"/>
+<text x="948" y="443" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">0.800</text>
+<rect x="36" y="520" width="1048" height="37" rx="5" fill="#e6f3ef" stroke="none"/>
+<text x="36" y="545" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Inspection-heavy weights  ·  INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.</text>
 </svg>

@@ -1,66 +1,73 @@
-<!-- Presentation PNG SHA-256 3b766e516139bb99c18cfb36cc657fa1b9660875dd00284cf33193eb2c7576a9 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="595" viewBox="0 0 1120 595"
+<!-- Presentation PNG SHA-256 e38be56e6141435dd42b66bf278026a376cbeb7eae858ccc0ce6cb374ff50ed6 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="568" viewBox="0 0 1120 568"
      role="img" aria-labelledby="title desc">
 <title id="title">Community Archive Release</title>
-<desc id="desc">2026-11-21 12:00 UTC. The selected views, in column order, are FULL (archive/4), 7 of 7 rows typed; CURATE GRAPH (archive/4), 4 of 7 rows typed; CURATE PAIRED (archive/4), 4 of 7 rows typed. ARCHIVE reads Typed project, Typed project, Typed project. CURATE reads Typed task, Typed task, Typed task. PUBLISH reads Typed task, Registry only, Absent. TRANSCRIPT reads Typed document, Typed document, Typed document. EXHIBIT reads Typed document, Registry only, Absent. ARCHIVISTS reads Typed entity, Typed entity, Typed entity. CURATORS reads Typed entity, Registry only, Absent. The custody graph-only view still carries the PUBLISH binding. Citation verifies in FULL. Canonical PNG SHA-256 fd2e376594f6b7460365e04c70c8d04cfb04a8db350bf99a9ab764d623e31a85. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-21 12:00 UTC. The selected views, in column order, are FULL (archive/4), 7 of 7 rows typed; CURATE GRAPH (archive/4), 4 of 7 rows typed; CURATE PAIRED (archive/4), 4 of 7 rows typed. ARCHIVE reads Typed project, Typed project, Typed project. CURATE reads Typed task, Typed task, Typed task. PUBLISH reads Typed task, Registry only, Absent. TRANSCRIPT reads Typed document, Typed document, Typed document. EXHIBIT reads Typed document, Registry only, Absent. ARCHIVISTS reads Typed entity, Typed entity, Typed entity. CURATORS reads Typed entity, Registry only, Absent. The custody graph-only view still carries the PUBLISH binding. Citation replay passed in FULL. Canonical PNG SHA-256 fd2e376594f6b7460365e04c70c8d04cfb04a8db350bf99a9ab764d623e31a85. This figure is a separate presentation.</desc>
 <style>
-text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
-.title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
-.detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
-.evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
-.rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
+text{font-family:"DejaVu Sans",sans-serif;fill:#172639}
+.title{font-size:38px;font-weight:700}.column{font-size:22px;font-weight:700}
+.detail{fill:#485260;font-size:19px}.label{font-size:21px;font-weight:700}
+.value{font-size:22px}.typed,.citation{fill:#155c56;font-weight:700}
+.absent,.out-of-scope{fill:#485260}
+.evidence{font-size:22px;font-weight:700}.citation{font-size:19px}
+.digest{fill:#485260;font-family:"DejaVu Sans Mono",monospace;font-size:18px}
+.rule{stroke:#a6b8b5;stroke-width:1}.panel{fill:#f8f4ea}.row-focus{fill:#e6f3ef}
 </style>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="32" y="48" class="title">Community Archive Release</text>
-<text x="32" y="78" class="detail">Checked portfolio at 2026-11-21 12:00 UTC · archive/4</text>
-<text x="32" y="121" class="column">Envelope row</text>
-<text x="449" y="101" class="column" text-anchor="middle">FULL</text>
-<text x="449" y="125" class="detail" text-anchor="middle">7 of 7 typed</text>
-<text x="704" y="101" class="column" text-anchor="middle">CURATE GRAPH</text>
-<text x="704" y="125" class="detail" text-anchor="middle">4 of 7 typed</text>
-<text x="959" y="101" class="column" text-anchor="middle">CURATE PAIRED</text>
-<text x="959" y="125" class="detail" text-anchor="middle">4 of 7 typed</text>
-<path d="M32 132H1088" class="rule"/>
-<text x="45" y="162" class="label">ARCHIVE</text>
-<text x="449" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<text x="704" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<text x="959" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<path d="M32 177H1088" class="rule"/>
-<text x="45" y="207" class="label">CURATE</text>
-<text x="449" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="959" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<rect x="32" y="222" width="1056" height="45" class="row-focus"/>
-<rect x="32" y="222" width="5" height="45" fill="#a12427"/>
-<path d="M32 222H1088" class="rule"/>
-<text x="45" y="252" class="label focus">PUBLISH</text>
-<text x="449" y="252" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="252" class="value registry-only" text-anchor="middle">Registry only</text>
-<text x="959" y="252" class="value absent" text-anchor="middle">Absent</text>
-<path d="M32 267H1088" class="rule"/>
-<text x="45" y="297" class="label">TRANSCRIPT</text>
-<text x="449" y="297" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="297" class="value typed" text-anchor="middle">Typed document</text>
-<text x="959" y="297" class="value typed" text-anchor="middle">Typed document</text>
-<path d="M32 312H1088" class="rule"/>
-<text x="45" y="342" class="label">EXHIBIT</text>
-<text x="449" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="342" class="value registry-only" text-anchor="middle">Registry only</text>
-<text x="959" y="342" class="value absent" text-anchor="middle">Absent</text>
-<path d="M32 357H1088" class="rule"/>
-<text x="45" y="387" class="label">ARCHIVISTS</text>
-<text x="449" y="387" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="387" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="959" y="387" class="value typed" text-anchor="middle">Typed entity</text>
-<path d="M32 402H1088" class="rule"/>
-<text x="45" y="432" class="label">CURATORS</text>
-<text x="449" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="432" class="value registry-only" text-anchor="middle">Registry only</text>
-<text x="959" y="432" class="value absent" text-anchor="middle">Absent</text>
-<path d="M32 447H1088" class="rule"/>
-<text x="32" y="480" class="evidence">The custody graph-only view still carries the PUBLISH binding.</text>
-<text x="32" y="511" class="detail">Citation verifies in FULL.</text>
-<text x="32" y="553" class="digest">Canonical PNG SHA-256 begins fd2e376594f6b746</text>
-<text x="32" y="580" class="detail">Presentation derived from checked JSON. The fixture receipt gives the full canonical digest.</text>
+<text x="32" y="48" class="title" text-anchor="start">Community Archive Release</text>
+<text x="32" y="78" class="detail" text-anchor="start">Checked portfolio at 2026-11-21 12:00 UTC · archive/4</text>
+<rect x="32" y="94" width="1056" height="50" class="panel"/>
+<text x="46" y="123" class="column" text-anchor="start">Envelope row</text>
+<text x="416" y="116" class="column" text-anchor="middle">FULL</text>
+<text x="416" y="136" class="detail" text-anchor="middle">7 of 7 typed</text>
+<text x="684" y="116" class="column" text-anchor="middle">CURATE GRAPH</text>
+<text x="684" y="136" class="detail" text-anchor="middle">4 of 7 typed</text>
+<text x="953" y="116" class="column" text-anchor="middle">CURATE PAIRED</text>
+<text x="953" y="136" class="detail" text-anchor="middle">4 of 7 typed</text>
+<path d="M32 144H1088" class="rule"/>
+<text x="46" y="171" class="label" text-anchor="start">ARCHIVE</text>
+<text x="416" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<text x="684" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<text x="953" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<path d="M32 184H1088" class="rule"/>
+<text x="46" y="211" class="label" text-anchor="start">CURATE</text>
+<text x="416" y="211" class="value typed" text-anchor="middle">Typed task</text>
+<text x="684" y="211" class="value typed" text-anchor="middle">Typed task</text>
+<text x="953" y="211" class="value typed" text-anchor="middle">Typed task</text>
+<rect x="32" y="224" width="1056" height="40" class="row-focus"/>
+<rect x="32" y="224" width="5" height="40" fill="#155c56"/>
+<path d="M32 224H1088" class="rule"/>
+<text x="46" y="251" class="label" text-anchor="start">PUBLISH</text>
+<text x="416" y="251" class="value typed" text-anchor="middle">Typed task</text>
+<text x="684" y="251" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="953" y="251" class="value absent" text-anchor="middle">Absent</text>
+<path d="M32 264H1088" class="rule"/>
+<text x="46" y="291" class="label" text-anchor="start">TRANSCRIPT</text>
+<text x="416" y="291" class="value typed" text-anchor="middle">Typed document</text>
+<text x="684" y="291" class="value typed" text-anchor="middle">Typed document</text>
+<text x="953" y="291" class="value typed" text-anchor="middle">Typed document</text>
+<path d="M32 304H1088" class="rule"/>
+<text x="46" y="331" class="label" text-anchor="start">EXHIBIT</text>
+<text x="416" y="331" class="value typed" text-anchor="middle">Typed document</text>
+<text x="684" y="331" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="953" y="331" class="value absent" text-anchor="middle">Absent</text>
+<path d="M32 344H1088" class="rule"/>
+<text x="46" y="371" class="label" text-anchor="start">ARCHIVISTS</text>
+<text x="416" y="371" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="684" y="371" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="953" y="371" class="value typed" text-anchor="middle">Typed entity</text>
+<path d="M32 384H1088" class="rule"/>
+<text x="46" y="411" class="label" text-anchor="start">CURATORS</text>
+<text x="416" y="411" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="684" y="411" class="value registry-only" text-anchor="middle">Registry only</text>
+<text x="953" y="411" class="value absent" text-anchor="middle">Absent</text>
+<path d="M32 424H1088" class="rule"/>
+<path d="M282 94V424" class="rule"/>
+<path d="M550 94V424" class="rule"/>
+<path d="M819 94V424" class="rule"/>
+<rect x="32" y="440" width="1056" height="104" class="panel"/>
+<text x="46" y="469" class="evidence" text-anchor="start">The custody graph-only view still carries the PUBLISH binding.</text>
+<text x="46" y="498" class="citation" text-anchor="start">Citation replay passed in FULL.</text>
+<text x="46" y="524" class="digest" text-anchor="start">Canonical PNG SHA-256 prefix  fd2e376594f6b746</text>
+<text x="1074" y="524" class="detail" text-anchor="end">Full digest in the fixture receipt</text>
 </svg>

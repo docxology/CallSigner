@@ -1,4 +1,4 @@
-# Lookup structure, measured cost, and the decision to keep the dictionary `(LOOKUP)` {#supplement-lookup}
+# Why CallSigner keeps dictionary lookup `(LOOKUP)` {#supplement-lookup}
 
 A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at the historical pre-1.0.0 commit `873b902da29c` on macOS with CPython 3.15.2.
 
@@ -78,7 +78,7 @@ The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The ti
 
 : Median cost of each step, measured. A new process pays interpreter start, imports, and snapshot validation before its first lookup. {#tbl:lookup-phases}
 
-![Measured median time per operation on a logarithmic axis, from the receipt at commit 873b902da29c. The red point marks an exact lookup of an already-decoded value. The gray row measures full schema validation in isolation. The preceding table reports sample counts. These timings describe one machine and interpreter.](../output/figures/lookup-phases.png){#fig:lookup-phases width=95%}
+![Measured median time per operation on a logarithmic axis, from the receipt at commit 873b902da29c. The first row marks the exact lookup of an already-decoded value. The last row measures full schema validation in isolation. The preceding table reports sample counts. These timings describe one machine and interpreter.](../output/figures/lookup-phases.png){#fig:lookup-phases width=95%}
 
 ```{=latex}
 \FloatBarrier
@@ -173,7 +173,7 @@ Each structure below is built on the same sorted keys and checked against the di
 
 : The same structures on an isolated array of 1,000,000 derived keys, a research corpus that no registry could hold. The hexadecimal-keyed dictionary is omitted at this size. {#tbl:lookup-research}
 
-![Bytes per key and p99 lookup latency for each exact structure at two derived population sizes, drawn on shared scales. The dict-hex and dict-int sizes are resident bytes per key. The other sizes are serialized bytes per key. Red marks the shipped hex dictionary. The research-size trace omits that dictionary. Rank models use a declared error of eight positions. Latencies are the medians of per-run p99 values from 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=95%}
+![Bytes per key and p99 lookup latency for each exact structure at two derived population sizes, drawn on shared scales. The dict-hex and dict-int sizes are resident bytes per key. The other sizes are serialized bytes per key. The shaded row marks the shipped hex dictionary. The research-size trace omits that dictionary. Rank models use a declared error of eight positions. Latencies are the medians of per-run p99 values from 7 runs on one machine.](../output/figures/lookup-tradeoff.png){#fig:lookup-tradeoff width=95%}
 
 ```{=latex}
 \FloatBarrier

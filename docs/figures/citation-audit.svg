@@ -2,36 +2,38 @@
 <title id="title">A quotation links two checked revisions</title>
 <desc id="desc">HARBOR contains PUBLISH, which uses both documents. GUIDE 2. Landing access links to CHECKLIST 1. Landing procedure. The quotation reads: Record the tide stage before inspecting the landing. Complete hashes are in the checked evidence sidecar.</desc>
 <rect x="0" y="0" width="1120" height="649" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">A quotation links two checked revisions</text>
-<text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">harbor/7  ·  Evaluation 2026-11-17T12:00:00Z</text>
-<rect x="36" y="112" width="1048" height="61" rx="6" fill="#eaeaea" stroke="none"/>
-<text x="52" y="149" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Selected snapshot pins</text>
-<text id="selected-registry-sha256" x="355" y="149" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">Registry  7c9652fef694</text>
-<text id="selected-graph-sha256" x="745" y="149" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">Graph  3e9577aa550a</text>
-<rect x="36" y="199" width="257" height="70" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
-<text id="citation-project" x="52" y="229" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start">HARBOR</text>
-<text x="52" y="252" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Project</text>
-<path d="M294 234h95m-8-5 8 5-8 5" fill="none" stroke="#565656" stroke-width="2"/>
-<text x="342" y="221" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle">contains</text>
-<rect x="391" y="199" width="693" height="70" rx="6" fill="#282828" stroke="none"/>
+<rect x="36" y="24" width="5" height="64" rx="0" fill="#155c56" stroke="none"/>
+<text x="52" y="54" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">A quotation links two checked revisions</text>
+<text x="52" y="86" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">harbor/7  ·  Evaluation 2026-11-17T12:00:00Z</text>
+<rect x="36" y="112" width="1048" height="61" rx="6" fill="#e6f3ef" stroke="none"/>
+<text x="52" y="149" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Snapshot pin prefixes</text>
+<text id="selected-registry-sha256" x="355" y="149" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">Registry  7c9652fef694</text>
+<text id="selected-graph-sha256" x="745" y="149" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">Graph  3e9577aa550a</text>
+<rect x="36" y="199" width="257" height="70" rx="6" fill="#f8f4ea" stroke="#a6b8b5"/>
+<text id="citation-project" x="52" y="229" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start">HARBOR</text>
+<text x="52" y="252" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Project</text>
+<path d="M294 234h95m-8-5 8 5-8 5" fill="none" stroke="#155c56" stroke-width="2"/>
+<text x="342" y="221" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle">contains</text>
+<rect x="391" y="199" width="693" height="70" rx="6" fill="#155c56" stroke="none"/>
 <text id="citation-task" x="411" y="229" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start">PUBLISH</text>
 <text x="411" y="252" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start">Publication task</text>
 <text x="1058" y="240" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" text-anchor="end">Assigned to REVIEW</text>
-<path d="M738 270v27H291v26m-5-8 5 8 5-8m442-18h90v26m-5-8 5 8 5-8" fill="none" stroke="#565656" stroke-width="2"/>
-<text x="480" y="290" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">uses</text>
-<text x="795" y="289" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">uses</text>
-<rect x="36" y="326" width="517" height="147" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
-<text x="52" y="354" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Citing revision</text>
-<text x="52" y="388" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">GUIDE  ·  2. Landing access</text>
-<text x="52" y="419" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Recorded author REVIEW</text>
-<text id="guide-revision-sha256" x="52" y="453" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">SHA-256  80cefb2b55ae</text>
-<rect x="567" y="326" width="517" height="147" rx="6" fill="#f5f5f5" stroke="#d6d6d6"/>
-<text x="583" y="354" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Source revision</text>
-<text x="583" y="388" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">CHECKLIST  ·  1. Landing procedure</text>
-<text x="583" y="419" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Recorded author FIELD</text>
-<text id="checklist-revision-sha256" x="583" y="453" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">SHA-256  907c30fbe967</text>
-<rect x="36" y="492" width="1048" height="99" rx="6" fill="#f9ecec" stroke="#a12427"/>
-<text x="54" y="522" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start">GUIDE links to CHECKLIST as the source for the procedure.</text>
-<text id="citation-quotation" x="54" y="563" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start">“Record the tide stage before inspecting the landing.”</text>
-<text x="36" y="627" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">The audit checks both revision digests, the recorded entities, the link target and the quoted text.</text>
+<path d="M738 270v27H291v26m-5-8 5 8 5-8m442-18h90v26m-5-8 5 8 5-8" fill="none" stroke="#155c56" stroke-width="2"/>
+<text x="480" y="290" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">uses</text>
+<text x="795" y="289" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle">uses</text>
+<rect x="36" y="326" width="517" height="147" rx="6" fill="#f8f4ea" stroke="#a6b8b5"/>
+<text x="52" y="354" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Citing revision</text>
+<text x="52" y="388" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">GUIDE  ·  2. Landing access</text>
+<text x="52" y="419" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Recorded author REVIEW</text>
+<text id="guide-revision-sha256" x="52" y="453" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">SHA-256  80cefb2b55ae</text>
+<rect x="567" y="326" width="517" height="147" rx="6" fill="#f8f4ea" stroke="#a6b8b5"/>
+<text x="583" y="354" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start">Source revision</text>
+<text x="583" y="388" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start">CHECKLIST  ·  1. Landing procedure</text>
+<text x="583" y="419" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">Recorded author FIELD</text>
+<text id="checklist-revision-sha256" x="583" y="453" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" text-anchor="start">SHA-256  907c30fbe967</text>
+<rect x="36" y="492" width="1048" height="99" rx="6" fill="#e6f3ef" stroke="#a6b8b5"/>
+<rect x="36" y="493" width="5" height="97" rx="0" fill="#155c56" stroke="none"/>
+<text x="54" y="522" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start">GUIDE links to CHECKLIST as the source for the procedure.</text>
+<text id="citation-quotation" x="54" y="563" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start">“Record the tide stage before inspecting the landing.”</text>
+<text x="36" y="627" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start">The audit checks both revision digests, the recorded entities, the link target and the quoted text.</text>
 </svg>

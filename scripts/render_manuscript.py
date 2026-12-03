@@ -346,7 +346,7 @@ def cover_example_html(example: dict[str, str]) -> str:
         '<p class="paper-cover-example" id="paper-opening-links">'
         '<a href="#graphical-abstract">How the code works</a> · '
         '<a href="#what-to-send-for-offline-lookup">What to send</a> · '
-        '<a href="#portfolio-comparison-and-export">Compare three results</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare five file pairs</a> · '
         '<a href="#TOC">Contents</a> · '
         f'<a href="{COVER_WEB_PATH}">Enlarge cover</a></p>'
         '<p class="paper-cover-example" id="paper-worked-examples">'

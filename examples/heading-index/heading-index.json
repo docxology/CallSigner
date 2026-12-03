@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "5dc80aefce2d6f72240984c53427a4ffc9c77cc018ea3defa37a8543bd91017d",
+  "graph_sha256": "c351a55b19d59cace73269933786f41dea73f2e5341fe22fcb0f4fb7deb901c7",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -74,7 +74,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/00_graphical_case.md",
-      "title": "Worked example: Harbor Access Survey"
+      "title": "The guide quotes the Field checklist"
     },
     "CASEQA": {
       "anchor": "reproduce-the-example",
@@ -128,7 +128,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/03_codec.md",
-      "title": "Deterministic derivation and reversible envelope formats"
+      "title": "How a UUID becomes a shareable code"
     },
     "CONFORM": {
       "anchor": "conformance-questions",
@@ -173,7 +173,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/07_discussion.md",
-      "title": "Interpreting the evidence and choosing a deployment"
+      "title": "Use CallSigner in an application"
     },
     "DICT": {
       "anchor": "resolution-with-a-selected-dictionary",
@@ -218,7 +218,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/06_evaluation.md",
-      "title": "Testing, performance, and reproducible builds"
+      "title": "How we tested and measured CallSigner"
     },
     "EXPORT": {
       "anchor": "export-the-selected-columns",
@@ -245,7 +245,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/00_graphical_handoff.md",
-      "title": "What to send for offline lookup"
+      "title": "A code, a registry, and a graph"
     },
     "FLAGS": {
       "anchor": "information-in-the-reported-outcome",
@@ -308,7 +308,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/04_project_case.md",
-      "title": "The Harbor workflow from task lookup to citation verification"
+      "title": "Trace a Harbor citation to its source"
     },
     "IDEAL": {
       "anchor": "collision-model",
@@ -335,7 +335,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/03_information.md",
-      "title": "Information in the code and in the selected registry"
+      "title": "What codes and lookup results reveal"
     },
     "INPUTS": {
       "anchor": "objects-and-authorities",
@@ -371,7 +371,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Lookup structure, measured cost, and the decision to keep the dictionary"
+      "title": "Why CallSigner keeps dictionary lookup"
     },
     "MATRIX": {
       "anchor": "portfolio-comparison-and-export",
@@ -380,7 +380,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/00_graphical_verification.md",
-      "title": "Same code, three results"
+      "title": "Compare four codes across five file pairs"
     },
     "MEASURE": {
       "anchor": "evidence-reporting-rule",
@@ -398,7 +398,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/02_model.md",
-      "title": "Objects, authorities, and contracts for local resolution"
+      "title": "Codes, records, and verification rules"
     },
     "PACKAGES": {
       "anchor": "review-packaging-boundary",
@@ -452,7 +452,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/04_portfolios.md",
-      "title": "Portfolio closure and comparisons across views"
+      "title": "Choose which records to share"
     },
     "QUOTES": {
       "anchor": "verify-the-cited-revision",
@@ -497,7 +497,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/04_registry.md",
-      "title": "Registry membership, digests, and update rules"
+      "title": "Resolve codes with pinned registries and graphs"
     },
     "RELATED": {
       "anchor": "lookup-related-work",
@@ -542,7 +542,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/01_scope.md",
-      "title": "When a code helps"
+      "title": "What a shared code can tell you"
     },
     "SELECT": {
       "anchor": "select-context-or-select-membership",
@@ -569,7 +569,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/08_supplement.md",
-      "title": "Worked exports for closure, packaging, and scope"
+      "title": "Replay handoffs in Harbor and Yard"
     },
     "TAKEAWAY": {
       "anchor": "conclusion",
@@ -596,7 +596,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/05_security.md",
-      "title": "Cryptographic evidence for derivation, selection, and authentication"
+      "title": "Separate checks for codes, files, and senders"
     },
     "VALIDATE": {
       "anchor": "structure-and-validation-layers",

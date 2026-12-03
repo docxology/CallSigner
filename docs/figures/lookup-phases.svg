@@ -1,73 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="628" viewBox="0 0 1120 628" role="img" aria-labelledby="title desc">
-  <title id="title">Exact lookup is cheaper than decoding or loading</title>
+  <title id="title">Loading and decoding cost more than lookup</title>
   <desc id="desc">Each dot is a measured operation median on a logarithmic time axis. Exact lookup, decoded hit: 167 ns; Wrong-scope rejection: 291 ns; Exact lookup, decoded miss: 458 ns; Decode one envelope: 5.0 µs; Graph resolve from an envelope: 5.2 µs; CLI lookup, process reused: 632.0 µs; Export 7 by 3 with PNG: 19.6 ms; CLI lookup, new process, 7 entries: 98.5 ms; Export 24 by 8 with PNG: 103.1 ms; Validate a 10,000-entry registry: 56.9 ms; CLI lookup, new process, 10,000 entries: 167.7 ms; Validate a 37,717-entry registry: 223.3 ms; Full schema validation alone, 37,717 entries: 1.43 s. The full schema validation row measures that component in isolation.</desc>
   <rect width="1120" height="628" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
-    <text x="36.0" y="48.0" font-size="35" fill="#232323" text-anchor="start" font-weight="740">Exact lookup is cheaper than decoding or loading</text>
-    <text x="36.0" y="85.0" font-size="22" fill="#4f4f4f" text-anchor="start">Median per measured operation · logarithmic time axis · one machine</text>
-    <path d="M36.00 105.00L1084.00 105.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M36.00 105.00L112.00 105.00" fill="none" stroke="#b3261e" stroke-width="4"/>
-    <text x="36.0" y="140.0" font-size="17" fill="#4f4f4f" text-anchor="start" font-weight="740">OPERATION</text>
-    <text x="515.0" y="140.0" font-size="17" fill="#4f4f4f" text-anchor="start" font-weight="740">TIME</text>
-    <rect x="28.00" y="155.00" width="1064.00" height="31.00" rx="7" fill="#f9ecec"/>
-    <rect x="28.00" y="527.00" width="1064.00" height="31.00" rx="7" fill="#f2f2f2"/>
-    <path d="M515.00 151.00L515.00 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="515.0" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 ns</text>
-    <path d="M580.25 151.00L580.25 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="580.2" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 µs</text>
-    <path d="M645.50 151.00L645.50 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="645.5" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 µs</text>
-    <path d="M710.75 151.00L710.75 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="710.8" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 µs</text>
-    <path d="M776.00 151.00L776.00 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="776.0" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 ms</text>
-    <path d="M841.25 151.00L841.25 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="841.2" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 ms</text>
-    <path d="M906.50 151.00L906.50 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="906.5" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">100 ms</text>
-    <path d="M971.75 151.00L971.75 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="971.8" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">1 s</text>
-    <path d="M1037.00 151.00L1037.00 558.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="1037.0" y="583.0" font-size="16" fill="#4f4f4f" text-anchor="middle">10 s</text>
-    <text x="36.0" y="176.0" font-size="19" fill="#b3261e" text-anchor="start" font-weight="700">Exact lookup, decoded hit</text>
-    <circle cx="529.53" cy="170.00" r="7" fill="#b3261e" stroke="#ffffff" stroke-width="2"/>
-    <text x="541.5" y="176.0" font-size="17" fill="#b3261e" text-anchor="start" font-weight="700">167 ns</text>
-    <text x="36.0" y="207.0" font-size="19" fill="#232323" text-anchor="start">Wrong-scope rejection</text>
-    <circle cx="545.27" cy="201.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="557.3" y="207.0" font-size="17" fill="#232323" text-anchor="start">291 ns</text>
-    <text x="36.0" y="238.0" font-size="19" fill="#232323" text-anchor="start">Exact lookup, decoded miss</text>
-    <circle cx="558.12" cy="232.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="570.1" y="238.0" font-size="17" fill="#232323" text-anchor="start">458 ns</text>
-    <text x="36.0" y="269.0" font-size="19" fill="#232323" text-anchor="start">Decode one envelope</text>
-    <circle cx="626.09" cy="263.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="638.1" y="269.0" font-size="17" fill="#232323" text-anchor="start">5.0 µs</text>
-    <text x="36.0" y="300.0" font-size="19" fill="#232323" text-anchor="start">Graph resolve from an envelope</text>
-    <circle cx="626.78" cy="294.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="638.8" y="300.0" font-size="17" fill="#232323" text-anchor="start">5.2 µs</text>
-    <text x="36.0" y="331.0" font-size="19" fill="#232323" text-anchor="start">CLI lookup, process reused</text>
-    <circle cx="763.00" cy="325.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="775.0" y="331.0" font-size="17" fill="#232323" text-anchor="start">632.0 µs</text>
-    <text x="36.0" y="362.0" font-size="19" fill="#232323" text-anchor="start">Export 7 by 3 with PNG</text>
-    <circle cx="860.36" cy="356.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="872.4" y="362.0" font-size="17" fill="#232323" text-anchor="start">19.6 ms</text>
-    <text x="36.0" y="393.0" font-size="19" fill="#232323" text-anchor="start">CLI lookup, new process, 7 entries</text>
-    <circle cx="906.07" cy="387.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="918.1" y="393.0" font-size="17" fill="#232323" text-anchor="start">98.5 ms</text>
-    <text x="36.0" y="424.0" font-size="19" fill="#232323" text-anchor="start">Export 24 by 8 with PNG</text>
-    <circle cx="907.36" cy="418.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="919.4" y="424.0" font-size="17" fill="#232323" text-anchor="start">103.1 ms</text>
-    <text x="36.0" y="455.0" font-size="19" fill="#232323" text-anchor="start">Validate a 10,000-entry registry</text>
-    <circle cx="890.53" cy="449.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="902.5" y="455.0" font-size="17" fill="#232323" text-anchor="start">56.9 ms</text>
-    <text x="36.0" y="486.0" font-size="19" fill="#232323" text-anchor="start">CLI lookup, new process, 10,000 entries</text>
-    <circle cx="921.14" cy="480.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="933.1" y="486.0" font-size="17" fill="#232323" text-anchor="start">167.7 ms</text>
-    <text x="36.0" y="517.0" font-size="19" fill="#232323" text-anchor="start">Validate a 37,717-entry registry</text>
-    <circle cx="929.26" cy="511.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="941.3" y="517.0" font-size="17" fill="#232323" text-anchor="start">223.3 ms</text>
-    <text x="36.0" y="548.0" font-size="19" fill="#4f4f4f" text-anchor="start">Full schema validation alone, 37,717 entries</text>
-    <circle cx="981.88" cy="542.00" r="5" fill="#4f4f4f" stroke="#ffffff" stroke-width="2"/>
-    <text x="993.9" y="548.0" font-size="17" fill="#4f4f4f" text-anchor="start">1.43 s</text>
-    <text x="36.0" y="610.0" font-size="17" fill="#4f4f4f" text-anchor="start">CPython 3.15.2 · Sample counts and between-run spread are in the receipt.</text>
+    <text x="36.0" y="47.0" font-size="35" fill="#172639" text-anchor="start" font-weight="700">Loading and decoding cost more than lookup</text>
+    <text x="36.0" y="82.0" font-size="22" fill="#485260" text-anchor="start">Median duration by operation · log scale · one machine</text>
+    <path d="M36.00 104.00L1084.00 104.00" fill="none" stroke="#a6b8b5" stroke-width="1.5"/>
+    <text x="36.0" y="140.0" font-size="19" fill="#172639" text-anchor="start" font-weight="700">Operation</text>
+    <text x="1084.0" y="140.0" font-size="19" fill="#172639" text-anchor="end" font-weight="700">Median</text>
+    <rect x="29.00" y="155.00" width="1062.00" height="31.00" rx="3" fill="#e6f3ef"/>
+    <rect x="29.00" y="527.00" width="1062.00" height="31.00" rx="3" fill="#f8f4ea"/>
+    <path d="M470.00 151.00L470.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="470.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">100 ns</text>
+    <path d="M530.00 151.00L530.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="530.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">1 µs</text>
+    <path d="M590.00 151.00L590.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="590.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">10 µs</text>
+    <path d="M650.00 151.00L650.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="650.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">100 µs</text>
+    <path d="M710.00 151.00L710.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="710.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">1 ms</text>
+    <path d="M770.00 151.00L770.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="770.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">10 ms</text>
+    <path d="M830.00 151.00L830.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="830.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">100 ms</text>
+    <path d="M890.00 151.00L890.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="890.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">1 s</text>
+    <path d="M950.00 151.00L950.00 558.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="950.0" y="583.0" font-size="16" fill="#485260" text-anchor="middle">10 s</text>
+    <text x="36.0" y="176.0" font-size="19" fill="#172639" text-anchor="start" font-weight="700">Exact lookup, decoded hit</text>
+    <circle cx="483.36" cy="170.00" r="8" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="176.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">167 ns</text>
+    <text x="36.0" y="207.0" font-size="19" fill="#172639" text-anchor="start">Wrong-scope rejection</text>
+    <circle cx="497.83" cy="201.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="207.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">291 ns</text>
+    <text x="36.0" y="238.0" font-size="19" fill="#172639" text-anchor="start">Exact lookup, decoded miss</text>
+    <circle cx="509.65" cy="232.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="238.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">458 ns</text>
+    <text x="36.0" y="269.0" font-size="19" fill="#172639" text-anchor="start">Decode one envelope</text>
+    <circle cx="572.15" cy="263.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="269.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">5.0 µs</text>
+    <text x="36.0" y="300.0" font-size="19" fill="#172639" text-anchor="start">Graph resolve from an envelope</text>
+    <circle cx="572.79" cy="294.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="300.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">5.2 µs</text>
+    <text x="36.0" y="331.0" font-size="19" fill="#172639" text-anchor="start">CLI lookup, process reused</text>
+    <circle cx="698.04" cy="325.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="331.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">632.0 µs</text>
+    <text x="36.0" y="362.0" font-size="19" fill="#172639" text-anchor="start">Export 7 by 3 with PNG</text>
+    <circle cx="787.58" cy="356.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="362.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">19.6 ms</text>
+    <text x="36.0" y="393.0" font-size="19" fill="#172639" text-anchor="start">CLI lookup, new process, 7 entries</text>
+    <circle cx="829.61" cy="387.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="393.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">98.5 ms</text>
+    <text x="36.0" y="424.0" font-size="19" fill="#172639" text-anchor="start">Export 24 by 8 with PNG</text>
+    <circle cx="830.79" cy="418.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="424.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">103.1 ms</text>
+    <text x="36.0" y="455.0" font-size="19" fill="#172639" text-anchor="start">Validate a 10,000-entry registry</text>
+    <circle cx="815.31" cy="449.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="455.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">56.9 ms</text>
+    <text x="36.0" y="486.0" font-size="19" fill="#172639" text-anchor="start">CLI lookup, new process, 10,000 entries</text>
+    <circle cx="843.46" cy="480.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="486.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">167.7 ms</text>
+    <text x="36.0" y="517.0" font-size="19" fill="#172639" text-anchor="start">Validate a 37,717-entry registry</text>
+    <circle cx="850.93" cy="511.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="517.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">223.3 ms</text>
+    <text x="36.0" y="548.0" font-size="19" fill="#172639" text-anchor="start">Full schema validation alone, 37,717 entries</text>
+    <circle cx="899.32" cy="542.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1084.0" y="548.0" font-size="18" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">1.43 s</text>
+    <text x="36.0" y="610.0" font-size="18" fill="#485260" text-anchor="start">CPython 3.15.2 · Rows are separate measurements, including full schema validation.</text>
   </g>
 </svg>

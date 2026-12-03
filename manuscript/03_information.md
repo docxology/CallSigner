@@ -1,4 +1,4 @@
-# Information in the code and in the selected registry `(INFO)` {#information-representation-and-side-information}
+# What codes and lookup results reveal `(INFO)` {#information-representation-and-side-information}
 
 A CallSigner value occupies 128 bits. Here we ask how much space it takes to encode, how likely independently drawn values are to coincide, and what a recipient can infer from a lookup. The analyses use different observations and distributions. Shannon entropy describes uncertainty, Rényi entropy of order two governs equality between independent draws, and min-entropy describes the best single guess. [@shannon1948; @renyi1961; @smith2009]
 

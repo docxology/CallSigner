@@ -1,4 +1,4 @@
-# Portfolio closure and comparisons across views `(PORTFOLIO)` {#callsign-portfolios}
+# Choose which records to share `(PORTFOLIO)` {#callsign-portfolios}
 
 The Field team needs the landing inspection. Start with the INSPECT task and follow its links to the checklist and the assigned team. The Field copy keeps those records and the Harbor project record. The other three records stay in the full copy. [@fig:graphical-field-copy] shows how the four retained records fit together.
 
