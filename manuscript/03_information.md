@@ -26,6 +26,28 @@ $$ {#eq:envelope-byte-budget}
 
 In [@fig:information-budget], the illustrated case has $n=6$ and $d=1$. Equation [@eq:envelope-byte-budget] counts bytes rather than display advance or human reading time. Emoji presentation and transcription need separate empirical measures.
 
+The namespace permits 1 to 32 ASCII characters, and the epoch permits 1 to 10 decimal digits. The fixed portion therefore ranges from 17 to 57 bytes. Complete envelope lengths are 64 to 104 bytes for proquint, 43 to 83 for z-base-32, and 113 to 185 for Emoji16. The maximum complete length in code points is 104, attained by proquint. Emoji16 has 32 payload code points throughout its byte range.
+
+Consider an observer who knows a fixed context $c$ and receives only the complete UTF-8 byte count $L=B(Y)$. For the two ASCII surfaces, $L$ is constant at fixed $c$. For Emoji16, let $A$ count the anchor symbols in an envelope. Then $B_e(V)=128-A$. For a uniform draw over admitted values, the number $N_a$ of values with exactly $a$ anchors and its corresponding probability are
+
+$$
+N_a=\binom{32}{a}15^{32-a}-2\mathbf{1}_{a=0},
+\qquad
+\Pr(A=a\mid C=c)=\frac{N_a}{M-2},
+\qquad 0\leq a\leq32.
+$$ {#eq:emoji-length-classes}
+
+Each value is a sequence of 32 nibbles. Choose the $a$ anchor positions and allow fifteen other symbols at each remaining position. Both reserved values contain zero anchors, which accounts for the subtraction. Under the uniform law the conditional value given $A=a$ is uniform over the $N_a$ values. Since $L$ and $A$ determine each other at fixed $c$, the conditional entropy and mean success probability $P_{\mathrm{guess}}$ of a single best guess are
+
+$$
+\begin{aligned}
+H(V\mid L,C=c)&=\sum_{a=0}^{32}\frac{N_a}{M-2}\log_2 N_a,\\
+P_{\mathrm{guess}}(V\mid L,C=c)&=\frac{33}{M-2}.
+\end{aligned}
+$$ {#eq:emoji-length-disclosure}
+
+All 33 lengths occur. Each contributes $1/(M-2)$ to the mean guess probability, because its probability is $N_a/(M-2)$ and its best guess succeeds with probability $1/N_a$. The byte count conveys about 2.427 bits of Shannon information, the entropy of the length distribution in [@eq:emoji-length-classes]. The one-guess probability rises by a factor of 33 from its uniform prior value. The shortest length identifies the single all-anchor value under this observation. These calculations concern exact envelope lengths and a specified prior. Transport framing and actual issuance distributions determine which length classes a recipient can distinguish and how often they occur.
+
 ::: {.theorem #thm:conditional-information title="Information under canonical rendering"}
 For every $c$ of positive probability in [@def:information-context], the canonical codec is a bijection from the admitted values to their envelopes at $c$. The resulting conditional quantities in bits are
 
@@ -208,5 +230,16 @@ If a public deterministic function merges some report classes, both information 
 The deterministic map gives $H(O\mid U,Z=z)=0$. For a given $o$, the optimal guess is a member of its class with greatest prior probability. Multiplying the maximum posterior probability by $\Pr(O=o\mid Z=z)$ cancels the normalizer, giving the sum in [@eq:deterministic-report-risk]. The sum contains the greatest prior mass and each of its $k$ terms is bounded by that mass. Merging classes replaces a sum of separate maxima by their joint maximum. It also makes the entropy of the merged report at most that of the original report. Averaging the success probabilities across $z$ gives the unconditional side-information result. The uniform-catalogue model in [@prop:portfolio-observation] is a special case.
 
 A richer report can refine these classes. If it also yields the canonical UUID on a hit, the hit classes become singletons. If a separately delivered envelope and a complete selected registry already identify the UUID, its conditional uncertainty is zero by [@eq:registry-side-information]. The same public code infrastructure supports all three observations, so each result should identify what the recipient actually sees.
+
+For a second deterministic report $T$ with two outcomes on the same identity, let $m_{o,b}$ be the largest prior mass $p_z(u)$ in the part of $F_o$ with $T=b$. Take $m_{o,b}=0$ for an empty part. The exact gain in one-guess success over the first report is
+
+$$
+P_{\mathrm{guess}}(U\mid O,T,Z=z)-P_{\mathrm{guess}}(U\mid O,Z=z)
+=\sum_o\min(m_{o,0},m_{o,1}).
+$$ {#eq:binary-report-guess-gain}
+
+The joint report permits a best guess for each part, so each old class contributes the sum of its two maxima. Before refinement, the same class contributes their maximum. Repeating a flag already determined by the first report gives zero gain. A flag that splits a class adds the smaller maximum from its two parts. The corresponding Shannon gain is $H(T\mid O,Z=z)$ by the chain rule, so the masses of the full parts determine that gain.
+
+To separate the retained fraction from prior mass, take $m$ candidate identities, of which $s$ would yield a hit, with $0<s<m$. Assign total probability $\alpha$ to hits and distribute the mass uniformly within each of the two classes. Write $h_2(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)$ for binary entropy, with zero terms taken by continuity. The hit/miss flag conveys $h_2(\alpha)$ bits. If the report also shows the UUID on a hit, its information about the identity is $h_2(\alpha)+\alpha\log_2 s$. The missed identities remain uniform in a class of size $m-s$, so the latter report leaves $(1-\alpha)\log_2(m-s)$ bits of mean uncertainty. A uniform catalogue sets $\alpha=s/m$, and its hit/miss information tends to zero as $s/m$ tends to zero. A prior with fixed $0<\alpha<1$ keeps that information positive even when hits occupy a vanishing fraction of the catalogue.
 
 The worked portfolio comparison applies [@thm:report-refinement] to two explicit priors and the same selected files [@tbl:prior-sensitive-disclosure].

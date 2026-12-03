@@ -10,7 +10,8 @@ First-party CallSigner code and documentation are available under the
 [MIT License](LICENSE). The wheel and source archive include the license
 and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The [paper edition](docs/manuscript-build.md) is 1.0.0, dated 2026-11-29.
+The [paper edition](docs/manuscript-build.md) is 1.0.0. Review builds show the
+UTC render date, and publication records a fixed edition date.
 
 ### Migrating from 0.1.0
 

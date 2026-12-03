@@ -1,8 +1,8 @@
 # CallSigner publication
 
-The software and manuscript are version 1.0.0. The manuscript's edition date
-is 2026-11-29. The public release date and DOI belong to the approved
-publication. Keep the exact software commit, manuscript edition, and
+The software and manuscript are version 1.0.0. Review editions show the
+UTC render date. Set a fixed edition date for the approved publication.
+Keep the exact software commit, manuscript edition, and
 rendering provenance together so readers can identify the artifact cited.
 [Release notes](../../CHANGELOG.md) · [Manuscript source](../../manuscript/config.yaml)
 
@@ -43,7 +43,8 @@ rendering provenance together so readers can identify the artifact cited.
 2. If the edition should carry its DOI, reserve the **version DOI** in the
    approved Zenodo draft. Enter the bare value in `publication.doi` in
    `manuscript/config.yaml` and in the manuscript entry of `CITATION.cff`.
-   Build and review the DOI-bearing PDF and HTML from the resulting clean
+   Pin `paper.date` to the approved edition date. Build and review the
+   DOI-bearing PDF and HTML from the resulting clean
    source. Retain the final hashes. A reserved DOI resolves once the record
    is published. [Reserve a DOI](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) ·
    [Zenodo DOI versioning](https://zenodo.org/help/versioning)
