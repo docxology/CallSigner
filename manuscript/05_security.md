@@ -14,7 +14,7 @@ Begin by asking which claim the application needs to support. A canonical decode
 
 : Evidence and its source of authority. The first five rows describe checks on codec, snapshot, or export artifacts. The last two describe independent application-layer evidence. {#tbl:security-boundaries}
 
-## Keyed derivation and observable linkage `(LINKAGE/3tmc)` {#keyed-derivation-public-error-control-and-linkability}
+## Keyed derivation and linkable codes `(LINKAGE/3tmc)` {#keyed-derivation-public-error-control-and-linkability}
 
 The fixed domain bytes name the derivation operation. The namespace length, fixed-width epoch, and fixed-width UUID make the input boundaries unambiguous [@thm:frame-injective]. Separation between uses of a shared seed requires each protocol to reserve a disjoint message domain. A namespace and epoch partition inputs; the seed's holder can evaluate the whole keyed function. The 32-byte seed format specifies width. Entropy depends on how those bytes were generated [@rfc4086]. Public fixture seeds are suitable for reproduction. Deployment seeds require protected generation, storage, and recovery.
 
@@ -57,7 +57,7 @@ For a deterministic decision $A(c;\theta)$ on envelope $c$ with fixed inputs $\t
 
 This is a determinism argument on identical inputs. A freshness interval can change the decision as time advances, while copies within an admitted interval may all resolve successfully. No observation in [@prop:static-replay] distinguishes a first presentation from a replay. The prediction bound in [@eq:fresh-frame-guessing] has a different target, namely a frame whose output remains unobserved.
 
-## Snapshot integrity and pin authority `(PINNING/j1bg)` {#snapshot-identity-selection-authority-and-distribution}
+## Who supplies a trusted snapshot digest? `(PINNING/j1bg)` {#snapshot-identity-selection-authority-and-distribution}
 
 ::: {.definition #def:pin-authority title="Content evidence under a trusted pin"}
 Let $b$ be admitted canonical bytes and $h$ an expected digest selected by the caller. Digest verification checks $H(b)=h$ for $H=\operatorname{SHA256}$. A verifier interprets this equality through a trusted association between $h$ and the intended artifact.
@@ -83,7 +83,7 @@ In [@eq:trusted-pair-pins], the digest of the graph covers its registry cross-pi
 
 The validity predicate in [@eq:registry-validity] evaluates the recorded interval at a caller-selected time. Replay can use the original fixture instant. A deployment that needs a current decision also needs a trusted source of time. The update predicate in [@eq:registry-transition] compares the previous and proposed snapshots supplied by the caller. A persisted trusted baseline supports rollback detection, and additional consistency evidence can help detect split views. The Update Framework specifies roles, expiry, version, and digest checks for software updates. Certificate Transparency illustrates consistency proofs against previously observed tree heads. Both address distributions with history beyond a local snapshot pair. [@tuf; @rfc9162]
 
-## Publisher attestation and live proof `(ATTEST/tsd9)` {#external-attestation-and-live-exchanges}
+## Publisher signatures and live authentication `(ATTEST/tsd9)` {#external-attestation-and-live-exchanges}
 
 ::: {.definition #def:external-attestation title="Publication attestation and live proof"}
 A publication attestation authenticates one selected statement $A$ under a key authorized for the statement's role and scope. A live proof binds an outstanding challenge $r$ to an application context $L$ under a key authorized for that exchange. The predicates below are abstract application boundaries. $\operatorname{SigOK}_{pk}$ verifies a signature against a public key, $\operatorname{PolicyOK}$ checks the key's authorization for the statement or context, and $\operatorname{Frame}$ denotes unambiguous, purpose-tagged serialization.

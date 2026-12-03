@@ -1,6 +1,6 @@
 # Registry membership, digests, and update rules `(REGISTRY)` {#registry-methods}
 
-## Snapshot structure and validation checks `(VALIDATE/ms8n)` {#structure-and-validation-layers}
+## What makes a registry snapshot valid? `(VALIDATE/ms8n)` {#structure-and-validation-layers}
 
 ::: {.definition #def:registry-snapshot title="Validated snapshot and bindings"}
 A validated snapshot $S$ has namespace $N_S$, epoch $E_S$, stable version $v_S$, generation time $g_S$, expiry time $x_S$, and records $R_S$. Each record $r=(U,L,V,T)$ contains a canonical UUID, a callsign label, a code value, and a sorted tuple of tags. The projections from $R_S$ to $U$, $L$, and $V$ are each injective. The timestamps are canonical whole-second UTC with $g_S<x_S$. The registry constructor stores records and lookup indexes with immutable values.
@@ -22,7 +22,7 @@ The parser checks for unique member names during JSON object construction, befor
 
 The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. A snapshot must satisfy both the entry-count and byte limits. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
 
-## Canonical bytes and digest-pinned lookup `(CANON/o6aw)` {#canonical-content-identity}
+## How a SHA-256 digest identifies a snapshot `(CANON/o6aw)` {#canonical-content-identity}
 
 ::: {.definition #def:canonical-snapshot title="Canonical bytes and snapshot identity"}
 For an admitted registry object $X$, let $A(X)$ normalize its entries by ascending canonical UUID, sort each tag list, and materialize missing tags as an empty list. Let $J$ serialize that normalized object to compact UTF-8 JSON with recursively sorted object keys, separators containing no extra whitespace, and no trailing newline. Define
@@ -53,7 +53,7 @@ Let $I_S(V)$ index the unique record having code value $V$ in the validated snap
 
 The tag $s_c$ affects decoding and its checksum. The index consumes only the recovered value in the admitted scope. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid scope and value select one record. The lookup consumes an immutable snapshot and can be reproduced using the same inputs. [@tbl:design-choices] states the distinct inputs needed for keyed comparison and application decisions.
 
-### Typed graph admission and resolution {#typed-graph-resolution}
+### Resolve the UUID to a record and its links {#typed-graph-resolution}
 
 A registry supplies the UUID bound to a scoped value. A separate project graph gives an enrolled UUID a record kind, display title, and outgoing relations. The four kinds are Project, Task, Document, and Entity. Entity records can represent people, teams, or other named actors. A graph can cover a subset of the registry and stores the canonical digest of the registry it uses.
 
@@ -119,7 +119,7 @@ For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespac
 
 **Argument.** By [@prop:surface-round-trip], both decoders recover the same raw value. The scoped registry key is the same, so the lookups have the same outcome. If both lookups succeed, the unique graph record and its containment edges determine the result.
 
-### Citation identity and revision evidence {#citation-evidence-method}
+### Bind a citation to an exact document revision {#citation-evidence-method}
 
 A Document UUID can identify a work or an edition according to the application's enrollment policy. The application associates bibliographic metadata, such as a DOI or edition, with that UUID and records individual citation occurrences. CiTO distinguishes a reference made in a citing work from the cited bibliographic resource and gives a vocabulary for citation purposes [@shotton2010cito].
 
@@ -141,7 +141,7 @@ $$ {#eq:task-document-dependencies}
 
 For this policy, resolve the task and both documents under the same selected pair and check $q\in C_G(p)$ and $\{d,u\}\subseteq U_G(q)$ for the focal project $p$. The graph and registry pins select the identity and relation assertions. To verify a quotation in specified revisions, the application compares the digest of each document's bytes with its expected revision digest, locates the specified passages, and compares the quoted text. These checks establish separate evidence about the selected document bytes and the occurrence in those bytes.
 
-## Expiry and admissible snapshot updates `(FRESH/g9zk)` {#time-and-transitions}
+## When a registry expires or can be replaced `(FRESH/g9zk)` {#time-and-transitions}
 
 ::: {.definition #def:registry-freshness title="Freshness at an explicit instant"}
 For an explicitly timezone-aware UTC instant $t$, the validity interval is left-closed and right-open.

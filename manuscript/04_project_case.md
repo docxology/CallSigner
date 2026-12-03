@@ -2,7 +2,7 @@
 
 Harbor Access Survey follows one reference from field inspection to editorial review. The same pair of files provides the inspection roster and the records used by the publication task. A separate editorial receipt binds two exact document revisions. The executable fixtures under `examples/project` let a reader check those stages independently. [@def:project-context; @eq:project-resolution; @def:editorial-citation]
 
-## The Harbor roster and its dependencies `(ROSTER/ewe6)` {#read-the-harbor-handoff}
+## What goes in the Harbor handoff `(ROSTER/ewe6)` {#read-the-harbor-handoff}
 
 In the fictional Harbor Access Survey, the Field team inspects a place on the shore where people board and leave boats. The INSPECT task points to CHECKLIST, which the Field team wrote. The Review desk carries out PUBLISH using both that checklist and GUIDE, the Access guide it wrote. The checklist supplies the field procedure. The guide cites it so readers can find the source.
 
@@ -22,11 +22,11 @@ In the fictional Harbor Access Survey, the Field team inspects a place on the sh
 
 ![The Harbor project contains six named members. Directed links show task inputs, assignees, and the recorded document authors. The lower strip uses the decoded INSPECT value to find its UUID in the registry. The graph join uses that UUID to return the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
 
-## Typed links and closed project rosters `(EDGES/rd97)` {#type-the-edges-and-close-the-roster}
+## Follow the links between tasks, documents, and teams `(EDGES/rd97)` {#type-the-edges-and-close-the-roster}
 
 HARBOR contains PUBLISH, a Task that uses CHECKLIST and GUIDE and is assigned to REVIEW. CHECKLIST is a Document with an `authored-by` edge to FIELD. These four edge kinds follow [@tbl:project-relations]. Starting from PUBLISH, the full graph keeps both documents and both named teams in HARBOR's direct roster, illustrating [@prop:closed-project-roster]. The narrower Review handoff follows these same links to retain the required members under [@def:callsign-portfolio].
 
-## Pinned lookup of project records `(RECORDS/t4rw)` {#resolve-the-project-and-its-individual-records}
+## Look up Harbor records offline `(RECORDS/t4rw)` {#resolve-the-project-and-its-individual-records}
 
 A field coordinator can read the HARBOR proquints aloud, paste its z-base-32 code into a work note, or use the emoji surface in a local rendering experiment. Each selects the same project and six-member roster under the Full pair, as in [@prop:project-surface-invariance]. The literals below are the exact proquint and z-base-32 inputs. The checked `codes.json` file also retains the exact UTF-8 emoji envelope.
 
@@ -46,7 +46,7 @@ callsigner project resolve cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e \
   --at 2026-11-17T12:00:00Z
 ~~~
 
-## Resolve source identity and cite a passage `(CITING/5ae9)` {#resolve-a-cited-source-in-an-editorial-workflow}
+## Find the checklist cited by the guide `(CITING/5ae9)` {#resolve-a-cited-source-in-an-editorial-workflow}
 
 The Review editor prepares GUIDE for readers who will consult it for access procedures. GUIDE section 2 quotes an instruction from CHECKLIST section 1 and links to that section. The graph identifies the two documents and records that PUBLISH uses both. The editor supplies the citation occurrence, including the location in each document and the reason for the citation.
 
@@ -65,7 +65,7 @@ For this exercise, the editor expects both documents to appear as PUBLISH depend
 
 The source projected by [@eq:citation-source-projection] is the CHECKLIST UUID resolved above. Other Harbor occurrences that cite CHECKLIST can reuse its z-base-32 envelope and carry their own section locators.
 
-## Verify exact revisions and quoted text `(QUOTES/exts)` {#verify-the-cited-revision}
+## Check the tide quotation against both files `(QUOTES/exts)` {#verify-the-cited-revision}
 
 The editorial exercise supplies two UTF-8 documents and a citation evidence file. The registry and graph pins identify the selected task and document records. The document digests identify the exact revisions used to check the occurrence. The replay resolves PUBLISH's inputs, verifies both document files, and checks the link and quotation at their recorded locators. [@fig:citation-audit] follows those checks for a single occurrence.
 
@@ -79,7 +79,7 @@ The checker reports successful fixture replay. Independently selected pins and a
 python examples/project/citation_evidence.py --check
 ~~~
 
-## Harbor replay and expected results `(CASEQA/ha87)` {#reproduce-the-example}
+## Replay the Harbor lookup and citation `(CASEQA/ha87)` {#reproduce-the-example}
 
 The independent vector oracle derives all seven fixture values using a public 32-byte sequence with integers 0 through 31, then emits their three surfaces and the digest pair. Check the committed fixtures from a source checkout.
 

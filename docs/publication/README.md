@@ -33,6 +33,15 @@ rendering provenance together so readers can identify the artifact cited.
    notices and include the applicable terms for the exported New Computer
    Modern fonts. [Rendered asset notices](../../THIRD_PARTY_NOTICES.md#fonts-and-rendered-editions)
 
+## Integrate reviewed source
+
+The repository can accept a reviewed source change while public release work
+continues. Record the reviewed commit and gate evidence in the pull request.
+Follow the governing GitVault lease procedure for integration when applicable.
+After merge, use the integrated commit as the source reference. If its
+identity differs from the reviewed commit, bind any published artifacts and
+release verification to the actual release commit.
+
 ## Publish the approved edition
 
 1. Review the [draft Zenodo preprint metadata](zenodo-preprint.json). Confirm
@@ -52,10 +61,12 @@ rendering provenance together so readers can identify the artifact cited.
    source. Retain the final hashes. A reserved DOI resolves once the record
    is published. [Reserve a DOI](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/) ·
    [Zenodo DOI versioning](https://zenodo.org/help/versioning)
-3. Publish the approved software commit and release artifacts under the
-   intended GitHub visibility and release tag. Publish the manuscript record
-   with the approved PDF and supplementary files. Add the exact public
-   software release URL as a related identifier where applicable.
+3. Confirm that the default branch contains the approved source before
+   changing repository visibility. Verify that any existing release draft
+   targets the approved commit and carries the matching artifacts before
+   publishing the release tag. Publish the Zenodo record with the approved
+   PDF and supplementary files. Add the exact public software release URL as
+   a related identifier where applicable.
 4. Read back both public records. Verify the release tag's source commit,
    downloadable hashes, manuscript version DOI, and links between paper and
    software. Record public availability in the manuscript metadata and

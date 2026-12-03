@@ -14,6 +14,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 import pytest
+from callsigner import decode
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +107,7 @@ def test_handoff_plate_identifies_the_exact_harbor_files_and_time() -> None:
     for kind in ("registry", "graph"):
         digest = fixture[f"{kind}_sha256"]
         assert labels[f"handoff-{kind}-file"] == f"{kind}.json"
-        assert labels[f"handoff-{kind}-prefix"] == digest[:12]
+        assert labels[f"handoff-{kind}-sha256"] == digest
         assert digest in description
 
 
@@ -150,6 +151,18 @@ def test_comparison_and_citation_plates_show_checked_harbor_results() -> None:
     for view, bundle in (("full", "full"), ("field", "graph-only"), ("field", "paired")):
         outcome = replay["portfolios"][view]["bundles"][bundle]["outcomes"]["PUBLISH"]
         assert comparison[f"portfolio-{bundle}-result"] == expected_text[outcome]
+    matrix_views = (
+        ("full", "full", "full"),
+        ("field", "graph-only", "field-graph-only"), ("field", "paired", "field-paired"),
+        ("review", "graph-only", "review-graph-only"), ("review", "paired", "review-paired"),
+    )
+    for view, bundle, column in matrix_views:
+        selected = replay["portfolios"][view]
+        files = selected["bundles"][bundle]
+        assert comparison[f"portfolio-count-{column}"] == f'{files["registry_entries"]} / {len(selected["visible_records"])}'
+        for callsign in ("INSPECT", "CHECKLIST", "PUBLISH", "GUIDE"):
+            states = {"typed": replay["kinds"][callsign].capitalize(), "registry-only": "ID only", "absent": "Miss"}
+            assert comparison[f"portfolio-{callsign.lower()}-{column}"] == states[files["outcomes"][callsign]]
 
     citation = json.loads((ROOT / "examples/project/citation-evidence.json").read_bytes())["citation"]
     harbor = artwork_labels("graphical-case")
@@ -198,6 +211,8 @@ def test_cover_and_opening_figure_follow_the_inspection_code() -> None:
     abstract = artwork_labels("graphical-abstract")
     assert abstract == {
         "abstract-envelope": envelope, "abstract-code-scope": f'{fixture["namespace"]} / epoch {fixture["epoch"]}',
+        "abstract-code-hex": decode(envelope).value.hex(), "abstract-code-surface": "b · z-base-32",
+        "abstract-code-checksum": envelope.rsplit(":", 1)[1], "abstract-graph-kind": task["kind"],
         "abstract-code-value": envelope.split(":")[4], "abstract-registry-callsign": "INSPECT",
         "abstract-registry-uuid": inspect["canonical_id"], "abstract-task-title": task["title"],
         "abstract-uses": links["uses"], "abstract-assigned-to": links["assigned-to"],

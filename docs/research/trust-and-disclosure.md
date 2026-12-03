@@ -20,7 +20,7 @@ This extends the [security model](../../manuscript/05_security.md) to index cons
 
 A skewed key population is not an attack. Assigned values can be dense or clustered, and a rank model simply needs more or fewer segments for them. The model's cost changes with the population. Its correctness does not, because the window is proven over all members.
 
-Untrusted writes are different. Published poisoning results show that a party who chooses which keys enter a learned index can inflate its error or its size (Kornaropoulos et al., SIGMOD 2022, and the 2026 preprints on the PGM-index and ALEX listed in the [claim ledger](claim-ledger.md)). CallSigner takes two things from that work. Every model has hard limits on segments, bytes, and build time. And a build that hits a limit gives up and the exact path answers. No defense depends on the key distribution staying benign. A registry whose writers are untrusted needs publisher authorization, which is a separate problem and is out of scope for the index.
+Published poisoning results show that untrusted updates can increase model size or error in learned indexes. The sidecar prototype limits segment count and serialized size, checks elapsed construction time before publication, and falls back to the exact dictionary when its optional accelerator is unavailable. Exactness follows from checking the admitted snapshot and proving the window over every member. Who may publish a registry is a separate trust decision. [Claim ledger](claim-ledger.md) · [Sidecar budgets](sidecar-format.md#budgets)
 
 ## Resource budgets
 
@@ -29,23 +29,24 @@ Untrusted writes are different. Published poisoning results show that a party wh
 | Registry raw bytes | 5 MiB | `limits.MAX_REGISTRY_BYTES` in `Registry.from_json` and the CLI reader | `RegistryError` |
 | Registry canonical bytes | 5 MiB | `Registry.from_dict` | `RegistryError` |
 | Registry entries | 100,000 | `Registry.from_dict`, before copying | `RegistryError` |
-| JSON nesting | 16 | `_plain_json` | `RegistryError` |
-| Graph raw and canonical bytes | 2 MiB | `ProjectGraph.from_json` | `ProjectGraphError` |
+| Registry and graph mapping nesting | 16 | `_plain_json` | `RegistryError` or `ProjectGraphError` |
+| Graph raw and canonical bytes | 2 MiB | `ProjectGraph.from_json` and `ProjectGraph.from_dict` | `ProjectGraphError` |
 | Portfolio specification | 64 KiB | CLI reader | `CallSignerError` |
 | Portfolio grid | 24 rows, 8 columns | `build_export` | `CallSignerError` |
-| Envelope | 256 characters, 512 UTF-8 bytes | `decode` | `CodeFormatError` |
+| Portfolio verification inputs | 4 MiB JSON, 2 MiB PNG | `verify_export` and the CLI readers | `CallSignerError` |
+| Envelope | 256 code points, 512 UTF-8 bytes | `decode` | `CodeFormatError` |
 | Sidecar bytes, segments, epsilon, build time, cache files | See [the sidecar budgets](sidecar-format.md#budgets) | `experiments/lookup/sidecar.py` | `SidecarUnavailable` with a reason code |
 
-Each package limit has one definition, in `callsigner/limits.py`. CPU is bounded through input size: every validation and lookup step is linear or near-linear in bounded input, and no step retries or waits. I/O is one bounded read per file. The byte budget, not the entry ceiling, is the limit that binds for realistic labels: [the capacity table](lookup-evidence.md#capacity) gives the admitted populations.
+The package's snapshot and portfolio budgets live in `src/callsigner/limits.py`. The envelope limit is enforced in the codec. File loaders bound each read, including reads repeated for separate export columns. These ceilings bound admitted inputs and do not promise a wall-clock deadline for validation or file access. The recorded registry shapes reached their canonical-byte ceiling before the entry ceiling. [Capacity table](lookup-evidence.md#capacity)
 
 ## Recovery paths
 
 | Failure | Owner | Recovery |
 | --- | --- | --- |
 | Invalid, oversized, stale, or mis-pinned registry or graph | The caller who selected it | Supply a valid snapshot and pin. Nothing is cached, so there is no state to repair. |
-| Sidecar missing, stale, damaged, or over budget | The local cache | The exact path answers at once. The next `Cache.load` rebuilds the file from the registry. |
+| Sidecar missing, stale, damaged, or over budget | The local cache | The resolver uses the exact dictionary. The next `Cache.load` attempts a rebuild under the cache limits. |
 | Interrupted sidecar build | The local cache | The `.pending` file is ignored and removed by `Cache.clean`. |
-| Interrupted portfolio export | The exporter | The output directory holds no `portfolio.json`, so it is not a valid export. Choose a new directory. |
+| Portfolio export interrupted before completion | The exporter | `portfolio.json` is the completion marker. If it is absent, use a new output directory. Verify the exact JSON and PNG against their pins before accepting a completed export. |
 
 ## Leakage matrix
 
@@ -57,17 +58,17 @@ The table lists what each artifact reveals to someone who holds it. "Membership"
 | Graph only | Those in the graph | Titles and kinds | None | None | All in the graph | Lower bound | None |
 | Paired registry and graph | All in the pair | All in the pair | All in the pair | Exact for the pair | All in the pair | Exact for the pair | Exact for the pair |
 | Sorted sidecar | None | None | All | Exact | None | Exact | Exact |
-| Rank model without keys | None | None | None beyond segment start keys | Approximate: a value far from every segment's line is likely absent | None | Exact | Approximate, to within the stored error |
+| Rank model without keys | None | None | Segment start keys | Exact for the disclosed start keys. Other probes have no membership verdict. | None | Exact when the entry count is included | Bounds on predictions for admitted members |
 | Bloom filter | None | None | None | Approximate, with a stated false-positive rate and no false negatives | None | Approximate, from fill | None for derived values |
 | Portfolio JSON | Those that resolved | Those that resolved | The row envelopes | For the rows, per column | For typed cells | No | No |
 | Portfolio PNG | None | Row and column labels, callsigns | None | The status pattern | Kinds, as glyphs | No | No |
 | Diagnostics and counters | None | None | None | None | None | No | No |
-| Lookup timing | None | None | None | A hit and a miss differ measurably in process, because a miss raises an error; see [the phase table](lookup-evidence.md#phases) | None | Weakly | No |
+| Lookup timing | None directly | None directly | None directly | The local benchmark reports separate hit and miss timings. It does not establish what a remote observer could infer. | None directly | Unmeasured | Unmeasured |
 | Stored query trace | None | None | The probed values | What was asked, and when | None | No | Query popularity |
 
 Three observations follow.
 
-**Exact membership.** Anyone holding a registry, a paired view, or a sorted sidecar can test any value offline, without limit. For HMAC-derived values this reveals nothing about the seed or about other identities, by the PRF argument in the manuscript. For assigned values with structure, membership of one value can make neighbouring values likelier.
+**Exact membership.** A holder of a registry, paired view, or sorted sidecar can test membership locally without a service-imposed query limit. HMAC's ideal-output model concerns fresh derivations under its stated assumptions. A registry still exposes its issued values and bindings, and repeated envelopes can be linked within their scope. Assigned populations may have correlations of their own. [Manuscript security model](../../manuscript/05_security.md)
 
 **Repeated release.** Two versions of a registry reveal their difference exactly. `diff_registries` computes it. Releasing a reduced view after a full one withholds nothing from a recipient who kept the full one.
 
@@ -75,7 +76,17 @@ Three observations follow.
 
 ### Fixture measurements
 
-The portfolio fixtures give exact numbers under a stated prior. For Harbor, [the information table in the manuscript](../../manuscript/04_portfolios.md) reports the mutual information between the identity and its status pattern across five views under a uniform seven-candidate prior. `examples/portfolios/replay.py --check` regenerates it. The same computation applies to any set of views: the status pattern partitions the candidates, and the information is the entropy of that partition. [The follow-up measurements](lookup-extensions.md#disclosure-from-the-status-pattern-of-each-fixture) give the same quantities for each column of the Workshop, Archive, and Seed Library cases, for all their columns together, for registry membership alone, and under a second, skewed prior. They show the pattern the matrix above predicts: a full view separates nothing, each reduced view separates its retained rows from the rest, several views together separate more than any one, and membership alone tells a recipient as much as the typed status whenever a view pairs its registry with its graph. These are properties of small fixtures under stated priors. They do not transfer to another prior or population.
+The portfolio fixtures give exact status classes under stated priors. In
+Harbor, the manuscript defines the observation and gives the separately
+computed information figures. `python examples/portfolios/replay.py --check`
+checks the export data behind that analysis. The follow-up evidence generator
+recomputes disclosure for the Workshop, Archive, and Seed Library status
+patterns, using a uniform prior and one proportional to reciprocal row rank.
+It also reports registry membership alone under the uniform prior. Combining
+columns can refine the classes. In Archive, the two reduced columns produce
+the same partition, so combining them leaves the disclosure unchanged. The
+reported values depend on both the chosen observation and the prior.
+[Harbor analysis](../../manuscript/04_portfolios.md) · [Fixture disclosure](lookup-extensions.md#disclosure-from-the-status-pattern-of-each-fixture)
 
 ## Data-minimization policy for models and metrics
 
