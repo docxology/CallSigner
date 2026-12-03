@@ -10,7 +10,7 @@
         "orcid": "0000-0001-6232-9096"
       }
     ],
-    "description": "<p>CallSigner is an offline reference protocol for carrying scoped UUIDv7-derived record references across projects, tasks, documents, and teams. This manuscript describes the codec, canonical registry and graph snapshots, and lookup against selected snapshot digests. It distinguishes transcription checks, keyed derivation, snapshot membership, and application-level trust. The Harbor case and worked supplements illustrate how the same references resolve across selected views. The accompanying evidence describes the workloads and limits of the reference implementation.</p>",
+    "description": "<p>CallSigner is a Python package and command-line tool for sharing task and document references in notes, reports, and messages. A recipient with the pinned files can look up a referenced record offline and recover its identity and recorded links. In the Harbor example, a field team finds an inspection task and its checklist. A separate citation check traces a quoted instruction to the exact checklist revision. Maintainers can compare what recipients will be able to resolve from different file bundles.</p><p>The manuscript specifies the scoped UUIDv7-derived code, canonical registry and graph snapshots, and digest-pinned lookup. It distinguishes transcription checks, keyed derivation, snapshot membership, and application authority. It quantifies collision, guessing, and disclosure bounds and reports the evidence and limits of the implementation.</p>",
     "keywords": [
       "identity codes",
       "HMAC",

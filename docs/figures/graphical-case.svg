@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1053" viewBox="0 0 1120 1053" role="img" aria-labelledby="title description">
-<title id="title">From one task to the exact cited text</title>
+<title id="title">Check a citation before publishing</title>
 <desc id="description">The exact INSPECT envelope under the full Harbor registry and graph resolves to the inspection task. The selected graph links the task to the Field checklist and Field team. The editorial check finds both documents among publication’s inputs, ties the guide’s citation to exact document revisions and section locations, and verifies the matching quotation: Record the tide stage before inspecting the landing.</desc>
 <rect x="0" y="0" width="1120" height="1053" fill="#faf5e9" stroke="none"/>
 <path d="M50 36H1070" stroke="#75431f" stroke-width="4"/>
 <text x="50" y="75" fill="#75431f" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">HARBOR ACCESS SURVEY</text>
-<text x="48" y="139" fill="#252b33" font-family="DejaVu Serif, serif" font-size="45" font-weight="750">From one task to the exact cited text</text>
-<text x="50" y="178" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Resolve INSPECT locally, then compare the guide with its cited source.</text>
+<text x="48" y="139" fill="#252b33" font-family="DejaVu Serif, serif" font-size="45" font-weight="750">Check a citation before publishing</text>
+<text x="50" y="178" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Follow the task to its checklist, then check the guide’s quoted text.</text>
 <path d="M50 195H1070" stroke="#b09578" stroke-width="1"/>
 <text x="50" y="234" fill="#75431f" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">PINNED TASK LOOKUP</text>
 <text x="611" y="234" fill="#75431f" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">harbor/7  ·  2026-11-17T12:00:00Z</text>

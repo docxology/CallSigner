@@ -1,3 +1,3 @@
 # Graphical abstract `(GRAPHICAL)` {#graphical-abstract}
 
-![An issuer shares the envelope. A reader can decode its scope and value, expand an exact match in a pinned registry to a UUID and callsign, or resolve that UUID in the bound graph to a typed record and its links. Recomputing the derived value requires the seed. The worked LEAK reference resolves to a manuscript heading. Applications select trusted pins and handle publisher and live-party authentication.](../output/figures/graphical-abstract.png){#fig:graphical-abstract width=96%}
+![A review note carries the LEAK reference. Offline, the recipient can decode the code, use a pinned registry to recover the UUID and callsign, and use its bound graph to identify the exact manuscript heading. The issuer needs the secret seed to derive the reference. The recipient chooses the local files, and the application establishes their authority.](../output/figures/graphical-abstract.png){#fig:graphical-abstract width=96%}

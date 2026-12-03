@@ -6,7 +6,7 @@
     "date": "auto",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "CallSigner creates scoped codes for records and resolves them offline against pinned files. The LEAK reference resolves to the manuscript heading Disclosure from lookup outcomes. Applications control trust and access."
+      "alt": "Share task and document references in notes with CallSigner. In this example, a teammate resolves LEAK to the manuscript heading Disclosure from lookup outcomes using pinned local files."
     },
     "frontmatter": [
       "00_graphical_abstract.md",
