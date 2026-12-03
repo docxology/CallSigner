@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-labelledby="title description">
-<title id="title">What changes when the files change?</title>
+<title id="title">Check whether the handoff will resolve</title>
 <desc id="description">A portfolio fixes an ordered list of canonical envelopes, ordered snapshot pairs, and one UTC evaluation time. A valid cell first checks scope, then looks for the value in the registry, then joins its UUID to the graph. Scope mismatch and registry absence report a status. A registry-only cell also returns the UUID and callsign. Successful graph resolution adds the record kind, title, and links to that identity. In the manuscript LEAK replay, FULL gives typed record, MAIN GRAPH gives registry only, MAIN PAIRED gives in-scope miss. Canonical JSON stores the full results and expected PNG hash. Verification uses trusted digests for both files and checks their binding.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
 <text x="35" y="52" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">PORTFOLIO COMPARISON</text>
-<text x="33" y="119" fill="#252b33" font-family="DejaVu Serif, serif" font-size="48" font-weight="750">What changes when the files change?</text>
-<text x="35" y="159" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Run the same envelope against each selected registry and graph pair.</text>
+<text x="33" y="119" fill="#252b33" font-family="DejaVu Serif, serif" font-size="48" font-weight="750">Check whether the handoff will resolve</text>
+<text x="35" y="159" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Replay one reference against different pinned files at one UTC time.</text>
 <path d="M35 187H1085" stroke="#264782" stroke-width="3"/>
 <text x="35" y="221" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">ROWS</text>
 <text x="35" y="255" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Ordered envelopes</text>

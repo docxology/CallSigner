@@ -1,6 +1,8 @@
 # CallSigner
 
-CallSigner is an offline tool for carrying UUIDv7 references between documents, messages, and applications. A CallSigner envelope carries a scoped code value with a transcription checksum. Readers can decode an envelope on its own, resolve a UUID and callsign in a selected local registry, or retrieve a typed record and its links from a graph bound to that registry.
+CallSigner is a Python package and command-line tool for sharing references to tasks, documents, and other records. Put a code in a handoff note, report, or message. A recipient with the pinned files can look up the record offline and see its title and links. In the Harbor example, a field team uses a shared reference to find the inspection task and its checklist. A publication reviewer uses the referenced records and an evidence file to check the exact document revisions behind a quotation. [Harbor walkthrough](examples/project/README.md)
+
+The code carries a scoped value and a transcription checksum. A local registry can recover the record's UUID and callsign. A graph bound to that registry adds the record type, title, and links. Use the same codes to compare what recipients can resolve from different file bundles before distributing them. [Compare file bundles](docs/portfolio-export.md)
 
 ## Install and try
 

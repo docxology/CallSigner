@@ -75,18 +75,18 @@ def svg(height, title, description, content, *, paper=WHITE):
 
 def overview_svg(index):
     leak = index["headings"]["LEAK"]
-    purpose = "A Python package for offline record lookup"
+    purpose = "Share a record reference. Look it up offline."
     parts = [
         box(0, 0, 1120, 467, COVER_INK),
         rule(56, 46, 153, color=COVER_GOLD, width=5),
         text(50, 151, "CallSigner", size=104, weight=750, color=WHITE, face="serif"),
         text(57, 209, purpose, size=39, weight=750, color=WHITE, label="cover-package-purpose"),
-        text(57, 249, "Give a record a reference code you can share.", size=27, color=WHITE),
+        text(57, 249, "A Python package for task, document, and citation references.", size=27, color=WHITE),
         rule(57, 274, 1063, color="#8795a8"),
-        text(57, 307, "INPUT CODE  /  MANUSCRIPT EXAMPLE", size=20, color=COVER_GOLD, weight=750),
+        text(57, 307, "EXAMPLE REVIEW NOTE  /  “CHECK THIS SECTION”", size=20, color=COVER_GOLD, weight=750),
         text(57, 343, leak["envelope"], size=27, color=WHITE, face="mono", label="cover-example-envelope"),
         arrow("M65 363V433m-7 -11 7 11 7-11", color=COVER_GOLD),
-        text(96, 382, "OUTPUT HEADING  /  FROM PINNED LOCAL FILES", size=19, color=COVER_GOLD, weight=750),
+        text(96, 382, "RECIPIENT FINDS THE HEADING  /  PINNED LOCAL FILES", size=19, color=COVER_GOLD, weight=750),
         text(94, 431, leak["title"], size=42, color=WHITE, weight=750, face="serif", label="cover-example-title"),
         text(57, 516, "From code to record, offline", size=33, weight=750, color=COVER_INK, face="serif"),
     ]
@@ -114,13 +114,14 @@ def overview_svg(index):
         text(57, 778, "Trust belongs to the application", size=25, weight=750, color=COVER_INK),
         text(57, 810, "Your application enrolls records, chooses trusted pins, and controls access.",
              size=22, label="cover-application"),
-        text(57, 838, "Publisher signatures and live authentication are separate checks.", size=22),
+        text(57, 838, "Check publisher signatures and live identity separately.", size=22),
     ])
     return svg(
-        870, f"CallSigner. {purpose}.",
-        f"CallSigner is a Python package. It creates a reference code for a record and uses selected local "
-        f"files to resolve the code offline. The sample {leak['envelope']} resolves to the manuscript "
-        f"heading {leak['title']}. A decoder checks the public checksum and yields the scope and value. "
+        870, f"CallSigner. {purpose}",
+        f"CallSigner is a Python package for sharing references to tasks, documents, and citations. "
+        f"A reviewer can put {leak['envelope']} in a note and the recipient can use pinned local files "
+        f"to look up the manuscript heading {leak['title']}. A decoder checks the public checksum "
+        f"and yields the scope and value. "
         f"A pinned registry can return a UUID and callsign, and a pinned graph supplies a typed record "
         f"and links. Users can compare these outcomes and verify the exported files. The application "
         f"chooses trusted file digests and handles publisher signatures and live authentication.",
@@ -130,14 +131,14 @@ def overview_svg(index):
 
 def abstract_svg(index):
     leak = index["headings"]["LEAK"]
-    title = "A code travels without its lookup files"
+    title = "From a handoff note to a local record"
     content = [
         text(35, 53, "ISSUE AND READ", size=22, color=TEAL, weight=750),
         text(33, 113, title, size=47, weight=750),
-        text(35, 153, "The issuer holds the seed. The reader selects the local files.", size=25, color=GRAY_TEXT),
+        text(35, 153, "Send one code. The recipient chooses local files and an evaluation time.", size=25, color=GRAY_TEXT),
         box(35, 186, 1050, 167, TEAL_PAPER),
         box(35, 186, 128, 167, TEAL),
-        text(53, 223, "ISSUER", size=21, color=WHITE, weight=750),
+        text(53, 223, "SENDER", size=21, color=WHITE, weight=750),
         text(189, 224, "Record UUIDv7", size=28, weight=750),
         text(189, 267, "Namespace, epoch and", size=22),
         text(189, 298, "a 32-byte secret seed", size=22),
@@ -147,7 +148,7 @@ def abstract_svg(index):
         text(571, 298, "Append the public checksum.", size=22),
         arrow("M969 311V368m-7 -11 7 11 7-11", color=TEAL),
         box(35, 378, 1050, 110, WHITE, stroke=TEAL),
-        text(54, 411, "SHARED ENVELOPE", size=21, color=TEAL, weight=750),
+        text(54, 411, "REFERENCE IN THE NOTE", size=21, color=TEAL, weight=750),
         text(54, 448, "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
              size=26, face="mono", label="abstract-envelope-format"),
         text(54, 476, "v Proquint   ·   b z-base-32   ·   e experimental emoji16-v1", size=20, color=GRAY_TEXT),
@@ -177,15 +178,16 @@ def abstract_svg(index):
         text(36, 867, "Application authority", size=24, weight=750),
         text(361, 867, "Choose trusted pins. Check signatures and live proof.", size=21),
         box(35, 893, 1050, 117, TEAL),
-        text(54, 925, "MANUSCRIPT EXAMPLE  /  LEAK", size=20, color=WHITE, weight=750),
+        text(54, 925, "MANUSCRIPT REVIEW  /  LEAK", size=20, color=WHITE, weight=750),
         text(54, 962, leak["envelope"], size=24, face="mono", color=WHITE, label="abstract-envelope"),
         text(54, 994, "Typed result", size=20, color=WHITE, weight=750),
         text(218, 994, leak["title"], size=25, color=WHITE, weight=750, label="abstract-title"),
     ])
     return svg(
         1034, title,
-        "An issuer derives a 128-bit value with HMAC-SHA-256 over the scope and UUIDv7 under a "
-        "secret seed and renders it with a public checksum. Readers decode the shared envelope. "
+        "A sender derives a 128-bit value with HMAC-SHA-256 over the scope and UUIDv7 under a "
+        "secret seed, renders it with a public checksum, and copies the reference into a handoff note. "
+        "The recipient decodes the shared envelope. "
         "A selected registry, its expected digest, and an evaluation time enable exact lookup for "
         "a UUID and callsign after checking scope. A bound, pinned graph adds a typed record and "
         "relations. A seed holder can perform a static derivation check against an expected identity "
@@ -196,7 +198,7 @@ def abstract_svg(index):
 
 
 def harbor_svg(codes, evidence, graph):
-    title = "From one task to the exact cited text"
+    title = "Check a citation before publishing"
     by_name = codes["codes"]
     names = {entry["canonical_id"]: name for name, entry in by_name.items()}
     records = {entry["canonical_id"]: entry for entry in graph["records"]}
@@ -219,7 +221,7 @@ def harbor_svg(codes, evidence, graph):
         rule(50, 36, 1070, color=OCHRE, width=4),
         text(50, 75, project["title"].upper(), size=22, color=OCHRE, weight=750),
         text(48, 139, title, size=45, weight=750, face="serif"),
-        text(50, 178, "Resolve INSPECT locally, then compare the guide with its cited source.", size=24),
+        text(50, 178, "Follow the task to its checklist, then check the guide’s quoted text.", size=24),
         rule(50, 195, 1070, color=OCHRE_LINE, width=1),
         text(50, 234, "PINNED TASK LOOKUP", size=21, color=OCHRE, weight=750),
         text(611, 234, f'{selection["namespace"]}/{selection["epoch"]}  ·  {selection["at"]}',
@@ -278,11 +280,11 @@ def harbor_svg(codes, evidence, graph):
 
 
 def portfolio_svg(report):
-    title = "What changes when the files change?"
+    title = "Check whether the handoff will resolve"
     content = [
         text(35, 52, "PORTFOLIO COMPARISON", size=22, color=BLUE, weight=750),
         text(33, 119, title, size=48, weight=750, face="serif"),
-        text(35, 159, "Run the same envelope against each selected registry and graph pair.", size=25),
+        text(35, 159, "Replay one reference against different pinned files at one UTC time.", size=25),
         rule(35, 187, 1085, color=BLUE, width=3),
     ]
     for x, label, value in (

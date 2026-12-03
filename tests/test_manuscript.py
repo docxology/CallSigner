@@ -34,9 +34,14 @@ def manuscript_copy(tmp_path: Path) -> Path:
 def test_committed_manuscript_preflight_is_complete() -> None:
     result = RENDER.check_sources(ROOT)
     assert result["sections"] == len(RENDER.SECTIONS)
-    assert result["cover_doi"] == {"name": None, "label": "Not assigned", "url": None}
     assert result["bibliography_entries"] >= 8
     metadata = json.loads((ROOT / "manuscript/config.yaml").read_bytes())
+    publication = metadata["publication"]
+    if "doi" in publication:
+        doi = publication["doi"]
+        assert result["cover_doi"] == {"name": doi, "label": doi, "url": "https://doi.org/" + doi}
+    else:
+        assert result["cover_doi"] == {"name": None, "label": publication.get("doi_status", "Not assigned"), "url": None}
     assert metadata["paper"]["title"] == "CallSigner for Portable Identity and Pinned Record Lookup"
     for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
         if diagram.stem in OPENING_ARTWORK:
@@ -139,7 +144,7 @@ def test_cover_overview_names_the_reusable_operations() -> None:
     labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text") if node.get("id")}
     leak = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())["headings"]["LEAK"]
     assert labels == {
-        "cover-package-purpose": "A Python package for offline record lookup",
+        "cover-package-purpose": "Share a record reference. Look it up offline.",
         "cover-example-envelope": leak["envelope"], "cover-example-title": leak["title"],
         "cover-derive": "Derive a scoped value", "cover-decode": "Decode", "cover-expand": "Expand",
         "cover-resolve": "Resolve", "cover-export": "Export", "cover-verify-export": "Verify export",
@@ -171,6 +176,7 @@ def test_published_edition_requires_a_fixed_calendar_date(tmp_path: Path) -> Non
     path = project / "manuscript/config.yaml"
     config = json.loads(path.read_text())
     config["publication"]["release_status"] = "published"
+    config["paper"]["date"] = "auto"
     path.write_text(json.dumps(config))
     with pytest.raises(RENDER.BuildError, match="published edition must pin paper.date"):
         RENDER.check_sources(project)

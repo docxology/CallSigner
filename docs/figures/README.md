@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. Most tec
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | A code-to-heading specimen leads into the three offline lookup stages and the application's responsibility for trust. The example comes from the checked LEAK heading fixture. |
-| Graphical abstract | The envelope connects the issuer's derivation and the reader's lookup stages. The keyed derivation verdict and application identity checks have their own labels. |
-| Portfolio comparison and export | A ruled table links each lookup outcome to the data it returns. A checked LEAK row compares three file selections, followed by verification of the JSON and PNG pair. |
-| Harbor worked example | A pinned INSPECT lookup shows the selected task and its directed links. A pull quote and document ledger locate the exact cited text and identify both revisions. |
+| Cover | A teammate’s review note carries a reference to the manuscript heading they want checked. The exact LEAK example shows the checked output of the recipient’s offline lookup. |
+| Graphical abstract | The shared reference connects the sender’s issuance to the recipient’s local lookup. The keyed derivation verdict and application identity checks have their own labels. |
+| Portfolio comparison and export | Replay one handoff against three pinned file selections. A ruled table shows what each lookup returns, and the follow-up shows how to verify the exported JSON and PNG pair. |
+| Harbor worked example | Follow a task’s checklist before publishing a quotation. The document ledger identifies both exact revisions and locates the cited text. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. An outline identifies the first Proquint word and the padding has its own label. |
