@@ -1,7 +1,7 @@
 {
   "paper": {
-    "title": "CallSigner for Offline Task and Document Lookup",
-    "subtitle": "Put a code in a note. Find the record in your local files.",
+    "title": "Portable Record References with CallSigner",
+    "subtitle": "Offline lookup and comparison across pinned project snapshots",
     "version": "1.0.0",
     "date": "auto",
     "cover": {
