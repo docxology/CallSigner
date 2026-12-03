@@ -11,20 +11,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "examples/heading-index/heading-index.json"
 FIGURE = ROOT / "docs/figures/cover.svg"
-INK = "#282828"
-GRAY_TEXT = "#505050"
-ACCENT = "#a12427"
+INK = "#252b33"
+GRAY_TEXT = "#485260"
 WHITE = "#ffffff"
-ACCENT_ON_DARK = "#ffaaa4"
-LIGHT_TEXT = "#e6e6e6"
-LINE = "#d0d0d0"
-PAPER = "#f5f5f5"
-PANEL = "#ededed"
-ACCENT_PAPER = "#f9ecec"
+COVER_INK = "#172639"
+COVER_GOLD = "#f2cb82"
+COVER_PAPER = "#f8f4ea"
+COVER_BRASS = "#77531b"
+TEAL = "#155c56"
+TEAL_PAPER = "#e6f3ef"
+TEAL_LINE = "#84aea6"
+BLUE = "#264782"
+BLUE_PAPER = "#eaf0fa"
+BLUE_LINE = "#96a8c8"
+OCHRE = "#75431f"
+OCHRE_PAPER = "#faf5e9"
+OCHRE_LINE = "#b09578"
 
 
-def text(x, y, value, *, size=24, color=INK, weight=500, mono=False, label=None):
-    font = "DejaVu Sans Mono, monospace" if mono else "DejaVu Sans, sans-serif"
+def text(x, y, value, *, size=24, color=INK, weight=500, face="sans", label=None):
+    font = {
+        "sans": "DejaVu Sans, sans-serif",
+        "serif": "DejaVu Serif, serif",
+        "mono": "DejaVu Sans Mono, monospace",
+    }[face]
     identifier = f' id="{label}"' if label else ""
     return (
         f'<text{identifier} x="{x}" y="{y}" fill="{color}" font-family="{font}" '
@@ -32,155 +42,145 @@ def text(x, y, value, *, size=24, color=INK, weight=500, mono=False, label=None)
     )
 
 
-def box(x, y, width, height, fill, *, stroke=LINE, radius=8):
+def box(x, y, width, height, fill, *, stroke="none"):
     return (
-        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" '
+        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
         f'fill="{fill}" stroke="{stroke}"/>'
     )
 
 
-def rule(x, y, end, *, color=LINE, width=2):
+def rule(x, y, end, *, color, width=2):
     return f'<path d="M{x} {y}H{end}" stroke="{color}" stroke-width="{width}"/>'
 
 
-def arrow(x, y, end, *, color=ACCENT):
+def arrow(path, *, color):
     return (
-        f'<path d="M{x} {y}H{end}m-9 -6 9 6-9 6" fill="none" '
+        f'<path d="{path}" fill="none" '
         f'stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
     )
 
 
-def svg(height, title, description, content):
+def svg(height, title, description, content, *, paper=WHITE):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" '
         'role="img" aria-labelledby="title description">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="description">{escape(description)}</desc>',
-        box(0, 0, 1120, height, WHITE, stroke="none", radius=0),
+        box(0, 0, 1120, height, paper),
         *content,
         "</svg>",
         "",
     ])
 
 
-def opening(tag, heading, strap):
-    return [
-        text(36, 42, tag, size=22, color=ACCENT, weight=750),
-        text(36, 100, heading, size=47, weight=750),
-        text(36, 142, strap, size=24, color=GRAY_TEXT),
-        rule(36, 165, 1084),
-        rule(36, 165, 122, color=ACCENT, width=4),
-    ]
-
-
 def overview_svg(index):
     leak = index["headings"]["LEAK"]
     purpose = "A Python package for offline record lookup"
     parts = [
-        rule(44, 32, 122, color=ACCENT, width=5),
-        text(42, 109, "CallSigner", size=76, weight=750),
-        text(44, 158, purpose, size=37, weight=750, label="cover-package-purpose"),
-        text(44, 197, "Give a record a reference code you can share.", size=28, color=GRAY_TEXT),
-        box(44, 226, 1032, 180, INK, stroke="none"),
-        text(65, 258, "WORKED EXAMPLE  /  MANUSCRIPT HEADING", size=21, color=ACCENT_ON_DARK, weight=750),
-        text(65, 297, "Input code", size=23, color=LIGHT_TEXT, weight=740),
-        text(298, 297, leak["envelope"], size=23, color=WHITE, mono=True, label="cover-example-envelope"),
-        rule(65, 316, 1055, color="#747474"),
-        text(65, 353, "Output heading", size=23, color=LIGHT_TEXT, weight=740),
-        text(298, 353, leak["title"], size=30, color=WHITE, weight=750, label="cover-example-title"),
-        text(298, 382, "From a pinned local registry and graph.", size=22, color=LIGHT_TEXT),
-        text(44, 446, "Issue the code", size=30, weight=750),
-        text(44, 481, "Derive a scoped value", size=24, weight=750, label="cover-derive"),
-        text(365, 481, "Use a secret seed, the record UUID, and its scope.", size=24, color=GRAY_TEXT),
-        text(44, 529, "Read the code offline", size=30, weight=750),
+        box(0, 0, 1120, 467, COVER_INK),
+        rule(56, 46, 153, color=COVER_GOLD, width=5),
+        text(50, 151, "CallSigner", size=104, weight=750, color=WHITE, face="serif"),
+        text(57, 209, purpose, size=39, weight=750, color=WHITE, label="cover-package-purpose"),
+        text(57, 249, "Give a record a reference code you can share.", size=27, color=WHITE),
+        rule(57, 274, 1063, color="#8795a8"),
+        text(57, 307, "INPUT CODE  /  MANUSCRIPT EXAMPLE", size=20, color=COVER_GOLD, weight=750),
+        text(57, 343, leak["envelope"], size=27, color=WHITE, face="mono", label="cover-example-envelope"),
+        arrow("M65 363V433m-7 -11 7 11 7-11", color=COVER_GOLD),
+        text(96, 382, "OUTPUT HEADING  /  FROM PINNED LOCAL FILES", size=19, color=COVER_GOLD, weight=750),
+        text(94, 431, leak["title"], size=42, color=WHITE, weight=750, face="serif", label="cover-example-title"),
+        text(57, 516, "From code to record, offline", size=33, weight=750, color=COVER_INK, face="serif"),
     ]
     for x, operation, lines, label in (
-        (44, "Decode", ("Read the value and scope.", "Check the public checksum."), "cover-decode"),
-        (393, "Expand", ("Use a pinned registry.", "Get a UUID and callsign."), "cover-expand"),
-        (742, "Resolve", ("Add a pinned graph.", "Get a typed record and links."), "cover-resolve"),
+        (57, "Decode", ("Read the value and scope.", "Check the public checksum."), "cover-decode"),
+        (402, "Expand", ("Use a pinned registry.", "Get a UUID and callsign."), "cover-expand"),
+        (756, "Resolve", ("Add a pinned graph.", "Get a typed record and links."), "cover-resolve"),
     ):
         parts.extend([
-            box(x, 548, 334, 119, PAPER),
-            text(x + 15, 583, operation, size=28, weight=750, label=label),
-            text(x + 15, 613, lines[0], size=23),
-            text(x + 15, 641, lines[1], size=21, color=GRAY_TEXT),
+            text(x, 568, operation, size=30, weight=750, color=COVER_INK, label=label),
+            text(x, 597, lines[0], size=22),
+            text(x, 624, lines[1], size=21, color=GRAY_TEXT),
         ])
     parts.extend([
-        text(44, 704, "Export", size=23, color=ACCENT, weight=750, label="cover-export"),
-        text(144, 704, "Compare selected views.", size=23),
-        text(591, 704, "Verify export", size=23, color=ACCENT, weight=750, label="cover-verify-export"),
-        text(779, 704, "Check exact file bytes.", size=23),
-        box(44, 731, 1032, 115, ACCENT_PAPER, stroke="none"),
-        text(62, 765, "Trust belongs to the application", size=25, weight=750),
-        text(62, 799, "Your application enrolls records, chooses trusted pins, and controls access.",
-             size=23, label="cover-application"),
-        text(62, 829, "Publisher signatures and live authentication are separate checks.", size=23),
+        arrow("M318 559H372m-9 -6 9 6-9 6", color=COVER_BRASS),
+        arrow("M663 559H723m-9 -6 9 6-9 6", color=COVER_BRASS),
+        rule(57, 649, 1063, color=OCHRE_LINE),
+        text(57, 683, "Derive a scoped value", size=24, weight=750, label="cover-derive"),
+        text(381, 683, "Issue the code from a secret seed, the record UUID, and its scope.", size=20),
+        text(57, 722, "Export", size=23, color=COVER_BRASS, weight=750, label="cover-export"),
+        text(154, 722, "Compare selected views.", size=23),
+        text(578, 722, "Verify export", size=23, color=COVER_BRASS, weight=750, label="cover-verify-export"),
+        text(766, 722, "Check exact file bytes.", size=23),
+        rule(57, 745, 1063, color=OCHRE_LINE),
+        text(57, 778, "Trust belongs to the application", size=25, weight=750, color=COVER_INK),
+        text(57, 810, "Your application enrolls records, chooses trusted pins, and controls access.",
+             size=22, label="cover-application"),
+        text(57, 838, "Publisher signatures and live authentication are separate checks.", size=22),
     ])
     return svg(
         870, f"CallSigner. {purpose}.",
-        f"CallSigner is a Python package. It creates a short code for a record and uses selected local "
+        f"CallSigner is a Python package. It creates a reference code for a record and uses selected local "
         f"files to resolve the code offline. The sample {leak['envelope']} resolves to the manuscript "
         f"heading {leak['title']}. A decoder checks the public checksum and yields the scope and value. "
-        f"A pinned registry can resolve a UUID and callsign, and a pinned graph supplies a typed record "
+        f"A pinned registry can return a UUID and callsign, and a pinned graph supplies a typed record "
         f"and links. Users can compare these outcomes and verify the exported files. The application "
         f"chooses trusted file digests and handles publisher signatures and live authentication.",
-        parts,
+        parts, paper=COVER_PAPER,
     )
 
 
 def abstract_svg(index):
     leak = index["headings"]["LEAK"]
     title = "A code travels without its lookup files"
-    content = opening(
-        "ISSUE AND READ", title,
-        "The issuer holds the seed. The reader selects the local files.",
-    )
-    content.extend([
-        box(36, 186, 1048, 172, PAPER),
-        box(36, 186, 5, 172, ACCENT, radius=0, stroke="none"),
-        text(55, 225, "ISSUER INPUTS", size=22, color=ACCENT, weight=750),
-        text(55, 269, "Record UUIDv7", size=29, weight=750),
-        text(55, 307, "Namespace, epoch and a 32-byte", size=24, color=GRAY_TEXT),
-        text(55, 335, "secret seed", size=24, color=GRAY_TEXT),
-        arrow(470, 263, 531),
-        text(552, 225, "DERIVE AND ENCODE", size=22, color=ACCENT, weight=750),
-        text(552, 269, "HMAC-SHA-256 → 128 bits", size=29, weight=750),
-        text(552, 307, "Reject reserved values and choose a surface.", size=23, color=GRAY_TEXT),
-        text(552, 335, "Append the public checksum.", size=23, color=GRAY_TEXT),
-        box(36, 381, 1048, 125, INK, stroke="none"),
-        text(55, 412, "SHARED ENVELOPE", size=22, color=ACCENT_ON_DARK, weight=750),
-        text(55, 450, "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
-             size=27, color=WHITE, mono=True, label="abstract-envelope-format"),
-        text(55, 483, "v Proquint   ·   b z-base-32   ·   e experimental emoji16-v1",
-             size=22, color=LIGHT_TEXT),
-        text(36, 548, "READER ACTION", size=22, color=ACCENT, weight=750),
-        text(627, 548, "WHAT IT RETURNS", size=22, color=ACCENT, weight=750),
-    ])
+    content = [
+        text(35, 53, "ISSUE AND READ", size=22, color=TEAL, weight=750),
+        text(33, 113, title, size=47, weight=750),
+        text(35, 153, "The issuer holds the seed. The reader selects the local files.", size=25, color=GRAY_TEXT),
+        box(35, 186, 1050, 167, TEAL_PAPER),
+        box(35, 186, 128, 167, TEAL),
+        text(53, 223, "ISSUER", size=21, color=WHITE, weight=750),
+        text(189, 224, "Record UUIDv7", size=28, weight=750),
+        text(189, 267, "Namespace, epoch and", size=22),
+        text(189, 298, "a 32-byte secret seed", size=22),
+        arrow("M464 261H548m-11 -7 11 7-11 7", color=TEAL),
+        text(571, 224, "HMAC-SHA-256 → 128 bits", size=28, weight=750),
+        text(571, 267, "Reject reserved values and choose a surface.", size=22),
+        text(571, 298, "Append the public checksum.", size=22),
+        arrow("M969 311V368m-7 -11 7 11 7-11", color=TEAL),
+        box(35, 378, 1050, 110, WHITE, stroke=TEAL),
+        text(54, 411, "SHARED ENVELOPE", size=21, color=TEAL, weight=750),
+        text(54, 448, "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
+             size=26, face="mono", label="abstract-envelope-format"),
+        text(54, 476, "v Proquint   ·   b z-base-32   ·   e experimental emoji16-v1", size=20, color=GRAY_TEXT),
+        box(35, 514, 128, 269, TEAL_PAPER),
+        text(51, 555, "READER", size=21, color=TEAL, weight=750),
+        arrow("M213 489V776m-7 -11 7 11 7-11", color=TEAL),
+        text(253, 533, "ACTION AND LOCAL INPUT", size=19, color=TEAL, weight=750),
+        text(610, 533, "WHAT IT RETURNS", size=19, color=TEAL, weight=750),
+    ]
     stages = (
-        ("Decode", "Check syntax and the checksum", "Scope and 128-bit value", "abstract-decode"),
-        ("Expand", "Use a pinned registry and time", "UUID and callsign for an exact match",
+        ("Decode", "Check syntax and the checksum.", "Scope and 128-bit value", "abstract-decode"),
+        ("Expand", "Use a pinned registry and time.", "UUID and callsign for an exact match",
          "abstract-registry"),
-        ("Resolve", "Add the pinned, bound graph", "Typed record and relations", "abstract-graph"),
+        ("Resolve", "Add the pinned, bound graph.", "Typed record and relations", "abstract-graph"),
     )
-    for top, (operation, inputs, output, label) in zip((564, 625, 686), stages, strict=True):
+    for y, (operation, inputs, output, label) in zip((573, 660, 747), stages, strict=True):
         content.extend([
-            box(36, top, 1048, 56, PAPER, stroke="none"),
-            text(52, top + 37, operation, size=27, weight=750),
-            text(181, top + 37, inputs, size=21, color=GRAY_TEXT),
-            arrow(576, top + 29, 609),
-            text(627, top + 37, output, size=21, weight=750, label=label),
+            f'<circle cx="213" cy="{y - 8}" r="7" fill="{WHITE}" stroke="{TEAL}" stroke-width="3"/>',
+            text(253, y, operation, size=29, weight=750),
+            text(253, y + 30, inputs, size=20, color=GRAY_TEXT),
+            text(610, y, output, size=21, weight=750, label=label),
+            rule(253, y + 42, 1085, color=TEAL_LINE, width=1),
         ])
     content.extend([
-        box(36, 761, 1048, 101, ACCENT_PAPER, stroke="none"),
-        text(52, 797, "Keyed verification", size=24, weight=750, label="abstract-verify"),
-        text(373, 797, "Seed and expected identity and scope → derivation verdict.", size=21),
-        text(52, 837, "Application authority", size=24, weight=750),
-        text(373, 837, "Choose trusted pins. Check signatures and live proof.", size=21),
-        box(36, 884, 1048, 126, INK, stroke="none"),
-        text(54, 916, "MANUSCRIPT EXAMPLE  /  LEAK", size=22, color=ACCENT_ON_DARK, weight=750),
-        text(54, 955, leak["envelope"], size=25, mono=True, color=WHITE, label="abstract-envelope"),
-        text(54, 988, "Typed result", size=22, color=LIGHT_TEXT, weight=750),
-        text(221, 988, leak["title"], size=26, color=WHITE, weight=750, label="abstract-title"),
+        text(36, 827, "Keyed verification", size=24, weight=750, label="abstract-verify"),
+        text(361, 827, "Seed and expected identity and scope → derivation verdict.", size=21),
+        text(36, 867, "Application authority", size=24, weight=750),
+        text(361, 867, "Choose trusted pins. Check signatures and live proof.", size=21),
+        box(35, 893, 1050, 117, TEAL),
+        text(54, 925, "MANUSCRIPT EXAMPLE  /  LEAK", size=20, color=WHITE, weight=750),
+        text(54, 962, leak["envelope"], size=24, face="mono", color=WHITE, label="abstract-envelope"),
+        text(54, 994, "Typed result", size=20, color=WHITE, weight=750),
+        text(218, 994, leak["title"], size=25, color=WHITE, weight=750, label="abstract-title"),
     ])
     return svg(
         1034, title,
@@ -215,61 +215,57 @@ def harbor_svg(codes, evidence, graph):
         raise ValueError("the Harbor publication task must use the two cited document records")
 
     project = records[evidence["project"]["canonical_id"]]
-    content = opening(
-        "WORKED CASE  /  " + project["title"].upper(), title,
-        "Resolve INSPECT locally, then compare the guide with its cited source.",
-    )
-    content.extend([
-        box(36, 186, 1048, 143, INK, stroke="none"),
-        text(55, 221, "PINNED LOOKUP", size=22, color=ACCENT_ON_DARK, weight=750),
-        text(283, 221, f'{selection["namespace"]}/{selection["epoch"]}  ·  {selection["at"]}',
-             size=22, color=LIGHT_TEXT, mono=True),
-        rule(55, 239, 1065, color="#737373"),
-        text(55, 271, "INSPECT reference", size=22, color=LIGHT_TEXT, weight=740),
-        text(55, 306, by_name["INSPECT"]["surfaces"]["b"], size=27, color=WHITE, mono=True,
-             label="inspect-envelope"),
-        box(36, 348, 454, 148, PANEL, stroke="none"),
-        text(54, 385, f'INSPECT  ·  {inspect["kind"].capitalize()}', size=22, color=ACCENT, weight=750),
-        text(54, 423, inspect["title"], size=33, weight=750),
-        text(54, 464, inspect_id, size=18, color=GRAY_TEXT, mono=True, label="inspect-uuid"),
-        box(506, 348, 578, 148, PAPER, stroke="none"),
-        text(522, 385, "Links in the selected graph", size=24, weight=750),
-    ])
-    for y, edge in zip((424, 465), edges, strict=True):
+    content = [
+        rule(50, 36, 1070, color=OCHRE, width=4),
+        text(50, 75, project["title"].upper(), size=22, color=OCHRE, weight=750),
+        text(48, 139, title, size=45, weight=750, face="serif"),
+        text(50, 178, "Resolve INSPECT locally, then compare the guide with its cited source.", size=24),
+        rule(50, 195, 1070, color=OCHRE_LINE, width=1),
+        text(50, 234, "PINNED TASK LOOKUP", size=21, color=OCHRE, weight=750),
+        text(611, 234, f'{selection["namespace"]}/{selection["epoch"]}  ·  {selection["at"]}',
+             size=20, color=OCHRE, face="mono"),
+        text(50, 271, by_name["INSPECT"]["surfaces"]["b"], size=26, face="mono", label="inspect-envelope"),
+        text(50, 321, inspect["title"], size=36, weight=750, face="serif"),
+        text(50, 356, f'{inspect["kind"].capitalize()}  /  INSPECT', size=20, color=OCHRE, weight=750),
+        text(50, 386, inspect_id, size=21, color=GRAY_TEXT, face="mono", label="inspect-uuid"),
+        text(547, 306, "LINKS IN THE SELECTED GRAPH", size=20, color=OCHRE, weight=750),
+    ]
+    for y, edge in zip((345, 382), edges, strict=True):
         target_id = edge["target"]
         target_name, target = names[target_id], records[target_id]
-        content += [
-            text(522, y, edge["relation"], size=21, color=GRAY_TEXT, mono=True),
-            arrow(672, y - 7, 712),
-            text(727, y, f'{target_name}  ·  {target["title"]}', size=21, weight=700),
-        ]
+        content.extend([
+            text(547, y, edge["relation"], size=20, color=GRAY_TEXT, face="mono"),
+            arrow(f"M694 {y - 7}H726m-9 -6 9 6-9 6", color=OCHRE),
+            text(741, y, f'{target_name}  ·  {target["title"]}', size=20, weight=700),
+        ])
 
     content.extend([
-        text(36, 550, "Citation audit", size=34, weight=750),
-        text(36, 586, f'{publisher["callsign"]} uses both {citing["callsign"]} and {source["callsign"]}.',
-             size=25, weight=700),
-        rule(36, 604, 1084),
-        text(36, 641, f'{citing["callsign"]} §{citing["heading"].split(".", 1)[0]}', size=29, weight=750),
-        text(225, 626, "cites", size=21, color=ACCENT, weight=750),
-        arrow(199, 636, 308),
-        text(332, 641, f'{source["callsign"]} §{source["heading"].split(".", 1)[0]}', size=29, weight=750),
+        rule(50, 413, 1070, color=OCHRE, width=2),
+        text(50, 449, "CITATION AUDIT", size=22, color=OCHRE, weight=750),
+        text(50, 481, f'{publisher["callsign"]} uses both {citing["callsign"]} and {source["callsign"]}.',
+             size=23),
+        box(50, 505, 5, 87, OCHRE),
+        text(72, 541, f'“{citation["quotation"]}”', size=32, weight=650, face="serif"),
+        text(72, 576, "Matching quotation  ·  Purpose: " + citation["purpose"], size=21, color=OCHRE),
+        text(50, 639, "EXACT REVISION LEDGER", size=21, color=OCHRE, weight=750),
+        rule(50, 653, 1070, color=OCHRE_LINE, width=1),
     ])
     for top, item, role, envelope, envelope_id, revision_id in (
-        (660, citing, "Citing", by_name[citing["callsign"]]["surfaces"]["b"], "citing-envelope", "citing-revision"),
-        (786, source, "Source", source["envelope"], "cited-envelope", "source-revision"),
+        (662, citing, "CITING", by_name[citing["callsign"]]["surfaces"]["b"], "citing-envelope", "citing-revision"),
+        (842, source, "SOURCE", source["envelope"], "cited-envelope", "source-revision"),
     ):
         record = records[item["canonical_id"]]
+        section = item["heading"].split(".", 1)[0]
         content.extend([
-            box(36, top, 1048, 111, PAPER, stroke="none"),
-            text(54, top + 30, f'{role}  ·  {record["title"]}  ·  {item["heading"]}', size=24, weight=750),
-            text(54, top + 64, envelope, size=23, mono=True, label=envelope_id),
-            text(54, top + 94, "SHA-256  " + item["sha256"], size=21, mono=True, label=revision_id),
+            text(55, top + 34, f'{item["callsign"]} §{section}  /  {role}', size=22, weight=750, color=OCHRE),
+            text(435, top + 34, f'{record["title"]}  ·  {item["heading"]}', size=24, weight=750),
+            text(55, top + 78, envelope, size=24, face="mono", label=envelope_id),
+            text(55, top + 114, "SHA-256  " + item["sha256"], size=22, face="mono", label=revision_id),
         ])
     content.extend([
-        box(36, 918, 1048, 113, ACCENT_PAPER, stroke="none"),
-        text(54, 951, "MATCHING QUOTATION", size=21, color=ACCENT, weight=750),
-        text(54, 987, f'“{citation["quotation"]}”', size=28, weight=740),
-        text(54, 1014, "Purpose · " + citation["purpose"], size=21, color=GRAY_TEXT),
+        arrow("M64 796V834m-7 -11 7 11 7-11", color=OCHRE),
+        text(87, 824, "cites", size=21, weight=750, color=OCHRE),
+        rule(50, 991, 1070, color=OCHRE, width=3),
     ])
     return svg(
         1053, title,
@@ -277,34 +273,34 @@ def harbor_svg(codes, evidence, graph):
         "task. The selected graph links the task to the Field checklist and Field team. The editorial "
         "check finds both documents among publication’s inputs, ties the guide’s citation to exact "
         f"document revisions and section locations, and verifies the matching quotation: {citation['quotation']}",
-        content,
+        content, paper=OCHRE_PAPER,
     )
 
 
 def portfolio_svg(report):
     title = "What changes when the files change?"
-    content = opening(
-        "COMPARE AND VERIFY", title,
-        "Run the same envelope against each selected registry and graph pair.",
-    )
-    content.append(box(36, 187, 1048, 81, INK, stroke="none"))
+    content = [
+        text(35, 52, "PORTFOLIO COMPARISON", size=22, color=BLUE, weight=750),
+        text(33, 119, title, size=48, weight=750, face="serif"),
+        text(35, 159, "Run the same envelope against each selected registry and graph pair.", size=25),
+        rule(35, 187, 1085, color=BLUE, width=3),
+    ]
     for x, label, value in (
-        (54, "ROWS", "Ordered envelopes"),
-        (397, "COLUMNS", "Ordered, pinned pairs"),
-        (741, "AS OF", "One UTC evaluation time"),
+        (35, "ROWS", "Ordered envelopes"),
+        (385, "COLUMNS", "Ordered, pinned pairs"),
+        (735, "AS OF", "One UTC evaluation time"),
     ):
         content.extend([
-            text(x, 217, label, size=21, color=ACCENT_ON_DARK, weight=750),
-            text(x, 247, value, size=23, weight=740, color=WHITE),
+            text(x, 221, label, size=19, color=BLUE, weight=750),
+            text(x, 255, value, size=24, weight=740),
         ])
     content.extend([
-        text(36, 313, "Where each lookup stops", size=33, weight=750),
-        text(54, 352, "LAST CHECK", size=21, weight=750, color=GRAY_TEXT),
-        text(544, 352, "OUTCOME", size=21, weight=750, color=GRAY_TEXT),
-        text(811, 352, "DATA RETURNED", size=21, weight=750, color=GRAY_TEXT),
-        rule(36, 366, 1084),
+        text(35, 325, "Where lookup stops", size=34, weight=750, face="serif"),
+        box(35, 346, 1050, 44, BLUE),
+        text(49, 375, "LAST CHECK", size=19, color=WHITE, weight=750),
+        text(538, 375, "OUTCOME", size=19, color=WHITE, weight=750),
+        text(802, 375, "DATA RETURNED", size=19, color=WHITE, weight=750),
     ])
-
     stages = (
         ("Scope", "Namespace or epoch differs", "out-of-scope", "Scope mismatch", "Status only"),
         ("Registry", "No matching binding", "absent", "In-scope miss", "Status only"),
@@ -312,50 +308,55 @@ def portfolio_svg(report):
         ("Result", "Both lookups succeeded", "typed", "Typed record", "Identity and record"),
     )
     outcomes = {}
-    for top, (name, condition, status, outcome, fields) in zip((380, 438, 496, 554), stages, strict=True):
+    for top, (name, condition, status, outcome, fields) in zip((390, 443, 496, 549), stages, strict=True):
         outcomes[status] = outcome
-        registry_only = status == "registry-only"
+        if status == "registry-only":
+            content.append(box(35, top, 1050, 53, BLUE_PAPER))
         content.extend([
-            box(36, top, 1048, 51, ACCENT_PAPER if registry_only else PAPER, stroke="none"),
-            text(54, top + 33, name, size=25, weight=750),
-            text(191, top + 33, condition, size=23, color=GRAY_TEXT),
-            text(544, top + 33, outcome, size=25, weight=750, color=ACCENT if registry_only else INK,
-                 label=f"portfolio-{status}"),
-            text(811, top + 33, fields, size=23),
+            rule(35, top + 53, 1085, color=BLUE_LINE, width=1),
+            text(49, top + 35, name, size=25, weight=750),
+            text(194, top + 35, condition, size=22, color=GRAY_TEXT),
+            text(538, top + 35, outcome, size=24, weight=750, label=f"portfolio-{status}"),
+            text(802, top + 35, fields, size=23),
         ])
-
+    content.extend([
+        '<path d="M35 390V602M518 390V602M782 390V602M1085 390V602" '
+        f'stroke="{BLUE_LINE}"/>',
+        text(35, 656, "One checked row across three views", size=31, weight=750, face="serif"),
+        box(35, 674, 1050, 111, WHITE, stroke=BLUE),
+        box(35, 674, 1050, 44, BLUE_PAPER),
+    ])
     leak = next(row for row in report["rows"] if row["label"] == "LEAK")
     scope = f'{leak["namespace"]}/{leak["epoch"]}'
-    replay_summary = []
     content.extend([
-        text(36, 654, f"CHECKED EXAMPLE  /  LEAK IN {scope.upper()}", size=22, color=ACCENT, weight=750),
-        text(36, 689, "One row from the manuscript heading replay", size=27, weight=750),
+        text(49, 704, "REFERENCE", size=19, color=BLUE, weight=750),
+        text(49, 746, "LEAK", size=27, weight=750),
+        text(49, 773, scope, size=18, color=GRAY_TEXT, face="mono"),
+        rule(35, 718, 1085, color=BLUE, width=1),
     ])
-    for x, column, cell in zip((36, 390, 744), report["columns"], leak["cells"], strict=True):
+    replay_summary = []
+    for x, column, cell in zip((239, 517, 795), report["columns"], leak["cells"], strict=True):
         status = cell["status"]
-        highlighted = status == "registry-only"
         identifier = "portfolio-example-" + column["label"].lower().replace(" ", "-")
         replay_summary.append(f'{column["label"]} gives {outcomes[status].lower()}')
         content.extend([
-            box(x, 708, 340, 88, PAPER, stroke=ACCENT if highlighted else LINE),
-            text(x + 14, 740, column["label"], size=21, weight=750, color=GRAY_TEXT),
-            text(x + 14, 774, outcomes[status], size=26, weight=750,
-                 color=ACCENT if highlighted else INK, label=identifier),
+            f'<path d="M{x} 674V785" stroke="{BLUE}"/>',
+            text(x + 13, 704, column["label"], size=20, weight=750, color=BLUE),
+            text(x + 13, 759, outcomes[status], size=24, weight=750, label=identifier),
         ])
 
-    content.append(text(36, 849, "Export and verify two files", size=33, weight=750))
-    for x, filename, detail, binding in (
-        (36, "portfolio.json", "Ordered results, selected pins and UTC time", "Includes the expected PNG digest"),
-        (570, "portfolio.png", "Reproducible image of the ordered results", "Match its digest against the JSON value"),
-    ):
-        content.extend([
-            box(x, 869, 514, 114, INK, stroke="none"),
-            text(x + 16, 905, filename, size=26, color=ACCENT_ON_DARK, mono=True, weight=750),
-            text(x + 16, 935, detail, size=21, color=WHITE),
-            text(x + 16, 962, binding, size=21, color=LIGHT_TEXT),
-        ])
-    content.append(text(36, 1018, "Verify both files against trusted digests, then check the JSON-to-PNG binding.",
-                        size=22, color=GRAY_TEXT))
+    content.extend([
+        text(35, 842, "Verify the exported pair", size=34, weight=750, face="serif"),
+        rule(35, 863, 1085, color=BLUE, width=2),
+        text(35, 900, "portfolio.json", size=26, color=BLUE, face="mono", weight=750),
+        text(606, 900, "portfolio.png", size=26, color=BLUE, face="mono", weight=750),
+        text(35, 929, "Ordered results, selected pins and UTC time", size=21),
+        text(606, 929, "Reproducible image of the ordered results", size=21),
+        text(35, 957, "Includes the expected PNG digest", size=21, color=GRAY_TEXT),
+        text(606, 957, "Match its digest against the JSON value", size=21, color=GRAY_TEXT),
+        rule(35, 976, 1085, color=BLUE_LINE, width=1),
+        text(35, 1011, "Verify both files against trusted digests, then check the JSON-to-PNG binding.", size=22),
+    ])
     replay_detail = ", ".join(replay_summary)
     return svg(
         1040, title,
@@ -365,8 +366,7 @@ def portfolio_svg(report):
         "A registry-only cell also returns the UUID and callsign. Successful graph resolution adds the "
         "record kind, title, and links to that identity. "
         f"In the manuscript LEAK replay, {replay_detail}. Canonical JSON stores the full results and "
-        "expected PNG hash. Verification uses trusted digests for both "
-        "files and checks their binding.",
+        "expected PNG hash. Verification uses trusted digests for both files and checks their binding.",
         content,
     )
 
