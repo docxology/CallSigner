@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1034" viewBox="0 0 1120 1034" role="img" aria-labelledby="title description">
 <title id="title">A code travels without its lookup files</title>
 <desc id="description">An issuer derives a 128-bit value with HMAC-SHA-256 over the scope and UUIDv7 under a secret seed and renders it with a public checksum. Readers decode the shared envelope. A selected registry, its expected digest, and an evaluation time enable exact lookup for a UUID and callsign after checking scope. A bound, pinned graph adds a typed record and relations. A seed holder can perform a static derivation check against an expected identity and scope. The application checks pin provenance, publisher signatures, and live identity. The example resolves to the heading Disclosure from lookup outcomes.</desc>
-<rect x="0" y="0" width="1120" height="1034" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="42" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">ISSUE AND READ</text>
-<text x="36" y="100" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="750">A code travels without its lookup files</text>
-<text x="36" y="142" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">The issuer holds the seed. The reader selects the local files.</text>
-<path d="M36 165H1084" stroke="#d0d0d0" stroke-width="2"/>
-<path d="M36 165H122" stroke="#a12427" stroke-width="4"/>
-<rect x="36" y="186" width="1048" height="172" rx="8" fill="#f5f5f5" stroke="#d0d0d0"/>
-<rect x="36" y="186" width="5" height="172" rx="0" fill="#a12427" stroke="none"/>
-<text x="55" y="225" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">ISSUER INPUTS</text>
-<text x="55" y="269" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Record UUIDv7</text>
-<text x="55" y="307" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Namespace, epoch and a 32-byte</text>
-<text x="55" y="335" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">secret seed</text>
-<path d="M470 263H531m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="552" y="225" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">DERIVE AND ENCODE</text>
-<text x="552" y="269" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">HMAC-SHA-256 → 128 bits</text>
-<text x="552" y="307" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Reject reserved values and choose a surface.</text>
-<text x="552" y="335" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Append the public checksum.</text>
-<rect x="36" y="381" width="1048" height="125" rx="8" fill="#282828" stroke="none"/>
-<text x="55" y="412" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">SHARED ENVELOPE</text>
-<text id="abstract-envelope-format" x="55" y="450" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">cs1:&lt;namespace&gt;:&lt;epoch&gt;:&lt;surface&gt;:&lt;payload&gt;:&lt;checksum&gt;</text>
-<text x="55" y="483" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">v Proquint   ·   b z-base-32   ·   e experimental emoji16-v1</text>
-<text x="36" y="548" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">READER ACTION</text>
-<text x="627" y="548" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">WHAT IT RETURNS</text>
-<rect x="36" y="564" width="1048" height="56" rx="8" fill="#f5f5f5" stroke="none"/>
-<text x="52" y="601" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Decode</text>
-<text x="181" y="601" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Check syntax and the checksum</text>
-<path d="M576 593H609m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text id="abstract-decode" x="627" y="601" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Scope and 128-bit value</text>
-<rect x="36" y="625" width="1048" height="56" rx="8" fill="#f5f5f5" stroke="none"/>
-<text x="52" y="662" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Expand</text>
-<text x="181" y="662" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Use a pinned registry and time</text>
-<path d="M576 654H609m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text id="abstract-registry" x="627" y="662" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">UUID and callsign for an exact match</text>
-<rect x="36" y="686" width="1048" height="56" rx="8" fill="#f5f5f5" stroke="none"/>
-<text x="52" y="723" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Resolve</text>
-<text x="181" y="723" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Add the pinned, bound graph</text>
-<path d="M576 715H609m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text id="abstract-graph" x="627" y="723" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Typed record and relations</text>
-<rect x="36" y="761" width="1048" height="101" rx="8" fill="#f9ecec" stroke="none"/>
-<text id="abstract-verify" x="52" y="797" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Keyed verification</text>
-<text x="373" y="797" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Seed and expected identity and scope → derivation verdict.</text>
-<text x="52" y="837" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Application authority</text>
-<text x="373" y="837" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Choose trusted pins. Check signatures and live proof.</text>
-<rect x="36" y="884" width="1048" height="126" rx="8" fill="#282828" stroke="none"/>
-<text x="54" y="916" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">MANUSCRIPT EXAMPLE  /  LEAK</text>
-<text id="abstract-envelope" x="54" y="955" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
-<text x="54" y="988" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Typed result</text>
-<text id="abstract-title" x="221" y="988" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">Disclosure from lookup outcomes</text>
+<rect x="0" y="0" width="1120" height="1034" fill="#ffffff" stroke="none"/>
+<text x="35" y="53" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">ISSUE AND READ</text>
+<text x="33" y="113" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="750">A code travels without its lookup files</text>
+<text x="35" y="153" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">The issuer holds the seed. The reader selects the local files.</text>
+<rect x="35" y="186" width="1050" height="167" fill="#e6f3ef" stroke="none"/>
+<rect x="35" y="186" width="128" height="167" fill="#155c56" stroke="none"/>
+<text x="53" y="223" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">ISSUER</text>
+<text x="189" y="224" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Record UUIDv7</text>
+<text x="189" y="267" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Namespace, epoch and</text>
+<text x="189" y="298" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">a 32-byte secret seed</text>
+<path d="M464 261H548m-11 -7 11 7-11 7" fill="none" stroke="#155c56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="571" y="224" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">HMAC-SHA-256 → 128 bits</text>
+<text x="571" y="267" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Reject reserved values and choose a surface.</text>
+<text x="571" y="298" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Append the public checksum.</text>
+<path d="M969 311V368m-7 -11 7 11 7-11" fill="none" stroke="#155c56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35" y="378" width="1050" height="110" fill="#ffffff" stroke="#155c56"/>
+<text x="54" y="411" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">SHARED ENVELOPE</text>
+<text id="abstract-envelope-format" x="54" y="448" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="500">cs1:&lt;namespace&gt;:&lt;epoch&gt;:&lt;surface&gt;:&lt;payload&gt;:&lt;checksum&gt;</text>
+<text x="54" y="476" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">v Proquint   ·   b z-base-32   ·   e experimental emoji16-v1</text>
+<rect x="35" y="514" width="128" height="269" fill="#e6f3ef" stroke="none"/>
+<text x="51" y="555" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">READER</text>
+<path d="M213 489V776m-7 -11 7 11 7-11" fill="none" stroke="#155c56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="253" y="533" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">ACTION AND LOCAL INPUT</text>
+<text x="610" y="533" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">WHAT IT RETURNS</text>
+<circle cx="213" cy="565" r="7" fill="#ffffff" stroke="#155c56" stroke-width="3"/>
+<text x="253" y="573" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Decode</text>
+<text x="253" y="603" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Check syntax and the checksum.</text>
+<text id="abstract-decode" x="610" y="573" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Scope and 128-bit value</text>
+<path d="M253 615H1085" stroke="#84aea6" stroke-width="1"/>
+<circle cx="213" cy="652" r="7" fill="#ffffff" stroke="#155c56" stroke-width="3"/>
+<text x="253" y="660" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Expand</text>
+<text x="253" y="690" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Use a pinned registry and time.</text>
+<text id="abstract-registry" x="610" y="660" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">UUID and callsign for an exact match</text>
+<path d="M253 702H1085" stroke="#84aea6" stroke-width="1"/>
+<circle cx="213" cy="739" r="7" fill="#ffffff" stroke="#155c56" stroke-width="3"/>
+<text x="253" y="747" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Resolve</text>
+<text x="253" y="777" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Add the pinned, bound graph.</text>
+<text id="abstract-graph" x="610" y="747" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">Typed record and relations</text>
+<path d="M253 789H1085" stroke="#84aea6" stroke-width="1"/>
+<text id="abstract-verify" x="36" y="827" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Keyed verification</text>
+<text x="361" y="827" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Seed and expected identity and scope → derivation verdict.</text>
+<text x="36" y="867" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Application authority</text>
+<text x="361" y="867" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Choose trusted pins. Check signatures and live proof.</text>
+<rect x="35" y="893" width="1050" height="117" fill="#155c56" stroke="none"/>
+<text x="54" y="925" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">MANUSCRIPT EXAMPLE  /  LEAK</text>
+<text id="abstract-envelope" x="54" y="962" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
+<text x="54" y="994" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">Typed result</text>
+<text id="abstract-title" x="218" y="994" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Disclosure from lookup outcomes</text>
 </svg>
