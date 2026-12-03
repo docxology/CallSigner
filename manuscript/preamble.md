@@ -11,6 +11,6 @@
 \usepackage{placeins}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 \setlength{\emergencystretch}{3em}
-\AddToHook{env/titlepage/begin}{\setlength{\parskip}{1.5pt}}
+\AddToHook{env/titlepage/begin}{\setlength{\parskip}{1.5pt}\let\Huge\huge}
 \AtBeginDocument{\definecolor{CallSignerLink}{HTML}{A12427}\hypersetup{colorlinks=true,allcolors=CallSignerLink}}
 ```
