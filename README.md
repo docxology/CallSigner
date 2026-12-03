@@ -1,8 +1,8 @@
 # CallSigner
 
-CallSigner is a Python package and command-line tool for sharing references to tasks, documents, and other records. Put a code in a handoff note, report, or message. A recipient with the pinned files can look up the record offline and see its title and links. In the Harbor example, a field team uses a shared reference to find the inspection task and its checklist. A publication reviewer uses the referenced records and an evidence file to check the exact document revisions behind a quotation. [Harbor walkthrough](examples/project/README.md)
+Put a CallSigner code in a note or report so someone else can look up the task or document record in their local files. In the Harbor example, the code finds *Inspect the landing* and shows its links to the Field checklist and assigned team. A separate citation check confirms which checklist revision the Access guide quotes. [Try the Harbor example](examples/project/README.md)
 
-The code carries a scoped value and a transcription checksum. A local registry can recover the record's UUID and callsign. A graph bound to that registry adds the record type, title, and links. Use the same codes to compare what recipients can resolve from different file bundles before distributing them. [Compare file bundles](docs/portfolio-export.md)
+CallSigner is a Python package and command-line tool. A code carries a scoped value and a transcription checksum. The registry maps the value to a UUID and callsign. Its matching project graph adds the record type, title, and links. You can try the same code with different sets of files before sharing them. [Compare lookup results](docs/portfolio-export.md)
 
 ## Install and try
 

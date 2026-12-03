@@ -42,7 +42,7 @@ def test_committed_manuscript_preflight_is_complete() -> None:
         assert result["cover_doi"] == {"name": doi, "label": doi, "url": "https://doi.org/" + doi}
     else:
         assert result["cover_doi"] == {"name": None, "label": publication.get("doi_status", "Not assigned"), "url": None}
-    assert metadata["paper"]["title"] == "CallSigner for Portable Identity and Pinned Record Lookup"
+    assert metadata["paper"]["title"] == "CallSigner for Offline Task and Document Lookup"
     for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
         if diagram.stem in OPENING_ARTWORK:
             continue  # The cover and narrative plates have individual palettes.
@@ -87,40 +87,34 @@ def test_opening_artwork_has_local_labeled_svg_sources() -> None:
                     assert element.attrib[attr].startswith("#") and element.attrib[attr][1:] in ids, name
 
 
-def test_capability_plates_and_later_case_show_correct_outputs() -> None:
-    def labels(name):
-        figure = ET.parse(ROOT / "docs/figures" / f"{name}.svg")
-        return {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text")}
+def artwork_labels(name: str) -> dict[str, str | None]:
+    figure = ET.parse(ROOT / "docs/figures" / f"{name}.svg")
+    return {node.attrib["id"]: node.text for node in figure.iter(SVG_NS + "text") if "id" in node.attrib}
 
+
+def test_comparison_and_citation_plates_show_checked_harbor_results() -> None:
     fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+    graph = json.loads((ROOT / "examples/project/graph.json").read_bytes())
+    publish = fixture["codes"]["PUBLISH"]
+    task_title = next(record["title"] for record in graph["records"] if record["canonical_id"] == publish["canonical_id"])
+    replay = json.loads((ROOT / "examples/portfolios/results.json").read_bytes())
+    expected_text = {"typed": task_title, "registry-only": "UUID and callsign", "absent": "No match in these files"}
+    comparison = artwork_labels("graphical-verification")
+    assert comparison["portfolio-envelope"] == publish["surfaces"]["b"]
+    assert comparison["portfolio-evaluation-time"] == replay["as_of"]
+    assert comparison["portfolio-graph-only-callsign"] == "PUBLISH"
+    assert comparison["portfolio-graph-only-uuid"] == publish["canonical_id"]
+    for view, bundle in (("full", "full"), ("field", "graph-only"), ("field", "paired")):
+        outcome = replay["portfolios"][view]["bundles"][bundle]["outcomes"]["PUBLISH"]
+        assert comparison[f"portfolio-{bundle}-result"] == expected_text[outcome]
+
     citation = json.loads((ROOT / "examples/project/citation-evidence.json").read_bytes())["citation"]
-    harbor = labels("graphical-case")
-    assert harbor["inspect-envelope"] == fixture["codes"]["INSPECT"]["surfaces"]["b"]
+    harbor = artwork_labels("graphical-case")
+    assert f'{harbor["citation-quotation-start"]} {harbor["citation-quotation-end"]}' == citation["quotation"]
     assert harbor["citing-envelope"] == fixture["codes"][citation["citing"]["callsign"]]["surfaces"]["b"]
     assert harbor["cited-envelope"] == citation["source"]["envelope"]
+    assert harbor["citing-revision"] == "SHA-256  " + citation["citing"]["sha256"]
     assert harbor["source-revision"] == "SHA-256  " + citation["source"]["sha256"]
-
-    index = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())
-    leak = index["headings"]["LEAK"]
-    abstract = labels("graphical-abstract")
-    assert abstract["abstract-envelope-format"] == "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>"
-    assert abstract["abstract-envelope"] == leak["envelope"]
-    assert abstract["abstract-title"] == leak["title"]
-    assert {abstract[key] for key in ("abstract-decode", "abstract-registry", "abstract-graph")} == {
-        "Scope and 128-bit value", "UUID and callsign for an exact match", "Typed record and relations",
-    }
-
-    portfolio = json.loads((ROOT / "examples/heading-index/reading-portfolio.json").read_bytes())
-    matrix = labels("graphical-verification")
-    outcomes = {
-        "out-of-scope": "Scope mismatch", "absent": "In-scope miss",
-        "registry-only": "Registry only", "typed": "Typed record",
-    }
-    assert {status: matrix[f"portfolio-{status}"] for status in outcomes} == outcomes
-    row = next(row for row in portfolio["rows"] if row["label"] == "LEAK")
-    for column, cell in zip(portfolio["columns"], row["cells"], strict=True):
-        label = column["label"].lower().replace(" ", "-")
-        assert matrix[f"portfolio-example-{label}"] == outcomes[cell["status"]]
 
 
 def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
@@ -129,28 +123,35 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     example = {"callsign": "LEAK", "anchor": leak["anchor"], "envelope": leak["envelope"], "parent": "INFO"}
     assert RENDER.cover_example(data) == example
     links = RENDER.cover_example_html(example)
-    assert leak["envelope"] in links
     assert re.findall(r'href="([^"]+)"', links) == [
         "#graphical-abstract", "#portfolio-comparison-and-export", "#TOC", "assets/paper-cover.png",
-        "reading-demo.html", "heading-index.html", "#" + leak["anchor"],
         "#worked-example-harbor-access-survey", "#supplement-workshop", "#supplement-archive",
-        "#supplement-seedbank",
+        "#supplement-seedbank", "reading-demo.html", "heading-index.html", "#" + leak["anchor"],
     ]
-    assert "Optional reading replay" in links and "Worked examples" in links
+    assert "Harbor Access Survey" in links and "Try a heading lookup" in links
 
 
-def test_cover_overview_names_the_reusable_operations() -> None:
-    figure = ET.parse(ROOT / "docs/figures/cover.svg")
-    labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text") if node.get("id")}
-    leak = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())["headings"]["LEAK"]
-    assert labels == {
-        "cover-package-purpose": "Share a record reference. Look it up offline.",
-        "cover-example-envelope": leak["envelope"], "cover-example-title": leak["title"],
-        "cover-derive": "Derive a scoped value", "cover-decode": "Decode", "cover-expand": "Expand",
-        "cover-resolve": "Resolve", "cover-export": "Export", "cover-verify-export": "Verify export",
-        "cover-application": "Your application enrolls records, chooses trusted pins, and controls access.",
+def test_cover_and_opening_figure_follow_the_inspection_code() -> None:
+    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+    graph = json.loads((ROOT / "examples/project/graph.json").read_bytes())
+    records = {record["canonical_id"]: record for record in graph["records"]}
+    inspect = fixture["codes"]["INSPECT"]
+    task = records[inspect["canonical_id"]]
+    envelope = inspect["surfaces"]["b"]
+    links = {edge["relation"]: records[edge["target"]]["title"] for edge in task["relations"]}
+    cover = artwork_labels("cover")
+    assert cover == {
+        "cover-package-purpose": "Look up tasks and documents offline",
+        "cover-example-envelope": envelope, "cover-example-title": task["title"],
+        "cover-uses": links["uses"], "cover-assigned-to": links["assigned-to"],
     }
-    assert "Harbor" not in " ".join(figure.getroot().itertext())
+    abstract = artwork_labels("graphical-abstract")
+    assert abstract == {
+        "abstract-envelope": envelope, "abstract-code-scope": f'{fixture["namespace"]} / epoch {fixture["epoch"]}',
+        "abstract-code-value": envelope.split(":")[4], "abstract-registry-callsign": "INSPECT",
+        "abstract-registry-uuid": inspect["canonical_id"], "abstract-task-title": task["title"],
+        "abstract-uses": links["uses"], "abstract-assigned-to": links["assigned-to"],
+    }
 
 
 def test_draft_edition_date_defaults_to_utc_day_and_can_be_replayed() -> None:

@@ -1,68 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-labelledby="title description">
-<title id="title">Check whether the handoff will resolve</title>
-<desc id="description">A portfolio fixes an ordered list of canonical envelopes, ordered snapshot pairs, and one UTC evaluation time. A valid cell first checks scope, then looks for the value in the registry, then joins its UUID to the graph. Scope mismatch and registry absence report a status. A registry-only cell also returns the UUID and callsign. Successful graph resolution adds the record kind, title, and links to that identity. In the manuscript LEAK replay, FULL gives typed record, MAIN GRAPH gives registry only, MAIN PAIRED gives in-scope miss. Canonical JSON stores the full results and expected PNG hash. Verification uses trusted digests for both files and checks their binding.</desc>
+<title id="title">What can the field team look up?</title>
+<desc id="description">The same PUBLISH code is checked at 2026-11-17T12:00:00Z with three selections of files. The full registry and graph resolve Publish the access guide. The full registry with the smaller Field graph returns the PUBLISH callsign and UUID 01a1e6cd-a800-7000-8000-000000000003, with no graph record. The smaller Field registry and its bound graph have no matching binding for the code.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
-<text x="35" y="52" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">PORTFOLIO COMPARISON</text>
-<text x="33" y="119" fill="#252b33" font-family="DejaVu Serif, serif" font-size="48" font-weight="750">Check whether the handoff will resolve</text>
-<text x="35" y="159" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">Replay one reference against different pinned files at one UTC time.</text>
-<path d="M35 187H1085" stroke="#264782" stroke-width="3"/>
-<text x="35" y="221" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">ROWS</text>
-<text x="35" y="255" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Ordered envelopes</text>
-<text x="385" y="221" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">COLUMNS</text>
-<text x="385" y="255" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Ordered, pinned pairs</text>
-<text x="735" y="221" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">AS OF</text>
-<text x="735" y="255" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">One UTC evaluation time</text>
-<text x="35" y="325" fill="#252b33" font-family="DejaVu Serif, serif" font-size="34" font-weight="750">Where lookup stops</text>
-<rect x="35" y="346" width="1050" height="44" fill="#264782" stroke="none"/>
-<text x="49" y="375" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">LAST CHECK</text>
-<text x="538" y="375" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">OUTCOME</text>
-<text x="802" y="375" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">DATA RETURNED</text>
-<path d="M35 443H1085" stroke="#96a8c8" stroke-width="1"/>
-<text x="49" y="425" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Scope</text>
-<text x="194" y="425" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Namespace or epoch differs</text>
-<text id="portfolio-out-of-scope" x="538" y="425" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Scope mismatch</text>
-<text x="802" y="425" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Status only</text>
-<path d="M35 496H1085" stroke="#96a8c8" stroke-width="1"/>
-<text x="49" y="478" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Registry</text>
-<text x="194" y="478" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">No matching binding</text>
-<text id="portfolio-absent" x="538" y="478" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">In-scope miss</text>
-<text x="802" y="478" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Status only</text>
-<rect x="35" y="496" width="1050" height="53" fill="#eaf0fa" stroke="none"/>
-<path d="M35 549H1085" stroke="#96a8c8" stroke-width="1"/>
-<text x="49" y="531" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Graph</text>
-<text x="194" y="531" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">No graph record</text>
-<text id="portfolio-registry-only" x="538" y="531" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Registry only</text>
-<text x="802" y="531" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">UUID and callsign</text>
-<path d="M35 602H1085" stroke="#96a8c8" stroke-width="1"/>
-<text x="49" y="584" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Result</text>
-<text x="194" y="584" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Both lookups succeeded</text>
-<text id="portfolio-typed" x="538" y="584" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Typed record</text>
-<text x="802" y="584" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Identity and record</text>
-<path d="M35 390V602M518 390V602M782 390V602M1085 390V602" stroke="#96a8c8"/>
-<text x="35" y="656" fill="#252b33" font-family="DejaVu Serif, serif" font-size="31" font-weight="750">One checked row across three views</text>
-<rect x="35" y="674" width="1050" height="111" fill="#ffffff" stroke="#264782"/>
-<rect x="35" y="674" width="1050" height="44" fill="#eaf0fa" stroke="none"/>
-<text x="49" y="704" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">REFERENCE</text>
-<text x="49" y="746" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">LEAK</text>
-<text x="49" y="773" fill="#485260" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">manuscript/1</text>
-<path d="M35 718H1085" stroke="#264782" stroke-width="1"/>
-<path d="M239 674V785" stroke="#264782"/>
-<text x="252" y="704" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">FULL</text>
-<text id="portfolio-example-full" x="252" y="759" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Typed record</text>
-<path d="M517 674V785" stroke="#264782"/>
-<text x="530" y="704" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">MAIN GRAPH</text>
-<text id="portfolio-example-main-graph" x="530" y="759" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Registry only</text>
-<path d="M795 674V785" stroke="#264782"/>
-<text x="808" y="704" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">MAIN PAIRED</text>
-<text id="portfolio-example-main-paired" x="808" y="759" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">In-scope miss</text>
-<text x="35" y="842" fill="#252b33" font-family="DejaVu Serif, serif" font-size="34" font-weight="750">Verify the exported pair</text>
-<path d="M35 863H1085" stroke="#264782" stroke-width="2"/>
-<text x="35" y="900" fill="#264782" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="750">portfolio.json</text>
-<text x="606" y="900" fill="#264782" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="750">portfolio.png</text>
-<text x="35" y="929" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Ordered results, selected pins and UTC time</text>
-<text x="606" y="929" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Reproducible image of the ordered results</text>
-<text x="35" y="957" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Includes the expected PNG digest</text>
-<text x="606" y="957" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Match its digest against the JSON value</text>
-<path d="M35 976H1085" stroke="#96a8c8" stroke-width="1"/>
-<text x="35" y="1011" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Verify both files against trusted digests, then check the JSON-to-PNG binding.</text>
+<text x="39" y="104" fill="#252b33" font-family="DejaVu Serif, serif" font-size="54" font-weight="750">What can the field team look up?</text>
+<text x="41" y="160" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="500">Try the same publication code with three sets of local files.</text>
+<rect x="40" y="194" width="1040" height="127" fill="#eaf0fa" stroke="none"/>
+<text x="62" y="237" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">PUBLICATION CODE  /  PUBLISH</text>
+<text id="portfolio-envelope" x="62" y="294" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="31" font-weight="500">cs1:harbor:7:b:crhtnqtr5wgbxekmq6e9wsc7re:kyzwnq</text>
+<text x="40" y="366" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Checked at</text>
+<text id="portfolio-evaluation-time" x="198" y="366" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">2026-11-17T12:00:00Z</text>
+<path d="M40 398H1080" stroke="#264782" stroke-width="3"/>
+<text x="40" y="438" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">FILES</text>
+<text x="450" y="438" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">LOOKUP RESULT</text>
+<path d="M40 460H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="40" y="528" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">Full files</text>
+<text x="40" y="573" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Full registry and full graph</text>
+<text id="portfolio-full-result" x="450" y="528" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="750">Publish the access guide</text>
+<text x="450" y="573" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Task record</text>
+<path d="M40 619H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="40" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">Smaller graph</text>
+<text x="40" y="726" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Full registry and Field graph</text>
+<text id="portfolio-graph-only-result" x="450" y="682" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="37" font-weight="750">UUID and callsign</text>
+<text id="portfolio-graph-only-callsign" x="450" y="727" fill="#264782" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">PUBLISH</text>
+<text id="portfolio-graph-only-uuid" x="450" y="769" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">01a1e6cd-a800-7000-8000-000000000003</text>
+<path d="M40 812H1080" stroke="#96a8c8" stroke-width="1"/>
+<text x="40" y="864" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="750">Smaller registry</text>
+<text x="40" y="904" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="750">and graph</text>
+<text x="40" y="946" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Field registry and Field graph</text>
+<text id="portfolio-paired-result" x="450" y="878" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="36" font-weight="750">No match in these files</text>
+<text x="450" y="923" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">No registry entry for this code</text>
+<path d="M40 977H1080" stroke="#264782" stroke-width="3"/>
 </svg>

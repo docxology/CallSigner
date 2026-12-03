@@ -63,7 +63,6 @@ body {
 .paper-date, .paper-doi { text-align: center; font-family: sans-serif; margin: .2rem 0; }
 .paper-doi { margin-block-end: .7rem; }
 .paper-cover-example { text-align: center; font: .95rem/1.5 sans-serif; margin: .6rem auto 1.25rem; }
-.paper-cover-example code { display: block; overflow-wrap: anywhere; }
 a:not(.skip-link), #TOC a, .figure-full-size-label { color: #a12427; }
 a:not(.skip-link):visited, #TOC a:visited { color: #821c26; }
 .heading-form {
@@ -341,22 +340,22 @@ def cover_example(index: dict[str, Any]) -> dict[str, str]:
 
 
 def cover_example_html(example: dict[str, str]) -> str:
-    anchor, code, envelope = (escape(example[key]) for key in ("anchor", "callsign", "envelope"))
+    anchor, code = (escape(example[key]) for key in ("anchor", "callsign"))
     return (
         '<p class="paper-cover-example" id="paper-opening-links">'
-        '<a href="#graphical-abstract">Read and resolve a reference</a> · '
-        '<a href="#portfolio-comparison-and-export">Compare and export selected views</a> · '
+        '<a href="#graphical-abstract">How the code works</a> · '
+        '<a href="#portfolio-comparison-and-export">Compare three results</a> · '
         '<a href="#TOC">Contents</a> · '
         f'<a href="{COVER_WEB_PATH}">Enlarge cover</a></p>'
-        '<p class="paper-cover-example" id="paper-cover-example">'
-        'Optional reading replay · <a href="reading-demo.html">Replay the lookup</a> · '
-        '<a href="heading-index.html">Browse heading callsigns</a> · '
-        f'<a href="#{anchor}">Open the {code} subsection<code>{envelope}</code></a></p>'
         '<p class="paper-cover-example" id="paper-worked-examples">'
-        'Worked examples · <a href="#worked-example-harbor-access-survey">Harbor Access Survey</a> · '
+        'Examples · <a href="#worked-example-harbor-access-survey">Harbor Access Survey</a> · '
         '<a href="#supplement-workshop">Workshop Calibration</a> · '
         '<a href="#supplement-archive">Community Archive Release</a> · '
         '<a href="#supplement-seedbank">Seed Library Exchange</a></p>'
+        '<p class="paper-cover-example" id="paper-cover-example">'
+        '<a href="reading-demo.html">Try a heading lookup</a> · '
+        '<a href="heading-index.html">All heading codes</a> · '
+        f'<a href="#{anchor}">Read the {code} section</a></p>'
     )
 
 

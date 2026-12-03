@@ -1,39 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-labelledby="title description">
-<title id="title">CallSigner. Share a record reference. Look it up offline.</title>
-<desc id="description">CallSigner is a Python package for sharing references to tasks, documents, and citations. A reviewer can put cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7 in a note and the recipient can use pinned local files to look up the manuscript heading Disclosure from lookup outcomes. A decoder checks the public checksum and yields the scope and value. A pinned registry can return a UUID and callsign, and a pinned graph supplies a typed record and links. Users can compare these outcomes and verify the exported files. The application chooses trusted file digests and handles publisher signatures and live authentication.</desc>
+<title id="title">CallSigner. Look up tasks and documents offline.</title>
+<desc id="description">A Harbor field note gives the teammate the reference cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg. Using the matching local registry and graph, the teammate looks up the task Inspect the landing, which uses the Field checklist and is assigned to the Field team.</desc>
 <rect x="0" y="0" width="1120" height="870" fill="#f8f4ea" stroke="none"/>
-<rect x="0" y="0" width="1120" height="467" fill="#172639" stroke="none"/>
-<path d="M56 46H153" stroke="#f2cb82" stroke-width="5"/>
-<text x="50" y="151" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="104" font-weight="750">CallSigner</text>
-<text id="cover-package-purpose" x="57" y="209" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="750">Share a record reference. Look it up offline.</text>
-<text x="57" y="249" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="500">A Python package for task, document, and citation references.</text>
-<path d="M57 274H1063" stroke="#8795a8" stroke-width="2"/>
-<text x="57" y="307" fill="#f2cb82" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">EXAMPLE REVIEW NOTE  /  “CHECK THIS SECTION”</text>
-<text id="cover-example-envelope" x="57" y="343" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
-<path d="M65 363V433m-7 -11 7 11 7-11" fill="none" stroke="#f2cb82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="96" y="382" fill="#f2cb82" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">RECIPIENT FINDS THE HEADING  /  PINNED LOCAL FILES</text>
-<text id="cover-example-title" x="94" y="431" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="42" font-weight="750">Disclosure from lookup outcomes</text>
-<text x="57" y="516" fill="#172639" font-family="DejaVu Serif, serif" font-size="33" font-weight="750">From code to record, offline</text>
-<text id="cover-decode" x="57" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Decode</text>
-<text x="57" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Read the value and scope.</text>
-<text x="57" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Check the public checksum.</text>
-<text id="cover-expand" x="402" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Expand</text>
-<text x="402" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Use a pinned registry.</text>
-<text x="402" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a UUID and callsign.</text>
-<text id="cover-resolve" x="756" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Resolve</text>
-<text x="756" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Add a pinned graph.</text>
-<text x="756" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a typed record and links.</text>
-<path d="M318 559H372m-9 -6 9 6-9 6" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M663 559H723m-9 -6 9 6-9 6" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M57 649H1063" stroke="#b09578" stroke-width="2"/>
-<text id="cover-derive" x="57" y="683" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Derive a scoped value</text>
-<text x="381" y="683" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Issue the code from a secret seed, the record UUID, and its scope.</text>
-<text id="cover-export" x="57" y="722" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Export</text>
-<text x="154" y="722" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Compare selected views.</text>
-<text id="cover-verify-export" x="578" y="722" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Verify export</text>
-<text x="766" y="722" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Check exact file bytes.</text>
-<path d="M57 745H1063" stroke="#b09578" stroke-width="2"/>
-<text x="57" y="778" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Trust belongs to the application</text>
-<text id="cover-application" x="57" y="810" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
-<text x="57" y="838" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Check publisher signatures and live identity separately.</text>
+<rect x="0" y="0" width="1120" height="235" fill="#172639" stroke="none"/>
+<path d="M56 42H142" stroke="#f2cb82" stroke-width="5"/>
+<text x="50" y="142" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="101" font-weight="750">CallSigner</text>
+<text id="cover-package-purpose" x="57" y="199" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="41" font-weight="750">Look up tasks and documents offline</text>
+<rect x="56" y="282" width="1008" height="216" fill="#ffffff" stroke="#b09578"/>
+<rect x="56" y="282" width="7" height="216" fill="#77531b" stroke="none"/>
+<text x="86" y="331" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">EXAMPLE FIELD NOTE</text>
+<text x="86" y="391" fill="#252b33" font-family="DejaVu Serif, serif" font-size="39" font-weight="500">Which checklist goes with this inspection?</text>
+<text id="cover-example-envelope" x="86" y="457" fill="#252b33" font-family="DejaVu Sans Mono, monospace" font-size="30" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<path d="M92 515V576m-9 -14 9 14 9-14" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="552" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="500">With the matching local registry and graph</text>
+<text id="cover-example-title" x="79" y="660" fill="#172639" font-family="DejaVu Serif, serif" font-size="72" font-weight="750">Inspect the landing</text>
+<path d="M82 699H1038" stroke="#b09578" stroke-width="2"/>
+<text x="82" y="746" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Checklist</text>
+<text id="cover-uses" x="82" y="804" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Field checklist</text>
+<text x="595" y="746" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Assigned team</text>
+<text id="cover-assigned-to" x="595" y="804" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="750">Field team</text>
 </svg>
