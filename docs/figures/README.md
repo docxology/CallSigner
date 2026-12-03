@@ -4,10 +4,10 @@ The SVGs are editable vector figures with titles and text alternatives. They use
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | The reusable issuance, lookup, comparison, and export checks, with the inputs the application supplies. |
-| Graphical abstract | The shared envelope format and the inputs and outputs for decoding, keyed verification, and pinned lookup. A labeled LEAK replay shows one concrete use. |
-| Portfolio comparison and export | The inputs to a multi-view comparison, the four outcomes, and how the exact JSON and PNG fit together. A labeled strip shows a single LEAK row from the complete heading-index replay. |
-| Harbor worked example | A pinned INSPECT lookup connects an enrolled task to a selected guide revision and its quoted passage. The plate appears in the worked case after the core chapters. |
+| Cover | A Python package overview with an exact code-to-heading example, the offline lookup steps, and the application's responsibility for trust. The example comes from the checked LEAK heading fixture. |
+| Graphical abstract | The issuer derives and shares an envelope. The reader decodes it and can add a pinned registry or graph to resolve it. The keyed derivation verdict and application identity checks have their own labels. |
+| Portfolio comparison and export | A table shows the four lookup outcomes and what each returns. A checked LEAK replay row varies the selected files. The export strip explains how to verify the canonical JSON and PNG together. |
+| Harbor worked example | A pinned INSPECT lookup shows the selected task and its directed links. A separate citation audit compares the two exact revision digests, the section endpoints, and the matching quotation. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. An outline identifies the first Proquint word and the padding has its own label. |

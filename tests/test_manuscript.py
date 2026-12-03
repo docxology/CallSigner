@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 import importlib.util
 import hashlib
 import json
@@ -116,12 +117,46 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
 def test_cover_overview_names_the_reusable_operations() -> None:
     figure = ET.parse(ROOT / "docs/figures/cover.svg")
     labels = {node.get("id"): node.text for node in figure.iter("{http://www.w3.org/2000/svg}text") if node.get("id")}
+    leak = json.loads((ROOT / "examples/heading-index/heading-index.json").read_bytes())["headings"]["LEAK"]
     assert labels == {
+        "cover-package-purpose": "A Python package for offline record lookup",
+        "cover-example-envelope": leak["envelope"], "cover-example-title": leak["title"],
         "cover-derive": "Derive a scoped value", "cover-decode": "Decode", "cover-expand": "Expand",
         "cover-resolve": "Resolve", "cover-export": "Export", "cover-verify-export": "Verify export",
         "cover-application": "Your application enrolls records, chooses trusted pins, and controls access.",
     }
     assert "Harbor" not in " ".join(figure.getroot().itertext())
+
+
+def test_draft_edition_date_defaults_to_utc_day_and_can_be_replayed() -> None:
+    today = date(2026, 12, 3)
+    assert RENDER.resolve_edition_date("auto", None, today) == {
+        "value": "2026-12-03", "source": "utc-render-day",
+    }
+    assert RENDER.resolve_edition_date("auto", None, date(2026, 12, 4))["value"] == "2026-12-04"
+    assert RENDER.resolve_edition_date("auto", "2026-12-02", today) == {
+        "value": "2026-12-02", "source": "override",
+    }
+    assert RENDER.resolve_edition_date("2026-11-29", None, today) == {
+        "value": "2026-11-29", "source": "configuration",
+    }
+    with pytest.raises(RENDER.BuildError, match="only when paper.date is auto"):
+        RENDER.resolve_edition_date("2026-11-29", "2026-12-02", today)
+    with pytest.raises(RENDER.BuildError, match="calendar date"):
+        RENDER.resolve_edition_date("auto", "2026-02-29", today)
+
+
+def test_published_edition_requires_a_fixed_calendar_date(tmp_path: Path) -> None:
+    project = manuscript_copy(tmp_path)
+    path = project / "manuscript/config.yaml"
+    config = json.loads(path.read_text())
+    config["publication"]["release_status"] = "published"
+    path.write_text(json.dumps(config))
+    with pytest.raises(RENDER.BuildError, match="published edition must pin paper.date"):
+        RENDER.check_sources(project)
+    config["paper"]["date"] = "2026-12-03"
+    path.write_text(json.dumps(config))
+    assert RENDER.check_sources(project)["edition_date_setting"] == "2026-12-03"
 
 
 def test_supplement_names_match_replay_receipts() -> None:
@@ -504,9 +539,12 @@ def test_cover_doi_is_visible_and_links_only_an_assigned_name(tmp_path: Path, va
         f'<html><head><script>const x = {{dynamicPrefix: "{RENDER.OFFLINE_CHTML_DYNAMIC_PATH}"}};</script>'
         '</head><body><div id="paper-cover"><img src="assets/paper-cover.png"></div></body></html>'
     )
-    RENDER.style_web_edition(tmp_path, RENDER.cover_publication({"doi": value, "doi_status": status}))
+    RENDER.style_web_edition(
+        tmp_path, RENDER.cover_publication({"doi": value, "doi_status": status}), edition_date="2026-12-03",
+    )
     styled = html.read_text()
     assert 'id="paper-doi"' in styled
+    assert '<time datetime="2026-12-03">2026-12-03</time>' in styled
     if value is None:
         assert ">DOI: Not assigned</p>" in styled and "citation_doi" not in styled
     else:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 from html import escape
 from html.parser import HTMLParser
@@ -51,11 +51,17 @@ WEB_OPENING_IDS = (
 )
 WEB_PRESENTATION = '''<style id="callsigner-presentation">
 body {
-  width: min(100%, 56rem);
-  max-width: 56rem;
-  padding-inline: clamp(.625rem, 2vw, 1rem);
+  width: min(100%, 60rem);
+  max-width: 60rem;
+  padding-inline: clamp(.5rem, 1.5vw, .875rem);
+  padding-block: clamp(.625rem, 1.5vw, 1rem);
 }
-.paper-doi { text-align: center; font-family: sans-serif; margin: .35rem 0 1rem; }
+#title-block-header { margin-block-end: .875rem; }
+#title-block-header .title { margin-block: 0 .65rem; }
+#title-block-header .subtitle { margin-block: 0 .4rem; }
+#title-block-header .author { margin-block: .2rem 0; }
+.paper-date, .paper-doi { text-align: center; font-family: sans-serif; margin: .2rem 0; }
+.paper-doi { margin-block-end: .7rem; }
 .paper-cover-example { text-align: center; font: .95rem/1.5 sans-serif; margin: .6rem auto 1.25rem; }
 .paper-cover-example code { display: block; overflow-wrap: anywhere; }
 a:not(.skip-link), #TOC a, .figure-full-size-label { color: #a12427; }
@@ -297,6 +303,33 @@ def cover_doi_html(publication: dict[str, str | None]) -> str:
     return f'<p id="paper-doi" class="paper-doi">DOI: {name}</p>'
 
 
+def iso_date(value: Any, field: str) -> str:
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        try:
+            return date.fromisoformat(value).isoformat()
+        except ValueError:
+            pass
+    raise BuildError(f"{field} must be a calendar date in YYYY-MM-DD form")
+
+
+def resolve_edition_date(setting: str, override: str | None, utc_day: date) -> dict[str, str]:
+    if setting != "auto":
+        if override is not None:
+            raise BuildError("--edition-date applies only when paper.date is auto")
+        return {"value": iso_date(setting, "paper.date"), "source": "configuration"}
+    if override is not None:
+        return {"value": iso_date(override, "--edition-date"), "source": "override"}
+    return {"value": utc_day.isoformat(), "source": "utc-render-day"}
+
+
+def cover_date_html(value: str) -> str:
+    day = escape(value)
+    return (
+        '<p class="paper-date" id="paper-edition-date">'
+        f'Edition date <time datetime="{day}">{day}</time></p>'
+    )
+
+
 def cover_example(index: dict[str, Any]) -> dict[str, str]:
     """Bind the opening reading link to the published heading fixture."""
     code = "LEAK"
@@ -411,6 +444,11 @@ def check_sources(project: Path) -> dict[str, Any]:
     ):
         raise BuildError("unrequested workflow features must be explicitly disabled")
     cover_doi = cover_publication(publication)
+    date_setting = paper.get("date")
+    if date_setting != "auto":
+        iso_date(date_setting, "paper.date")
+    elif publication.get("release_status") == "published":
+        raise BuildError("a published edition must pin paper.date as YYYY-MM-DD")
     bibliography = inputs["references.bib"].decode("utf-8")
     entries = re.findall(r"@\w+\s*\{\s*([A-Za-z][\w:-]*)\s*,", bibliography)
     if not entries or len(set(entries)) != len(entries):
@@ -444,7 +482,7 @@ def check_sources(project: Path) -> dict[str, Any]:
         hashes[asset] = hashlib.sha256(data).hexdigest()
     return {"source_hashes": hashes, "sections": len(SECTIONS), "bibliography_entries": len(entries),
             "words": words, "numbering": numbering, "cover_alt": cover_alt, "cover_doi": cover_doi,
-            "frontmatter": frontmatter}
+            "frontmatter": frontmatter, "edition_date_setting": date_setting}
 
 
 def command(args: list[str], *, cwd: Path | None = None, timeout: int = 30) -> str:
@@ -803,11 +841,17 @@ def validate_opening(
     marker = cover_doi_html(preflight["cover_doi"])
     if web.count(marker + "\n" + COVER_WEB_MARKER) != 1:
         raise BuildError("HTML cover DOI differs from publication metadata")
+    edition_date = preflight["edition_date"]["value"]
+    if web.count('id="paper-edition-date"') != 1 or cover_date_html(edition_date) + "\n" + marker not in web:
+        raise BuildError("HTML cover date differs from the bound edition date")
     if web.count(cover_example_html(preflight["cover_example"])) != 1:
         raise BuildError("HTML cover example differs from its heading index entry")
     page_one = command([tools["pdftotext"]["path"], "-f", "1", "-l", "1", str(pdf), "-"])
-    if "DOI: " + preflight["cover_doi"]["label"] not in " ".join(page_one.split()):
+    page_one_text = " ".join(page_one.split())
+    if "DOI: " + preflight["cover_doi"]["label"] not in page_one_text:
         raise BuildError("PDF cover DOI differs from publication metadata")
+    if edition_date not in page_one_text.split():
+        raise BuildError("PDF cover date differs from the bound edition date")
     if (
         hashlib.sha256(web_cover).hexdigest() != preflight["source_hashes"][COVER_ASSET]
         or parser.cover_alternatives != [preflight["cover_alt"]]
@@ -841,6 +885,7 @@ def validate_opening(
     return {
         "cover_pdf_page": 1,
         "cover_doi": preflight["cover_doi"],
+        "edition_date": edition_date,
         "cover_example": preflight["cover_example"],
         "graphical_abstract_pdf_page": numbers[GRAPHICAL_ABSTRACT_LABEL],
         "frontmatter_pdf_pages": numbers,
@@ -874,6 +919,7 @@ def style_native_css(source: str) -> str:
 
 def style_web_edition(
     web: Path, cover_doi: dict[str, str | None] | None = None, example: dict[str, str] | None = None,
+    *, edition_date: str | None = None,
 ) -> int:
     """Apply project presentation after native rendering and before export hashing."""
     pages = sorted(web.glob("*.html"))
@@ -901,7 +947,12 @@ def style_web_edition(
                 if not closing:
                     raise BuildError("HTML cover is missing its closing element")
                 tail = cover + closing + "\n" + cover_example_html(example) + remainder
-            source = lead + cover_doi_html(cover_doi) + "\n" + marker + tail
+            cover_metadata = cover_doi_html(cover_doi) + "\n"
+            if edition_date is not None:
+                if 'id="paper-edition-date"' in source:
+                    raise BuildError("HTML cover already has an edition date marker")
+                cover_metadata = cover_date_html(edition_date) + "\n" + cover_metadata
+            source = lead + cover_metadata + marker + tail
             if cover_doi["name"] is not None:
                 head += f'\n<meta name="citation_doi" content="{escape(cover_doi["name"])}">'
         path.write_text(source.replace("</head>", head + "\n</head>", 1), encoding="utf-8")
@@ -1151,7 +1202,10 @@ def exported_artifacts(output: Path) -> dict[str, dict[str, Any]]:
 
 
 def build(args: argparse.Namespace, project: Path) -> Path:
+    utc_day = datetime.now(timezone.utc).date()
     preflight = check_sources(project)
+    edition_date = resolve_edition_date(preflight["edition_date_setting"], args.edition_date, utc_day)
+    preflight["edition_date"] = edition_date
     check_native_context(dict(os.environ))
     source_commit = clean_commit(project, args.source_commit, "CallSigner")
     source_hashes = tracked_hashes(project)
@@ -1176,9 +1230,16 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     print(json.dumps({"state": "staged", "directory": str(stage)}), flush=True)
     assets = prepare_assets(template, args.assets_from)
     manuscript = stage / "manuscript"
+    staged_hashes = dict(preflight["source_hashes"])
+    if preflight["edition_date_setting"] == "auto":
+        staged_config = manuscript / "config.yaml"
+        metadata = load_json(staged_config, MAX_SOURCE_BYTES)
+        metadata["paper"]["date"] = edition_date["value"]
+        atomic_json(staged_config, metadata)
+        staged_hashes["manuscript/config.yaml"] = sha256(staged_config)
     appendix = manuscript / "08_execution_evidence.md"
     report_evidence = evidence_appendix(appendix, report_snapshot)
-    staged_hashes = {**preflight["source_hashes"], "manuscript/08_execution_evidence.md": sha256(appendix)}
+    staged_hashes["manuscript/08_execution_evidence.md"] = sha256(appendix)
     for name in preflight["numbering"]["assets"]:
         staged_figure = stage / "output/figures" / Path(name).name
         digest = independent_copy(stage / name, staged_figure, MAX_SOURCE_BYTES)
@@ -1218,7 +1279,9 @@ def build(args: argparse.Namespace, project: Path) -> Path:
         os.chdir(previous_cwd)
     heading_index = load_json(project / HEADING_INDEX, MAX_SOURCE_BYTES)
     preflight["cover_example"] = cover_example(heading_index)
-    styled_pages = style_web_edition(html.parent, preflight["cover_doi"], preflight["cover_example"])
+    styled_pages = style_web_edition(
+        html.parent, preflight["cover_doi"], preflight["cover_example"], edition_date=edition_date["value"],
+    )
     from infrastructure.rendering.latex_log_quality import collect_latex_log_findings
     findings = collect_latex_log_findings(list((stage / "output/pdf").glob("*.log")))
     if findings:
@@ -1274,6 +1337,7 @@ def build(args: argparse.Namespace, project: Path) -> Path:
     receipt = {
         "format": "callsigner-manuscript-build-v1", "checked_at": datetime.now(timezone.utc).isoformat(),
         "source_commit": source_commit, "source_hashes": source_hashes,
+        "edition_date": edition_date,
         "template": {"repository": "https://github.com/docxology/template", "commit": template_commit, "clean": True},
         "staging": {"directory": str(stage), "source_hashes": staged_hashes, "preserved": True},
         "offline_assets": assets,
@@ -1294,6 +1358,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--template", type=Path, help="clean pinned docxology/template worktree")
     parser.add_argument("--template-commit", help="expected full template commit; required to render")
     parser.add_argument("--source-commit", help="optional expected full CallSigner commit")
+    parser.add_argument("--edition-date", help="replay an automatic edition date (YYYY-MM-DD, default UTC render day)")
     parser.add_argument("--assets-from", type=Path, help="read-only local template checkout holding exact offline MathJax packages")
     parser.add_argument("--output", type=Path, default=Path("build/manuscript"))
     parser.add_argument("--test-report", type=Path, help="bounded caller evidence JSON bound by source_commit")
@@ -1303,6 +1368,8 @@ def main(argv: list[str] | None = None) -> int:
     project = Path(__file__).resolve().parents[1]
     try:
         if args.check:
+            if args.edition_date is not None:
+                raise BuildError("--edition-date is available when rendering")
             result = check_sources(project)
             if args.test_report:
                 validate_report(args.test_report, args.source_commit)

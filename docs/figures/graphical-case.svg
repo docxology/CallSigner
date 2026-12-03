@@ -1,49 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1065" viewBox="0 0 1120 1065" role="img" aria-labelledby="title description">
-<title id="title">Trace a task to the cited passage</title>
-<desc id="description">The exact INSPECT envelope under the full Harbor registry and graph resolves to the inspection task. The selected graph links the task to the Field checklist and Field team. The editorial check finds both documents among publication’s inputs, ties the guide’s citation to exact document revisions and section locations, and compares the quotation.</desc>
-
-<rect x="0" y="0" width="1120" height="1065" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="43" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">WORKED CASE   /   HARBOR ACCESS SURVEY</text>
-<text x="36" y="101" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="750">Trace a task to the cited passage</text>
-<text x="36" y="142" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Resolve INSPECT in the full Harbor selection, then verify the guide’s source.</text>
-<path d="M36 164H1084" stroke="#d8d8d8" stroke-width="2"/>
-<path d="M36 164H122" stroke="#a12427" stroke-width="4"/>
-<text x="36" y="207" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">FULL REGISTRY + GRAPH</text>
-<text x="419" y="207" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">harbor/7</text>
-<text x="675" y="207" fill="#5c5c5c" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">As of  2026-11-17T12:00:00Z</text>
-<rect x="36" y="227" width="1048" height="78" rx="8" fill="#303030" stroke="none"/>
-<text x="54" y="253" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">ISSUED TASK REFERENCE</text>
-<text id="inspect-envelope" x="54" y="286" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
-<rect x="36" y="327" width="467" height="144" rx="8" fill="#eeeeee" stroke="#d8d8d8"/>
-<text x="54" y="358" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">TYPED RESULT</text>
-<text x="54" y="391" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="720">INSPECT  ·  Task</text>
-<text x="54" y="423" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">Inspect the landing</text>
-<text id="inspect-uuid" x="54" y="452" fill="#5c5c5c" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1e6cd-a800-7000-8000-000000000002</text>
-<rect x="519" y="327" width="565" height="144" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text x="537" y="358" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">OUTGOING LINKS IN THE SELECTED GRAPH</text>
-<text x="537" y="395" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">uses</text>
-<path d="M667 389H709m-9 -6 9 6 -9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="726" y="395" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="680">CHECKLIST  ·  Field checklist</text>
-<text x="537" y="438" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">assigned-to</text>
-<path d="M667 432H709m-9 -6 9 6 -9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="726" y="438" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="680">FIELD  ·  Field team</text>
-<text x="36" y="512" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">EDITORIAL POLICY</text>
-<text x="267" y="512" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">PUBLISH uses both GUIDE and CHECKLIST.</text>
-<rect x="36" y="533" width="1048" height="508" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
-<text x="54" y="567" fill="#4b4b4b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">CITATION BETWEEN TWO CHECKED REVISIONS</text>
-<text x="54" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">GUIDE §2</text>
-<text x="240" y="594" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="740">cites</text>
-<path d="M216 609H314m-9 -6 9 6 -9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="334" y="612" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">CHECKLIST §1</text>
-<text x="54" y="662" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="740">Citing  ·  Access guide  ·  2. Landing access</text>
-<text id="citing-envelope" x="54" y="697" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:eh3qy1fwbb47cu14ydqhb5pkuh:u2hauf</text>
-<text id="citing-revision" x="54" y="727" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">SHA-256  80cefb2b55aede0f5ec89631de3c5d72392090c21123dc10a5aca1f79533bf8b</text>
-<text x="54" y="785" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="740">Source  ·  Field checklist  ·  1. Landing procedure</text>
-<text id="cited-envelope" x="54" y="820" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e</text>
-<text id="source-revision" x="54" y="850" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="500">SHA-256  907c30fbe967f274b6960838de23ac72e6ca346048c7848e61d5dde7aaeb701d</text>
-<path d="M54 750H1066" stroke="#d8d8d8" stroke-width="2"/>
-<rect x="54" y="882" width="1012" height="100" rx="8" fill="#f9ecec" stroke="none"/>
-<text x="70" y="912" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="750">MATCHING QUOTATION</text>
-<text x="70" y="953" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="740">“Record the tide stage before inspecting the landing.”</text>
-<text x="54" y="1016" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Purpose · source for the procedure</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1053" viewBox="0 0 1120 1053" role="img" aria-labelledby="title description">
+<title id="title">From one task to the exact cited text</title>
+<desc id="description">The exact INSPECT envelope under the full Harbor registry and graph resolves to the inspection task. The selected graph links the task to the Field checklist and Field team. The editorial check finds both documents among publication’s inputs, ties the guide’s citation to exact document revisions and section locations, and verifies the matching quotation: Record the tide stage before inspecting the landing.</desc>
+<rect x="0" y="0" width="1120" height="1053" rx="0" fill="#ffffff" stroke="none"/>
+<text x="36" y="42" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">WORKED CASE  /  HARBOR ACCESS SURVEY</text>
+<text x="36" y="100" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="750">From one task to the exact cited text</text>
+<text x="36" y="142" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Resolve INSPECT locally, then compare the guide with its cited source.</text>
+<path d="M36 165H1084" stroke="#d0d0d0" stroke-width="2"/>
+<path d="M36 165H122" stroke="#a12427" stroke-width="4"/>
+<rect x="36" y="186" width="1048" height="143" rx="8" fill="#282828" stroke="none"/>
+<text x="55" y="221" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">PINNED LOOKUP</text>
+<text x="283" y="221" fill="#e6e6e6" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">harbor/7  ·  2026-11-17T12:00:00Z</text>
+<path d="M55 239H1065" stroke="#737373" stroke-width="2"/>
+<text x="55" y="271" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="740">INSPECT reference</text>
+<text id="inspect-envelope" x="55" y="306" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
+<rect x="36" y="348" width="454" height="148" rx="8" fill="#ededed" stroke="none"/>
+<text x="54" y="385" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">INSPECT  ·  Task</text>
+<text x="54" y="423" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="750">Inspect the landing</text>
+<text id="inspect-uuid" x="54" y="464" fill="#505050" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="500">01a1e6cd-a800-7000-8000-000000000002</text>
+<rect x="506" y="348" width="578" height="148" rx="8" fill="#f5f5f5" stroke="none"/>
+<text x="522" y="385" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Links in the selected graph</text>
+<text x="522" y="424" fill="#505050" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">uses</text>
+<path d="M672 417H712m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="727" y="424" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">CHECKLIST  ·  Field checklist</text>
+<text x="522" y="465" fill="#505050" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">assigned-to</text>
+<path d="M672 458H712m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="727" y="465" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">FIELD  ·  Field team</text>
+<text x="36" y="550" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="750">Citation audit</text>
+<text x="36" y="586" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">PUBLISH uses both GUIDE and CHECKLIST.</text>
+<path d="M36 604H1084" stroke="#d0d0d0" stroke-width="2"/>
+<text x="36" y="641" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">GUIDE §2</text>
+<text x="225" y="626" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">cites</text>
+<path d="M199 636H308m-9 -6 9 6-9 6" fill="none" stroke="#a12427" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="641" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">CHECKLIST §1</text>
+<rect x="36" y="660" width="1048" height="111" rx="8" fill="#f5f5f5" stroke="none"/>
+<text x="54" y="690" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Citing  ·  Access guide  ·  2. Landing access</text>
+<text id="citing-envelope" x="54" y="724" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">cs1:harbor:7:b:eh3qy1fwbb47cu14ydqhb5pkuh:u2hauf</text>
+<text id="citing-revision" x="54" y="754" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">SHA-256  80cefb2b55aede0f5ec89631de3c5d72392090c21123dc10a5aca1f79533bf8b</text>
+<rect x="36" y="786" width="1048" height="111" rx="8" fill="#f5f5f5" stroke="none"/>
+<text x="54" y="816" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Source  ·  Field checklist  ·  1. Landing procedure</text>
+<text id="cited-envelope" x="54" y="850" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">cs1:harbor:7:b:u4nf9y4cfrmf83fmc6xwgekwjw:aums5e</text>
+<text id="source-revision" x="54" y="880" fill="#282828" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="500">SHA-256  907c30fbe967f274b6960838de23ac72e6ca346048c7848e61d5dde7aaeb701d</text>
+<rect x="36" y="918" width="1048" height="113" rx="8" fill="#f9ecec" stroke="none"/>
+<text x="54" y="951" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">MATCHING QUOTATION</text>
+<text x="54" y="987" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="740">“Record the tide stage before inspecting the landing.”</text>
+<text x="54" y="1014" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Purpose · source for the procedure</text>
 </svg>
