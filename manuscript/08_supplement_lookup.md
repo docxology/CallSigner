@@ -2,7 +2,7 @@
 
 A registry answers one question: which record, if any, holds this 128-bit value in this scope? The package answers with a hash map inside each validated snapshot. A large literature replaces such maps and trees with learned models of where keys sit. This supplement asks whether any of that helps CallSigner. It defines the lookup precisely, measures each step from envelope to result, tests exact and learned alternatives against the dictionary, and records the decision. The experimental code lives in `experiments/lookup/`, outside the installed package. Every measured number below is generated from one source-bound receipt, `experiments/lookup/evidence/measurements.json`, taken at the historical pre-1.0.0 commit `873b902da29c` on macOS with CPython 3.15.2.
 
-## Rank, window, and exact membership `(RANK/exib)` {#lookup-formalisms}
+## Rank windows still need an exact match `(RANK/exib)` {#lookup-formalisms}
 
 Write a code value as an unsigned integer $x$ with $0 < x < 2^{128}-1$. The two excluded values are reserved by the codec.
 
@@ -56,7 +56,7 @@ $$ {#eq:break-even}
 and never when $e\le a$.
 :::
 
-## What each step costs `(COSTS/xsyp)` {#lookup-measurements}
+## Benchmark decoding, admission, and lookup `(COSTS/xsyp)` {#lookup-measurements}
 
 The steps are separated in [@tbl:lookup-phases] and [@fig:lookup-phases]. The timings are medians from one machine. The Samples column lists the exact run and probe counts for each operation. Timed lookups are checked against the dictionary. The clock resolves 42 ns, so values near that size are quantized. The full report gives p95, p99, and the spread across runs.
 
@@ -115,7 +115,7 @@ Let $T(s)=2^{5}(s \bmod 2^{25})\oplus G(\lfloor s/2^{25}\rfloor)$ be one checksu
 
 The entry ceiling is therefore not the working limit. With realistic labels and tags a registry holds between 22,695 and 39,124 entries. At that size one dictionary lookup is a vanishing share of the admission that precedes it.
 
-## Where the keys sit `(GEOMETRY/p9h4)` {#lookup-geometry}
+## How derived and structured keys differ `(GEOMETRY/p9h4)` {#lookup-geometry}
 
 A learned index is a model of key geometry, which [@tbl:lookup-geometry] measures for four populations: HMAC-derived values, a dense counter, sixteen clustered issuers, and timestamp-shaped values. The first is what CallSigner issues. The others are assigned values a registry would also accept.
 
@@ -144,7 +144,7 @@ A learned index is a model of key geometry, which [@tbl:lookup-geometry] measure
 
 Derived values follow the uniform model: at 1,000,000 keys the measured maximum is 1,135 against an expected 869. Clustered assigned values miss by 359,702 positions at the same size. Key geometry and query popularity are separate. The traces draw popularity from a fixed shuffle, so the most requested member is unrelated to the smallest value, and a skewed trace changes cache behaviour without changing where keys sit. Human labels are a third population. They have prefixes and suffixes by design, but no lookup uses them: a label is read after a value resolves.
 
-## Exact and learned structures against the dictionary `(BACKENDS/druq)` {#lookup-structures}
+## Compare exact and learned indexes at registry scale `(BACKENDS/druq)` {#lookup-structures}
 
 Each structure below is built on the same sorted keys and checked against the dictionary on every probe, including both ends of the range and values adjacent to members. The rank models are a greedy piecewise-linear fit with exact integer slope bounds, a recursive index over those segments in the manner of the PGM-index [@ferragina2020pgm], and an error-bounded spline behind a radix table in the manner of RadixSpline [@kipf2020radixspline]. The declared error of eight positions is the setting Bourbon reports using [@dai2020bourbon]. These are pure-Python implementations compared with CPython's built-in dictionary and binary search, which run in C. The comparison is the one that matters for this package and says nothing about native implementations.
 
@@ -203,7 +203,7 @@ A Bloom filter [@bloom1970] probe takes 792 ns and the dictionary miss it would 
 
 By [@def:lookup-amortization] the sidecar never repays its cost here, because the lookup through it is slower than the exact lookup.
 
-## Decision `(DECISION/z6w6)` {#lookup-decision}
+## Why exact lookup stays a dictionary `(DECISION/z6w6)` {#lookup-decision}
 
 | Track | Outcome | Measured basis |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ The package keeps its dictionary. The two phases worth engineering are decoding 
 \FloatBarrier
 ```
 
-## Related work on learned lookup `(RELATED/6zdr)` {#lookup-related-work}
+## Prior work on learned lookup and filters `(RELATED/6zdr)` {#lookup-related-work}
 
 **Learned indexes over immutable sorted data.** Kraska et al. proposed replacing index structures with models of the key distribution and introduced the learned Bloom filter [@kraska2018case]. The PGM-index gives an $\varepsilon$-approximate position with an exact search inside $\pm\varepsilon$, built from an optimal streaming piecewise-linear approximation, with worst-case space and time bounds [@ferragina2020pgm]. RadixSpline builds an error-bounded spline in one pass with two parameters, evaluated on 64-bit keys [@kipf2020radixspline]. Marcus et al. benchmark learned indexes against tuned traditional baselines on real datasets and report size-against-latency sweeps [@marcus2020benchmarking]. The structures measured here follow these designs at the level of their published descriptions. They use greedy segmentation and 128-bit integer arithmetic, so their segment counts are upper bounds on what the optimal constructions would need.
 

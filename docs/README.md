@@ -15,16 +15,23 @@
   [project graph](project-graph.md)
 - [Lookup invariants](lookup-invariants.md), [design decisions](design-decisions.md), and
   [trust and disclosure](research/trust-and-disclosure.md)
+
+## Read the research and evidence
+
+- [Research decision record](research/decision-record.md),
+  [measured lookup evidence](research/lookup-evidence.md),
+  [follow-up measurements](research/lookup-extensions.md), and
+  [claim ledger](research/claim-ledger.md)
+- [Sidecar format](research/sidecar-format.md) and
+  [deferred research tracks](research/conditional-tracks.md)
 - [Example evidence manifests](research/evidence-manifest.md) and
   [signed distribution prototype](research/signed-distribution.md)
-- [Research decision record](research/decision-record.md),
-  [measured lookup evidence](research/lookup-evidence.md), and
-  [claim ledger](research/claim-ledger.md)
 
 ## Verify, build, and publish
 
 - [Local source and distribution checks](testing.md) and
   [release and deposit checklist](publication/README.md)
+- [Draft Zenodo metadata](publication/zenodo-preprint.json)
 - [Manuscript guide](manuscript/README.md), [pinned build](manuscript-build.md),
   and [figure sources](figures/README.md)
 - [Release and migration notes](../CHANGELOG.md), [MIT License](../LICENSE),

@@ -6,7 +6,9 @@ The proposal has executable source examples and remains deferred for package ado
 
 A digest pin tells a recipient which bytes the sender means. It says nothing about who published them or whether a newer snapshot exists. Today the caller obtains the pin out of band and the package compares it. That stays supported unchanged.
 
-## Design
+<a name="design"></a>
+
+## Signed statement and recipient policy
 
 A publisher signs a small statement and distributes it beside the files.
 
@@ -29,10 +31,10 @@ A publisher signs a small statement and distributes it beside the files.
 | What does a signature vouch for? | That the holder of the signing key named these digests for this namespace at this sequence number and time. Nothing about the truth of any record. |
 | Who accepts it? | A recipient who configured that key as a trust anchor for that namespace. |
 | Signer authority | One or more keys per namespace, listed in recipient-side configuration. A key for one namespace has no authority over another. |
-| Key separation | Signing keys are independent of derivation seeds. Compromise of a seed lets an attacker derive values. It does not let them publish. Compromise of a signing key does the reverse. |
+| Key separation | Keep signing keys independent of derivation seeds. A seed governs derivation. A recipient-configured signing key governs the authority to endorse new statements for its namespace. |
 | Rollover | A statement signed by the current key names the successor and an activation sequence above the statement's own sequence. The successor becomes active at that boundary, and the predecessor retires at the same boundary. |
 | Rollback | A recipient stores the highest sequence number accepted per namespace and requires subsequent statements to have a higher number. |
-| Freshness | `expires` on the statement bounds how long a withheld update can go unnoticed. It is separate from the registry's own validity interval. |
+| Freshness | The recipient accepts a statement only during `issued <= now < expires`. This bounds acceptance of that statement. Discovery of a newer statement and the registry's own freshness check remain separate. |
 | Threshold and roles | Out of scope for version 1. The Update Framework separates root, targets, snapshot, and timestamp roles; a deployment that needs them should use it directly. |
 | Digest checks | The statement covers the selected digests. The recipient compares the registry and graph digest values supplied by its caller, and compares the evidence digest when the caller supplies one. |
 

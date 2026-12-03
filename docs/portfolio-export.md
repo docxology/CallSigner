@@ -14,7 +14,7 @@ Run `callsigner portfolio export SPEC.json --output-dir NEW_DIRECTORY`. Choose a
 | `columns` | One to eight objects in display order. Each supplies `label`, `registry`, `registry_sha256`, `graph`, and `graph_sha256`. File paths are absolute or relative to the parent of the supplied specification path. |
 | `rows` | One to 24 objects in display order. Each supplies `label` and a complete canonical `code` envelope. |
 
-All specification fields within a column or row are strings. Use nonempty snapshot paths. A column label can have up to 16 characters and a row label up to 20. Labels are distinct within the corresponding axis. The display profile supports uppercase ASCII letters, digits, spaces, and the punctuation `-_.:/()+`. The title follows the same alphabet. Use at least one character and omit surrounding space in the title and all labels. Labels describe the operator's selection. Resolved callsigns come from the selected registry and can differ between columns.
+All specification fields within a column or row are strings. Snapshot paths must be nonempty and free of NUL characters. If you use relative paths, keep the specification and snapshots in their original layout when moving the inputs. A column label can have up to 16 characters and a row label up to 20. Labels are distinct within the corresponding axis. The display profile supports uppercase ASCII letters, digits, spaces, and the punctuation `-_.:/()+`. The title follows the same alphabet. Use at least one character and omit surrounding space in the title and all labels. Labels describe the operator's selection. Resolved callsigns come from the selected registry and can differ between columns.
 
 Each registry and graph digest is 64 lowercase hexadecimal characters. The CLI checks the corresponding canonical content, checks that each graph identifies its selected registry, and applies the same freshness time to every column. It validates the exact canonical spelling and checksum of every envelope even if all columns are out of scope. Keep source pins independent of the files whose authority matters. [Registry contract](registry-format.md) · [Graph contract](project-graph.md) · [Command reference](cli.md)
 
@@ -81,22 +81,26 @@ callsigner portfolio export build/harbor-publication-inputs/publication.input.js
 
 Both output directories must be new. The published fixture selects Harbor namespace epoch 7 at `2026-11-17T12:00:00Z`. Snapshot paths resolve from the specification's directory. Full resolves all seven rows. Field resolves HARBOR, INSPECT, CHECKLIST, and FIELD. Review resolves HARBOR, PUBLISH, CHECKLIST, GUIDE, FIELD, and REVIEW. CHECKLIST appears in all three because both tasks use it. Review also retains FIELD because the checklist credits Field. [How selection closes over dependencies](../examples/portfolios/README.md)
 
-Read the structured artifact for relation checks. The following script checks the output pair against the local CLI receipt, then follows the publication task and both document credits by UUID in the Review column.
+Read the structured artifact for relation checks. The following script verifies the output pair against the local CLI receipt, then follows the publication task and both document credits by UUID in the Review column.
 
 ~~~sh
 python - <<'PY'
 import json
-from hashlib import sha256
 from pathlib import Path
+
+from callsigner.portfolio import verify_export
 
 root = Path("build/harbor-publication")
 receipt = json.loads(Path("build/harbor-publication-receipt.json").read_bytes())
 metadata = (root / "portfolio.json").read_bytes()
 png = (root / "portfolio.png").read_bytes()
+verified = verify_export(
+    metadata, png,
+    expected_metadata_sha256=receipt["metadata_sha256"],
+    expected_png_sha256=receipt["png_sha256"],
+)
+assert (verified.rows, verified.columns) == (receipt["rows"], receipt["columns"]) == (7, 3)
 report = json.loads(metadata)
-assert sha256(metadata).hexdigest() == receipt["metadata_sha256"]
-assert sha256(png).hexdigest() == receipt["png_sha256"] == report["png"]["sha256"]
-assert (len(report["rows"]), len(report["columns"])) == (receipt["rows"], receipt["columns"]) == (7, 3)
 
 review = [column["label"] for column in report["columns"]].index("REVIEW")
 records = {row["label"]: row["cells"][review] for row in report["rows"]}
@@ -115,7 +119,7 @@ assert targets("PUBLISH", "uses") == {records[name]["canonical_id"] for name in 
 assert targets("PUBLISH", "assigned-to") == {records["REVIEW"]["canonical_id"]}
 assert targets("GUIDE", "authored-by") == {records["REVIEW"]["canonical_id"]}
 assert targets("CHECKLIST", "authored-by") == {records["FIELD"]["canonical_id"]}
-print("Review verifies both publication dependencies and their recorded credits.")
+print("The Review selection contains both publication dependencies and their recorded credits.")
 PY
 ~~~
 
@@ -143,7 +147,7 @@ Absent, out-of-scope and registry-only cells are valid export results. A malform
 
 `columns` preserves input order. An entry has `label`, `namespace`, `epoch`, `registry_version`, `registry_sha256`, and `graph_sha256`. `rows` preserves input order, with `label`, original `code`, envelope `namespace`, `epoch`, `surface`, and `cells`. Cells are in column order. Typed cell relations contain `relation` and `target` UUID. The `png` object gives `profile`, `width`, `height`, and `sha256` of the exact PNG file. The grid shows the evaluation time, input labels and scopes, row surface, and lookup stage. A typed cell also shows the actual callsign and kind, and a registry-only cell shows the actual callsign. Long callsigns appear in up to two lines. The JSON preserves the complete UUIDs, titles, and typed relations.
 
-The CLI creates a new directory with owner-only permissions and publishes the JSON last as a completion marker. After an interruption, verify the pair using that marker and both expected hashes. If either file is missing or verification fails, keep any partial directory separate and rerun the same pinned specification into a fresh directory. Export refuses to overwrite an existing directory. On success, stdout returns `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. The first digest hashes the exact JSON bytes. The second hashes the exact PNG bytes.
+The CLI requests permission mode `0700` when creating the new directory and publishes the JSON last as a completion marker. After an interruption, verify the pair using that marker and both expected hashes. If either file is missing or verification fails, keep any partial directory separate and rerun the same pinned specification into a fresh directory. Export refuses to overwrite an existing directory. On success, stdout returns `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. The first digest hashes the exact JSON bytes. The second hashes the exact PNG bytes.
 
 ## Verify a handoff
 
@@ -155,7 +159,7 @@ callsigner portfolio verify RECEIVED_DIRECTORY \
   --png-sha256 "$EXPECTED_PNG_SHA256"
 ~~~
 
-The command reads `portfolio.json` and `portfolio.png` from the directory. It checks both exact file digests, canonical version 1 metadata, the embedded PNG digest, and the PNG's dimensions and chunk framing. The JSON receipt reports `verified: true` with the file digests, row and column counts, and image dimensions. The verifier accepts up to 4 MiB of metadata and 2 MiB of PNG data. Use the separate selection and replay checks to evaluate the reported lookups and their source snapshots.
+The command reads `portfolio.json` and `portfolio.png` from the directory. It checks both exact file digests, canonical version 1 metadata, row and column layout, the embedded PNG digest, and the PNG's dimensions and chunk framing. The JSON receipt reports `verified: true` with the file digests, row and column counts, and image dimensions. The verifier accepts up to 4 MiB of metadata and 2 MiB of PNG data. To check the reported lookups or their source snapshots, use the selection and replay checks below.
 
 | Check | What to compare |
 | --- | --- |

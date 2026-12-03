@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "190583152048d6c81792774988776d68b87e97e48917784482e1982538937cf6",
+  "graph_sha256": "5dc80aefce2d6f72240984c53427a4ffc9c77cc018ea3defa37a8543bd91017d",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -20,7 +20,7 @@
       "level": 2,
       "parent": "TRUST",
       "source": "manuscript/05_security.md",
-      "title": "Publisher attestation and live proof"
+      "title": "Publisher signatures and live authentication"
     },
     "BACKENDS": {
       "anchor": "lookup-structures",
@@ -29,7 +29,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Exact and learned structures against the dictionary"
+      "title": "Compare exact and learned indexes at registry scale"
     },
     "BUDGET": {
       "anchor": "collision-reserve-and-guessing-experiments",
@@ -38,7 +38,7 @@
       "level": 2,
       "parent": "INFO",
       "source": "manuscript/03_information.md",
-      "title": "Collision, reserve, and guessing bounds"
+      "title": "Collisions, reserved values, and guesses"
     },
     "BUILDS": {
       "anchor": "manuscript-production",
@@ -47,7 +47,7 @@
       "level": 2,
       "parent": "EVALUATION",
       "source": "manuscript/06_evaluation.md",
-      "title": "Pinned builds and edition checks"
+      "title": "Reproduce a manuscript edition"
     },
     "CANON": {
       "anchor": "canonical-content-identity",
@@ -56,7 +56,7 @@
       "level": 2,
       "parent": "REGISTRY",
       "source": "manuscript/04_registry.md",
-      "title": "Canonical bytes and digest-pinned lookup"
+      "title": "How a SHA-256 digest identifies a snapshot"
     },
     "CAPACITY": {
       "anchor": "counting-canonical-envelopes",
@@ -65,7 +65,7 @@
       "level": 2,
       "parent": "INFO",
       "source": "manuscript/03_information.md",
-      "title": "Code capacity and visible context"
+      "title": "Code capacity and what length reveals"
     },
     "CASE": {
       "anchor": "worked-example-harbor-access-survey",
@@ -83,7 +83,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "Harbor replay and expected results"
+      "title": "Replay the Harbor lookup and citation"
     },
     "CELLS": {
       "anchor": "read-one-cell-and-bind-one-image",
@@ -92,7 +92,7 @@
       "level": 2,
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
-      "title": "Read matrix outcomes and verify PNG bytes"
+      "title": "Read the result grid and verify the PNG"
     },
     "CHANNEL": {
       "anchor": "channel-choice-and-interpretation",
@@ -101,7 +101,7 @@
       "level": 2,
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
-      "title": "Choose a surface for the channel"
+      "title": "Choose an encoding for voice, text, or display"
     },
     "CITING": {
       "anchor": "resolve-a-cited-source-in-an-editorial-workflow",
@@ -110,7 +110,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "Resolve source identity and cite a passage"
+      "title": "Find the checklist cited by the guide"
     },
     "CLOSURE": {
       "anchor": "construct-a-complete-handoff-from-requested-members",
@@ -119,7 +119,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Smallest roster preserving dependencies"
+      "title": "Which dependencies must a handoff keep?"
     },
     "CODEC": {
       "anchor": "codec-methods",
@@ -137,7 +137,7 @@
       "level": 2,
       "parent": "EVALUATION",
       "source": "manuscript/06_evaluation.md",
-      "title": "Conformance claims and test evidence"
+      "title": "How tests check the protocol"
     },
     "COSTS": {
       "anchor": "lookup-measurements",
@@ -146,7 +146,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "What each step costs"
+      "title": "Benchmark decoding, admission, and lookup"
     },
     "CROSSES": {
       "anchor": "joint-handoff-and-a-second-scope",
@@ -155,7 +155,7 @@
       "level": 2,
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
-      "title": "Compare Harbor and Yard across scopes"
+      "title": "Distinguish the Harbor and Yard inspection codes"
     },
     "DECISION": {
       "anchor": "lookup-decision",
@@ -164,7 +164,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Decision"
+      "title": "Why exact lookup stays a dictionary"
     },
     "DEPLOY": {
       "anchor": "interpretation-and-deployment",
@@ -182,7 +182,7 @@
       "level": 2,
       "parent": "INFO",
       "source": "manuscript/03_information.md",
-      "title": "What a selected dictionary reveals"
+      "title": "What a registry adds to a code"
     },
     "DIGEST": {
       "anchor": "what-the-digests-verify",
@@ -191,7 +191,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Artifact digests and replay agreement"
+      "title": "Verify file digests and replay the lookups"
     },
     "EDGES": {
       "anchor": "type-the-edges-and-close-the-roster",
@@ -200,7 +200,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "Typed links and closed project rosters"
+      "title": "Follow the links between tasks, documents, and teams"
     },
     "ENCODE": {
       "anchor": "reversible-surfaces",
@@ -209,7 +209,7 @@
       "level": 2,
       "parent": "CODEC",
       "source": "manuscript/03_codec.md",
-      "title": "Three reversible code formats"
+      "title": "Proquints, z-base-32, and Emoji16"
     },
     "EVALUATION": {
       "anchor": "evaluation-and-reproducibility",
@@ -227,7 +227,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Reproducible exports across views"
+      "title": "Export the same lookups across several views"
     },
     "FIELDSET": {
       "anchor": "field-dependency-closure",
@@ -236,7 +236,7 @@
       "level": 2,
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
-      "title": "Field case with a dependency-closed roster"
+      "title": "Build a Field copy from the inspection task"
     },
     "FILES": {
       "anchor": "what-to-send-for-offline-lookup",
@@ -254,7 +254,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Information revealed by status flags"
+      "title": "What lookup status flags reveal"
     },
     "FRAME": {
       "anchor": "derivation-message",
@@ -263,7 +263,7 @@
       "level": 2,
       "parent": "CODEC",
       "source": "manuscript/03_codec.md",
-      "title": "Byte framing and truncated HMAC"
+      "title": "Frame the inputs and derive 128 bits"
     },
     "FRESH": {
       "anchor": "time-and-transitions",
@@ -272,7 +272,7 @@
       "level": 2,
       "parent": "REGISTRY",
       "source": "manuscript/04_registry.md",
-      "title": "Expiry and admissible snapshot updates"
+      "title": "When a registry expires or can be replaced"
     },
     "GEOMETRY": {
       "anchor": "lookup-geometry",
@@ -281,7 +281,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Where the keys sit"
+      "title": "How derived and structured keys differ"
     },
     "GRAPHICAL": {
       "anchor": "graphical-abstract",
@@ -299,7 +299,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Compare Field and Review handoffs"
+      "title": "Compare the Field and Review files"
     },
     "HARBOR": {
       "anchor": "worked-example-and-typed-project-context",
@@ -317,7 +317,7 @@
       "level": 2,
       "parent": "MODEL",
       "source": "manuscript/02_model.md",
-      "title": "Collision bounds for ideal output"
+      "title": "How likely are 128-bit collisions?"
     },
     "IMAGE": {
       "anchor": "what-the-image-reveals",
@@ -326,7 +326,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Information retained in the PNG"
+      "title": "Details the PNG leaves out"
     },
     "INFO": {
       "anchor": "information-representation-and-side-information",
@@ -344,7 +344,7 @@
       "level": 2,
       "parent": "MODEL",
       "source": "manuscript/02_model.md",
-      "title": "Issuance inputs and authority boundaries"
+      "title": "Who issues a code and what they supply"
     },
     "LEAK": {
       "anchor": "measuring-the-disclosure-of-a-lookup-report",
@@ -353,7 +353,7 @@
       "level": 2,
       "parent": "INFO",
       "source": "manuscript/03_information.md",
-      "title": "Disclosure from lookup outcomes"
+      "title": "What a lookup report reveals"
     },
     "LINKAGE": {
       "anchor": "keyed-derivation-public-error-control-and-linkability",
@@ -362,7 +362,7 @@
       "level": 2,
       "parent": "TRUST",
       "source": "manuscript/05_security.md",
-      "title": "Keyed derivation and observable linkage"
+      "title": "Keyed derivation and linkable codes"
     },
     "LOOKUP": {
       "anchor": "supplement-lookup",
@@ -389,7 +389,7 @@
       "level": 2,
       "parent": "EVALUATION",
       "source": "manuscript/06_evaluation.md",
-      "title": "Bind measured results to exact inputs"
+      "title": "Tie a measurement report to its source commit"
     },
     "MODEL": {
       "anchor": "model-and-assurance",
@@ -407,7 +407,7 @@
       "level": 2,
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
-      "title": "Review case across export packaging"
+      "title": "Compare two ways to share the Review records"
     },
     "PARSE": {
       "anchor": "envelope-and-parsing",
@@ -416,7 +416,7 @@
       "level": 2,
       "parent": "CODEC",
       "source": "manuscript/03_codec.md",
-      "title": "Envelope syntax and strict parsing"
+      "title": "Check the six fields of a CallSigner code"
     },
     "PINNING": {
       "anchor": "snapshot-identity-selection-authority-and-distribution",
@@ -425,7 +425,7 @@
       "level": 2,
       "parent": "TRUST",
       "source": "manuscript/05_security.md",
-      "title": "Snapshot integrity and pin authority"
+      "title": "Who supplies a trusted snapshot digest?"
     },
     "POLICY": {
       "anchor": "what-the-deployment-has-to-count-and-disclose",
@@ -434,7 +434,7 @@
       "level": 2,
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
-      "title": "Deployment budgets and disclosure policy"
+      "title": "Count issuances and check what files disclose"
     },
     "POLYMOD": {
       "anchor": "checksum-construction",
@@ -443,7 +443,7 @@
       "level": 2,
       "parent": "CODEC",
       "source": "manuscript/03_codec.md",
-      "title": "Polymod checksum over scope and value"
+      "title": "How the public checksum is computed"
     },
     "PORTFOLIO": {
       "anchor": "callsign-portfolios",
@@ -461,7 +461,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "Verify exact revisions and quoted text"
+      "title": "Check the tide quotation against both files"
     },
     "RANK": {
       "anchor": "lookup-formalisms",
@@ -470,7 +470,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Rank, window, and exact membership"
+      "title": "Rank windows still need an exact match"
     },
     "RECORDS": {
       "anchor": "resolve-the-project-and-its-individual-records",
@@ -479,7 +479,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "Pinned lookup of project records"
+      "title": "Look up Harbor records offline"
     },
     "REFERENCES": {
       "anchor": "references",
@@ -506,7 +506,7 @@
       "level": 2,
       "parent": "LOOKUP",
       "source": "manuscript/08_supplement_lookup.md",
-      "title": "Related work on learned lookup"
+      "title": "Prior work on learned lookup and filters"
     },
     "REPLAY": {
       "anchor": "replay-and-verify-the-three-exports",
@@ -515,7 +515,7 @@
       "level": 2,
       "parent": "SUPPLEMENT",
       "source": "manuscript/08_supplement.md",
-      "title": "Replay all three pinned exports"
+      "title": "Reproduce all three exports"
     },
     "REVISION": {
       "anchor": "persistent-identity-and-document-evidence",
@@ -524,7 +524,7 @@
       "level": 2,
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
-      "title": "Persistent IDs and revision evidence"
+      "title": "One document ID can span several revisions"
     },
     "ROSTER": {
       "anchor": "read-the-harbor-handoff",
@@ -533,7 +533,7 @@
       "level": 2,
       "parent": "HARBOR",
       "source": "manuscript/04_project_case.md",
-      "title": "The Harbor roster and its dependencies"
+      "title": "What goes in the Harbor handoff"
     },
     "SCOPE": {
       "anchor": "scope-and-contribution",
@@ -551,7 +551,7 @@
       "level": 2,
       "parent": "PORTFOLIO",
       "source": "manuscript/04_portfolios.md",
-      "title": "Graph-only and paired registry selection"
+      "title": "Share a smaller graph with a full or smaller registry"
     },
     "SOURCES": {
       "anchor": "relationship-to-the-literature",
@@ -560,7 +560,7 @@
       "level": 2,
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
-      "title": "Published foundations and their roles"
+      "title": "What CallSigner builds on"
     },
     "SUPPLEMENT": {
       "anchor": "worked-portfolio-export-supplement",
@@ -578,7 +578,7 @@
       "level": 2,
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
-      "title": "Local resolution and application trust"
+      "title": "Choose files to share with a reference"
     },
     "TIMING": {
       "anchor": "performance-method",
@@ -587,7 +587,7 @@
       "level": 2,
       "parent": "EVALUATION",
       "source": "manuscript/06_evaluation.md",
-      "title": "Timing costs by operation and scale"
+      "title": "How lookup and export costs were measured"
     },
     "TRUST": {
       "anchor": "cryptographic-evidence-and-trust-boundaries",
@@ -605,7 +605,7 @@
       "level": 2,
       "parent": "REGISTRY",
       "source": "manuscript/04_registry.md",
-      "title": "Snapshot structure and validation checks"
+      "title": "What makes a registry snapshot valid?"
     },
     "VERDICT": {
       "anchor": "operation-contracts",
@@ -614,7 +614,7 @@
       "level": 2,
       "parent": "MODEL",
       "source": "manuscript/02_model.md",
-      "title": "What each verification step establishes"
+      "title": "What each check establishes"
     }
   },
   "namespace": "manuscript",

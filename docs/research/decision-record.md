@@ -1,6 +1,6 @@
 # Lookup decision and adoption record
 
-This record states what was measured, what was decided, and what ships. Numbers are in [the lookup measurements](lookup-evidence.md), which are generated from the receipt `experiments/lookup/evidence/measurements.json`. The manuscript presents the same evidence in its lookup supplement.
+The adoption decisions use five full pre-1.0.0 runs on macOS arm64 with CPython 3.15.2. The tables use the final clean run at commit `873b902da29c77e60eeef05f27b531623c34eb81`. The current package's checks replay the frozen evidence and test conformance. The timings describe the recorded machine, interpreter, and workloads. [Lookup measurements](lookup-evidence.md) · [Measurement receipt](../../experiments/lookup/evidence/measurements.json) · [Replicate history](../../experiments/lookup/evidence/replicates.json)
 
 ## Promotion protocol
 
@@ -30,34 +30,34 @@ Three scenarios could make a different structure matter: lookup latency inside a
 | One lookup in a new process | Interpreter start, imports, then snapshot admission | [Phases](lookup-evidence.md#phases) |
 | Snapshot admission | Full JSON Schema validation, by a wide margin, which the package now skips for clearly valid input | [Registry construction](lookup-evidence.md#registry-construction) |
 | Repeated lookups in one process | Envelope decoding | [Phases](lookup-evidence.md#phases) |
-| Portfolio export | PNG generation; lookups are a rounding error | [Phases](lookup-evidence.md#phases) |
+| Portfolio export | PNG generation dominates the measured exports | [Phases](lookup-evidence.md#phases) |
 | Memory | The validated records, not the index | [Registry construction](lookup-evidence.md#registry-construction) and [structures](lookup-evidence.md#structures-on-10000-keys) |
 | Capacity | The canonical-byte limit, which binds well before the entry ceiling | [Capacity](lookup-evidence.md#capacity) |
 
-In no workload is the dictionary lookup the limiting phase.
+Dictionary lookup was a minor cost in the measured end-to-end workloads.
 
 ## Decisions for immutable offline snapshots
 
 | Track | Decision | Basis |
 | --- | --- | --- |
 | Compact exact sorted table | Close with a negative result | Never faster than the integer-keyed dictionary at registry size. Its byte saving is small beside the resident records |
-| Prefix directory | Close with a negative result | No faster than plain binary search at registry size. It beat the dictionary in one of three runs on the one-million-key research array, a size outside the registry limits |
+| Prefix directory | Close with a negative result | The final run's uniform derived-key median at 10,000 keys did not improve on plain binary search. The directory sometimes beat the integer-keyed dictionary at one million keys, outside the registry limits, where the ordering varied. |
 | Bounded piecewise-linear rank model | Close with a negative result | Exact under the proven-error window, at every declared error. Slower than both dictionaries at registry sizes |
 | Recursive (PGM-style) and spline (RadixSpline-style) models | Close with a negative result | Routing overhead exceeds the comparisons saved at registry size. At one million keys, which no registry can hold, the ordering among structures varied between repeated runs and nothing is claimed |
 | Integer or raw-byte dictionary key | Not adopted | The measured saving per lookup is a small fraction of one decode. The hexadecimal key matches the wire format and the canonical JSON |
 | Verifiable sidecar, admission, and cache lifecycle | Keep as an experiment | The format and its checks work and are tested. The break-even count is never reached |
 | Bloom filter ahead of the lookup | Close with a negative result | A probe costs more than the dictionary miss it avoids |
-| Learned, partitioned, cascaded, and counting-assisted filters | Close with a null result | No classifier signal in derived values. The partitioned filter, a two-stage cascade, and a counting filter were each measured against a plain Bloom filter at the same bit budget, and none beat it for derived values. On clustered values the learned variants win only against negatives drawn far from the members. The counting filter's counters do rank positives by certainty, at four times the bits per cell. [Filter variants](lookup-extensions.md#filter-variants-on-10000-keys) |
+| Learned, partitioned, cascaded, and counting-assisted filters | Close with a null result on derived values | At the tested bit settings none improved on the plain Bloom filter for derived values. Compare the measured byte counts as well as the target settings. The 10-bit cascade used additional space. The clustered-key advantage depended on how negatives were sampled. The counting filter's four-bit counters ranked positives by certainty on the test mix. [Filter variants](lookup-extensions.md#filter-variants-on-10000-keys) |
 | File-resident store, value separation, embedded SQLite baseline | Measured; not adopted | A locally built store lets a new process skip admission. With the fast acceptance check in place that saves only a modest part of a cold lookup, and it is a cache of an already admitted snapshot, with the trust limits of a cache. Value separation matters only for key scans over large records, which the package does not do. [File-resident store](lookup-extensions.md#file-resident-store-on-10000-entries) |
 | Repeated decoding and snapshot loads in an export | Improved and shipped | Each row is decoded once. Identical bytes under identical pins are validated once per export. The measured share of export time is small and is reported |
 | Envelope decoding cost | Improved and shipped | After admission it was the largest cost of a lookup. `callsigner/codec.py` parses each surface through tables built from the public alphabets and advances the checksum two symbols at a step. `experiments/lookup/reference_codec.py` states the same decoding one symbol at a time; `tests/test_codec_tables.py` requires the same result or the same error from both on edited envelopes, the published vectors and the independent oracle are unchanged, and the receipt times both ([Phases](lookup-evidence.md#phases)) |
 | Snapshot admission cost | Improved and shipped | It was the limiting phase. `callsigner/_fastschema.py` compiles each bundled schema into a check that can only confirm clearly valid data; the full validator runs for everything else and issues every rejection. `tests/test_fast_admission.py` searches several thousand mutations of valid documents for an input the check accepts and the validator rejects, and finds none. The [construction table](lookup-evidence.md#registry-construction) times both on the same data |
 
-**Indexed lookup is not adopted.** The exact dictionary meets the promotion criteria better than every candidate. Package outputs are byte-identical to the previous release for all version 1 inputs: the vectors, canonical registry and graph bytes, portfolio JSON, and PNG bytes are checked by the replays and by `tests/test_conformance.py`. Recovery to exact lookup is the default path, since nothing else is installed.
+**The exact dictionary remains the shipped resolver.** The measured candidates did not establish an end-to-end improvement at registry sizes. The replays and conformance tests check the version 1 vectors, canonical registry and graph bytes, and exact portfolio JSON and PNG for the checked fixtures. [Conformance tests](../../tests/test_conformance.py)
 
 ## Decision for a prospective high-churn registry
 
-Deferred. No workload exists. The contract makes a registry an immutable snapshot, and rebuilding one at capacity is fast enough for any write rate this project has. [Conditional tracks](conditional-tracks.md) lists what a service proposal would have to state and measure.
+Deferred. The project has no measured high-churn workload. The immutable snapshot remains the supported contract. A future service can measure rebuild and publication costs at its actual write rate. [Conditional tracks](conditional-tracks.md)
 
 ## What ships and what is experimental
 
@@ -71,23 +71,39 @@ Deferred. No workload exists. The contract makes a registry an immutable snapsho
 | Shared projection and citation helpers for the examples | Shipped with the source distribution | `examples/_common/` |
 | Seed Library Exchange example with the four-path lookup comparison | Shipped with the source distribution | `examples/case_portfolios/seedbank/` |
 | Corpora, baselines, rank models, filters, sidecar, cache, label discovery, measurement runner | Experimental; in the source distribution, absent from the wheel | `experiments/lookup/` |
-| Evidence manifest schema and verifier | Shipped with the source distribution, example level | `examples/_common/manifest.py`, `evidence-manifest-v1.schema.json` |
+| Evidence manifest schema and verifier | Shipped with the source distribution, example level | [Helper](../../examples/_common/manifest.py) · [Schema](../../examples/_common/evidence-manifest-v1.schema.json) |
 | Signed distribution statements and their vectors | Experimental; test keys only | `experiments/signing/` |
 | Filter variants, file-resident store, fixture disclosure arithmetic | Experimental | `experiments/lookup/extra.py`, [follow-up measurements](lookup-extensions.md) |
 
-## Reproduce
+<a name="reproduce"></a>
+
+## Check frozen evidence or run new measurements
 
 ```sh
 python -m pip install '.[dev]'
-python -m pytest
-python scripts/generate_lookup_evidence.py --check
-python examples/case_portfolios/replay.py seedbank --check
-python -m experiments.signing.vectors --check
+python scripts/check_source.py
+```
+
+The offline source gate checks the generated lookup tables and recomputes
+fixture disclosure from the checked examples. It also replays the portfolio
+and signing fixtures. It does not perform new timing runs. [Source gate](../testing.md)
+
+To collect new timings, use a clean committed checkout and retain its
+receipts under ignored `build/` for review.
+
+```sh
 python -m experiments.lookup.run --profile full --output build/experiments/lookup
 python -m experiments.lookup.extra --output build/experiments/extensions
 ```
 
-The last two commands need a clean committed tree. The first writes a new `measurements.json` bound to that commit and the second writes `extensions.json`. Copy each over its tracked receipt and run `python scripts/generate_lookup_evidence.py` to regenerate the tables, figures, and manuscript section. A different machine or interpreter will give different timings. The generator refuses to render the manuscript text if a comparison the text states no longer holds in the receipt.
+The runners write `measurements.json` and `extensions.json` respectively,
+with the source commit and environment recorded in each. Timing from
+another machine or interpreter belongs to a new measurement. To update
+the historical comparison deliberately, review both receipts, update the
+replicate summary with the new main receipt as its final run, and run
+`python scripts/generate_lookup_evidence.py` to regenerate the tables,
+figures, and manuscript section. The generator checks whether the receipts
+still support the comparisons stated in the prose. [Evidence generator](../../scripts/generate_lookup_evidence.py)
 
 ## Claims and their sources
 

@@ -4,7 +4,9 @@ Status: experimental, in `experiments/lookup/sidecar.py`. The installed package 
 
 A sidecar holds the sorted 128-bit values of one registry snapshot, a reference from each value to its registry entry, and optionally a bounded piecewise-linear rank model. It exists to test whether a compact exact table or a rank model is worth adopting. It is acceleration data produced locally from an admitted snapshot. It is never an authority for a lookup result.
 
-## Bytes
+<a name="bytes"></a>
+
+## Wire format and fields
 
 All integers are big-endian.
 
@@ -20,7 +22,7 @@ All integers are big-endian.
 | Epoch | 4 | |
 | Entries | 4 | Number of keys |
 | Segments | 4 | Number of model segments; `0` for the sorted table |
-| Proven error | 4 | Largest distance between prediction and true position over all members |
+| Proven error | 4 | Upper bound on the distance between prediction and true position over all members. The builder stores the computed maximum. |
 | Keys | 16 per entry | Strictly increasing unsigned 128-bit values |
 | References | 4 per entry | Position of the entry in the registry's canonical UUID order |
 | Segments | 44 per segment | First key (16), first position (4), slope as a 192-bit fixed-point number scaled by 2^-160 (24) |
@@ -35,12 +37,14 @@ A sidecar is admitted against a `Registry` that was itself validated. The checks
 | Check | Reason code |
 | --- | --- |
 | The parent is a validated `Registry` | `parent-not-validated` |
-| Size within the sidecar byte budget | `sidecar-byte-budget-exceeded` |
-| Long enough for its declared counts | `truncated` |
+| The input is bytes and within the sidecar byte budget | `sidecar-byte-budget-exceeded` |
+| Minimum header and trailer length | `truncated` |
 | Magic | `not-a-sidecar` |
 | Version, flags, algorithm | `unsupported-format` |
-| Epsilon and segment count within budget | `unsupported-parameters`, `segment-budget-exceeded` |
-| No bytes after the trailer | `trailing-bytes` |
+| Epsilon within budget | `unsupported-parameters` |
+| Enough bytes for the declared namespace and remaining header | `truncated` |
+| Segment count within budget, with zero segments for the sorted table | `segment-budget-exceeded` |
+| Exact size for the declared counts | `truncated` or `trailing-bytes` |
 | Trailer digest | `damaged` |
 | Parent digest, namespace, and epoch equal the registry's | `stale-parent` |
 | Entry count equals the registry's | `inconsistent-with-parent` |
@@ -62,7 +66,7 @@ A serialized model is admitted only when all of these hold.
 
 1. The parent registry was validated, and pinned where the caller has a pin.
 2. The sidecar passes every admission check against that registry.
-3. The file comes from a directory that only the local user can write. A sidecar received from another party is rebuilt locally from the snapshot, which costs less than establishing trust in the sender.
+3. The caller uses a directory writable only by the local user and rebuilds a received sidecar from the admitted snapshot. Directory ownership and permissions are caller preconditions. The prototype requests private permissions when it creates a directory and does not check the ownership or permissions of an existing one.
 
 ## Lifecycle
 
@@ -72,9 +76,9 @@ A serialized model is admitted only when all of these hold.
 - **Invalidation.** A new registry version or epoch has a new canonical digest and so a new file name. An old sidecar is never offered to a new snapshot by name, and `stale-parent` refuses it if it is offered by hand.
 - **Atomic publication.** A build writes a `.pending` file, flushes, syncs, and renames. A reader opens a complete file or none.
 - **Interrupted builds.** A leftover `.pending` file is never opened by a reader. `clean` removes it.
-- **Damage.** A file that fails admission is rebuilt from the registry.
+- **Damage.** An inadmissible file triggers a rebuild attempt from the registry. If the cache is at its file limit, `Cache.load` can refuse the rebuild with `cache-full`.
 - **Concurrent readers.** Two readers pinned to two snapshots use two files and share no mutable state.
-- **Bounds.** The cache holds a fixed number of files. A build that would exceed it is refused with `cache-full`. Cleanup is explicit and keeps the digests the caller names.
+- **Bounds.** `Cache.load` checks its published-file count before writing. The prototype has no shared-writer coordination. Cleanup is explicit and keeps the digests the caller names.
 
 ## Budgets
 
@@ -83,11 +87,11 @@ A serialized model is admitted only when all of these hold.
 | Sidecar bytes | 4 MiB | `sidecar-byte-budget-exceeded` |
 | Segments | 16,384 | `segment-budget-exceeded` |
 | Epsilon | 4,096 | `unsupported-parameters` |
-| Build time | 30 s | `build-time-budget-exceeded` |
-| Cache files | 16 | `cache-full` |
+| Elapsed model construction before serialization | 30 s by default | `build-time-budget-exceeded` |
+| Published cache files | 16 by default | `cache-full` |
 | Exact fallback | One dictionary lookup | Always available for a validated snapshot |
 
-A breach raises `SidecarUnavailable` with the reason code and leaves the validated snapshot untouched. An invalid registry is a different outcome: it raises `RegistryError` at admission and no sidecar is considered.
+A breach raises `SidecarUnavailable` with the reason code and leaves the validated snapshot untouched. The elapsed-time check refuses a result after construction and error verification. It does not interrupt an in-progress build. A registry that fails snapshot admission raises `RegistryError` before any sidecar is considered. [Prototype source](../../experiments/lookup/sidecar.py)
 
 ## Break-even
 
