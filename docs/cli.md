@@ -1,6 +1,6 @@
 # Command reference
 
-Install CallSigner from a checkout, source archive, or wheel. Use `callsigner` or `python -m callsigner` with the same arguments. `--help` on any command shows its accepted flags.
+Install CallSigner from a checkout, source archive, or wheel. Use `callsigner` or `python -m callsigner` with the same arguments. `--help` on any command shows its accepted flags. Use a checkout or unpacked source archive for the public fixture files below. [Distribution contents](testing.md#distribution-contents-and-smoke-check)
 
 ## Commands
 
@@ -14,7 +14,7 @@ The following synopsis uses uppercase placeholders. Square brackets denote optio
 | `callsigner decode CODE` | One complete envelope | Namespace, epoch, surface, and lowercase hex `code_value`. A successful response includes `checksum_valid: true`. |
 | `callsigner expand CODE` | `--registry FILE --sha256 PIN [--at UTC]` | Local identity binding, scope, registry version, and canonical registry digest. |
 | `callsigner schema` | No input | Bundled registry JSON Schema. |
-| `callsigner registry validate FILE` | `[--sha256 PIN] [--at UTC]` | Registry counts, scope, version, canonical digest, freshness status, and signature status. |
+| `callsigner registry validate FILE` | `[--sha256 PIN] [--at UTC]` | Entry count, scope, version, canonical digest, freshness status, and `signature_verified: false`. |
 | `callsigner registry canonicalize FILE` | `[--sha256 PIN]` | Canonical UTF-8 registry bytes without a final newline. |
 | `callsigner registry diff OLD NEW` | `[--old-sha256 PIN] [--new-sha256 PIN] [--check-update]` | Added, removed and changed bindings, epoch-change indicator, and both snapshot identities. |
 | `callsigner project schema` | No input | Bundled project graph JSON Schema. |
@@ -44,7 +44,7 @@ Use `project canonicalize` with the selected registry pin to prepare a graph for
 - `1` means the top-level `verify` command completed with a negative result. Its standard output contains `"verified": false`. A malformed envelope also produces a negative verification when the trusted verification inputs are valid.
 - `2` means a command usage or input failure. Command validation errors have an `error` name and a short `message` as JSON on standard error. Argument parsing can emit text usage instead.
 
-A false verification distinguishes a failed static comparison from an error in the trusted seed, UUID, or expected scope arguments. Registry and graph lookup errors include out-of-scope or missing values. In an export, graph and registry misses are data cells, so a successful output can include them. A live counterparty requires independent authentication in the surrounding application. [Assurance model](design-decisions.md)
+A false `verify` result identifies a failed static comparison, while errors in the trusted seed, UUID, or expected scope use exit 2. `decode`, `verify`, and `expand` report `counterparty_authenticated: false`. Registry and graph lookup errors include out-of-scope or missing values. In an export, graph and registry misses are data cells, so a successful output can include them. The surrounding application handles live counterparty authentication. [Assurance model](design-decisions.md)
 
 ## Try a pinned graph lookup
 

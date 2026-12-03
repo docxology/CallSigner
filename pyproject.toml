@@ -25,6 +25,7 @@ callsigner = "callsigner.cli:main"
 
 [tool.setuptools.cmdclass]
 sdist = "_callsigner_sdist.ReproducibleSdist"
+bdist_wheel = "_callsigner_wheel.ReproducibleWheel"
 
 [tool.setuptools.dynamic]
 version = {attr = "callsigner.__version__"}

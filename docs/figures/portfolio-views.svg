@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="807" viewBox="0 0 1120 807" role="img" aria-labelledby="title desc">
-<title id="title">Same typed roster, different UUID exposure</title>
-<desc id="desc">Columns in order: Full, Field graph only, Field paired, Review graph only, Review paired. Each row compares one callsign across the three agreeing surfaces. HARBOR: Typed, Typed, Typed, Typed, Typed. INSPECT: Typed, Typed, Typed, UUID only, Absent. PUBLISH: Typed, UUID only, Absent, Typed, Typed. CHECKLIST: Typed, Typed, Typed, Typed, Typed. GUIDE: Typed, UUID only, Absent, Typed, Typed. FIELD: Typed, Typed, Typed, Typed, Typed. REVIEW: Typed, UUID only, Absent, Typed, Typed.</desc>
+<title id="title">Pairing removes registry-only outcomes</title>
+<desc id="desc">Columns in order: Full, Field graph only, Field paired, Review graph only, Review paired. The Field and Review rosters each retain the same typed records in both packages. Pairing removes registry bindings for omitted records. Each row compares one callsign across the three agreeing surfaces. HARBOR: Typed, Typed, Typed, Typed, Typed. INSPECT: Typed, Typed, Typed, UUID only, Absent. PUBLISH: Typed, UUID only, Absent, Typed, Typed. CHECKLIST: Typed, Typed, Typed, Typed, Typed. GUIDE: Typed, UUID only, Absent, Typed, Typed. FIELD: Typed, Typed, Typed, Typed, Typed. REVIEW: Typed, UUID only, Absent, Typed, Typed.</desc>
 <rect x="0" y="0" width="1120" height="807" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Same typed roster, different UUID exposure</text>
+<text x="36" y="54" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start">Pairing removes registry-only outcomes</text>
 <text x="36" y="91" fill="#565656" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start">harbor/7  ·  21 envelopes per pair  ·  All three surfaces agree</text>
 <rect x="237" y="114" width="163" height="37" rx="6" fill="#282828" stroke="none"/>
 <text x="318.5" y="140" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Full</text>

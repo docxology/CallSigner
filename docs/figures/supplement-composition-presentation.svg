@@ -1,13 +1,13 @@
-<!-- Presentation PNG SHA-256 99beac413a4b7914b52cfc56ab45b37731a6c19727b3e411b57af99a17300330 -->
+<!-- Presentation PNG SHA-256 64d22360b30da98504c1df1871ef725765e72273be752c605e9e8b536745015f -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="426" viewBox="0 0 1120 426"
      role="img" aria-labelledby="title desc">
 <title id="title">Harbor and Yard scopes</title>
-<desc id="desc">2026-11-17 12:00 UTC. Columns in order are FIELD PAIRED, REVIEW PAIRED, YARD FULL. HARBOR INSPECT reads Typed, Absent, Out of scope. HARBOR PUBLISH reads Absent, Typed, Out of scope. HARBOR CHECKLIST reads Typed, Typed, Out of scope. YARD INSPECT reads Out of scope, Out of scope, Typed. The two INSPECT references carry different scopes. Canonical PNG SHA-256 9c40d4440e2c617a0292176585423e7f3af32b4ea8b02aab9b69ac45e4fa6cdf. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-17 12:00 UTC. The selected views, in column order, are FIELD PAIRED (harbor/7), 2 of 4 rows typed; REVIEW PAIRED (harbor/7), 2 of 4 rows typed; YARD FULL (yard/1), 1 of 4 rows typed. HARBOR INSPECT reads Typed task, Absent, Out of scope. HARBOR PUBLISH reads Absent, Typed task, Out of scope. HARBOR CHECKLIST reads Typed document, Typed document, Out of scope. YARD INSPECT reads Out of scope, Out of scope, Typed task. The two INSPECT references carry different scopes. Canonical PNG SHA-256 9c40d4440e2c617a0292176585423e7f3af32b4ea8b02aab9b69ac45e4fa6cdf. This figure is a separate presentation.</desc>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 .title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
 .detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
 .evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
 .rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
 </style>
@@ -24,24 +24,24 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 132H1088" class="rule"/>
 <text x="45" y="162" class="label">HARBOR INSPECT</text>
 <text x="449" y="162" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="162" class="value" text-anchor="middle">Absent</text>
-<text x="959" y="162" class="value" text-anchor="middle">Out of scope</text>
+<text x="704" y="162" class="value absent" text-anchor="middle">Absent</text>
+<text x="959" y="162" class="value out-of-scope" text-anchor="middle">Out of scope</text>
 <path d="M32 177H1088" class="rule"/>
 <text x="45" y="207" class="label">HARBOR PUBLISH</text>
-<text x="449" y="207" class="value" text-anchor="middle">Absent</text>
+<text x="449" y="207" class="value absent" text-anchor="middle">Absent</text>
 <text x="704" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="959" y="207" class="value" text-anchor="middle">Out of scope</text>
+<text x="959" y="207" class="value out-of-scope" text-anchor="middle">Out of scope</text>
 <path d="M32 222H1088" class="rule"/>
 <text x="45" y="252" class="label">HARBOR CHECKLIST</text>
 <text x="449" y="252" class="value typed" text-anchor="middle">Typed document</text>
 <text x="704" y="252" class="value typed" text-anchor="middle">Typed document</text>
-<text x="959" y="252" class="value" text-anchor="middle">Out of scope</text>
+<text x="959" y="252" class="value out-of-scope" text-anchor="middle">Out of scope</text>
 <rect x="32" y="267" width="1056" height="45" class="row-focus"/>
 <rect x="32" y="267" width="5" height="45" fill="#a12427"/>
 <path d="M32 267H1088" class="rule"/>
 <text x="45" y="297" class="label focus">YARD INSPECT</text>
-<text x="449" y="297" class="value" text-anchor="middle">Out of scope</text>
-<text x="704" y="297" class="value" text-anchor="middle">Out of scope</text>
+<text x="449" y="297" class="value out-of-scope" text-anchor="middle">Out of scope</text>
+<text x="704" y="297" class="value out-of-scope" text-anchor="middle">Out of scope</text>
 <text x="959" y="297" class="value typed" text-anchor="middle">Typed task</text>
 <path d="M32 312H1088" class="rule"/>
 <text x="32" y="345" class="evidence">The two INSPECT references carry different scopes.</text>

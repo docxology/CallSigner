@@ -1,6 +1,6 @@
 # Information in the code and in the selected registry `(INFO)` {#information-representation-and-side-information}
 
-A CallSigner value occupies 128 bits. The uncertainty of its source, the chance of an equality among sampled values, the length of the displayed envelope, and the effort needed to predict a keyed output are separate measurements. Shannon entropy describes uncertainty, Rényi entropy of order two describes equality between independent draws, and min-entropy describes the best single guess [@shannon1948; @renyi1961; @smith2009].
+A CallSigner value occupies 128 bits. Here we ask how much space it takes to encode, how likely independently drawn values are to coincide, and what a recipient can infer from a lookup. The analyses use different observations and distributions. Shannon entropy describes uncertainty, Rényi entropy of order two governs equality between independent draws, and min-entropy describes the best single guess. [@shannon1948; @renyi1961; @smith2009]
 
 ## Code capacity and visible context `(CAPACITY/woej)` {#counting-canonical-envelopes}
 
@@ -46,7 +46,7 @@ $$
 H(Q\mid V,C)=0.
 $$ {#eq:checksum-conditional-entropy}
 
-Exactly one of the $32^6$ suffixes passes for a fixed valid body. Thus $2^{-30}$ is the acceptance probability for a uniform independent suffix guess on that body. A deliberate editor can compute the accepted suffix from the modified body. A real transcription model has to specify which bytes or symbols change and how those changes are correlated [@bech32m].
+Exactly one of the $32^6$ suffixes passes for a fixed valid body. Thus $2^{-30}$ is the acceptance probability for a uniform independent suffix guess on that body. The checksum is publicly computable. Any claim about accidental transcription errors also needs a model of which symbols change and how those changes are correlated. [@bech32m]
 
 ::: {.proposition #prop:envelope-metadata-information title="Visible context carries its own information"}
 Let $X$ be the identity, record property, or other finite variable being inferred. Let $Z$ be any side information already available to an observer. The context $C=(N,E,s)$ may depend on $X$ or $Z$. For canonical envelope $Y$,
@@ -136,7 +136,7 @@ After $i$ distinct admitted raw values in a scope, exactly $i+2$ raw values are 
 : Collision budget for two allocations of the same derivation count. The pair terms count only within-scope pairs and the reserve term counts every queried frame. These are the ideal terms in [@eq:scope-collision-budget]. The computational term depends on the derivation resources and key assumptions. {#tbl:scope-collision-budget}
 
 ::: {.corollary #cor:blind-registry-hit title="Independent random lookup and a fixed roster"}
-Fix an admitted registry with $m$ distinct scoped bindings. For one independently uniform admitted value at that scope, the probability of finding a binding is
+Fix an admitted registry with $m$ distinct scoped bindings. Draw one value independently and uniformly from the admitted value space at that scope. The probability of finding a binding is
 
 $$
 \Pr(\text{binding})=\frac{m}{M-2}.
@@ -182,7 +182,9 @@ A fixed graph $G$ contributes the relation content when it contains that UUID. A
 
 ## Disclosure from lookup outcomes `(LEAK/whyt)` {#measuring-the-disclosure-of-a-lookup-report}
 
-An observation model says which artifact or field reaches the recipient. The returned status, an exposed UUID, a full graph, and a copied envelope are different observations. An identity prior describes which records the recipient considers probable before receiving the observation. Shannon entropy measures mean uncertainty. Average conditional min-entropy gives the optimal probability of one correct guess [@smith2009; @dodis2008]. When the recipient wants a property such as the record kind, take that property as the quantity to infer. Gain functions generalize this distinction to decisions with graded consequences [@alvim2012].
+The observation model specifies exactly which artifact or field reaches the recipient. A status flag, returned UUID, full graph, and copied envelope define different observations. An identity prior weights the candidate records before the recipient receives the observation. Shannon entropy measures uncertainty. Average conditional min-entropy is the negative logarithm of the optimal one-guess probability. [@smith2009; @dodis2008]
+
+For a question about a property such as record kind, use the joint distribution of that property and the report. If several UUIDs with the same kind give different reports, the report retains uncertainty after conditioning on kind. The disclosure calculation must include that conditional uncertainty. Gain functions extend the analysis to decisions with graded consequences. [@alvim2012]
 
 ::: {.definition #def:report-observation title="One-guess probability after a report"}
 For finite variables $X$ and $W$, write $P_{\mathrm{guess}}(X\mid W)=\sum_w\max_x\Pr(X=x,W=w)$. This is the probability of a correct single guess when the guess can depend on $w$. The corresponding average conditional min-entropy in bits is $-\log_2 P_{\mathrm{guess}}(X\mid W)$. Taking $W$ constant gives the prior one-guess probability $\max_x\Pr(X=x)$.

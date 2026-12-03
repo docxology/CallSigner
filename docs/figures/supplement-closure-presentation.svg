@@ -1,13 +1,13 @@
-<!-- Presentation PNG SHA-256 324d0d312b9beefae95786501c6449e6f734b8aed44df6912bb891eb6d98b9ec -->
+<!-- Presentation PNG SHA-256 8f17826898db884445078651d215f9a8bc4f3a51dc7883ce6ecae57cfe97cf7b -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="471" viewBox="0 0 1120 471"
      role="img" aria-labelledby="title desc">
 <title id="title">Field dependency closure</title>
-<desc id="desc">2026-11-17 12:00 UTC. Columns in order are FULL, FIELD PAIRED. HARBOR reads Typed, Typed. INSPECT reads Typed, Typed. CHECKLIST reads Typed, Typed. FIELD reads Typed, Typed. PUBLISH reads Typed, Absent. The Field pair keeps INSPECT and both dependency targets. Canonical PNG SHA-256 ebb2f5e1c45c6cfa1696a710d1bfa455ae7b925bbc50fae95262baf11a5a4a55. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-17 12:00 UTC. The selected views, in column order, are FULL (harbor/7), 5 of 5 rows typed; FIELD PAIRED (harbor/7), 4 of 5 rows typed. HARBOR reads Typed project, Typed project. INSPECT reads Typed task, Typed task. CHECKLIST reads Typed document, Typed document. FIELD reads Typed entity, Typed entity. PUBLISH reads Typed task, Absent. The Field pair keeps INSPECT and both dependency targets. Canonical PNG SHA-256 ebb2f5e1c45c6cfa1696a710d1bfa455ae7b925bbc50fae95262baf11a5a4a55. This figure is a separate presentation.</desc>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 .title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
 .detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}
+.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
 .evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
 .rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
 </style>
@@ -40,7 +40,7 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
 <path d="M32 312H1088" class="rule"/>
 <text x="45" y="342" class="label focus">PUBLISH</text>
 <text x="513" y="342" class="value typed" text-anchor="middle">Typed task</text>
-<text x="896" y="342" class="value" text-anchor="middle">Absent</text>
+<text x="896" y="342" class="value absent" text-anchor="middle">Absent</text>
 <path d="M32 357H1088" class="rule"/>
 <text x="32" y="390" class="evidence">The Field pair keeps INSPECT and both dependency targets.</text>
 <text x="32" y="429" class="digest">Canonical PNG SHA-256 begins ebb2f5e1c45c6cfa</text>
