@@ -54,11 +54,22 @@ The figure SVGs refer to system fonts, primarily
 with system fallbacks. Rasterized figure lettering uses the rasterizer's
 installed fonts. The Python distributions contain no font files. Rendered
 PDF and HTML editions use the separately pinned `docxology/template`
-toolchain and its rendering inputs. The offline HTML edition also
-carries files from MathJax 4.0.0 and the MathJax New Computer Modern font
-package 4.0.0. Those inputs retain their own terms. See the
-[manuscript build guide](docs/manuscript-build.md) for their source and
-the export verification boundary.
+toolchain and its rendering inputs.
+
+The offline HTML carries MathJax 4.0.0 and the MathJax New Computer Modern
+font package 4.0.0. Both package manifests declare Apache-2.0, and the
+MathJax export includes its license text. The exported New Computer Modern
+WOFF2 fonts also carry copyright and license notices in their OpenType name
+tables. They identify Antonis Tsolomitis and the GUST Font License. Preserve
+those notices and the applicable font license when distributing the web
+edition. [Pinned MathJax NewCM metadata](https://registry.npmjs.org/@mathjax%2Fmathjax-newcm-font/4.0.0) ·
+[GUST Font License](https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt) ·
+[New Computer Modern on CTAN](https://ctan.org/pkg/newcomputermodern)
+
+The template's bundled web font loader includes Liberation fonts and
+LZMA-JS. Their SIL Open Font License and MIT notices are included in the
+loader. The [manuscript build guide](docs/manuscript-build.md) describes
+the pinned inputs and the export verification boundary.
 
 First-party CallSigner code and documentation are available under the
 [MIT License](LICENSE). Third-party materials retain their own terms.

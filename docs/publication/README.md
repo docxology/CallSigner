@@ -29,8 +29,9 @@ rendering provenance together so readers can identify the artifact cited.
 4. Assemble the review files. Include the PDF, complete offline HTML if
    approved, selected supplementary material, and a SHA-256 manifest. Keep
    host paths, raw logs, local environments, and private attestations in the
-   review workspace. Review third-party asset and font terms before including
-   redistributable web assets.
+   review workspace. If the offline HTML is included, retain its bundled
+   notices and include the applicable terms for the exported New Computer
+   Modern fonts. [Rendered asset notices](../../THIRD_PARTY_NOTICES.md#fonts-and-rendered-editions)
 
 ## Publish the approved edition
 
@@ -38,7 +39,10 @@ rendering provenance together so readers can identify the artifact cited.
    the creator, title, version, access, and rights on the exact deposited
    files. The draft specifies MIT for CallSigner first-party material.
    Preserve attribution and terms for any redistributed third-party
-   material. Set the actual publication date in Zenodo at deposit.
+   material. If the deposit contains separately licensed components, record
+   their licenses in Zenodo alongside the first-party license. Set the actual
+   publication date in Zenodo at deposit.
+   [Zenodo license metadata](https://help.zenodo.org/docs/deposit/describe-records/licenses/) ·
    [Zenodo deposit metadata](https://developers.zenodo.org/#representation)
 2. If the edition should carry its DOI, reserve the **version DOI** in the
    approved Zenodo draft. Enter the bare value in `publication.doi` in
