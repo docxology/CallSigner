@@ -1,13 +1,13 @@
 # CallSigner manuscript figure sources
 
-The SVGs are editable vector figures with titles and text alternatives. They use black, white, and gray with red for emphasis. Direct labels, distinct shapes, and outlines carry the comparisons in grayscale. The manuscript uses local PNG editions so that the PDF and offline HTML consume the same images. The manuscript captions give the PNGs their text alternatives and the surrounding prose gives the detailed interpretation.
+The SVGs are editable vector figures with titles and text alternatives. Most technical figures use grayscale with red for emphasis. The cover uses navy and ivory, the issuer and reader diagram uses teal, the comparison matrix uses cobalt, and the Harbor citation ledger uses ochre. Direct labels, arrows, and rules preserve their reading order and comparisons in grayscale. The manuscript uses local PNG editions for identical artwork in the PDF and offline HTML. Captions provide text alternatives, and the surrounding prose gives the detailed interpretation.
 
 | Figure | Source and scope |
 | --- | --- |
-| Cover | A Python package overview with an exact code-to-heading example, the offline lookup steps, and the application's responsibility for trust. The example comes from the checked LEAK heading fixture. |
-| Graphical abstract | The issuer derives and shares an envelope. The reader decodes it and can add a pinned registry or graph to resolve it. The keyed derivation verdict and application identity checks have their own labels. |
-| Portfolio comparison and export | A table shows the four lookup outcomes and what each returns. A checked LEAK replay row varies the selected files. The export strip explains how to verify the canonical JSON and PNG together. |
-| Harbor worked example | A pinned INSPECT lookup shows the selected task and its directed links. A separate citation audit compares the two exact revision digests, the section endpoints, and the matching quotation. |
+| Cover | A code-to-heading specimen leads into the three offline lookup stages and the application's responsibility for trust. The example comes from the checked LEAK heading fixture. |
+| Graphical abstract | The envelope connects the issuer's derivation and the reader's lookup stages. The keyed derivation verdict and application identity checks have their own labels. |
+| Portfolio comparison and export | A ruled table links each lookup outcome to the data it returns. A checked LEAK row compares three file selections, followed by verification of the JSON and PNG pair. |
+| Harbor worked example | A pinned INSPECT lookup shows the selected task and its directed links. A pull quote and document ledger locate the exact cited text and identify both revisions. |
 | Assurance paths | The implemented boundaries between keyed verification, snapshot lookup, and authentication. |
 | Byte layout | The framing and length fields of the HMAC input. |
 | Reversible surfaces | The canonical payload groupings and padding of the fixed 128-bit value. An outline identifies the first Proquint word and the padding has its own label. |

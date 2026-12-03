@@ -1,41 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-labelledby="title description">
 <title id="title">CallSigner. A Python package for offline record lookup.</title>
-<desc id="description">CallSigner is a Python package. It creates a short code for a record and uses selected local files to resolve the code offline. The sample cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7 resolves to the manuscript heading Disclosure from lookup outcomes. A decoder checks the public checksum and yields the scope and value. A pinned registry can resolve a UUID and callsign, and a pinned graph supplies a typed record and links. Users can compare these outcomes and verify the exported files. The application chooses trusted file digests and handles publisher signatures and live authentication.</desc>
-<rect x="0" y="0" width="1120" height="870" rx="0" fill="#ffffff" stroke="none"/>
-<path d="M44 32H122" stroke="#a12427" stroke-width="5"/>
-<text x="42" y="109" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="76" font-weight="750">CallSigner</text>
-<text id="cover-package-purpose" x="44" y="158" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="37" font-weight="750">A Python package for offline record lookup</text>
-<text x="44" y="197" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="500">Give a record a reference code you can share.</text>
-<rect x="44" y="226" width="1032" height="180" rx="8" fill="#282828" stroke="none"/>
-<text x="65" y="258" fill="#ffaaa4" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">WORKED EXAMPLE  /  MANUSCRIPT HEADING</text>
-<text x="65" y="297" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="740">Input code</text>
-<text id="cover-example-envelope" x="298" y="297" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
-<path d="M65 316H1055" stroke="#747474" stroke-width="2"/>
-<text x="65" y="353" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="740">Output heading</text>
-<text id="cover-example-title" x="298" y="353" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Disclosure from lookup outcomes</text>
-<text x="298" y="382" fill="#e6e6e6" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">From a pinned local registry and graph.</text>
-<text x="44" y="446" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Issue the code</text>
-<text id="cover-derive" x="44" y="481" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Derive a scoped value</text>
-<text x="365" y="481" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Use a secret seed, the record UUID, and its scope.</text>
-<text x="44" y="529" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Read the code offline</text>
-<rect x="44" y="548" width="334" height="119" rx="8" fill="#f5f5f5" stroke="#d0d0d0"/>
-<text id="cover-decode" x="59" y="583" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Decode</text>
-<text x="59" y="613" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Read the value and scope.</text>
-<text x="59" y="641" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Check the public checksum.</text>
-<rect x="393" y="548" width="334" height="119" rx="8" fill="#f5f5f5" stroke="#d0d0d0"/>
-<text id="cover-expand" x="408" y="583" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Expand</text>
-<text x="408" y="613" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Use a pinned registry.</text>
-<text x="408" y="641" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a UUID and callsign.</text>
-<rect x="742" y="548" width="334" height="119" rx="8" fill="#f5f5f5" stroke="#d0d0d0"/>
-<text id="cover-resolve" x="757" y="583" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="750">Resolve</text>
-<text x="757" y="613" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Add a pinned graph.</text>
-<text x="757" y="641" fill="#505050" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a typed record and links.</text>
-<text id="cover-export" x="44" y="704" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Export</text>
-<text x="144" y="704" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Compare selected views.</text>
-<text id="cover-verify-export" x="591" y="704" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Verify export</text>
-<text x="779" y="704" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Check exact file bytes.</text>
-<rect x="44" y="731" width="1032" height="115" rx="8" fill="#f9ecec" stroke="none"/>
-<text x="62" y="765" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Trust belongs to the application</text>
-<text id="cover-application" x="62" y="799" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
-<text x="62" y="829" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Publisher signatures and live authentication are separate checks.</text>
+<desc id="description">CallSigner is a Python package. It creates a reference code for a record and uses selected local files to resolve the code offline. The sample cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7 resolves to the manuscript heading Disclosure from lookup outcomes. A decoder checks the public checksum and yields the scope and value. A pinned registry can return a UUID and callsign, and a pinned graph supplies a typed record and links. Users can compare these outcomes and verify the exported files. The application chooses trusted file digests and handles publisher signatures and live authentication.</desc>
+<rect x="0" y="0" width="1120" height="870" fill="#f8f4ea" stroke="none"/>
+<rect x="0" y="0" width="1120" height="467" fill="#172639" stroke="none"/>
+<path d="M56 46H153" stroke="#f2cb82" stroke-width="5"/>
+<text x="50" y="151" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="104" font-weight="750">CallSigner</text>
+<text id="cover-package-purpose" x="57" y="209" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="750">A Python package for offline record lookup</text>
+<text x="57" y="249" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="500">Give a record a reference code you can share.</text>
+<path d="M57 274H1063" stroke="#8795a8" stroke-width="2"/>
+<text x="57" y="307" fill="#f2cb82" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">INPUT CODE  /  MANUSCRIPT EXAMPLE</text>
+<text id="cover-example-envelope" x="57" y="343" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="27" font-weight="500">cs1:manuscript:1:b:whytob9idbxp7fewzh57hohmay:zchqv7</text>
+<path d="M65 363V433m-7 -11 7 11 7-11" fill="none" stroke="#f2cb82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="382" fill="#f2cb82" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">OUTPUT HEADING  /  FROM PINNED LOCAL FILES</text>
+<text id="cover-example-title" x="94" y="431" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="42" font-weight="750">Disclosure from lookup outcomes</text>
+<text x="57" y="516" fill="#172639" font-family="DejaVu Serif, serif" font-size="33" font-weight="750">From code to record, offline</text>
+<text id="cover-decode" x="57" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Decode</text>
+<text x="57" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Read the value and scope.</text>
+<text x="57" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Check the public checksum.</text>
+<text id="cover-expand" x="402" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Expand</text>
+<text x="402" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Use a pinned registry.</text>
+<text x="402" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a UUID and callsign.</text>
+<text id="cover-resolve" x="756" y="568" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="750">Resolve</text>
+<text x="756" y="597" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Add a pinned graph.</text>
+<text x="756" y="624" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Get a typed record and links.</text>
+<path d="M318 559H372m-9 -6 9 6-9 6" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M663 559H723m-9 -6 9 6-9 6" fill="none" stroke="#77531b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M57 649H1063" stroke="#b09578" stroke-width="2"/>
+<text id="cover-derive" x="57" y="683" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="750">Derive a scoped value</text>
+<text x="381" y="683" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">Issue the code from a secret seed, the record UUID, and its scope.</text>
+<text id="cover-export" x="57" y="722" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Export</text>
+<text x="154" y="722" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Compare selected views.</text>
+<text id="cover-verify-export" x="578" y="722" fill="#77531b" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Verify export</text>
+<text x="766" y="722" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Check exact file bytes.</text>
+<path d="M57 745H1063" stroke="#b09578" stroke-width="2"/>
+<text x="57" y="778" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Trust belongs to the application</text>
+<text id="cover-application" x="57" y="810" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Your application enrolls records, chooses trusted pins, and controls access.</text>
+<text x="57" y="838" fill="#252b33" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Publisher signatures and live authentication are separate checks.</text>
 </svg>

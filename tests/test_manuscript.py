@@ -17,6 +17,8 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+OPENING_ARTWORK = {"cover", "graphical-abstract", "graphical-verification", "graphical-case"}
+SVG_NS = "{http://www.w3.org/2000/svg}"
 SPEC = importlib.util.spec_from_file_location("callsigner_manuscript_build", ROOT / "scripts/render_manuscript.py")
 assert SPEC is not None and SPEC.loader is not None
 RENDER = importlib.util.module_from_spec(SPEC)
@@ -37,6 +39,8 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     metadata = json.loads((ROOT / "manuscript/config.yaml").read_bytes())
     assert metadata["paper"]["title"] == "CallSigner for Portable Identity and Pinned Record Lookup"
     for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
+        if diagram.stem in OPENING_ARTWORK:
+            continue  # The cover and narrative plates have individual palettes.
         for digits in re.findall(r"(?<![\w-])#([0-9a-fA-F]{6})(?![\w-])", diagram.read_text()):
             red, green, blue = (int(digits[index:index + 2], 16) for index in (0, 2, 4))
             assert red == green == blue or (red > green and abs(green - blue) <= 16), (diagram.name, digits)
@@ -60,6 +64,22 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     )
     assert int(result["numbering"]["labels"]["fig:graphical-case"]["number"]) > 2
     assert RENDER.WEB_OPENING_IDS == ("paper-cover", "paper-frontmatter-1", "paper-frontmatter-2", "TOC")
+
+
+def test_opening_artwork_has_local_labeled_svg_sources() -> None:
+    for name in sorted(OPENING_ARTWORK):
+        svg = ET.parse(ROOT / "docs/figures" / f"{name}.svg").getroot()
+        assert svg.attrib["role"] == "img"
+        title, description = (svg.find(SVG_NS + tag) for tag in ("title", "desc"))
+        assert title is not None and (title.text or "").strip()
+        assert description is not None and (description.text or "").strip()
+        assert svg.attrib["aria-labelledby"].split() == [title.attrib["id"], description.attrib["id"]]
+        ids = [element.attrib["id"] for element in svg.iter() if "id" in element.attrib]
+        assert len(ids) == len(set(ids)), name
+        for element in svg.iter():
+            for attr in ("href", "{http://www.w3.org/1999/xlink}href"):
+                if attr in element.attrib:
+                    assert element.attrib[attr].startswith("#") and element.attrib[attr][1:] in ids, name
 
 
 def test_capability_plates_and_later_case_show_correct_outputs() -> None:
