@@ -15,16 +15,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SVG = ROOT / "docs/figures/graphical-field-copy.svg"
 PNG = ROOT / "manuscript/figures/graphical-field-copy.png"
 # Rasterized at 2x with librsvg 2.60.0 and DejaVu 2.37.
-PNG_SHA256 = "fd71c9760263cf533c9640ad8c0e64c9ed487fd422931798e98e9899ab7f423f"
+PNG_SHA256 = "0d2cb6a66667d71077fd99a9247d73e8b50e1bb7552aa3ad3f00b3915df01087"
 
-INK = "#322635"
-MUTED = "#5a4b59"
-PLUM = "#673453"
-PLUM_DARK = "#49253f"
-RULE = "#d3c0cf"
-PAPER = "#fcf9f7"
-PINK = "#f3e7ee"
+INK = "#172639"
+MUTED = "#485260"
+TEAL = "#155c56"
+RULE = "#a6b8b5"
+PAPER = "#f8f4ea"
+TEAL_PAPER = "#e6f3ef"
 WHITE = "#ffffff"
+ABSENCE = "#8c2231"
 
 
 def read_fixture(path: str) -> dict:
@@ -40,16 +40,16 @@ def text(x: int, y: int, value: str, *, size: int = 22, color: str = INK,
 
 def panel(x: int, y: int, width: int, height: int, fill: str, stroke: str = "none") -> str:
     return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
-            f'rx="12" fill="{fill}" stroke="{stroke}"/>')
+            f'fill="{fill}" stroke="{stroke}"/>')
 
 
 def connector(id_: str, source: str, relation: str, target: str, path: str,
               x: int, y: int, verb: str) -> str:
     return "\n".join([
         f'<g id="{id_}" data-from="{source}" data-to="{target}" data-relation="{relation}">',
-        f'<path d="{path}" fill="none" stroke="{PLUM}" stroke-width="3" '
+        f'<path d="{path}" fill="none" stroke="{TEAL}" stroke-width="3" '
         'stroke-linejoin="round" marker-end="url(#edge-arrow)"/>',
-        text(x, y, verb, size=18, color=PLUM_DARK, weight=700),
+        text(x, y, verb, size=18, color=TEAL, weight=700),
         '</g>',
     ])
 
@@ -112,28 +112,28 @@ def field_copy_svg() -> str:
         f'<desc id="description">{escape(description)}</desc>',
         '<defs><marker id="edge-arrow" markerUnits="userSpaceOnUse" markerWidth="12" '
         'markerHeight="12" refX="12" refY="6" orient="auto" viewBox="0 0 12 12">'
-        f'<path d="M0 0L12 6L0 12Z" fill="{PLUM}"/></marker></defs>',
+        f'<path d="M0 0L12 6L0 12Z" fill="{TEAL}"/></marker></defs>',
         f'<rect width="1120" height="700" fill="{PAPER}"/>',
-        text(48, 74, title, size=43, weight=700, id_="field-copy-title"),
+        text(48, 74, title, size=49, weight=750, id_="field-copy-title"),
         text(48, 113, "Keep the inspection task, its checklist, and the assigned team.",
              size=23, color=MUTED),
         panel(48, 140, 482, 82, WHITE, RULE),
-        panel(590, 140, 482, 82, PINK),
+        panel(590, 140, 482, 82, TEAL_PAPER),
         text(68, 172, "Full project", size=23, weight=700),
         text(68, 202, f"{len(named)} records", size=21, id_="full-record-count"),
         text(224, 202, f"{full_entries} registry entries", size=21, color=MUTED,
              id_="full-binding-count"),
-        '<path d="M545 180H574" fill="none" stroke="#673453" stroke-width="3" '
+        f'<path d="M545 180H574" fill="none" stroke="{TEAL}" stroke-width="3" '
         'marker-end="url(#edge-arrow)"/>',
         text(610, 172, "Field paired copy", size=23, weight=700, id_="field-copy-variant"),
         text(610, 202, f"{len(kept)} records", size=21, id_="field-record-count"),
         text(766, 202, f"{field_entries} registry entries", size=21, color=MUTED,
              id_="field-binding-count"),
         panel(48, 246, 704, 371, WHITE, RULE),
-        text(68, 278, f"PROJECT  /  {owner}", size=16, color=PLUM, weight=700),
+        text(68, 278, f"PROJECT  /  {owner}", size=18, color=TEAL, weight=700),
         text(68, 306, named[owner]["title"], size=25, weight=700, id_="node-harbor"),
-        panel(68, 329, 282, 76, PLUM_DARK),
-        text(86, 357, "START HERE  /  INSPECT", size=15, color="#f8dbe9", weight=700),
+        panel(68, 329, 282, 76, TEAL),
+        text(86, 357, "START HERE  /  INSPECT", size=17, color=TEAL_PAPER, weight=700),
         text(86, 385, named["INSPECT"]["title"], size=22, color=WHITE, weight=700,
              id_="node-inspect"),
         connector("edge-inspect-checklist", "INSPECT", "uses", "CHECKLIST",
@@ -142,19 +142,19 @@ def field_copy_svg() -> str:
                   "M350 368H611V495", 403, 352, "assigned to"),
         connector("edge-checklist-field", "CHECKLIST", "authored-by", "FIELD",
                   "M350 551H490", 367, 532, "credits"),
-        panel(68, 500, 282, 79, PINK),
-        text(86, 529, "DOCUMENT  /  CHECKLIST", size=15, color=PLUM, weight=700),
+        panel(68, 500, 282, 79, TEAL_PAPER),
+        text(86, 529, "DOCUMENT  /  CHECKLIST", size=17, color=TEAL, weight=700),
         text(86, 559, named["CHECKLIST"]["title"], size=25, weight=700, id_="node-checklist"),
-        panel(496, 500, 233, 79, PINK),
-        text(514, 529, "TEAM  /  FIELD", size=15, color=PLUM, weight=700),
+        panel(496, 500, 233, 79, TEAL_PAPER),
+        text(514, 529, "TEAM  /  FIELD", size=17, color=TEAL, weight=700),
         text(514, 559, named["FIELD"]["title"], size=25, weight=700, id_="node-field"),
-        panel(775, 246, 297, 371, "#f6f0ec"),
-        text(797, 283, "Left out of this copy", size=22, weight=700),
+        panel(775, 246, 297, 371, PAPER, RULE),
+        text(797, 283, "Left out of this copy", size=22, color=ABSENCE, weight=700),
     ]
     for code, y in zip(omitted_order, (325, 418, 511), strict=True):
         parts.extend([
             f'<path d="M797 {y}H1049" stroke="{RULE}"/>',
-            text(797, y + 27, code, size=15, color=PLUM, weight=700),
+            text(797, y + 27, code, size=17, color=ABSENCE, weight=700),
             text(797, y + 55, named[code]["title"], size=18, weight=700,
                  id_=f"excluded-{code.lower()}"),
         ])

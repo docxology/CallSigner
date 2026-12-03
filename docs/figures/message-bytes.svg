@@ -1,100 +1,110 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="525" viewBox="0 0 1120 525" role="img" aria-labelledby="title desc">
-<title id="title">The length byte locates the next fields</title>
-<desc id="desc">The schematic shows the byte concatenation for version 1 HMAC. The 21-byte domain starts at zero. The one-byte namespace length at offset 21 locates the namespace at offset 22, the four unsigned big-endian epoch bytes at 22 plus n, and the sixteen RFC network-order UUID bytes at 26 plus n. The total is 42 plus n bytes. The exact domain below reads CallSigner, NUL, M0 with digit zero, NUL, derive, NUL. The secret seed is the HMAC key.</desc>
-<rect x="0.00" y="0.00" width="1120.00" height="525.00" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36.00" y="55.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="39" font-weight="700" fill="#282828">The length byte locates the next fields</text>
-<text x="36.00" y="92.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#555555">Version 1 HMAC message · Fields in byte order, shown schematically</text>
-<text x="36.00" y="130.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">Zero-based byte boundaries · Final endpoint is exclusive</text>
-<text x="36.00" y="166.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="400" fill="#555555">0</text>
-<rect x="36.00" y="181.00" width="252.00" height="103.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<path d="M36 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="162.00" y="216.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#282828">Domain</text>
-<text x="162.00" y="247.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">21 bytes</text>
-<text x="162.00" y="271.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#282828">Fixed domain</text>
-<text x="288.00" y="166.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="700" fill="#a12427">21</text>
-<rect x="288.00" y="181.00" width="166.00" height="103.00" rx="0" fill="#a12427" stroke="#d4d4d4"/>
-<path d="M288 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="371.00" y="216.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#ffffff">Length</text>
-<text x="371.00" y="247.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#ffffff">1 byte</text>
-<text x="371.00" y="271.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#ffffff">Unsigned n</text>
-<text x="454.00" y="166.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="400" fill="#555555">22</text>
-<rect x="454.00" y="181.00" width="205.00" height="103.00" rx="0" fill="#f9ecec" stroke="#d4d4d4"/>
-<path d="M454 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="556.50" y="216.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#282828">Namespace</text>
-<text x="556.50" y="247.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">n bytes</text>
-<text x="556.50" y="271.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#282828">ASCII · 1–32</text>
-<text x="659.00" y="166.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="400" fill="#555555">22+n</text>
-<rect x="659.00" y="181.00" width="192.00" height="103.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<path d="M659 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="755.00" y="216.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#282828">Epoch</text>
-<text x="755.00" y="247.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">4 bytes</text>
-<text x="755.00" y="271.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#282828">uint32 big-endian</text>
-<text x="851.00" y="166.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="400" fill="#555555">26+n</text>
-<rect x="851.00" y="181.00" width="233.00" height="103.00" rx="0" fill="#ededed" stroke="#d4d4d4"/>
-<path d="M851 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="967.50" y="216.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#282828">UUIDv7</text>
-<text x="967.50" y="247.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" fill="#282828">16 bytes</text>
-<text x="967.50" y="271.00" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#282828">Network byte order</text>
-<path d="M1084 172v9" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1084.00" y="166.00" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="400" fill="#555555">42+n</text>
-<text x="36.00" y="330.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="27" font-weight="700" fill="#282828">The 21 fixed domain bytes</text>
-<text x="1084.00" y="330.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">Hexadecimal · one cell per byte</text>
-<rect x="36.00" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="60.95" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">43</text>
-<rect x="85.90" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="110.86" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">61</text>
-<rect x="135.81" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="160.76" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">6c</text>
-<rect x="185.71" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="210.67" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">6c</text>
-<rect x="235.62" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="260.57" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">53</text>
-<rect x="285.52" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="310.48" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">69</text>
-<rect x="335.43" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="360.38" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">67</text>
-<rect x="385.33" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="410.29" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">6e</text>
-<rect x="435.24" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="460.19" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">65</text>
-<rect x="485.14" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="510.10" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">72</text>
-<rect x="535.05" y="350.00" width="49.90" height="43.00" rx="0" fill="#f9ecec" stroke="#d4d4d4"/>
-<text x="560.00" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#a12427">00</text>
-<rect x="584.95" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="609.90" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">4d</text>
-<rect x="634.86" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="659.81" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">30</text>
-<rect x="684.76" y="350.00" width="49.90" height="43.00" rx="0" fill="#f9ecec" stroke="#d4d4d4"/>
-<text x="709.71" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#a12427">00</text>
-<rect x="734.67" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="759.62" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">64</text>
-<rect x="784.57" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="809.52" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">65</text>
-<rect x="834.48" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="859.43" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">72</text>
-<rect x="884.38" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="909.33" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">69</text>
-<rect x="934.29" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="959.24" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">76</text>
-<rect x="984.19" y="350.00" width="49.90" height="43.00" rx="0" fill="#f4f4f4" stroke="#d4d4d4"/>
-<text x="1009.14" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#282828">65</text>
-<rect x="1034.10" y="350.00" width="49.90" height="43.00" rx="0" fill="#f9ecec" stroke="#d4d4d4"/>
-<text x="1059.05" y="379.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="23" font-weight="700" fill="#a12427">00</text>
-<path d="M40.00 400v4H531.05v-4" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="285.52" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#555555">CallSigner</text>
-<path d="M539.05 400v4H580.95v-4" fill="none" stroke="#a12427" stroke-width="1"/>
-<text x="560.00" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#a12427">NUL</text>
-<path d="M588.95 400v4H680.76v-4" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="634.86" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#555555">M0</text>
-<path d="M688.76 400v4H730.67v-4" fill="none" stroke="#a12427" stroke-width="1"/>
-<text x="709.71" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#a12427">NUL</text>
-<path d="M738.67 400v4H1030.10v-4" fill="none" stroke="#555555" stroke-width="1"/>
-<text x="884.38" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#555555">derive</text>
-<path d="M1038.10 400v4H1080.00v-4" fill="none" stroke="#a12427" stroke-width="1"/>
-<text x="1059.05" y="432.00" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="400" fill="#a12427">NUL</text>
-<path d="M36 461H1084" fill="none" stroke="#d4d4d4" stroke-width="2"/>
-<text x="36.00" y="500.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">Message length</text>
-<text x="282.00" y="500.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="400" fill="#282828">42 + n bytes · 43–74 bytes</text>
-<text x="1084.00" y="500.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">The 32-byte seed is the HMAC key.</text>
+  <title id="title">The length byte locates the next fields</title>
+  <desc id="desc">The framed HMAC message includes the 21-byte domain, one unsigned namespace-length byte, n ASCII namespace bytes, a four-byte big-endian epoch, and a 16-byte network-order UUIDv7. The hexadecimal strip shows the exact fixed domain. Message length is 42 plus n bytes, from 43 to 74. The separate 32-byte seed is the HMAC key.</desc>
+  <defs>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155c56"/></marker>
+    <marker id="slate-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#485260"/></marker>
+    <marker id="white-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffffff"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8c2231"/></marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f7e9eb"/><path d="M0 0v8" stroke="#8c2231" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="525" rx="0" fill="#f8f4ea" stroke="none" stroke-width="1"/>
+  <g font-family="DejaVu Sans, sans-serif">
+  <text x="40" y="61" fill="#172639" font-size="39" font-weight="700" text-anchor="start">The length byte locates the next fields</text>
+  <text x="40" y="99" fill="#485260" font-size="22" font-weight="400" text-anchor="start">Version 1 HMAC message in byte order. Field widths below are schematic.</text>
+  <text x="40" y="136" fill="#155c56" font-size="17" font-weight="700" text-anchor="start">ZERO-BASED BYTE BOUNDARIES</text>
+  <text x="1080" y="136" fill="#485260" font-size="19" font-weight="400" text-anchor="end">Final endpoint is exclusive</text>
+  <path d="M40 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">0</text>
+  <rect x="40" y="188" width="205" height="107" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.2"/>
+  <text x="142" y="223" fill="#172639" font-size="25" font-weight="700" text-anchor="middle">Domain</text>
+  <text x="142" y="251" fill="#155c56" font-size="21" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">21 bytes</text>
+  <text x="142" y="278" fill="#485260" font-size="17" font-weight="400" text-anchor="middle">Fixed operation label</text>
+  <path d="M245 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="245" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">21</text>
+  <rect x="245" y="188" width="160" height="107" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1.2"/>
+  <text x="325" y="223" fill="#172639" font-size="25" font-weight="700" text-anchor="middle">Length</text>
+  <text x="325" y="251" fill="#155c56" font-size="21" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">1 byte</text>
+  <text x="325" y="278" fill="#485260" font-size="17" font-weight="400" text-anchor="middle">Unsigned n</text>
+  <path d="M405 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="405" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">22</text>
+  <rect x="405" y="188" width="231" height="107" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1.2"/>
+  <text x="520" y="223" fill="#172639" font-size="25" font-weight="700" text-anchor="middle">Namespace</text>
+  <text x="520" y="251" fill="#155c56" font-size="21" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">n bytes</text>
+  <text x="520" y="278" fill="#485260" font-size="17" font-weight="400" text-anchor="middle">ASCII, 1–32 bytes</text>
+  <path d="M636 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="636" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">22+n</text>
+  <rect x="636" y="188" width="179" height="107" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.2"/>
+  <text x="725" y="223" fill="#172639" font-size="25" font-weight="700" text-anchor="middle">Epoch</text>
+  <text x="725" y="251" fill="#155c56" font-size="21" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">4 bytes</text>
+  <text x="725" y="278" fill="#485260" font-size="17" font-weight="400" text-anchor="middle">Big-endian uint32</text>
+  <path d="M815 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="815" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">26+n</text>
+  <rect x="815" y="188" width="265" height="107" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.2"/>
+  <text x="947" y="223" fill="#172639" font-size="25" font-weight="700" text-anchor="middle">UUIDv7</text>
+  <text x="947" y="251" fill="#155c56" font-size="21" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">16 bytes</text>
+  <text x="947" y="278" fill="#485260" font-size="17" font-weight="400" text-anchor="middle">Network byte order</text>
+  <path d="M1080 163V187" fill="none" stroke="#155c56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1080" y="160" fill="#155c56" font-size="18" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, monospace">42+n</text>
+  <text x="40" y="340" fill="#172639" font-size="28" font-weight="700" text-anchor="start">The 21 fixed domain bytes</text>
+  <text x="1080" y="340" fill="#485260" font-size="19" font-weight="400" text-anchor="end">Hexadecimal, one cell per byte</text>
+  <rect x="40.0" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="63.262" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">43</text>
+  <rect x="89.524" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="112.786" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">61</text>
+  <rect x="139.048" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="162.31" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">6c</text>
+  <rect x="188.571" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="211.833" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">6c</text>
+  <rect x="238.095" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="261.357" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">53</text>
+  <rect x="287.619" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="310.881" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">69</text>
+  <rect x="337.143" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="360.405" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">67</text>
+  <rect x="386.667" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="409.929" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">6e</text>
+  <rect x="436.19" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="459.452" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">65</text>
+  <rect x="485.714" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="508.976" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">72</text>
+  <rect x="535.238" y="355" width="46.524" height="47" rx="3" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="558.5" y="386" fill="#155c56" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">00</text>
+  <rect x="584.762" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="608.024" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">4d</text>
+  <rect x="634.286" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="657.548" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">30</text>
+  <rect x="683.81" y="355" width="46.524" height="47" rx="3" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="707.071" y="386" fill="#155c56" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">00</text>
+  <rect x="733.333" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="756.595" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">64</text>
+  <rect x="782.857" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="806.119" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">65</text>
+  <rect x="832.381" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="855.643" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">72</text>
+  <rect x="881.905" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="905.167" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">69</text>
+  <rect x="931.429" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="954.69" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">76</text>
+  <rect x="980.952" y="355" width="46.524" height="47" rx="3" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="1004.214" y="386" fill="#172639" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">65</text>
+  <rect x="1030.476" y="355" width="46.524" height="47" rx="3" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="1053.738" y="386" fill="#155c56" font-size="22" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">00</text>
+  <path d="M42.0 413v6H531.238v-6" fill="none" stroke="#485260" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="286.619" y="444" fill="#485260" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">CallSigner</text>
+  <path d="M537.238 413v6H580.762v-6" fill="none" stroke="#155c56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="559.0" y="444" fill="#155c56" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">NUL</text>
+  <path d="M586.762 413v6H679.81v-6" fill="none" stroke="#485260" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="633.286" y="444" fill="#485260" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">M0</text>
+  <path d="M685.81 413v6H729.333v-6" fill="none" stroke="#155c56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="707.572" y="444" fill="#155c56" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">NUL</text>
+  <path d="M735.333 413v6H1026.476v-6" fill="none" stroke="#485260" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="880.905" y="444" fill="#485260" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">derive</text>
+  <path d="M1032.476 413v6H1076.0v-6" fill="none" stroke="#155c56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1054.238" y="444" fill="#155c56" font-size="18" font-weight="700" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">NUL</text>
+  <rect x="40" y="464" width="1040" height="46" rx="7" fill="#172639" stroke="none" stroke-width="1"/>
+  <text x="56" y="494" fill="#ffffff" font-size="21" font-weight="700" text-anchor="start">Message length</text>
+  <text x="267" y="494" fill="#ffffff" font-size="21" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">42 + n bytes   |   43–74 bytes</text>
+  <text x="1066" y="494" fill="#ffffff" font-size="19" font-weight="400" text-anchor="end">The 32-byte seed is the HMAC key.</text>
+  </g>
 </svg>

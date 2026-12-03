@@ -1,145 +1,158 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
-<title id="title">One bit stream, three reversible layouts</title>
-<desc id="desc">The horizontal positions align across rows from data bit 127 to bit zero. Proquint splits the stream into eight 16-bit words. An outline identifies the first word, which shows the four-, two-, four-, two-, and four-bit fields used in each word. Its seven hyphens are outside the bit map. Z-base-32 splits into twenty-six five-bit indices. The end of the final index is two required zero bits to the right of the shared data boundary. Emoji16-v1 splits each byte in high and low four-bit nibbles, with one code point per nibble. Envelope framing is separate.</desc>
-<rect x="0.00" y="0.00" width="1120.00" height="540.00" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36.00" y="55.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="39" font-weight="700" fill="#282828">One bit stream, three reversible layouts</text>
-<text x="36.00" y="92.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#555555">Every row reads the same 128 data bits, most significant first.</text>
-<text x="286.00" y="128.00" text-anchor="start" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">Bit 127</text>
-<text x="1030.96" y="128.00" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="20" font-weight="400" fill="#555555">Bit 0</text>
-<path d="M286 134V455 M1030.96 134V455" fill="none" stroke="#bcbcbc" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="36.00" y="181.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">v  Proquint</text>
-<text x="36.00" y="209.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">47 ASCII characters</text>
-<text x="286.00" y="228.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">8 × 16-bit words · Outlined word: CVCVC fields 4, 2, 4, 2, 4 bits</text>
-<text x="36.00" y="293.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">b  z-base-32</text>
-<text x="36.00" y="321.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">26 ASCII characters</text>
-<text x="286.00" y="340.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">26 groups × 5 bits · Final group starts with 3 data bits</text>
-<text x="36.00" y="405.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">e  emoji16-v1</text>
-<text x="36.00" y="433.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">32 code points</text>
-<text x="286.00" y="452.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">16 bytes × two 4-bit symbols · High nibble first</text>
-<rect x="286.00" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
-<rect x="309.28" y="152.00" width="11.64" height="44.00" rx="0" fill="#e8c7c8" stroke="#bdbdbd"/>
-<rect x="320.92" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
-<rect x="344.20" y="152.00" width="11.64" height="44.00" rx="0" fill="#e8c7c8" stroke="#bdbdbd"/>
-<rect x="355.84" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
-<rect x="286.00" y="152.00" width="93.12" height="44.00" rx="0" fill="none" stroke="#a12427" stroke-width="2.5"/>
-<rect x="379.12" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="402.40" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="414.04" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="437.32" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="448.96" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M379.12 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="472.24" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="495.52" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="507.16" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="530.44" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="542.08" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M472.24 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="565.36" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="588.64" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="600.28" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="623.56" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="635.20" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M565.36 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="658.48" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="681.76" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="693.40" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="716.68" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="728.32" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M658.48 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="751.60" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="774.88" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="786.52" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="809.80" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="821.44" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M751.60 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="844.72" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="868.00" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="879.64" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="902.92" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="914.56" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M844.72 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="937.84" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="961.12" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="972.76" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="996.04" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="1007.68" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M937.84 152v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="286.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="315.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="344.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="373.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="402.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="431.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="460.60" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="489.70" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="518.80" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="547.90" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="577.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="606.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="635.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="664.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="693.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="722.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="751.60" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="780.70" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="809.80" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="838.90" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="868.00" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="897.10" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="926.20" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="955.30" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="984.40" y="264.00" width="29.10" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="1013.50" y="264.00" width="29.10" height="44.00" rx="0" fill="#e6e6e6" stroke="#bdbdbd"/>
-<rect x="1030.96" y="264.00" width="11.64" height="44.00" rx="0" fill="#a12427" stroke="none"/>
-<path d="M1036.78 308v12l-12 12" fill="none" stroke="#a12427" stroke-width="2"/>
-<text x="1052.00" y="358.00" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#a12427">2 low zero bits</text>
-<rect x="286.00" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<rect x="309.28" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="332.56" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M332.56 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="355.84" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="379.12" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M379.12 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="402.40" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="425.68" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M425.68 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="448.96" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="472.24" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M472.24 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="495.52" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="518.80" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M518.80 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="542.08" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="565.36" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M565.36 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="588.64" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="611.92" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M611.92 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="635.20" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="658.48" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M658.48 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="681.76" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="705.04" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M705.04 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="728.32" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="751.60" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M751.60 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="774.88" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="798.16" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M798.16 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="821.44" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="844.72" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M844.72 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="868.00" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="891.28" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M891.28 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="914.56" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="937.84" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M937.84 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="961.12" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<rect x="984.40" y="376.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
-<path d="M984.40 376v44" fill="none" stroke="#555555" stroke-width="2"/>
-<rect x="1007.68" y="376.00" width="23.28" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
-<path d="M36 480H1084" fill="none" stroke="#d4d4d4" stroke-width="2"/>
-<text x="36.00" y="515.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">Proquint adds seven ASCII hyphens between words. They carry zero value bits.</text>
+  <title id="title">One value, three reversible surfaces</title>
+  <desc id="desc">The diagrams align from bit 127 to bit 0. The first outlined Proquint word shows how each of the eight words groups fields of 4, 2, 4, 2 and 4 bits. Seven ASCII hyphens separate the words. Z-base-32 uses 26 five-bit indices; the final index has three data bits and two zero bits. Emoji16-v1 encodes each byte high nibble first, one code point per nibble.</desc>
+  <defs>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155c56"/></marker>
+    <marker id="slate-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#485260"/></marker>
+    <marker id="white-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffffff"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8c2231"/></marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f7e9eb"/><path d="M0 0v8" stroke="#8c2231" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="540" rx="0" fill="#f8f4ea" stroke="none" stroke-width="1"/>
+  <g font-family="DejaVu Sans, sans-serif">
+  <text x="40" y="61" fill="#172639" font-size="39" font-weight="700" text-anchor="start">One value, three reversible surfaces</text>
+  <text x="40" y="99" fill="#485260" font-size="22" font-weight="400" text-anchor="start">Each layout reads the same 128 data bits, most significant first.</text>
+  <text x="258" y="136" fill="#155c56" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">Bit 127</text>
+  <text x="1058.0" y="136" fill="#155c56" font-size="18" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, monospace">Bit 0</text>
+  <path d="M258 147V445" fill="none" stroke="#a6b8b5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M1058.0 147V445" fill="none" stroke="#a6b8b5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="40" y="181" fill="#172639" font-size="23" font-weight="700" text-anchor="start">v   Proquint</text>
+  <text x="40" y="209" fill="#485260" font-size="18" font-weight="400" text-anchor="start">47 ASCII characters</text>
+  <text x="40" y="281" fill="#172639" font-size="23" font-weight="700" text-anchor="start">b   z-base-32</text>
+  <text x="40" y="309" fill="#485260" font-size="18" font-weight="400" text-anchor="start">26 ASCII characters</text>
+  <text x="40" y="381" fill="#172639" font-size="23" font-weight="700" text-anchor="start">e   Emoji16-v1</text>
+  <text x="40" y="409" fill="#485260" font-size="18" font-weight="400" text-anchor="start">32 code points</text>
+  <rect x="258.0" y="160" width="25.0" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="283.0" y="160" width="12.5" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="295.5" y="160" width="25.0" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="320.5" y="160" width="12.5" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="333.0" y="160" width="25.0" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="358.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="383.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="395.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="420.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="433.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M358.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="458.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="483.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="495.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="520.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="533.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M458.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="558.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="583.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="595.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="620.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="633.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M558.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="658.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="683.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="695.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="720.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="733.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M658.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="758.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="783.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="795.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="820.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="833.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M758.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="858.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="883.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="895.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="920.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="933.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M858.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="958.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="983.0" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="995.5" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1020.5" y="160" width="12.5" height="44" rx="0" fill="#eff3f4" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1033.0" y="160" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M958.0 160v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="258" y="160" width="100.0" height="44" rx="0" fill="none" stroke="#155c56" stroke-width="3"/>
+  <text x="258" y="229" fill="#172639" font-size="19" font-weight="700" text-anchor="start">8 × 16-bit words</text>
+  <text x="489" y="229" fill="#485260" font-size="18" font-weight="400" text-anchor="start">Outlined word uses CVCVC fields of 4, 2, 4, 2, 4 bits.</text>
+  <rect x="258.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="289.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="320.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="351.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="383.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="414.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="445.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="476.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="508.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="539.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="570.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="601.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="633.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="664.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="695.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="726.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="758.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="789.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="820.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="851.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="883.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="914.25" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="945.5" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="976.75" y="260" width="31.25" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1008.0" y="260" width="31.25" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1039.25" y="260" width="18.75" height="44" rx="0" fill="#e6f3ef" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1058.0" y="260" width="12.5" height="44" rx="0" fill="url(#hatch)" stroke="#8c2231" stroke-width="1.6"/>
+  <text x="258" y="328" fill="#172639" font-size="19" font-weight="700" text-anchor="start">26 × 5-bit indices</text>
+  <text x="477" y="328" fill="#485260" font-size="18" font-weight="400" text-anchor="start">3 data bits in the final index</text>
+  <path d="M1064.25 306V320H925.0" fill="none" stroke="#8c2231" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="918.0" y="328" fill="#8c2231" font-size="17" font-weight="700" text-anchor="end" font-family="DejaVu Sans Mono, monospace">2 low zero bits</text>
+  <rect x="258.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="283.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="308.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M308.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="333.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="358.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M358.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="383.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="408.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M408.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="433.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="458.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M458.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="483.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="508.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M508.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="533.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="558.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M558.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="583.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="608.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M608.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="633.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="658.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M658.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="683.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="708.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M708.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="733.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="758.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M758.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="783.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="808.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M808.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="833.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="858.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M858.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="883.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="908.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M908.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="933.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="958.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M958.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="983.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <rect x="1008.0" y="360" width="25.0" height="44" rx="0" fill="#c6ded8" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M1008.0 360v44" fill="none" stroke="#485260" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1033.0" y="360" width="25.0" height="44" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <text x="258" y="430" fill="#172639" font-size="19" font-weight="700" text-anchor="start">16 bytes × two 4-bit symbols</text>
+  <text x="623" y="430" fill="#485260" font-size="18" font-weight="400" text-anchor="start">Each byte gives its high nibble first.</text>
+  <rect x="40" y="467" width="1040" height="49" rx="8" fill="#172639" stroke="none" stroke-width="1"/>
+  <text x="57" y="499" fill="#ffffff" font-size="21" font-weight="700" text-anchor="start">The seven Proquint hyphens sit outside the bit stream.</text>
+  </g>
 </svg>

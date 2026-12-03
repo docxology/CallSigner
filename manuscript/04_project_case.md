@@ -1,4 +1,4 @@
-# The Harbor workflow from task lookup to citation verification `(HARBOR)` {#worked-example-and-typed-project-context}
+# Trace a Harbor citation to its source `(HARBOR)` {#worked-example-and-typed-project-context}
 
 Harbor Access Survey follows one reference from field inspection to editorial review. The same pair of files provides the inspection roster and the records used by the publication task. A separate editorial receipt binds two exact document revisions. The executable fixtures under `examples/project` let a reader check those stages independently. [@def:project-context; @eq:project-resolution; @def:editorial-citation]
 

@@ -1,4 +1,4 @@
-# Registry membership, digests, and update rules `(REGISTRY)` {#registry-methods}
+# Resolve codes with pinned registries and graphs `(REGISTRY)` {#registry-methods}
 
 ## What makes a registry snapshot valid? `(VALIDATE/ms8n)` {#structure-and-validation-layers}
 

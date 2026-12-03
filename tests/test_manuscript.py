@@ -18,9 +18,6 @@ from callsigner import decode
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NARRATIVE_ARTWORK = {
-    "cover", "graphical-abstract", "graphical-handoff", "graphical-verification", "graphical-field-copy", "graphical-case",
-}
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SPEC = importlib.util.spec_from_file_location("callsigner_manuscript_build", ROOT / "scripts/render_manuscript.py")
 assert SPEC is not None and SPEC.loader is not None
@@ -47,12 +44,9 @@ def test_committed_manuscript_preflight_is_complete() -> None:
         assert result["cover_doi"] == {"name": None, "label": publication.get("doi_status", "Not assigned"), "url": None}
     assert metadata["paper"]["title"] == "Portable Record References with CallSigner"
     assert metadata["paper"]["subtitle"] == "Offline lookup and comparison across pinned project snapshots"
-    for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
-        if diagram.stem in NARRATIVE_ARTWORK:
-            continue  # The cover and narrative plates have individual palettes.
-        for digits in re.findall(r"(?<![\w-])#([0-9a-fA-F]{6})(?![\w-])", diagram.read_text()):
-            red, green, blue = (int(digits[index:index + 2], 16) for index in (0, 2, 4))
-            assert red == green == blue or (red > green and abs(green - blue) <= 16), (diagram.name, digits)
+    assert metadata["authors"][0]["name"] == "Daniel Ari Friedman"
+    figure_sources = {path.stem for path in (ROOT / "docs/figures").glob("*.svg")}
+    assert figure_sources == {Path(name).stem for name in result["numbering"]["assets"]} | {"cover"}
     assert result["numbering"]["labels"]
     assert set(result["source_hashes"]) == {
         "manuscript/" + name for name in (*RENDER.SECTIONS, "config.yaml", "preamble.md", "references.bib")
@@ -77,20 +71,21 @@ def test_committed_manuscript_preflight_is_complete() -> None:
     assert RENDER.WEB_OPENING_IDS == ("paper-cover", "paper-frontmatter-1", "paper-frontmatter-2", "paper-frontmatter-3", "TOC")
 
 
-def test_narrative_artwork_has_local_labeled_svg_sources() -> None:
-    for name in sorted(NARRATIVE_ARTWORK):
-        svg = ET.parse(ROOT / "docs/figures" / f"{name}.svg").getroot()
+def test_manuscript_artwork_uses_shared_ink_and_labeled_svg_sources() -> None:
+    for path in sorted((ROOT / "docs/figures").glob("*.svg")):
+        assert "#172639" in path.read_text().lower(), path.name
+        svg = ET.parse(path).getroot()
         assert svg.attrib["role"] == "img"
         title, description = (svg.find(SVG_NS + tag) for tag in ("title", "desc"))
         assert title is not None and (title.text or "").strip()
         assert description is not None and (description.text or "").strip()
         assert svg.attrib["aria-labelledby"].split() == [title.attrib["id"], description.attrib["id"]]
         ids = [element.attrib["id"] for element in svg.iter() if "id" in element.attrib]
-        assert len(ids) == len(set(ids)), name
+        assert len(ids) == len(set(ids)), path.name
         for element in svg.iter():
             for attr in ("href", "{http://www.w3.org/1999/xlink}href"):
                 if attr in element.attrib:
-                    assert element.attrib[attr].startswith("#") and element.attrib[attr][1:] in ids, name
+                    assert element.attrib[attr].startswith("#") and element.attrib[attr][1:] in ids, path.name
 
 
 def artwork_labels(name: str) -> dict[str, str | None]:

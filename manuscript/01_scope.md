@@ -1,4 +1,4 @@
-# When a code helps `(SCOPE)` {#scope-and-contribution}
+# What a shared code can tell you `(SCOPE)` {#scope-and-contribution}
 
 A code copied from a catalogue into a review note can still be used after the note leaves the catalogue. Each reader looks it up against their own copy of the project files. One copy may have the document record and its links. Another may have only the record ID. A third may lack the registry entry for that code. [@fig:graphical-handoff] shows the files and expected digests a sender can provide for a lookup.
 

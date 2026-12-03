@@ -1,148 +1,152 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="643" viewBox="0 0 1120 643" role="img" aria-labelledby="title desc">
-  <title id="title">Tail latency and size favor different structures</title>
+  <title id="title">Size and tail latency favor different indexes</title>
   <desc id="desc">Two panels on common scales compare bytes per key and tail latency for exact lookup structures. Dictionary sizes are resident bytes per key. Other sizes are serialized bytes per key. 10,000 keys: dict-hex, 121.76 bytes per key and 292 nanoseconds, dict-int, 101.48 bytes per key and 166 nanoseconds, sorted-bisect, 16.00 bytes per key and 250 nanoseconds, prefix-directory, 17.64 bytes per key and 250 nanoseconds, uniform-interpolation, 16.00 bytes per key and 334 nanoseconds, piecewise-linear, 16.22 bytes per key and 500 nanoseconds, recursive-linear, 16.22 bytes per key and 917 nanoseconds, radix-spline, 17.88 bytes per key and 584 nanoseconds; 1,000,000 keys: dict-int, 113.93 bytes per key and 375 nanoseconds, sorted-bisect, 16.00 bytes per key and 708 nanoseconds, prefix-directory, 17.05 bytes per key and 292 nanoseconds, uniform-interpolation, 16.00 bytes per key and 1,167 nanoseconds, piecewise-linear, 16.23 bytes per key and 958 nanoseconds, recursive-linear, 16.23 bytes per key and 1,375 nanoseconds, radix-spline, 16.25 bytes per key and 959 nanoseconds.</desc>
   <rect width="1120" height="643" fill="#ffffff"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
-    <text x="36.0" y="48.0" font-size="35" fill="#232323" text-anchor="start" font-weight="740">Tail latency and size favor different structures</text>
-    <text x="36.0" y="85.0" font-size="22" fill="#4f4f4f" text-anchor="start">Derived keys · held-out uniform trace · one machine · identical scales</text>
-    <path d="M36.00 105.00L1084.00 105.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M36.00 105.00L112.00 105.00" fill="none" stroke="#b3261e" stroke-width="4"/>
-    <text x="37.0" y="189.0" font-size="17" fill="#4f4f4f" text-anchor="start" font-weight="740">EXACT STRUCTURE</text>
-    <text x="275.0" y="142.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">10,000 KEYS</text>
-    <text x="648.0" y="142.0" font-size="17" fill="#4f4f4f" text-anchor="end">registry-sized</text>
-    <text x="275.0" y="175.0" font-size="18" fill="#232323" text-anchor="start" font-weight="700">Bytes per key</text>
-    <text x="477.0" y="175.0" font-size="18" fill="#232323" text-anchor="start" font-weight="700">p99 latency (ns)</text>
-    <text x="275.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="start">0</text>
-    <text x="407.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="end">128</text>
-    <path d="M275.00 207.00L275.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M407.00 207.00L407.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="477.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="start">0</text>
-    <text x="609.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="end">1,500</text>
-    <path d="M477.00 207.00L477.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M609.00 207.00L609.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="687.0" y="142.0" font-size="22" fill="#232323" text-anchor="start" font-weight="740">1,000,000 KEYS</text>
-    <text x="1084.0" y="142.0" font-size="17" fill="#4f4f4f" text-anchor="end">research array</text>
-    <text x="687.0" y="175.0" font-size="18" fill="#232323" text-anchor="start" font-weight="700">Bytes per key</text>
-    <text x="889.0" y="175.0" font-size="18" fill="#232323" text-anchor="start" font-weight="700">p99 latency (ns)</text>
-    <text x="687.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="start">0</text>
-    <text x="819.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="end">128</text>
-    <path d="M687.00 207.00L687.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M819.00 207.00L819.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="889.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="start">0</text>
-    <text x="1021.0" y="196.0" font-size="15" fill="#4f4f4f" text-anchor="end">1,500</text>
-    <path d="M889.00 207.00L889.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M1021.00 207.00L1021.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <path d="M658.00 121.00L658.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="2"/>
-    <path d="M36.00 248.00L1084.00 248.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="235.0" font-size="19" fill="#b3261e" text-anchor="start" font-weight="700">dict-hex</text>
-    <path d="M275.00 229.00L400.57 229.00" fill="none" stroke="#b3261e" stroke-width="2"/>
-    <circle cx="400.57" cy="229.00" r="5" fill="#b3261e" stroke="#ffffff" stroke-width="2"/>
-    <text x="409.6" y="235.0" font-size="16" fill="#b3261e" text-anchor="start">121.76</text>
-    <path d="M477.00 229.00L502.70 229.00" fill="none" stroke="#b3261e" stroke-width="2"/>
-    <circle cx="502.70" cy="229.00" r="5" fill="#b3261e" stroke="#ffffff" stroke-width="2"/>
-    <text x="511.7" y="235.0" font-size="16" fill="#b3261e" text-anchor="start">292</text>
-    <text x="693.0" y="235.0" font-size="18" fill="#4f4f4f" text-anchor="start">—</text>
-    <text x="895.0" y="235.0" font-size="18" fill="#4f4f4f" text-anchor="start">—</text>
-    <path d="M36.00 289.00L1084.00 289.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="276.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">dict-int</text>
-    <path d="M275.00 270.00L379.65 270.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="379.65" cy="270.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="388.7" y="276.0" font-size="16" fill="#232323" text-anchor="start">101.48</text>
-    <path d="M477.00 270.00L491.61 270.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="491.61" cy="270.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="500.6" y="276.0" font-size="16" fill="#232323" text-anchor="start">166</text>
-    <path d="M687.00 270.00L804.49 270.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="804.49" cy="270.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="813.5" y="276.0" font-size="16" fill="#232323" text-anchor="start">113.93</text>
-    <path d="M889.00 270.00L922.00 270.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="922.00" cy="270.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="931.0" y="276.0" font-size="16" fill="#232323" text-anchor="start">375</text>
-    <path d="M36.00 330.00L1084.00 330.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="317.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">sorted-bisect</text>
-    <path d="M275.00 311.00L291.50 311.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="291.50" cy="311.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="300.5" y="317.0" font-size="16" fill="#232323" text-anchor="start">16.00</text>
-    <path d="M477.00 311.00L499.00 311.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="499.00" cy="311.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="508.0" y="317.0" font-size="16" fill="#232323" text-anchor="start">250</text>
-    <path d="M687.00 311.00L703.50 311.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="703.50" cy="311.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="712.5" y="317.0" font-size="16" fill="#232323" text-anchor="start">16.00</text>
-    <path d="M889.00 311.00L951.30 311.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="951.30" cy="311.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="960.3" y="317.0" font-size="16" fill="#232323" text-anchor="start">708</text>
-    <path d="M36.00 371.00L1084.00 371.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="358.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">prefix-directory</text>
-    <path d="M275.00 352.00L293.19 352.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="293.19" cy="352.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="302.2" y="358.0" font-size="16" fill="#232323" text-anchor="start">17.64</text>
-    <path d="M477.00 352.00L499.00 352.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="499.00" cy="352.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="508.0" y="358.0" font-size="16" fill="#232323" text-anchor="start">250</text>
-    <path d="M687.00 352.00L704.58 352.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="704.58" cy="352.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="713.6" y="358.0" font-size="16" fill="#232323" text-anchor="start">17.05</text>
-    <path d="M889.00 352.00L914.70 352.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="914.70" cy="352.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="923.7" y="358.0" font-size="16" fill="#232323" text-anchor="start">292</text>
-    <path d="M36.00 412.00L1084.00 412.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="399.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">uniform-interpolation</text>
-    <path d="M275.00 393.00L291.50 393.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="291.50" cy="393.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="300.5" y="399.0" font-size="16" fill="#232323" text-anchor="start">16.00</text>
-    <path d="M477.00 393.00L506.39 393.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="506.39" cy="393.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="515.4" y="399.0" font-size="16" fill="#232323" text-anchor="start">334</text>
-    <path d="M687.00 393.00L703.50 393.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="703.50" cy="393.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="712.5" y="399.0" font-size="16" fill="#232323" text-anchor="start">16.00</text>
-    <path d="M889.00 393.00L991.70 393.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="991.70" cy="393.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="1000.7" y="399.0" font-size="16" fill="#232323" text-anchor="start">1,167</text>
-    <path d="M36.00 453.00L1084.00 453.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="440.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">piecewise-linear</text>
-    <path d="M275.00 434.00L291.73 434.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="291.73" cy="434.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="300.7" y="440.0" font-size="16" fill="#232323" text-anchor="start">16.22</text>
-    <path d="M477.00 434.00L521.00 434.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="521.00" cy="434.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="530.0" y="440.0" font-size="16" fill="#232323" text-anchor="start">500</text>
-    <path d="M687.00 434.00L703.74 434.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="703.74" cy="434.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="712.7" y="440.0" font-size="16" fill="#232323" text-anchor="start">16.23</text>
-    <path d="M889.00 434.00L973.30 434.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="973.30" cy="434.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="982.3" y="440.0" font-size="16" fill="#232323" text-anchor="start">958</text>
-    <path d="M36.00 494.00L1084.00 494.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="481.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">recursive-linear</text>
-    <path d="M275.00 475.00L291.73 475.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="291.73" cy="475.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="300.7" y="481.0" font-size="16" fill="#232323" text-anchor="start">16.22</text>
-    <path d="M477.00 475.00L557.70 475.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="557.70" cy="475.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="566.7" y="481.0" font-size="16" fill="#232323" text-anchor="start">917</text>
-    <path d="M687.00 475.00L703.74 475.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="703.74" cy="475.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="712.7" y="481.0" font-size="16" fill="#232323" text-anchor="start">16.23</text>
-    <path d="M889.00 475.00L1010.00 475.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="1010.00" cy="475.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="1019.0" y="481.0" font-size="16" fill="#232323" text-anchor="start">1,375</text>
-    <path d="M36.00 535.00L1084.00 535.00" fill="none" stroke="#e5e5e5" stroke-width="1"/>
-    <text x="36.0" y="522.0" font-size="19" fill="#232323" text-anchor="start" font-weight="700">radix-spline</text>
-    <path d="M275.00 516.00L293.44 516.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="293.44" cy="516.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="302.4" y="522.0" font-size="16" fill="#232323" text-anchor="start">17.88</text>
-    <path d="M477.00 516.00L528.39 516.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="528.39" cy="516.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="537.4" y="522.0" font-size="16" fill="#232323" text-anchor="start">584</text>
-    <path d="M687.00 516.00L703.76 516.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="703.76" cy="516.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="712.8" y="522.0" font-size="16" fill="#232323" text-anchor="start">16.25</text>
-    <path d="M889.00 516.00L973.39 516.00" fill="none" stroke="#232323" stroke-width="2"/>
-    <circle cx="973.39" cy="516.00" r="5" fill="#232323" stroke="#ffffff" stroke-width="2"/>
-    <text x="982.4" y="522.0" font-size="16" fill="#232323" text-anchor="start">959</text>
-    <text x="36.0" y="567.0" font-size="18" fill="#4f4f4f" text-anchor="start">Red: shipped hex dictionary. Rank models use ε = 8 positions. Dash: unmeasured.</text>
-    <text x="36.0" y="595.0" font-size="18" fill="#4f4f4f" text-anchor="start">Sizes are resident for dictionaries and serialized for other structures.</text>
-    <text x="36.0" y="621.0" font-size="18" fill="#4f4f4f" text-anchor="start">Latencies are medians of the runs’ p99 values.</text>
+    <text x="36.0" y="47.0" font-size="35" fill="#172639" text-anchor="start" font-weight="700">Size and tail latency favor different indexes</text>
+    <text x="36.0" y="82.0" font-size="22" fill="#485260" text-anchor="start">Derived keys · held-out uniform trace · one machine · shared scales</text>
+    <path d="M36.00 104.00L1084.00 104.00" fill="none" stroke="#a6b8b5" stroke-width="1.5"/>
+    <text x="36.0" y="187.0" font-size="19" fill="#172639" text-anchor="start" font-weight="700">Exact structure</text>
+    <rect x="29.00" y="207.00" width="1062.00" height="41.00" rx="3" fill="#e6f3ef"/>
+    <text x="271.0" y="141.0" font-size="23" fill="#172639" text-anchor="start" font-weight="700">10,000 keys</text>
+    <text x="648.0" y="142.0" font-size="17" fill="#485260" text-anchor="end">registry-sized</text>
+    <text x="271.0" y="173.0" font-size="18" fill="#172639" text-anchor="start" font-weight="700">Bytes per key</text>
+    <text x="465.0" y="173.0" font-size="18" fill="#172639" text-anchor="start" font-weight="700">p99 latency (ns)</text>
+    <text x="271.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">0</text>
+    <text x="380.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">128</text>
+    <path d="M271.00 207.00L271.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M325.50 207.00L325.50 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M380.00 207.00L380.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="465.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">0</text>
+    <text x="574.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">1,500</text>
+    <path d="M465.00 207.00L465.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M519.50 207.00L519.50 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M574.00 207.00L574.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="681.0" y="141.0" font-size="23" fill="#172639" text-anchor="start" font-weight="700">1,000,000 keys</text>
+    <text x="1084.0" y="142.0" font-size="17" fill="#485260" text-anchor="end">research array</text>
+    <text x="681.0" y="173.0" font-size="18" fill="#172639" text-anchor="start" font-weight="700">Bytes per key</text>
+    <text x="875.0" y="173.0" font-size="18" fill="#172639" text-anchor="start" font-weight="700">p99 latency (ns)</text>
+    <text x="681.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">0</text>
+    <text x="790.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">128</text>
+    <path d="M681.00 207.00L681.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M735.50 207.00L735.50 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M790.00 207.00L790.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="875.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">0</text>
+    <text x="984.0" y="196.0" font-size="15" fill="#485260" text-anchor="middle">1,500</text>
+    <path d="M875.00 207.00L875.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M929.50 207.00L929.50 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M984.00 207.00L984.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <path d="M656.00 121.00L656.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1.5"/>
+    <path d="M36.00 248.00L1084.00 248.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="235.0" font-size="19" fill="#172639" text-anchor="start" font-weight="700">Hex dictionary</text>
+    <path d="M271.00 229.00L374.69 229.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="374.69" cy="229.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="235.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">121.76</text>
+    <path d="M465.00 229.00L486.22 229.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="486.22" cy="229.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="235.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">292</text>
+    <text x="859.0" y="235.0" font-size="18" fill="#485260" text-anchor="end" font-family="DejaVu Sans Mono,monospace">—</text>
+    <text x="1053.0" y="235.0" font-size="18" fill="#485260" text-anchor="end" font-family="DejaVu Sans Mono,monospace">—</text>
+    <path d="M36.00 289.00L1084.00 289.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="276.0" font-size="19" fill="#172639" text-anchor="start">Integer dictionary</text>
+    <path d="M271.00 270.00L357.42 270.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="357.42" cy="270.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="276.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">101.48</text>
+    <path d="M465.00 270.00L477.06 270.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="477.06" cy="270.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="276.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">166</text>
+    <path d="M681.00 270.00L778.02 270.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="778.02" cy="270.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="276.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">113.93</text>
+    <path d="M875.00 270.00L902.25 270.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="902.25" cy="270.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="276.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">375</text>
+    <path d="M36.00 330.00L1084.00 330.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="317.0" font-size="19" fill="#172639" text-anchor="start">Sorted binary search</text>
+    <path d="M271.00 311.00L284.62 311.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="284.62" cy="311.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="317.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.00</text>
+    <path d="M465.00 311.00L483.17 311.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="483.17" cy="311.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="317.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">250</text>
+    <path d="M681.00 311.00L694.62 311.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="694.62" cy="311.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="317.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.00</text>
+    <path d="M875.00 311.00L926.45 311.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="926.45" cy="311.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="317.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">708</text>
+    <path d="M36.00 371.00L1084.00 371.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="358.0" font-size="19" fill="#172639" text-anchor="start">Prefix directory</text>
+    <path d="M271.00 352.00L286.02 352.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="286.02" cy="352.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="358.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">17.64</text>
+    <path d="M465.00 352.00L483.17 352.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="483.17" cy="352.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="358.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">250</text>
+    <path d="M681.00 352.00L695.52 352.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="695.52" cy="352.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="358.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">17.05</text>
+    <path d="M875.00 352.00L896.22 352.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="896.22" cy="352.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="358.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">292</text>
+    <path d="M36.00 412.00L1084.00 412.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="399.0" font-size="19" fill="#172639" text-anchor="start">Uniform interpolation</text>
+    <path d="M271.00 393.00L284.63 393.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="284.63" cy="393.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="399.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.00</text>
+    <path d="M465.00 393.00L489.27 393.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="489.27" cy="393.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="399.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">334</text>
+    <path d="M681.00 393.00L694.63 393.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="694.63" cy="393.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="399.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.00</text>
+    <path d="M875.00 393.00L959.80 393.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="959.80" cy="393.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="399.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">1,167</text>
+    <path d="M36.00 453.00L1084.00 453.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="440.0" font-size="19" fill="#172639" text-anchor="start">Piecewise linear</text>
+    <path d="M271.00 434.00L284.81 434.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="284.81" cy="434.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="440.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.22</text>
+    <path d="M465.00 434.00L501.33 434.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="501.33" cy="434.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="440.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">500</text>
+    <path d="M681.00 434.00L694.82 434.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="694.82" cy="434.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="440.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.23</text>
+    <path d="M875.00 434.00L944.61 434.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="944.61" cy="434.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="440.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">958</text>
+    <path d="M36.00 494.00L1084.00 494.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="481.0" font-size="19" fill="#172639" text-anchor="start">Recursive linear</text>
+    <path d="M271.00 475.00L284.82 475.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="284.82" cy="475.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="481.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.22</text>
+    <path d="M465.00 475.00L531.64 475.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="531.64" cy="475.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="481.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">917</text>
+    <path d="M681.00 475.00L694.82 475.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="694.82" cy="475.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="481.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.23</text>
+    <path d="M875.00 475.00L974.92 475.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="974.92" cy="475.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="481.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">1,375</text>
+    <path d="M36.00 535.00L1084.00 535.00" fill="none" stroke="#a6b8b5" stroke-width="1"/>
+    <text x="36.0" y="522.0" font-size="19" fill="#172639" text-anchor="start">Radix spline</text>
+    <path d="M271.00 516.00L286.22 516.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="286.22" cy="516.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="449.0" y="522.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">17.88</text>
+    <path d="M465.00 516.00L507.44 516.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="507.44" cy="516.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="643.0" y="522.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">584</text>
+    <path d="M681.00 516.00L694.84 516.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="694.84" cy="516.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="859.0" y="522.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">16.25</text>
+    <path d="M875.00 516.00L944.69 516.00" fill="none" stroke="#155c56" stroke-width="3"/>
+    <circle cx="944.69" cy="516.00" r="6" fill="#155c56" stroke="#ffffff" stroke-width="2"/>
+    <text x="1053.0" y="522.0" font-size="17" fill="#172639" text-anchor="end" font-family="DejaVu Sans Mono,monospace">959</text>
+    <text x="36.0" y="567.0" font-size="18" fill="#485260" text-anchor="start">Shaded: installed hex dictionary. Rank models: ε = 8 positions. Dash: unmeasured.</text>
+    <text x="36.0" y="595.0" font-size="18" fill="#485260" text-anchor="start">Dictionary size is resident memory. Other sizes are serialized representations.</text>
+    <text x="36.0" y="621.0" font-size="18" fill="#485260" text-anchor="start">Latencies are medians of the runs’ p99 values.</text>
   </g>
 </svg>

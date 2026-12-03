@@ -1,4 +1,4 @@
-# Cryptographic evidence for derivation, selection, and authentication `(TRUST)` {#cryptographic-evidence-and-trust-boundaries}
+# Separate checks for codes, files, and senders `(TRUST)` {#cryptographic-evidence-and-trust-boundaries}
 
 Begin by asking which claim the application needs to support. A canonical decode establishes the envelope's spelling and scoped value. A seed holder can reproduce the keyed value, and a snapshot reader can check membership in selected data. Publisher attestation and a live proof of key possession answer further questions about the authority for the selected bytes and participation in a fresh exchange. The application supplies those checks under its own policy. [@saltzer1975; @saltzer1984]
 

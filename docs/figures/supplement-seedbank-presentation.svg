@@ -1,71 +1,78 @@
-<!-- Presentation PNG SHA-256 17c607899e6334e032ca6aeb24bb81d481d96be957070cdba0727ff56a97376a -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640"
+<!-- Presentation PNG SHA-256 aed229300d3eaad6d8b81928738761c0b4a37dd4ccc8ebd731935895b5788984 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="608" viewBox="0 0 1120 608"
      role="img" aria-labelledby="title desc">
 <title id="title">Seed Library Exchange</title>
-<desc id="desc">2026-11-24 12:00 UTC. The selected views, in column order, are FULL (seedbank/2), 8 of 8 rows typed; GERMINATION (seedbank/2), 4 of 8 rows typed; CATALOG (seedbank/2), 6 of 8 rows typed. SEEDBANK reads Typed project, Typed project, Typed project. GERMINATE reads Typed task, Typed task, Absent. CATALOG reads Typed task, Absent, Typed task. PROTOCOL1 reads Typed document, Absent, Absent. PROTOCOL2 reads Typed document, Typed document, Typed document. LISTING reads Typed document, Absent, Typed document. GROWERS reads Typed entity, Typed entity, Typed entity. STEWARDS reads Typed entity, Absent, Typed entity. The superseded protocol resolves only in the full view. Citation verifies in FULL and CATALOG. Canonical PNG SHA-256 1f1e2436a16e51ce8a081b63a81a8e58ba833cc31a8575f8b933120ff02158b8. This figure is a separate presentation.</desc>
+<desc id="desc">2026-11-24 12:00 UTC. The selected views, in column order, are FULL (seedbank/2), 8 of 8 rows typed; GERMINATION (seedbank/2), 4 of 8 rows typed; CATALOG (seedbank/2), 6 of 8 rows typed. SEEDBANK reads Typed project, Typed project, Typed project. GERMINATE reads Typed task, Typed task, Absent. CATALOG reads Typed task, Absent, Typed task. PROTOCOL1 reads Typed document, Absent, Absent. PROTOCOL2 reads Typed document, Typed document, Typed document. LISTING reads Typed document, Absent, Typed document. GROWERS reads Typed entity, Typed entity, Typed entity. STEWARDS reads Typed entity, Absent, Typed entity. The superseded protocol resolves only in the full view. Citation replay passed in FULL and CATALOG. Canonical PNG SHA-256 1f1e2436a16e51ce8a081b63a81a8e58ba833cc31a8575f8b933120ff02158b8. This figure is a separate presentation.</desc>
 <style>
-text{font-family:"DejaVu Sans",sans-serif;fill:#242424}
-.title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}
-.detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}
-.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}
-.evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}
-.rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}
+text{font-family:"DejaVu Sans",sans-serif;fill:#172639}
+.title{font-size:38px;font-weight:700}.column{font-size:22px;font-weight:700}
+.detail{fill:#485260;font-size:19px}.label{font-size:21px;font-weight:700}
+.value{font-size:22px}.typed,.citation{fill:#155c56;font-weight:700}
+.absent,.out-of-scope{fill:#485260}
+.evidence{font-size:22px;font-weight:700}.citation{font-size:19px}
+.digest{fill:#485260;font-family:"DejaVu Sans Mono",monospace;font-size:18px}
+.rule{stroke:#a6b8b5;stroke-width:1}.panel{fill:#f8f4ea}.row-focus{fill:#e6f3ef}
 </style>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="32" y="48" class="title">Seed Library Exchange</text>
-<text x="32" y="78" class="detail">Checked portfolio at 2026-11-24 12:00 UTC · seedbank/2</text>
-<text x="32" y="121" class="column">Envelope row</text>
-<text x="449" y="101" class="column" text-anchor="middle">FULL</text>
-<text x="449" y="125" class="detail" text-anchor="middle">8 of 8 typed</text>
-<text x="704" y="101" class="column" text-anchor="middle">GERMINATION</text>
-<text x="704" y="125" class="detail" text-anchor="middle">4 of 8 typed</text>
-<text x="959" y="101" class="column" text-anchor="middle">CATALOG</text>
-<text x="959" y="125" class="detail" text-anchor="middle">6 of 8 typed</text>
-<path d="M32 132H1088" class="rule"/>
-<text x="45" y="162" class="label">SEEDBANK</text>
-<text x="449" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<text x="704" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<text x="959" y="162" class="value typed" text-anchor="middle">Typed project</text>
-<path d="M32 177H1088" class="rule"/>
-<text x="45" y="207" class="label">GERMINATE</text>
-<text x="449" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="207" class="value typed" text-anchor="middle">Typed task</text>
-<text x="959" y="207" class="value absent" text-anchor="middle">Absent</text>
-<path d="M32 222H1088" class="rule"/>
-<text x="45" y="252" class="label">CATALOG</text>
-<text x="449" y="252" class="value typed" text-anchor="middle">Typed task</text>
-<text x="704" y="252" class="value absent" text-anchor="middle">Absent</text>
-<text x="959" y="252" class="value typed" text-anchor="middle">Typed task</text>
-<rect x="32" y="267" width="1056" height="45" class="row-focus"/>
-<rect x="32" y="267" width="5" height="45" fill="#a12427"/>
-<path d="M32 267H1088" class="rule"/>
-<text x="45" y="297" class="label focus">PROTOCOL1</text>
-<text x="449" y="297" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="297" class="value absent" text-anchor="middle">Absent</text>
-<text x="959" y="297" class="value absent" text-anchor="middle">Absent</text>
-<path d="M32 312H1088" class="rule"/>
-<text x="45" y="342" class="label">PROTOCOL2</text>
-<text x="449" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<text x="959" y="342" class="value typed" text-anchor="middle">Typed document</text>
-<path d="M32 357H1088" class="rule"/>
-<text x="45" y="387" class="label">LISTING</text>
-<text x="449" y="387" class="value typed" text-anchor="middle">Typed document</text>
-<text x="704" y="387" class="value absent" text-anchor="middle">Absent</text>
-<text x="959" y="387" class="value typed" text-anchor="middle">Typed document</text>
-<path d="M32 402H1088" class="rule"/>
-<text x="45" y="432" class="label">GROWERS</text>
-<text x="449" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="959" y="432" class="value typed" text-anchor="middle">Typed entity</text>
-<path d="M32 447H1088" class="rule"/>
-<text x="45" y="477" class="label">STEWARDS</text>
-<text x="449" y="477" class="value typed" text-anchor="middle">Typed entity</text>
-<text x="704" y="477" class="value absent" text-anchor="middle">Absent</text>
-<text x="959" y="477" class="value typed" text-anchor="middle">Typed entity</text>
-<path d="M32 492H1088" class="rule"/>
-<text x="32" y="525" class="evidence">The superseded protocol resolves only in the full view.</text>
-<text x="32" y="556" class="detail">Citation verifies in FULL and CATALOG.</text>
-<text x="32" y="598" class="digest">Canonical PNG SHA-256 begins 1f1e2436a16e51ce</text>
-<text x="32" y="625" class="detail">Presentation derived from checked JSON. The fixture receipt gives the full canonical digest.</text>
+<text x="32" y="48" class="title" text-anchor="start">Seed Library Exchange</text>
+<text x="32" y="78" class="detail" text-anchor="start">Checked portfolio at 2026-11-24 12:00 UTC · seedbank/2</text>
+<rect x="32" y="94" width="1056" height="50" class="panel"/>
+<text x="46" y="123" class="column" text-anchor="start">Envelope row</text>
+<text x="416" y="116" class="column" text-anchor="middle">FULL</text>
+<text x="416" y="136" class="detail" text-anchor="middle">8 of 8 typed</text>
+<text x="684" y="116" class="column" text-anchor="middle">GERMINATION</text>
+<text x="684" y="136" class="detail" text-anchor="middle">4 of 8 typed</text>
+<text x="953" y="116" class="column" text-anchor="middle">CATALOG</text>
+<text x="953" y="136" class="detail" text-anchor="middle">6 of 8 typed</text>
+<path d="M32 144H1088" class="rule"/>
+<text x="46" y="171" class="label" text-anchor="start">SEEDBANK</text>
+<text x="416" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<text x="684" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<text x="953" y="171" class="value typed" text-anchor="middle">Typed project</text>
+<path d="M32 184H1088" class="rule"/>
+<text x="46" y="211" class="label" text-anchor="start">GERMINATE</text>
+<text x="416" y="211" class="value typed" text-anchor="middle">Typed task</text>
+<text x="684" y="211" class="value typed" text-anchor="middle">Typed task</text>
+<text x="953" y="211" class="value absent" text-anchor="middle">Absent</text>
+<path d="M32 224H1088" class="rule"/>
+<text x="46" y="251" class="label" text-anchor="start">CATALOG</text>
+<text x="416" y="251" class="value typed" text-anchor="middle">Typed task</text>
+<text x="684" y="251" class="value absent" text-anchor="middle">Absent</text>
+<text x="953" y="251" class="value typed" text-anchor="middle">Typed task</text>
+<rect x="32" y="264" width="1056" height="40" class="row-focus"/>
+<rect x="32" y="264" width="5" height="40" fill="#155c56"/>
+<path d="M32 264H1088" class="rule"/>
+<text x="46" y="291" class="label" text-anchor="start">PROTOCOL1</text>
+<text x="416" y="291" class="value typed" text-anchor="middle">Typed document</text>
+<text x="684" y="291" class="value absent" text-anchor="middle">Absent</text>
+<text x="953" y="291" class="value absent" text-anchor="middle">Absent</text>
+<path d="M32 304H1088" class="rule"/>
+<text x="46" y="331" class="label" text-anchor="start">PROTOCOL2</text>
+<text x="416" y="331" class="value typed" text-anchor="middle">Typed document</text>
+<text x="684" y="331" class="value typed" text-anchor="middle">Typed document</text>
+<text x="953" y="331" class="value typed" text-anchor="middle">Typed document</text>
+<path d="M32 344H1088" class="rule"/>
+<text x="46" y="371" class="label" text-anchor="start">LISTING</text>
+<text x="416" y="371" class="value typed" text-anchor="middle">Typed document</text>
+<text x="684" y="371" class="value absent" text-anchor="middle">Absent</text>
+<text x="953" y="371" class="value typed" text-anchor="middle">Typed document</text>
+<path d="M32 384H1088" class="rule"/>
+<text x="46" y="411" class="label" text-anchor="start">GROWERS</text>
+<text x="416" y="411" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="684" y="411" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="953" y="411" class="value typed" text-anchor="middle">Typed entity</text>
+<path d="M32 424H1088" class="rule"/>
+<text x="46" y="451" class="label" text-anchor="start">STEWARDS</text>
+<text x="416" y="451" class="value typed" text-anchor="middle">Typed entity</text>
+<text x="684" y="451" class="value absent" text-anchor="middle">Absent</text>
+<text x="953" y="451" class="value typed" text-anchor="middle">Typed entity</text>
+<path d="M32 464H1088" class="rule"/>
+<path d="M282 94V464" class="rule"/>
+<path d="M550 94V464" class="rule"/>
+<path d="M819 94V464" class="rule"/>
+<rect x="32" y="480" width="1056" height="104" class="panel"/>
+<text x="46" y="509" class="evidence" text-anchor="start">The superseded protocol resolves only in the full view.</text>
+<text x="46" y="538" class="citation" text-anchor="start">Citation replay passed in FULL and CATALOG.</text>
+<text x="46" y="564" class="digest" text-anchor="start">Canonical PNG SHA-256 prefix  1f1e2436a16e51ce</text>
+<text x="1074" y="564" class="detail" text-anchor="end">Full digest in the fixture receipt</text>
 </svg>

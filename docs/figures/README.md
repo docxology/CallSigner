@@ -1,6 +1,6 @@
 # CallSigner manuscript figure sources
 
-The SVGs are editable vector figures with titles and text alternatives. Most technical figures use grayscale with red for emphasis. The cover uses navy and ivory for the command overview. The Harbor plates use teal for the inspection lookup, plum for the sender and recipient, cobalt for the file comparison, and ochre for the quotation. Direct labels, arrows, and rules preserve their reading order and comparisons in grayscale. The manuscript uses local PNG editions for identical artwork in the PDF and offline HTML. Captions provide text alternatives, and the surrounding prose gives the detailed interpretation.
+The 28 editable SVG figures share navy text, teal for evidence and lookup steps, and muted rules for comparing rows and panels. Burgundy marks selected misses or analytical bounds. Read the direct labels, shapes, and line patterns to distinguish results in grayscale. The same labeled PNGs appear in the PDF and offline HTML. Each SVG has a title and description, and the manuscript captions explain how to interpret the figures.
 
 | Figure | Source and scope |
 | --- | --- |
@@ -27,18 +27,18 @@ The SVGs are editable vector figures with titles and text alternatives. Most tec
 | Lookup authority | The experimental design: the validated registry is the only authority, an optional sidecar may narrow the search, and the exact path is the fallback. |
 | Harbor citation audit | An installed fixture binds a PUBLISH dependency check, two exact text revisions, and a quoted sentence at the selected anchors. |
 
-The six supplement presentation figures show the checked JSON outcomes with direct labels and the canonical PNG digest prefix. Each SVG describes the selected columns, their typed row counts, and the result of every cell, including the kind of each typed record. The exact `supplement-*.png` replay artifacts retain their original bytes and digests. The labeled `supplement-*-presentation.png` figures are rasterized from separate SVGs. The generator verifies the canonical PNG and JSON bytes against each fixture receipt. Its `--check` mode verifies the deterministic SVG and its recorded presentation PNG digest without invoking a rasterizer. To regenerate the two presentation files together, run `python scripts/generate_supplement_presentations.py` with librsvg and DejaVu fonts available. Use `--rasterizer` to pass an explicit `rsvg-convert` executable. [Supplement replay](../../examples/supplement/README.md) · [Standalone replays](../../examples/case_portfolios/README.md)
+The six supplement presentation figures show the checked JSON outcomes with direct labels and the canonical PNG digest prefix. Each SVG describes the selected columns, their typed row counts, and the result of every cell, including the kind of each typed record. The `supplement-*.png` replay artifacts retain their original bytes and digests. The labeled `supplement-*-presentation.png` figures are rasterized from separate SVGs. The generator verifies the canonical PNG and JSON bytes against each fixture receipt. Its `--check` mode verifies the deterministic SVG and its recorded presentation PNG digest without invoking a rasterizer. Regenerate the SVGs and presentation PNGs with `python scripts/generate_supplement_presentations.py`. Use `--rasterizer` to pass the pinned `rsvg-convert` executable. [Supplement replay](../../examples/supplement/README.md) · [Standalone replays](../../examples/case_portfolios/README.md)
 
 Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Run `python scripts/generate_cover.py` to regenerate the cover and four plates from the Harbor codes, graph, portfolio replay, and citation sidecar. Run `python scripts/generate_field_copy_figure.py` to regenerate the Field copy from the Harbor codes, graph, and portfolio replay. Use `--check` to compare with the checked-in SVGs. The manuscript opens with the cover, lookup, handoff, and file comparison on PDF pages 1–4. The Field copy appears with the file selection method, and the citation plate appears with the Harbor worked case. Regenerate diagram PNGs with librsvg from the repository root.
 
 ```sh
 for figure in docs/figures/*.svg; do
     filename=${figure##*/}
-    case "$filename" in *-presentation.svg|lookup-*.svg) continue ;; esac
+    case "$filename" in *-presentation.svg) continue ;; esac
     rsvg-convert --zoom 2 --output "manuscript/figures/${filename%.svg}.png" "$figure"
 done
 ```
 
-The main manuscript figure PNGs use `rsvg-convert` 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu 2.37. The four lookup PNGs for the 1.0.0 edition use librsvg 2.54.7, Cairo 1.16.0, Pango 1.50.12, and DejaVu 2.37. Regenerate them separately in that environment after an intentional update to their measured SVG sources. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review the derivative and its caption after editing either edition. The manuscript build consumes the checked-in PNGs.
+The manuscript figure PNGs use `rsvg-convert` 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu 2.37, including the four lookup figures. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review each derivative and its caption at its printed size. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.

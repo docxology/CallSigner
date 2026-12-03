@@ -1,4 +1,4 @@
-# Objects, authorities, and contracts for local resolution `(MODEL)` {#model-and-assurance}
+# Codes, records, and verification rules `(MODEL)` {#model-and-assurance}
 
 ## Who issues a code and what they supply `(INPUTS/5ucx)` {#objects-and-authorities}
 

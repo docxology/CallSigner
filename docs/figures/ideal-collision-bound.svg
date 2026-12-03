@@ -1,64 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="556" viewBox="0 0 1120 556" role="img" aria-labelledby="title desc">
-  <title id="title">The ideal collision bound grows roughly as n squared</title>
-  <desc id="desc">Log-log plot of the analytic pair union bound for independent uniform raw 128-bit outputs at distinct framed inputs. The upper bounds at 7, 10,000, and 100,000 inputs are 6.17 times 10 to the minus 38, 1.47 times 10 to the minus 31, and 1.47 times 10 to the minus 29. The model applies before rejection of reserved values.</desc>
-  <rect width="1120" height="556" fill="#ffffff"/>
-  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#282828">
-    <text x="36" y="50" font-size="36" font-weight="700">The ideal collision bound grows roughly as n²</text>
-    <text x="36" y="87" font-size="24" fill="#5c5c5c">Independent uniform 128-bit outputs from distinct framed inputs</text>
-    <path d="M36 106H1084" stroke="#d8d8d8" stroke-width="2"/>
-    <path d="M36 106H110" stroke="#a12427" stroke-width="4"/>
-    <g stroke="#e5e5e5" stroke-width="2">
-      <path d="M151.00 142V423"/>
-      <path d="M286.81 142V423"/>
-      <path d="M481.11 142V423"/>
-      <path d="M675.40 142V423"/>
-      <path d="M869.70 142V423"/>
-      <path d="M1064.00 142V423"/>
-      <path d="M151 423.00H1064"/>
-      <path d="M151 329.33H1064"/>
-      <path d="M151 235.67H1064"/>
-      <path d="M151 142.00H1064"/>
-    </g>
-    <path d="M151 142V423H1064" fill="none" stroke="#7a7a7a" stroke-width="2"/>
-    <g font-family="DejaVu Sans Mono,monospace" fill="#5c5c5c" font-size="21" text-anchor="end">
-      <text x="136" y="430.00">10⁻⁴⁰</text>
-      <text x="136" y="336.33">10⁻³⁶</text>
-      <text x="136" y="242.67">10⁻³²</text>
-      <text x="136" y="149.00">10⁻²⁸</text>
-    </g>
-    <g font-family="DejaVu Sans Mono,monospace" fill="#5c5c5c" font-size="19" text-anchor="middle">
-      <text x="151.00" y="452">2</text>
-      <text x="286.81" y="452">10</text>
-      <text x="481.11" y="452">100</text>
-      <text x="675.40" y="452">1,000</text>
-      <text x="869.70" y="452">10,000</text>
-      <text x="1064.00" y="452">100,000</text>
-    </g>
-    <g font-size="20" fill="#5c5c5c" text-anchor="middle">
-      <text x="607" y="483">Distinct framed inputs, n (log scale)</text>
-      <text transform="translate(53 282) rotate(-90)">Collision probability bound (log)</text>
-    </g>
-    <polyline points="151.00,388.62 160.13,385.43 169.26,382.41 178.39,379.53 187.52,376.76 196.65,374.07 205.78,371.45 214.91,368.88 224.04,366.37 233.17,363.89 242.30,361.45 251.43,359.04 256.71,357.66 260.56,356.66 269.69,354.29 278.82,351.95 287.95,349.62 297.08,347.30 306.21,345.00 315.34,342.71 324.47,340.43 333.60,338.16 342.73,335.90 351.86,333.64 360.99,331.39 370.12,329.14 379.25,326.90 388.38,324.66 397.51,322.43 406.64,320.20 415.77,317.97 424.90,315.75 434.03,313.53 443.16,311.31 452.29,309.09 461.42,306.88 470.55,304.66 479.68,302.45 488.81,300.24 497.94,298.03 507.07,295.82 516.20,293.61 525.33,291.40 534.46,289.20 543.59,286.99 552.72,284.78 561.85,282.58 570.98,280.38 580.11,278.17 589.24,275.97 598.37,273.76 607.50,271.56 616.63,269.36 625.76,267.15 634.89,264.95 644.02,262.75 653.15,260.55 662.28,258.35 671.41,256.14 680.54,253.94 689.67,251.74 698.80,249.54 707.93,247.34 717.06,245.14 726.19,242.93 735.32,240.73 744.45,238.53 753.58,236.33 762.71,234.13 771.84,231.93 780.97,229.73 790.10,227.53 799.23,225.33 808.36,223.12 817.49,220.92 826.62,218.72 835.75,216.52 844.88,214.32 854.01,212.12 863.14,209.92 869.70,208.34 872.27,207.72 881.40,205.52 890.53,203.32 899.66,201.12 908.79,198.92 917.92,196.71 927.05,194.51 936.18,192.31 945.31,190.11 954.44,187.91 963.57,185.71 972.70,183.51 981.83,181.31 990.96,179.11 1000.09,176.91 1009.22,174.71 1018.35,172.51 1027.48,170.31 1036.61,168.11 1045.74,165.90 1054.87,163.70 1064.00,161.50" fill="none" stroke="#a12427" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <g stroke="#7a7a7a" stroke-width="2" fill="none">
-      <path d="M256.71 364.66v10h55"/>
-      <path d="M869.70 201.34V175h-34"/>
-      <path d="M1064.00 168.50V253h-20"/>
-    </g>
-    <g fill="#ffffff" stroke="#a12427" stroke-width="4">
-      <circle cx="256.71" cy="357.66" r="7"/>
-      <circle cx="869.70" cy="208.34" r="7"/>
-      <circle cx="1064.00" cy="161.50" r="7"/>
-    </g>
-    <g font-size="20">
-      <text x="321.71" y="380" font-weight="700">7 inputs</text>
-      <text x="321.71" y="406" font-family="DejaVu Sans Mono,monospace">6.17 × 10⁻³⁸</text>
-      <text x="825.70" y="166" font-weight="700" text-anchor="end">10,000 inputs</text>
-      <text x="825.70" y="191" text-anchor="end" font-family="DejaVu Sans Mono,monospace">1.47 × 10⁻³¹</text>
-      <text x="1035.00" y="245" font-weight="700" text-anchor="end">100,000 inputs</text>
-      <text x="1035.00" y="271" text-anchor="end" font-family="DejaVu Sans Mono,monospace">1.47 × 10⁻²⁹</text>
-    </g>
-    <rect x="36" y="504" width="1048" height="41" rx="7" fill="#f6f6f6"/>
-    <text x="54" y="531" font-size="22" font-weight="700">P(any collision) ≤ n(n − 1) / 2¹²⁹</text>
-    <text x="574" y="531" font-size="20" fill="#5c5c5c">Union bound before reserved-value rejection</text>
+  <title id="title">Ideal collision probability grows roughly as n squared</title>
+  <desc id="desc">Both axes are logarithmic. The analytical pair union bound for distinct inputs to independent uniform raw 128-bit values is n times n minus one divided by two to the power 129. Bound evaluations at 7, 10,000, and 100,000 inputs are 6.17 times 10 to the minus 38, 1.47 times 10 to the minus 31, and 1.47 times 10 to the minus 29. The model applies before reserved-value rejection.</desc>
+  <defs>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155c56"/></marker>
+    <marker id="slate-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#485260"/></marker>
+    <marker id="white-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffffff"/></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8c2231"/></marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f7e9eb"/><path d="M0 0v8" stroke="#8c2231" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="1120" height="556" rx="0" fill="#f8f4ea" stroke="none" stroke-width="1"/>
+  <g font-family="DejaVu Sans, sans-serif">
+  <text x="40" y="61" fill="#172639" font-size="39" font-weight="700" text-anchor="start">Ideal collision probability grows roughly as n²</text>
+  <text x="40" y="99" fill="#485260" font-size="22" font-weight="400" text-anchor="start">Independent uniform raw 128-bit outputs at distinct framed inputs</text>
+  <rect x="151" y="142" width="913" height="281" rx="0" fill="#ffffff" stroke="#a6b8b5" stroke-width="1"/>
+  <path d="M151 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="151" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">2</text>
+  <path d="M286.81 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="286.81" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">10</text>
+  <path d="M481.11 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="481.11" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">100</text>
+  <path d="M675.4 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="675.4" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">1,000</text>
+  <path d="M869.7 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="869.7" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">10,000</text>
+  <path d="M1064 142V423" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="1064" y="451" fill="#485260" font-size="18" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">100,000</text>
+  <path d="M151 423H1064" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="429" fill="#485260" font-size="19" font-weight="400" text-anchor="end" font-family="DejaVu Sans Mono, monospace">10⁻⁴⁰</text>
+  <path d="M151 329.33H1064" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="335.3" fill="#485260" font-size="19" font-weight="400" text-anchor="end" font-family="DejaVu Sans Mono, monospace">10⁻³⁶</text>
+  <path d="M151 235.67H1064" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="241.7" fill="#485260" font-size="19" font-weight="400" text-anchor="end" font-family="DejaVu Sans Mono, monospace">10⁻³²</text>
+  <path d="M151 142H1064" fill="none" stroke="#a6b8b5" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="148" fill="#485260" font-size="19" font-weight="400" text-anchor="end" font-family="DejaVu Sans Mono, monospace">10⁻²⁸</text>
+  <path d="M151 142V423H1064" fill="none" stroke="#172639" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text transform="translate(49 283) rotate(-90)" fill="#485260" font-size="19" text-anchor="middle">Probability upper bound (log)</text>
+  <text x="607" y="480" fill="#485260" font-size="20" font-weight="400" text-anchor="middle">Distinct framed inputs, n (log scale)</text>
+  <polyline points="151.00,388.62 160.13,385.43 169.26,382.41 178.39,379.53 187.52,376.76 196.65,374.07 205.78,371.45 214.91,368.88 224.04,366.37 233.17,363.89 242.30,361.45 251.43,359.04 256.71,357.66 260.56,356.66 269.69,354.29 278.82,351.95 287.95,349.62 297.08,347.30 306.21,345.00 315.34,342.71 324.47,340.43 333.60,338.16 342.73,335.90 351.86,333.64 360.99,331.39 370.12,329.14 379.25,326.90 388.38,324.66 397.51,322.43 406.64,320.20 415.77,317.97 424.90,315.75 434.03,313.53 443.16,311.31 452.29,309.09 461.42,306.88 470.55,304.66 479.68,302.45 488.81,300.24 497.94,298.03 507.07,295.82 516.20,293.61 525.33,291.40 534.46,289.20 543.59,286.99 552.72,284.78 561.85,282.58 570.98,280.38 580.11,278.17 589.24,275.97 598.37,273.76 607.50,271.56 616.63,269.36 625.76,267.15 634.89,264.95 644.02,262.75 653.15,260.55 662.28,258.35 671.41,256.14 680.54,253.94 689.67,251.74 698.80,249.54 707.93,247.34 717.06,245.14 726.19,242.93 735.32,240.73 744.45,238.53 753.58,236.33 762.71,234.13 771.84,231.93 780.97,229.73 790.10,227.53 799.23,225.33 808.36,223.12 817.49,220.92 826.62,218.72 835.75,216.52 844.88,214.32 854.01,212.12 863.14,209.92 869.70,208.34 872.27,207.72 881.40,205.52 890.53,203.32 899.66,201.12 908.79,198.92 917.92,196.71 927.05,194.51 936.18,192.31 945.31,190.11 954.44,187.91 963.57,185.71 972.70,183.51 981.83,181.31 990.96,179.11 1000.09,176.91 1009.22,174.71 1018.35,172.51 1027.48,170.31 1036.61,168.11 1045.74,165.90 1054.87,163.70 1064.00,161.50" fill="none" stroke="#8c2231" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="256.71" cy="357.66" r="7" fill="#ffffff" stroke="#8c2231" stroke-width="3.5"/>
+  <circle cx="869.7" cy="208.34" r="7" fill="#ffffff" stroke="#8c2231" stroke-width="3.5"/>
+  <circle cx="1064" cy="161.5" r="7" fill="#ffffff" stroke="#8c2231" stroke-width="3.5"/>
+  <path d="M263 357.66H293" fill="none" stroke="#485260" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="293" y="344" width="177" height="61" rx="12" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.3"/>
+  <text x="305" y="368" fill="#172639" font-size="17" font-weight="700" text-anchor="start">7 inputs</text>
+  <text x="305" y="392" fill="#8c2231" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">6.17 × 10⁻³⁸</text>
+  <path d="M851 190H870V201" fill="none" stroke="#485260" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="672" y="154" width="179" height="61" rx="12" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.3"/>
+  <text x="684" y="178" fill="#172639" font-size="17" font-weight="700" text-anchor="start">10,000 inputs</text>
+  <text x="684" y="202" fill="#8c2231" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">1.47 × 10⁻³¹</text>
+  <path d="M1064 169V278H1046" fill="none" stroke="#485260" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="873" y="250" width="173" height="61" rx="12" fill="#ffffff" stroke="#a6b8b5" stroke-width="1.3"/>
+  <text x="885" y="274" fill="#172639" font-size="17" font-weight="700" text-anchor="start">100,000 inputs</text>
+  <text x="885" y="298" fill="#8c2231" font-size="18" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, monospace">1.47 × 10⁻²⁹</text>
+  <rect x="40" y="500" width="1040" height="42" rx="7" fill="#f7e9eb" stroke="none" stroke-width="1"/>
+  <text x="55" y="527" fill="#8c2231" font-size="21" font-weight="700" text-anchor="start">P(any collision) ≤ n(n − 1) / 2¹²⁹</text>
+  <text x="1064" y="527" fill="#485260" font-size="19" font-weight="400" text-anchor="end">Union bound before reserved-value rejection</text>
   </g>
 </svg>
