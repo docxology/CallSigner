@@ -2,7 +2,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{microtype}
-\usepackage[hmargin=0.58in,vmargin=0.62in]{geometry}
+\usepackage[hmargin=0.47in,vmargin=0.50in]{geometry}
 \usepackage{xurl}
 \usepackage{longtable}
 \usepackage{booktabs}
@@ -11,5 +11,6 @@
 \usepackage{placeins}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\small}
 \setlength{\emergencystretch}{3em}
+\AddToHook{env/titlepage/begin}{\setlength{\parskip}{1.5pt}}
 \AtBeginDocument{\definecolor{CallSignerLink}{HTML}{A12427}\hypersetup{colorlinks=true,allcolors=CallSignerLink}}
 ```

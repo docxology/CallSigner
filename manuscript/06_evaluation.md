@@ -38,6 +38,36 @@ Scheduling, caches, runtime versions, and measurement overhead can change the ob
 
 The lookup supplement describes a separate recorded study with held-out query traces, misses, and four key populations. [@tbl:lookup-phases] separates decoding, exact lookup, graph resolution, command-line invocation, export, and snapshot admission. [@tbl:lookup-backends] compares the dictionary with exact sorted tables and bounded rank models on the same keys. [@tbl:lookup-decision] records the resulting implementation choice. Use the cited receipt to identify the measured source and runtime.
 
+**Phase costs for a portfolio.** Consider a successful export of $r$ ordered envelopes across $c$ selected pairs. Let $\mathcal I$ contain the cells whose envelope is in scope, and let $\mathcal H\subseteq\mathcal I$ contain those with a registry hit. A serial accounting of one CLI export is
+
+$$
+\begin{aligned}
+T_{\mathrm{export}}
+&=S+R+A+\sum_{j=1}^{c}F_j+\sum_{i=1}^{r}D_i+\sum_{i,j}C_{ij}\\
+&\quad+\sum_{(i,j)\in\mathcal I}L_{ij}
+     +\sum_{(i,j)\in\mathcal H}J_{ij}+E.
+\end{aligned}
+$$ {#eq:export-phase-cost}
+
+Here $S$ covers process startup and imports, $R$ covers the specification and snapshot file reads and raw-byte hashes, and $A$ covers snapshot admission. Each $F_j$ checks the selected pair and freshness for its column. Each $D_i$ decodes one row. Each $C_{ij}$ checks cell scope, each $L_{ij}$ probes the admitted registry, and each $J_{ij}$ probes the graph for the returned UUID. $E$ covers materializing, rendering, hashing, and writing the outputs.
+
+The builder decodes a row once for all columns. It performs $rc$ cell scope checks and at most $rc$ probes of each index, with $|\mathcal H|\leq|\mathcal I|\leq rc$. For the $24\times8$ shape in [@tbl:lookup-phases], that means 24 decodes and at most 192 probes of each index. Those counts follow from the shape. The measured export timing starts with admitted snapshots and includes PNG generation. The output records a result for every cell. The work in $E$ also depends on the typed records and their outgoing relations, as well as the image and resulting file sizes.
+
+The CLI rereads and hashes both snapshot files for every column. If $b_j^{\mathrm R}$ and $b_j^{\mathrm G}$ are their raw byte lengths, the snapshot data read totals $\sum_j(b_j^{\mathrm R}+b_j^{\mathrm G})$, bounded by $c(\beta_{\mathrm R}+\beta_{\mathrm G})$ for the respective raw byte caps $\beta_{\mathrm R}$ and $\beta_{\mathrm G}$. This counts application reads, which can be served from the operating system's cache. Within one command the loader reuses registry admission by raw-byte digest and expected pin, and graph admission by those inputs plus the bound registry digest. Columns sharing a registry can reduce $A$ while still paying $R$ and the per-column checks.
+
+A Python caller can retain admitted objects across calls. For $q$ lookups with one admitted pair in a retained process, startup and admission contribute $(S+A)/q$ per lookup. File work and repeated freshness checks are charged separately. Each independent CLI export pays its own startup and admission for the selected files. A comparison across these paths should identify the process lifetime, pin reuse, and work done before the first lookup.
+
+**When an accelerator repays setup.** Take an alternative with exact agreement on the same probes and hold the other phases in [@eq:export-phase-cost] fixed. Let $\Delta_{\mathrm{setup}}\geq0$ be its additional construction and admission time across the snapshot lifetimes and workers that use it. If the baseline and alternative spend $\ell_k$ and $\tilde\ell_k$ on in-scope probe $k$, the alternative reduces elapsed work exactly when
+
+$$
+\sum_{k=1}^{m}(\ell_k-\tilde\ell_k)>\Delta_{\mathrm{setup}},
+\qquad m=|\mathcal I|.
+$$ {#eq:workflow-break-even}
+
+The alternative term includes verification of the candidate value and any fallback to the exact path. Under a model with fixed positive mean saving $\delta$ per in-scope probe, the smallest predicted count that strictly pays back setup is $\lfloor\Delta_{\mathrm{setup}}/\delta\rfloor+1$. This extends the single-snapshot threshold in [@eq:break-even] to mixtures of hits, misses, and fallback. A nonpositive mean saving yields no break-even with nonnegative setup. Snapshot turnover and additional admissions increase setup cost. The tested sidecars had higher median lookup times under the recorded workload, which supported retaining the exact dictionary. [@tbl:lookup-sidecar; @tbl:lookup-decision]
+
+Let $f$ be the share of one workflow spent on the registry probes in [@eq:export-phase-cost]. Holding the other phases fixed, a perfect lookup shortcut would save at most fraction $f$ of the total time. Independent stage medians in [@tbl:lookup-phases] diagnose which work to investigate. To estimate end-to-end savings or tail latency, time the whole selected workload repeatedly under the same inputs, process policy, and output requirements.
+
 ## Pinned builds and edition checks `(BUILDS/zire)` {#manuscript-production}
 
 The manuscript build requires a clean CallSigner source tree and a clean, exact `docxology/template` commit. Its preflight checks the section roster, citation keys, metadata, and unresolved tokens without importing the template. The rendering command supplies the template path and expected commit explicitly. It uses the template's supported combined PDF and HTML APIs and local web assets, with slides and online review features disabled.
