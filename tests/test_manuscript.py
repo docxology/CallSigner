@@ -183,11 +183,18 @@ def test_cover_and_opening_figure_follow_the_inspection_code() -> None:
     envelope = inspect["surfaces"]["b"]
     links = {edge["relation"]: records[edge["target"]]["title"] for edge in task["relations"]}
     cover = artwork_labels("cover")
-    assert cover == {
-        "cover-package-purpose": "Look up tasks and documents offline",
+    expected_cover = {
+        "cover-package-purpose": "Python library and CLI for offline record lookup",
+        "cover-derive": "derive", "cover-derive-inputs": "32-byte secret seed · UUIDv7 · namespace · epoch",
+        "cover-derive-method": "HMAC-SHA-256 → first 128 bits → encode with a public checksum",
+        "cover-envelope-format": "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
+        "cover-decode": "decode", "cover-expand": "expand", "cover-project-resolve": "project resolve",
+        "cover-portfolio-export": "portfolio export", "cover-portfolio-verify": "portfolio verify", "cover-verify": "verify",
+        "cover-landing-definition": "A boat landing is where people board and leave boats.",
         "cover-example-envelope": envelope, "cover-example-title": task["title"],
         "cover-uses": links["uses"], "cover-assigned-to": links["assigned-to"],
     }
+    assert {label: cover[label] for label in expected_cover} == expected_cover
     abstract = artwork_labels("graphical-abstract")
     assert abstract == {
         "abstract-envelope": envelope, "abstract-code-scope": f'{fixture["namespace"]} / epoch {fixture["epoch"]}',

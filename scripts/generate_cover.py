@@ -84,32 +84,71 @@ def inspection_links(codes, records):
 def overview_svg(codes, records):
     inspect = codes["INSPECT"]
     task, checklist, team = inspection_links(codes, records)
-    purpose = "Look up tasks and documents offline"
+    purpose = "Python library and CLI for offline record lookup"
     envelope = inspect["surfaces"]["b"]
+    content = [
+        box(0, 0, 1120, 238, COVER_INK),
+        text(43, 90, "CallSigner", size=78, color=WHITE, weight=750, face="serif"),
+        text(47, 132, purpose, size=30, color=WHITE, weight=750, label="cover-package-purpose"),
+        rule(46, 151, 1074, color=COVER_GOLD, width=1),
+        text(47, 192, "derive", size=29, color=COVER_GOLD, weight=750, face="mono", label="cover-derive"),
+        text(228, 185, "32-byte secret seed · UUIDv7 · namespace · epoch",
+             size=24, color=WHITE, label="cover-derive-inputs"),
+        text(228, 218, "HMAC-SHA-256 → first 128 bits → encode with a public checksum",
+             size=23, color=WHITE, label="cover-derive-method"),
+        text(46, 281, "ENVELOPE", size=21, color=COVER_BRASS, weight=750),
+        text(211, 281, "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
+             size=25, face="mono", label="cover-envelope-format"),
+        rule(46, 308, 1074, color=OCHRE_LINE, width=1),
+        text(46, 341, "CLI COMMAND", size=20, color=COVER_BRASS, weight=750),
+        text(325, 341, "INPUTS AND CHECKS", size=20, color=COVER_BRASS, weight=750),
+        text(741, 341, "RESULT", size=20, color=COVER_BRASS, weight=750),
+        rule(46, 356, 1074, color=OCHRE_LINE, width=1),
+    ]
+    rows = (
+        ("decode", "Code and public checksum check", "Scope, surface, 128-bit value", "cover-decode"),
+        ("expand", "Code, pinned registry, UTC time", "UUID and callsign", "cover-expand"),
+        ("project resolve", "Add the matching pinned graph", "Record kind, title and links", "cover-project-resolve"),
+        ("portfolio export", "Codes, pinned pairs, one UTC time", "Results JSON and PNG", "cover-portfolio-export"),
+        ("portfolio verify", "JSON, PNG, trusted file SHA-256", "Bytes and JSON→PNG binding", "cover-portfolio-verify"),
+        ("verify", "Code, seed, expected UUID + scope", "Derivation match", "cover-verify"),
+    )
+    for y, (command, inputs, result, label) in zip((387, 433, 479, 525, 571, 617), rows, strict=True):
+        content.extend([
+            text(46, y, command, size=23, weight=750, face="mono", label=label),
+            text(325, y, inputs, size=21),
+            text(741, y, result, size=19.5, weight=750),
+            rule(46, y + 15, 1074, color=OCHRE_LINE, width=1),
+        ])
+    content.extend([
+        text(46, 660, "Registry and graph pins use canonical SHA-256.", size=20, color=COVER_BRASS),
+        text(588, 660, "The application checks sender identity.", size=20, color=COVER_BRASS),
+        box(46, 684, 1028, 161, WHITE, stroke=OCHRE_LINE),
+        box(46, 684, 5, 161, COVER_BRASS),
+        text(64, 714, "FICTIONAL HARBOR SURVEY", size=19, color=COVER_BRASS, weight=750),
+        text(471, 714, "A boat landing is where people board and leave boats.",
+             size=20, label="cover-landing-definition"),
+        text(64, 754, envelope, size=25, face="mono", label="cover-example-envelope"),
+        text(64, 797, "Task", size=19, color=COVER_BRASS, weight=750),
+        text(64, 828, task["title"], size=29, weight=750, label="cover-example-title"),
+        text(480, 797, "Checklist", size=19, color=COVER_BRASS, weight=750),
+        text(480, 828, checklist, size=27, weight=750, label="cover-uses"),
+        text(785, 797, "Assigned team", size=19, color=COVER_BRASS, weight=750),
+        text(785, 828, team, size=27, weight=750, label="cover-assigned-to"),
+    ])
     return svg(
         870, f"CallSigner. {purpose}.",
-        f"A Harbor field note gives the teammate the reference {envelope}. Using the matching local "
-        f"registry and graph, the teammate looks up the task {task['title']}, which uses the "
-        f"{checklist} and is assigned to the {team}.",
-        [
-            box(0, 0, 1120, 235, COVER_INK),
-            rule(56, 42, 142, color=COVER_GOLD, width=5),
-            text(50, 142, "CallSigner", size=101, color=WHITE, weight=750, face="serif"),
-            text(57, 199, purpose, size=41, color=WHITE, weight=750, label="cover-package-purpose"),
-            box(56, 282, 1008, 216, WHITE, stroke=OCHRE_LINE),
-            box(56, 282, 7, 216, COVER_BRASS),
-            text(86, 331, "EXAMPLE FIELD NOTE", size=24, color=COVER_BRASS, weight=750),
-            text(86, 391, "Which checklist goes with this inspection?", size=39, face="serif"),
-            text(86, 457, envelope, size=30, face="mono", label="cover-example-envelope"),
-            arrow("M92 515V576m-9 -14 9 14 9-14", color=COVER_BRASS),
-            text(123, 552, "With the matching local registry and graph", size=25, color=COVER_BRASS),
-            text(79, 660, task["title"], size=72, color=COVER_INK, weight=750, face="serif", label="cover-example-title"),
-            rule(82, 699, 1038, color=OCHRE_LINE),
-            text(82, 746, "Checklist", size=25, color=COVER_BRASS, weight=750),
-            text(82, 804, checklist, size=40, color=COVER_INK, weight=750, label="cover-uses"),
-            text(595, 746, "Assigned team", size=25, color=COVER_BRASS, weight=750),
-            text(595, 804, team, size=40, color=COVER_INK, weight=750, label="cover-assigned-to"),
-        ], paper=COVER_PAPER,
+        "Derive a code from a 32-byte secret seed, UUIDv7, namespace and epoch using the first "
+        "128 bits of HMAC-SHA-256. The envelope carries the encoded value and a public checksum. "
+        "Decode checks the checksum and returns the scope, surface and value. Expand uses a "
+        "digest-pinned registry and UTC lookup time to find a UUID and callsign. Project resolve "
+        "adds the matching pinned graph to get a record's kind, title and links. Portfolio export "
+        "writes results JSON and a deterministic PNG. Portfolio verify checks their exact bytes "
+        "against trusted digests and the JSON-to-PNG binding. Verify checks derivation given a "
+        "seed and expected UUID and scope. The application checks sender identity. "
+        f"In the fictional Harbor survey, the code {envelope} finds {task['title']}, the "
+        f"{checklist}, and the assigned {team}. A boat landing is where people board and leave boats.",
+        content, paper=COVER_PAPER,
     )
 
 
