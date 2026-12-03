@@ -91,8 +91,13 @@ def bundle_matrix_svg(replay):
     if set(kinds) != set(ROWS):
         raise ValueError("Harbor records differ from the figure layout")
     bundles = [(views[view], views[view]["bundles"][mode]) for view, mode, _ in COLUMNS]
+    for (_, graph_only), (_, paired) in zip(bundles[1::2], bundles[2::2], strict=True):
+        for name in ROWS:
+            status = graph_only["outcomes"][name]
+            if paired["outcomes"][name] != ("absent" if status == "registry-only" else status):
+                raise ValueError("paired packaging must preserve typed outcomes and remove UUID-only outcomes")
     probes = sum(bundles[0][1]["envelopes"].values())
-    title = "Same typed roster, different UUID exposure"
+    title = "Pairing removes registry-only outcomes"
     scope = f'{replay["namespace"]}/{replay["epoch"]}'
     parts = opening(title, f"{scope}  ·  {probes} envelopes per pair  ·  All three surfaces agree")
     start, step, width = 237, 171, 163
@@ -160,13 +165,15 @@ def bundle_matrix_svg(replay):
              size=18, color=GRAY),
     ])
     description = ("Columns in order: Full, Field graph only, Field paired, Review graph only, Review paired. "
-                   "Each row compares one callsign across the three agreeing surfaces. " + " ".join(summary))
+                   "The Field and Review rosters each retain the same typed records in both packages. "
+                   "Pairing removes registry bindings for omitted records. Each row compares one callsign "
+                   "across the three agreeing surfaces. " + " ".join(summary))
     return plate(title, description, parts, 807)
 
 
 def information_svg(status_model):
     """Show equally sized candidate units, grouped by the observed flag vector."""
-    title = "Two flags identify three candidate groups"
+    title = "Two flags yield three candidate groups"
     parts = opening(title, "One uniform draw from seven Harbor identities. Read each row as a different report.")
     left, bar_width = 215, 630
     total = len(ROWS)
@@ -233,7 +240,7 @@ def prior_disclosure_svg(status_model):
     inspection = dict.fromkeys(ROWS, Fraction(1, 20))
     inspection.update(INSPECT=Fraction(13, 20), CHECKLIST=Fraction(2, 20))
     priors = (("Uniform", uniform, GRAY), ("Inspection-heavy", inspection, RED))
-    title = "The prior reverses which view gives more bits"
+    title = "The prior reverses the Field–Review ranking"
     parts = opening(title, "The Harbor flags are identical. Only the probability of the queried identity changes.")
     parts.extend([
         box(36, 114, 18, 14, GRAY, radius=7), text(63, 127, "Uniform", size=19),
@@ -271,7 +278,10 @@ def prior_disclosure_svg(status_model):
         text(36, 545, "Inspection-heavy weights  ·  INSPECT 13/20, CHECKLIST 2/20, five others 1/20 each.",
              size=19, color=GRAY),
     ])
-    return plate(title, " ".join(summary), parts, 568)
+    description = ("Field yields more bits for a uniform draw. Review yields more bits for the inspection-heavy draw. "
+                   "Under the inspection-heavy prior, INSPECT has probability 13/20, CHECKLIST 2/20, "
+                   "and the other five identities 1/20 each. " + " ".join(summary))
+    return plate(title, description, parts, 568)
 
 
 def supplement_audit_svg(receipt, matrices):

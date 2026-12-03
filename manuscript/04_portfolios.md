@@ -1,6 +1,6 @@
 # Portfolio closure and comparisons across views `(PORTFOLIO)` {#callsign-portfolios}
 
-A portfolio selects a project and the records needed for a particular handoff. Start with an admitted registry and graph, identify the requested direct members, and retain their dependencies. Choose whether the recipient needs the original registry or a registry limited to the selected roster. Record the two snapshot pins for each selection and choose one evaluation instant for the comparison.
+A portfolio starts with an admitted registry and graph, a focal project, and the direct members requested for a handoff. Following their outgoing dependencies determines the smallest retained roster. A separate packaging decision determines which UUID bindings travel with that roster. Record the two snapshot pins for each packaged view and choose a common evaluation instant.
 
 To compare selections, hold the query envelopes fixed and put the selected pairs in columns. Read each result in the context of its column. A graph-only selection can preserve a UUID binding when it omits the typed record. Export the matrix for inspection, then verify the exact output pair against the digests approved for the handoff. The worked example at the end of this chapter applies the workflow to one project.
 
@@ -55,7 +55,7 @@ $$
 $$ {#eq:portfolio-domain}
 :::
 
-The registry entries for shared identities retain their original values, callsigns, and UUIDs. The resolver uses their unchanged lookup keys. In the graph-only case, graph lookup restricts the original registry's resolution domain. In the paired case, registry lookup already restricts that domain. [@prop:portfolio-resolution] follows by applying the partial join in [@eq:project-resolution] to the selected files. Pin and freshness checks precede the outcomes in [@eq:portfolio-domain].
+The registry entries for shared identities retain their original values, callsigns, and UUIDs, so the same envelopes keep resolving. In the graph-only case, the registry can also return the UUID for an omitted graph record. In the paired case, the delivered registry already restricts which values have bindings. Both cases follow from the partial join in [@eq:project-resolution]. Pin and freshness checks precede those cell outcomes. A recipient who already holds the full registry can still consult its earlier copy. [@prop:portfolio-resolution]
 
 To construct the selection in Python, admit the source files with `Registry.from_json` and `ProjectGraph.from_json` using their expected canonical digests. Get the direct roster from `graph.members(project_id)` and follow the outgoing `relations` from the requested UUIDs to compute the closure. Use `ProjectRecord.to_dict()` to build the reduced graph and narrow the project record's `contains` links. For a paired view, parse the source registry's `to_json()` into a mapping, filter `entries` to the project and retained member UUIDs, and pass that mapping to `Registry.from_dict`. Admit the reduced graph with `ProjectGraph.from_dict`, using the chosen registry and placing its `sha256` in the graph mapping's `registry_sha256` field. Each admitted object's `to_json()` and `sha256` give the canonical snapshot bytes and pin for distribution.
 
@@ -63,7 +63,7 @@ The application chooses the requested UUIDs and assembles the selected mappings.
 
 ## Information revealed by status flags `(FLAGS/mih7)` {#information-in-the-reported-outcome}
 
-A count of retained records measures file scope. To measure information in a report, choose a candidate catalogue, a prior, and the fields observed. Fix a public catalogue of $m$ UUIDs and draw $U$ uniformly. Use the corresponding canonical envelope and hold the selected pairs and evaluation instant fixed. The observer knows the catalogue, views, and report rule, and receives only the reported outcome $O$. The envelope and raw value are outside this observation.
+A retained-record count describes the file. A disclosure estimate also needs the candidate catalogue, the prior, and the fields a recipient actually sees. Here a public catalogue has $m$ UUIDs and $U$ is drawn uniformly. The experiment holds the selected pairs and instant fixed and tests the canonical envelope for $U$. The observer knows the catalogue, views, and report rule. The observed data consists of the outcome $O$ alone.
 
 ::: {.proposition #prop:portfolio-observation title="Information of a deterministic report on a uniform catalogue"}
 Partition the $m$ candidates into nonempty classes whose members give the same report $O$. If $n_o$ is the size of the class for report $o$, then
@@ -193,7 +193,7 @@ Start the Field request with INSPECT. Its task links add CHECKLIST and FIELD. CH
 
 [@fig:portfolio-views] compares the Full baseline with both packaged variants of Field and Review. The rosters intersect at CHECKLIST and FIELD. Including HARBOR, the two reduced graphs share three UUIDs and three directed edges. The union of their rosters is the full six-member roster, as in [@eq:portfolio-union].
 
-![The matrix probes the same seven Harbor callsigns against five pinned pairs at 2026-11-17T12:00:00Z. Within Field and Review, graph-only packaging returns UUIDs for omitted graph records, and paired packaging produces registry misses for those callsigns. Full has seven graph records and thirteen edges. Field retains four records and six edges, and Review retains six records and ten edges. The counts include contains edges, and all three surfaces agree.](../output/figures/portfolio-views.png){#fig:portfolio-views width=98%}
+![The matrix probes seven Harbor callsigns against five pinned pairs at 2026-11-17T12:00:00Z. Field and Review retain the same typed roster in both packaging modes. In each graph-only column, omitted records still yield UUID bindings. In each paired column, those probes miss the registry. Full has seven records and thirteen edges, Field has four and six, and Review has six and ten. Edge counts include containment. All three surfaces agree.](../output/figures/portfolio-views.png){#fig:portfolio-views width=98%}
 
 | Probe | Full resolution | Field resolution | Review resolution |
 |---|---|---|---|
@@ -262,4 +262,4 @@ For a fair draw between the two graph titles in [@tbl:portfolio-visual-witness],
 
 : Exact one-guess success and rounded Shannon information for the same Harbor binary outcome classes under two declared priors. Full returns a constant hit. Under a uniform prior Field carries more Shannon information than Review. Under the inspection-heavy prior Review carries more. The observer receives outcome flags only, as in [@fig:portfolio-information]. {#tbl:prior-sensitive-disclosure}
 
-![Changing the prior reverses the Shannon information ordering of Field and Review. Field yields more bits under a uniform draw, and Review yields more under the inspection-heavy prior. The right panel gives the mean probability of a correct single guess. Both panels use the same Harbor lookup flags.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}
+![Field and Review switch order in Shannon information under the two declared priors. Field yields more bits under a uniform draw. Review yields more under the inspection-heavy prior. The right panel gives optimal one-guess success probabilities. Both panels use the same Harbor lookup flags.](../output/figures/prior-disclosure.png){#fig:prior-disclosure width=96%}

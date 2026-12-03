@@ -2,7 +2,7 @@
 
 ## Conformance claims and test evidence `(CONFORM/xn4r)` {#conformance-questions}
 
-The evaluation compares independent byte computations, tests exact inversion, checks predictable rejection, and repeats reads under fixed selection. [@tbl:conformance-evidence] links each claim to an observable unit. Human recall, visual confusion, and communication in noise require participants and predefined outcomes.
+The evaluation covers independent byte agreement, exact inversion, predictable rejection, and replay under fixed selection. [@tbl:conformance-evidence] links those questions to their test evidence and distinguishes package and edition checks. Claims about recall, visual confusion, or conversation in noise require a separate study with participants and predefined outcomes.
 
 | Claim | Evidence | Unit observed |
 |---|---|---|
@@ -12,7 +12,7 @@ The evaluation compares independent byte computations, tests exact inversion, ch
 | Registry integrity | Strict parser, schema and transition cases | Binding, digest, expiry or refusal |
 | Project resolution | Harbor fixture and graph validation cases | Typed neighbors in the pinned registry and graph |
 | Package interoperability | Install wheel and invoke CLI outside the checkout | Version, schema and example validation |
-| Manuscript reproducibility | Revision-bound native render and visual inspection | Numbered objects, references and editions |
+| Manuscript editions | Revision-bound native rendering and separate visual review | Numbered objects, navigation, figures, and page legibility |
 
 : Conformance claims and the evidence that bears on each. {#tbl:conformance-evidence}
 
@@ -24,7 +24,7 @@ Boundary parser cases include wrong UUID versions and variants, Boolean epochs, 
 
 ## Timing costs by operation and scale `(TIMING/wobx)` {#performance-method}
 
-The local benchmark constructs 10,000 entries with consecutive UUIDv7 integers and a public seed. It times one construction from a Python mapping, including schema checks, canonicalization and index creation. JSON file reads and decoding are outside that interval. For each surface it precomputes envelopes, warms 200 checked lookups, and takes 1,000 unprofiled samples each of lookup, decode, encode and derive. The timed lookup includes envelope decoding and an assertion of the resolved identity. Each operation has its own ordered sample sequence and recorded timer units.
+The optional local reference benchmark uses a default fixture of 10,000 entries with consecutive UUIDv7 integers and a public seed. It times construction from an in-memory mapping, including schema checks, canonicalization, and index creation. JSON file I/O and parsing are outside that interval. For each surface the benchmark precomputes envelopes, warms 200 checked lookups, and records 1,000 unprofiled samples per operation. The end-to-end lookup includes decoding and checks the returned identity. Separate samples measure decoding, encoding, and derivation.
 
 Let $x_{(1)} \le \cdots \le x_{(m)}$ be one operation's sorted elapsed times in nanoseconds. The reported tail statistic in microseconds uses the nearest rank.
 
@@ -36,7 +36,7 @@ The median uses the middle order statistic, averaging the middle pair for an eve
 
 Scheduling, caches, runtime versions, and measurement overhead can change the observed distribution. Repetitions within one process capture within-process variation. A comparative estimate can account for variation between independent process runs as well [@kalibera2013]. The resulting empirical quantiles characterize this 10,000-entry fixture on the recorded runtime.
 
-The lookup supplement extends this benchmark with held-out query traces, misses, and four key populations. [@tbl:lookup-phases] separates decoding, exact lookup, graph resolution, command-line invocation, export, and snapshot admission. [@tbl:lookup-backends] compares the dictionary with exact sorted tables and bounded rank models on the same keys. [@tbl:lookup-decision] records what those measurements decided.
+The lookup supplement describes a separate recorded study with held-out query traces, misses, and four key populations. [@tbl:lookup-phases] separates decoding, exact lookup, graph resolution, command-line invocation, export, and snapshot admission. [@tbl:lookup-backends] compares the dictionary with exact sorted tables and bounded rank models on the same keys. [@tbl:lookup-decision] records the resulting implementation choice. Use the cited receipt to identify the measured source and runtime.
 
 ## Pinned builds and edition checks `(BUILDS/zire)` {#manuscript-production}
 
@@ -44,14 +44,14 @@ The manuscript build requires a clean CallSigner source tree and a clean, exact 
 
 The producer prepares bounded manuscript copies in the template's isolated working lane. That lane supplies the manuscript/output layout and source-composition controls. The HTML edition uses local, versioned MathJax assets. The exporter writes each final edition and its consumed manuscript inputs to a new output directory.
 
-The producer captures original and staged source hashes, source and template commits, runtime and native tool versions, the optional supplied test-report digest, copied asset identity, derivative hashes, PDF text/geometry checks, and raster hashes. Final checks compare the admitted source, staging, and template state with their initial fingerprints. The receipt records one build and runtime. Cross-platform checks can compare numbered objects, captions, and links even when native tooling emits different PDF metadata or layout.
+The producer records the original and staged source hashes, source and template commits, tool versions, admitted report digest when supplied, and the exported file inventory. Automated checks verify PDF page and text geometry, edition links, and numbered objects. Final checks compare the admitted source, staging, and template against their initial fingerprints. These observations support comparison across builds with different native tooling. A separate review of rendered pages and offline navigation addresses reading quality.
 
 The governed offline runner enforces the network policy. The render process consumes local assets. Manuscript, template, and native toolchain are trusted build inputs under the recorded runtime.
 
 ## Bind measured results to exact inputs `(MEASURE/1x7o)` {#evidence-reporting-rule}
 
 ::: {.definition #def:evidence-binding title="Measured evidence binding"}
-The renderer admits a supplied report when its declared source commit matches the rendered source. The appendix records the report's SHA-256 digest and selected fields. The receipt also binds the source inputs and derivative inventory.
+The renderer admits a bounded, strict JSON report whose declared source commit matches the rendered source. It includes the submitted content in the execution appendix and records the report's SHA-256 digest. The receipt also binds the staged sources and exported files. The observations in the report derive their authority from the run and review that produced them.
 :::
 
-[@def:evidence-binding] couples measured claims to the admitted report. A render without a report labels the measurement status as absent. The test runner and the renderer produce distinct observations, and each retains its own source and runtime context.
+[@def:evidence-binding] ties the exact supplied report bytes to the edition. An edition without a supplied report records that absence. To evaluate a reported measurement, inspect its underlying gate or benchmark evidence, including its workload, exact source, and runtime. The rendering receipt supplies a separate record of the edition build.

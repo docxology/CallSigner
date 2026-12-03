@@ -21,33 +21,33 @@
 <text x="36" y="343" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">A cell starts with a valid envelope and an admitted snapshot pair.</text>
 <rect x="36" y="362" width="250" height="79" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="51" y="394" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Scope</text>
-<text x="51" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Match envelope scope</text>
+<text x="51" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Match envelope scope</text>
 <path d="M199 441V463" stroke="#d8d8d8" stroke-width="3"/>
-<text x="50" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">Mismatch</text>
+<text x="50" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Mismatch</text>
 <rect x="36" y="463" width="250" height="71" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text id="portfolio-out-of-scope" x="51" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Scope mismatch</text>
 <text x="51" y="519" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Status only</text>
 <rect x="302" y="362" width="250" height="79" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="317" y="394" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Registry</text>
-<text x="317" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Find the scoped value</text>
+<text x="317" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Find the scoped value</text>
 <path d="M465 441V463" stroke="#d8d8d8" stroke-width="3"/>
-<text x="316" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">No binding</text>
+<text x="316" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">No binding</text>
 <rect x="302" y="463" width="250" height="71" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text id="portfolio-absent" x="317" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">In-scope miss</text>
 <text x="317" y="519" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Status only</text>
 <rect x="568" y="362" width="250" height="79" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="583" y="394" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Graph</text>
-<text x="583" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Join on the UUID</text>
+<text x="583" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Join on the UUID</text>
 <path d="M731 441V463" stroke="#a12427" stroke-width="3"/>
-<text x="582" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">No graph record</text>
+<text x="582" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">No graph record</text>
 <rect x="568" y="463" width="250" height="71" rx="8" fill="#f9ecec" stroke="#a12427"/>
 <text id="portfolio-registry-only" x="583" y="494" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Registry only</text>
 <text x="583" y="519" fill="#a12427" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">UUID and callsign</text>
 <rect x="834" y="362" width="250" height="79" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text x="849" y="394" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="740">Result</text>
-<text x="849" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="500">Both lookups succeeded</text>
+<text x="849" y="423" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Both lookups succeeded</text>
 <path d="M997 441V463" stroke="#d8d8d8" stroke-width="3"/>
-<text x="848" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="500">Success</text>
+<text x="848" y="456" fill="#5c5c5c" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Success</text>
 <rect x="834" y="463" width="250" height="71" rx="8" fill="#f6f6f6" stroke="#d8d8d8"/>
 <text id="portfolio-typed" x="849" y="494" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Typed record</text>
 <text x="849" y="519" fill="#282828" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="500">Identity, kind, title, links</text>

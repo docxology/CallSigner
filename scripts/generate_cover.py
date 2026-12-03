@@ -345,9 +345,9 @@ def portfolio_svg(report):
         content.extend([
             box(x, 362, 250, 79, PAPER, radius=8),
             text(x + 15, 394, name, size=24, weight=740),
-            text(x + 15, 423, operation, size=17, color=GRAY_TEXT),
+            text(x + 15, 423, operation, size=18, color=GRAY_TEXT),
             f'<path d="M{x + 163} 441V463" stroke="{ACCENT if highlighted else LINE}" stroke-width="3"/>',
-            text(x + 14, 456, condition, size=15, color=GRAY_TEXT),
+            text(x + 14, 456, condition, size=18, color=GRAY_TEXT),
             box(x, 463, 250, 71, ACCENT_PAPER if highlighted else PAPER,
                 stroke=ACCENT if highlighted else LINE, radius=8),
             text(x + 15, 494, outcome, size=22, weight=750, color=result_color, label=f"portfolio-{status}"),

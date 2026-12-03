@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
 <title id="title">One bit stream, three reversible layouts</title>
-<desc id="desc">The horizontal positions align across rows from data bit 127 to bit zero. Proquint splits the stream into eight 16-bit words and each word into five fields of four, two, four, two, and four bits. Its seven hyphens are outside the bit map. Z-base-32 splits into twenty-six five-bit indices. The end of the final index is two required zero bits to the right of the shared data boundary. Emoji16-v1 splits each byte in high and low four-bit nibbles, with one code point per nibble. Envelope framing is separate.</desc>
+<desc id="desc">The horizontal positions align across rows from data bit 127 to bit zero. Proquint splits the stream into eight 16-bit words. An outline identifies the first word, which shows the four-, two-, four-, two-, and four-bit fields used in each word. Its seven hyphens are outside the bit map. Z-base-32 splits into twenty-six five-bit indices. The end of the final index is two required zero bits to the right of the shared data boundary. Emoji16-v1 splits each byte in high and low four-bit nibbles, with one code point per nibble. Envelope framing is separate.</desc>
 <rect x="0.00" y="0.00" width="1120.00" height="540.00" rx="0" fill="#ffffff" stroke="none"/>
 <text x="36.00" y="55.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="39" font-weight="700" fill="#282828">One bit stream, three reversible layouts</text>
 <text x="36.00" y="92.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400" fill="#555555">Every row reads the same 128 data bits, most significant first.</text>
@@ -9,7 +9,7 @@
 <path d="M286 134V455 M1030.96 134V455" fill="none" stroke="#bcbcbc" stroke-width="1" stroke-dasharray="4 5"/>
 <text x="36.00" y="181.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">v  Proquint</text>
 <text x="36.00" y="209.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">47 ASCII characters</text>
-<text x="286.00" y="228.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">8 words × 16 bits · CVCVC groups 4, 2, 4, 2, 4 bits</text>
+<text x="286.00" y="228.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">8 × 16-bit words · Outlined word: CVCVC fields 4, 2, 4, 2, 4 bits</text>
 <text x="36.00" y="293.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#282828">b  z-base-32</text>
 <text x="36.00" y="321.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#555555">26 ASCII characters</text>
 <text x="286.00" y="340.00" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#555555">26 groups × 5 bits · Final group starts with 3 data bits</text>
@@ -21,6 +21,7 @@
 <rect x="320.92" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
 <rect x="344.20" y="152.00" width="11.64" height="44.00" rx="0" fill="#e8c7c8" stroke="#bdbdbd"/>
 <rect x="355.84" y="152.00" width="23.28" height="44.00" rx="0" fill="#f9ecec" stroke="#bdbdbd"/>
+<rect x="286.00" y="152.00" width="93.12" height="44.00" rx="0" fill="none" stroke="#a12427" stroke-width="2.5"/>
 <rect x="379.12" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>
 <rect x="402.40" y="152.00" width="11.64" height="44.00" rx="0" fill="#dedede" stroke="#bdbdbd"/>
 <rect x="414.04" y="152.00" width="23.28" height="44.00" rx="0" fill="#f4f4f4" stroke="#bdbdbd"/>

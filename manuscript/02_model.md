@@ -19,7 +19,7 @@ An issuance input is $(K,N,E,U)$. The seed $K$ is exactly 32 bytes. The namespac
 
 RFC 9562 specifies the UUIDv7 encoding and its network bit order [@rfc9562]. CallSigner validates that encoding. Disclosure can reveal the UUID's encoded millisecond timestamp. Its provenance and correspondence to an actual event are application assertions.
 
-[@fig:assurance-paths] distinguishes the seed holder from the snapshot reader. A seed holder can derive a value for an admitted tuple. A registry maintainer supplies the mapping from that value to an identity. The reader selects a snapshot and evaluates the mapping under its own application policy.
+The seed holder can derive a value for an admitted tuple. The registry maintainer supplies a scoped mapping from a value to an identity. The reader selects a snapshot and uses its bindings under the application's policy. One person or service can assume several roles. Each role supplies different evidence to the verification paths in [@fig:assurance-paths].
 
 ![A seed holder recomputes the expected value from issuance inputs and compares it with a decoded code. A registry reader uses the decoded value to look up a binding in a separately selected snapshot. Both paths consume the same canonical decoding and answer different application questions.](../output/figures/assurance-paths.png){#fig:assurance-paths width=95%}
 
@@ -39,7 +39,7 @@ $$ {#eq:keyed-verdict}
 A decoding failure produces false. Invalid trusted inputs or a reserved derivation result raise an error before decoding. The surface identifies how to recover $V_c$. Derivation consumes the context and UUID bytes.
 :::
 
-The implementation calls a constant-time byte comparison for the equal-length derived value in [@eq:keyed-verdict]. Parsing, scope checks and error handling are separate operations. Its cryptographic interpretation depends on key generation and the keyed-function setting [@bellare1996; @bellare2006; @rfc2104]. Static codes can be copied. A live counterparty claim requires proof that binds a fresh exchange to that party.
+The implementation uses constant-time comparison for the 16-byte value in [@eq:keyed-verdict]. Parsing, scope checks, and error handling have their own execution paths. The cryptographic interpretation depends on key generation and the keyed-function assumptions. A copied code can verify again under the same inputs. Evidence about a live counterparty requires a fresh exchange bound to that party. [@bellare1996; @bellare2006; @rfc2104]
 
 | Decision | Additional input | Meaning of success |
 | --- | --- | --- |

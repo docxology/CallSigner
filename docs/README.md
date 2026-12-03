@@ -1,13 +1,31 @@
 # CallSigner documentation
 
-- [Protocol and codec](protocol.md), [registry format](registry-format.md),
-  and [project graph](project-graph.md)
-- [Portfolio export](portfolio-export.md) and [lookup invariants](lookup-invariants.md)
-- [Python API](python-api.md) and [CLI](cli.md)
-- [Design decisions](design-decisions.md) and [trust and disclosure](research/trust-and-disclosure.md)
-- [Testing and source checks](testing.md)
-- [1.0.0 release and migration notes](../CHANGELOG.md)
-- [MIT License for first-party code and documentation](../LICENSE) and
-  [third-party notices](../THIRD_PARTY_NOTICES.md)
-- [Figure source and regeneration](figures/README.md)
-- [Manuscript guide](manuscript/README.md), [abstract](../manuscript/00_abstract.md), and [pinned build](manuscript-build.md)
+## Use the package
+
+- [Command reference](cli.md) and [Python API](python-api.md)
+- [Harbor pinned lookup and citation replay](../examples/project/README.md)
+- [Portfolio export and handoff verification](portfolio-export.md)
+- [Harbor selections](../examples/portfolios/README.md),
+  [worked exports](../examples/supplement/README.md), and
+  [standalone citation portfolios](../examples/case_portfolios/README.md)
+
+## Implement or review the contract
+
+- [Protocol and codec](protocol.md), [registry format](registry-format.md), and
+  [project graph](project-graph.md)
+- [Lookup invariants](lookup-invariants.md), [design decisions](design-decisions.md), and
+  [trust and disclosure](research/trust-and-disclosure.md)
+- [Example evidence manifests](research/evidence-manifest.md) and
+  [signed distribution prototype](research/signed-distribution.md)
+- [Research decision record](research/decision-record.md),
+  [measured lookup evidence](research/lookup-evidence.md), and
+  [claim ledger](research/claim-ledger.md)
+
+## Verify, build, and publish
+
+- [Local source and distribution checks](testing.md) and
+  [release and deposit checklist](publication/README.md)
+- [Manuscript guide](manuscript/README.md), [pinned build](manuscript-build.md),
+  and [figure sources](figures/README.md)
+- [Release and migration notes](../CHANGELOG.md), [MIT License](../LICENSE),
+  and [third-party notices](../THIRD_PARTY_NOTICES.md)

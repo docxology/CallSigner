@@ -18,7 +18,7 @@ The wire object has format identifier `callsigner-registry` and schema version `
 
 : Registry validation stages. Each stage consumes validated input from the adjacent stage. {#tbl:registry-validation}
 
-RFC 8259 recommends unique object member names and notes divergent receiver behavior when they are duplicated [@rfc8259]. The parser checks uniqueness during object construction. JSON Schema 2020-12 can then enforce the structural vocabulary [@jsonschema2020]. Admission first applies a check compiled from the same schema that can only confirm clearly valid data, and it runs the full validator for everything else, so the validator still issues every rejection [@prop:fast-acceptance]. Lookup uniqueness across specific record fields and temporal ordering are application invariants, so the runtime checks them explicitly. The program also validates the whole-second timestamps and the host-language representation of an epoch.
+The parser checks for unique member names during JSON object construction, before later stages can interpret duplicate keys differently. Structural admission uses the current schema. In [@prop:fast-acceptance], a fast check compiled from that same schema can certify a valid structure and sends any other case to the full validator, which supplies the rejection. The runtime separately checks timestamp order, exact epoch representation, and uniqueness across record fields. [@rfc8259; @jsonschema2020]
 
 The constructor limits incoming encoded bytes and canonical bytes to 5 MiB independently. It also admits at most 100,000 entries and enforces a depth limit of 16 while isolating JSON values from the caller. A snapshot must satisfy both the entry-count and byte limits. The parser rejects non-finite numeric extensions and duplicate keys, and construction rejects invalid Unicode, including surrogate code points.
 
@@ -45,7 +45,7 @@ For two admitted inputs $X,X'$ with the same normalized data $A(X)=A(X')$, their
 
 **Argument.** The deterministic serializer in [@def:canonical-snapshot] produces equal bytes for equal normalized inputs, and SHA-256 processes those same bytes. The scope, timestamps, and lookup records are fields of the normalized data. Consequently whitespace, object-key order, entry order, and tag order are immaterial once syntax and schema admission succeeds. [@prop:canonical-equivalence] establishes this direction of the result from normalized data equality.
 
-The digest serves as a content reference in the sense discussed for hash names in RFC 6920 [@rfc6920]. The reader loads bytes, normalizes them, and compares the computed digest with a pin supplied through its selected channel. The channel gives the reference its authority. Different inputs with the same stable version can describe different canonical contents.
+The reader admits and normalizes the input, then compares the computed digest with the expected pin. Hash naming supplies the content reference. The channel supplying the pin establishes which content the caller meant to select. A version is useful for ordering candidate updates. Two snapshots at the same version can still represent different canonical content. [@rfc6920]
 
 ::: {.definition #def:scoped-lookup title="Exact lookup in one snapshot"}
 Let $I_S(V)$ index the unique record having code value $V$ in the validated snapshot $S$. The operation applies when decoding succeeds and $(N_c,E_c)=(N_S,E_S)$. In that case it returns $I_S(V_c)$ if the value occurs in the index. A decode failure, context mismatch, or missing entry is an explicit lookup error.

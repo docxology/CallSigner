@@ -24,12 +24,17 @@ CASES = {
 STANDALONE = {"workshop", "archive", "seedbank"}
 STATUS = {
     "typed": "Typed",
-    "registry-only": "Binding only",
+    "registry-only": "Registry only",
     "absent": "Absent",
     "out-of-scope": "Out of scope",
 }
 PNG_BINDING = re.compile(rb"<!-- Presentation PNG SHA-256 ([0-9a-f]{64}) -->")
 ZOOM = 2
+
+
+def cell_label(cell: dict) -> str:
+    label = STATUS[cell["status"]]
+    return f"{label} {cell['kind']}" if cell["status"] == "typed" else label
 
 
 def checked_export(key: str) -> tuple[dict, list[str]]:
@@ -69,12 +74,16 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
     time = export["at"][:16].replace("T", " ") + " UTC"
     digest = export["png"]["sha256"]
     scopes = [f'{item["namespace"]}/{item["epoch"]}' for item in columns]
+    typed_totals = [sum(row["cells"][index]["status"] == "typed" for row in rows) for index in range(len(columns))]
     one_scope = len(set(scopes)) == 1
     context = f"Checked portfolio at {time}" + (f" · {scopes[0]}" if one_scope else "")
     citation = "Citation verifies in " + " and ".join(verified) + "." if verified else ""
-    description = [f"{time}. Columns in order are " + ", ".join(item["label"] for item in columns) + "."]
+    description = [f"{time}. The selected views, in column order, are " + "; ".join(
+        f"{column['label']} ({scope}), {typed} of {len(rows)} rows typed"
+        for column, scope, typed in zip(columns, scopes, typed_totals, strict=True)
+    ) + "."]
     for row in rows:
-        description.append(row["label"] + " reads " + ", ".join(STATUS[cell["status"]] for cell in row["cells"]) + ".")
+        description.append(row["label"] + " reads " + ", ".join(cell_label(cell) for cell in row["cells"]) + ".")
     description.append(takeaway)
     if citation:
         description.append(citation)
@@ -93,7 +102,7 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
         'text{font-family:"DejaVu Sans",sans-serif;fill:#242424}',
         '.title{font-size:38px;font-weight:700}.column{font-size:24px;font-weight:700}',
         '.detail{fill:#505050;font-size:20px}.label{font-size:23px;font-weight:700}',
-        '.value{font-size:23px}.typed{font-weight:700}.focus{fill:#a12427}',
+        '.value{font-size:24px}.typed{font-weight:700}.focus,.registry-only{fill:#a12427}',
         '.evidence{font-size:24px;font-weight:700}.digest{font-family:"DejaVu Sans Mono",monospace;font-size:21px}',
         '.rule{stroke:#c4c4c4;stroke-width:1.5}.row-focus{fill:#f8eded}',
         '</style>',
@@ -103,8 +112,7 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
         text(margin, 121, "Envelope row", "column"),
     ]
     centers = [margin + label_width + column_width * (2 * index + 1) // 2 for index in range(len(columns))]
-    for index, (column, center) in enumerate(zip(columns, centers, strict=True)):
-        typed = sum(row["cells"][index]["status"] == "typed" for row in rows)
+    for index, (column, center, typed) in enumerate(zip(columns, centers, typed_totals, strict=True)):
         detail = f"{typed} of {len(rows)} typed"
         if not one_scope:
             detail = f"{scopes[index]} · {detail}"
@@ -122,12 +130,7 @@ def presentation(key: str, export: dict, verified: list[str]) -> bytes:
         svg.append(f'<path d="M{margin} {y}H{width - margin}" class="rule"/>')
         svg.append(text(margin + 13, y + 30, row["label"], "label focus" if selected else "label"))
         for cell, center in zip(row["cells"], centers, strict=True):
-            status = cell["status"]
-            label = STATUS[status]
-            if status == "typed":
-                label = f"{label} {cell['kind']}"
-            css = "value typed" if status == "typed" else "value"
-            svg.append(text(center, y + 30, label, css, center=True))
+            svg.append(text(center, y + 30, cell_label(cell), f"value {cell['status']}", center=True))
 
     last = table_y + len(rows) * row_height
     svg.append(f'<path d="M{margin} {last}H{width - margin}" class="rule"/>')
