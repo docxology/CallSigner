@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "CallSigner for Portable Identity and Pinned Record Lookup",
+    "title": "CallSigner for Offline Task and Document Lookup",
     "upload_type": "publication",
     "publication_type": "preprint",
     "version": "1.0.0",
@@ -10,7 +10,7 @@
         "orcid": "0000-0001-6232-9096"
       }
     ],
-    "description": "<p>CallSigner is a Python package and command-line tool for sharing task and document references in notes, reports, and messages. A recipient with the pinned files can look up a referenced record offline and recover its identity and recorded links. In the Harbor example, a field team finds an inspection task and its checklist. A separate citation check traces a quoted instruction to the exact checklist revision. Maintainers can compare what recipients will be able to resolve from different file bundles.</p><p>The manuscript specifies the scoped UUIDv7-derived code, canonical registry and graph snapshots, and digest-pinned lookup. It distinguishes transcription checks, keyed derivation, snapshot membership, and application authority. It quantifies collision, guessing, and disclosure bounds and reports the evidence and limits of the implementation.</p>",
+    "description": "<p>A field note asks which checklist goes with a landing inspection and includes a CallSigner code. With the project files on a laptop, a teammate can look up the task record and follow its links to the checklist and the assigned team. The paper walks through this example, shows what the same code returns with different sets of files, and checks a quotation against the exact revision of its source.</p><p>CallSigner is a Python package and command-line tool. The paper specifies the code and the files used to look it up. It gives collision and guessing bounds, measures what code length and lookup results disclose, and reports the costs of decoding, loading files, and looking up records.</p>",
     "keywords": [
       "identity codes",
       "HMAC",

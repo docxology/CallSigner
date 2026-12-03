@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "9bc792b967e2d2f1b55e7febdda4046c16e83c4e0635f6d8ce59ea07da630540",
+  "graph_sha256": "9c510a5095f4c05736145f0f21013ce22b62a386821ba6928bca80e80031ca61",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -11,7 +11,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/00_abstract.md",
-      "title": "Portable references and selected offline lookup"
+      "title": "Abstract"
     },
     "ATTEST": {
       "anchor": "external-attestation-and-live-exchanges",
@@ -371,7 +371,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/00_graphical_verification.md",
-      "title": "Portfolio comparison and export"
+      "title": "Same code, three results"
     },
     "MEASURE": {
       "anchor": "evidence-reporting-rule",
@@ -533,7 +533,7 @@
       "level": 1,
       "parent": null,
       "source": "manuscript/01_scope.md",
-      "title": "Compact codes for work handoffs and selected lookup"
+      "title": "When a code helps"
     },
     "SELECT": {
       "anchor": "select-context-or-select-membership",
