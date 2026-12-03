@@ -45,7 +45,8 @@ def test_committed_manuscript_preflight_is_complete() -> None:
         assert result["cover_doi"] == {"name": doi, "label": doi, "url": "https://doi.org/" + doi}
     else:
         assert result["cover_doi"] == {"name": None, "label": publication.get("doi_status", "Not assigned"), "url": None}
-    assert metadata["paper"]["title"] == "CallSigner for Offline Task and Document Lookup"
+    assert metadata["paper"]["title"] == "Portable Record References with CallSigner"
+    assert metadata["paper"]["subtitle"] == "Offline lookup and comparison across pinned project snapshots"
     for diagram in sorted((ROOT / "docs/figures").glob("*.svg")):
         if diagram.stem in NARRATIVE_ARTWORK:
             continue  # The cover and narrative plates have individual palettes.
