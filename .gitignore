@@ -34,7 +34,7 @@ __pycache__/
 .idea/
 .vscode/
 
-# M0 validation, packaging, and manuscript outputs
+# Validation, packaging, and manuscript outputs
 .coverage
 .coverage.*
 /htmlcov/
