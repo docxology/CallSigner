@@ -21,7 +21,7 @@ following local sources. Each name in the table has a `.png` extension.
 
 | Origin | Manuscript figures |
 | --- | --- |
-| `scripts/generate_cover.py`, using tracked heading, portfolio, and Harbor fixtures | `cover`, `graphical-abstract`, `graphical-handoff`, `graphical-case`, `graphical-verification` |
+| `scripts/generate_cover.py`, using tracked codec vectors and Harbor case fixtures | `cover`, `graphical-abstract`, `graphical-handoff`, `graphical-case`, `graphical-verification` |
 | `scripts/generate_portfolio_figures.py`, using tracked replay results and citation evidence | `citation-audit`, `portfolio-information`, `portfolio-views`, `prior-disclosure`, `supplement-audit` |
 | `scripts/generate_lookup_evidence.py`, using tracked lookup evidence and the lookup design | `lookup-authority`, `lookup-phases`, `lookup-residuals`, `lookup-tradeoff` |
 | Editable diagrams authored in `docs/figures/` | `assurance-paths`, `ideal-collision-bound`, `information-budget`, `message-bytes`, `project-workflow`, `registry-transitions`, `surface-bits` |

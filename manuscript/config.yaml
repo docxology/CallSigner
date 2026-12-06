@@ -6,7 +6,7 @@
     "date": "auto",
     "cover": {
       "image": "figures/cover.png",
-      "alt": "CallSigner derives checksummed codes from a UUIDv7, scope, and secret seed. The registry and graph give the record and its links. A portfolio compares file pairs. The Harbor example looks up a task at a fictional boat landing."
+      "alt": "CallSigner derives checksummed codes from a UUIDv7, scope, and secret seed and resolves them offline against pinned snapshots. The cover shows the capability strip, the conformance specimen in three surfaces, and assurance footnotes."
     },
     "frontmatter": [
       "00_graphical_abstract.md",

@@ -1,6 +1,6 @@
 # Community Archive Release and the bindings a custody handoff reveals `(ARCHIVE/amje)` {#supplement-archive}
 
-A fictional community archive prepares an exhibit label from an oral-history transcript. The archive custody team needs its curation task and the transcript. The curators also need the publication task and the exhibit text. This example compares two ways to package the same custody records and checks whether either package still exposes the publication identity.
+A fictional community archive prepares an exhibit label from an oral-history transcript. The archive custody team needs its curation task and the transcript. The curators also need the publication task and the exhibit text. This example compares two ways to package the same custody records and checks whether either package still exposes the publication identity. The example is a standalone sample project with its own scope, fixtures, citation receipt, and replay commands.
 
 The project has scope `archive/4`. [@tbl:archive-records] shows the seven records and their graph relationships. CURATE and PUBLISH both use TRANSCRIPT, so that document has one identity across the custody and publication workflows.
 
@@ -37,7 +37,7 @@ python examples/case_portfolios/replay.py archive --emit build/archive
 python examples/case_portfolios/replay.py archive --verify build/archive
 ~~~
 
-The exact publication envelope below returns a typed task, a UUID binding, and an in-scope miss in column order. The receipt contains the full selected digests for all columns and both text revisions. The canonical artifact for the image check is `manuscript/figures/supplement-archive.png`. [@fig:supplement-archive] presents the checked JSON outcomes for reading.
+For a concrete probe, the exact publication envelope is shown below. It returns a typed task in FULL, a UUID binding without a typed record in CURATE GRAPH, and an in-scope miss in CURATE PAIRED. Its row is typed only in FULL, while the four custody records are typed in every column. The other six envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. The receipt supplies all file digests, both text revisions, and the citation check for each column. The canonical artifact for the image check is `manuscript/figures/supplement-archive.png`. [@fig:supplement-archive] presents the checked JSON outcomes for reading.
 
 ~~~text
 cs1:archive:4:b:yjeccq11uoosc4usd449nso11r:45cndk

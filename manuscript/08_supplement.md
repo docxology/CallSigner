@@ -1,10 +1,13 @@
 # Replay handoffs in Harbor and Yard `(SUPPLEMENT)` {#worked-portfolio-export-supplement}
 
-Use a portfolio export to answer what different recipients can recover from the same references. Put one copied envelope in each row and choose one registry and graph pair per column. The exporter evaluates every row against every pair at a fixed instant and writes the ordered results as JSON and a PNG summary. The worked examples cover three choices a sender can make during a handoff.
+A portfolio export answers what different recipients can recover from the same references. Every worked example in this collection reads without any other chapter: the Workshop, Archive, and Seed Library supplements are fully standalone sample projects with their own scopes, fixtures, citation evidence, exports, and replay commands, while this chapter's replays extend the shared Harbor case fixture.
 
-- **Keep the records needed to understand a task.** The fictional Harbor Access Survey's Field handoff keeps an inspection, its checklist, and its assigned team.
-- **Choose whether recipients can still resolve an omitted identity.** The Harbor Review handoff compares a smaller graph with either the full registry or a paired smaller registry.
-- **Compare independent scopes as well as views.** The joint example uses Harbor and the fictional Equipment Yard. Each has its own INSPECT task.
+- **Harbor and Yard handoff replays.** This chapter's three exports extend the fictional Harbor Access Survey fixture: a Field closure keeps the records a task handoff needs, a Review comparison contrasts two ways to share omitted identities, and a joint handoff separates two namespaces and epochs.
+- **Workshop Calibration.** A bench-scale calibration shares one certificate between two task handoffs, with its own records, citation receipt, and replay commands.
+- **Community Archive Release.** An exhibit-label custody handoff tests whether a reduced package still exposes the publication identity.
+- **Seed Library Exchange.** Two protocol revisions test which records travel with each task and whether a lookup answer changes when an optional index is offered.
+
+The collection also includes the lookup-measurement supplement, which measures alternative lookup structures against the installed dictionary, and the manuscript heading-index example, which enrolls this document's own headings as records.
 
 The three exports contain 31 cells at one fixed instant. [@fig:supplement-audit] gives exact outcome counts with digest prefixes for each input, JSON and PNG file.
 

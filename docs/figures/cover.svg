@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-labelledby="title description">
 <title id="title">CallSigner. Python library and CLI for offline record lookup.</title>
-<desc id="description">Derive a code from a 32-byte secret seed, UUIDv7, namespace and epoch using the first 128 bits of HMAC-SHA-256. The envelope carries the encoded value and a public checksum. Decode checks the checksum and returns the scope, surface and value. Expand uses a digest-pinned registry and UTC lookup time to find a UUID and callsign. Project resolve adds the matching pinned graph to get a record&#x27;s kind, title and links. Portfolio export writes results JSON and a deterministic PNG. Portfolio verify checks their exact bytes against trusted digests and the JSON-to-PNG binding. Verify checks derivation given a seed and expected UUID and scope. The application checks sender identity. In the fictional Harbor survey, the code cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg finds Inspect the landing, the Field checklist, and the assigned Field team. A boat landing is where people board and leave boats.</desc>
+<desc id="description">Derive a code from a 32-byte secret seed, UUIDv7, namespace and epoch using the first 128 bits of HMAC-SHA-256. The envelope carries the encoded value and a public checksum. Decode checks the checksum and returns the scope, surface and value. Expand uses a digest-pinned registry and UTC lookup time to find a UUID and callsign. Project resolve adds the matching pinned graph to get a record&#x27;s kind, title and links. Portfolio export writes results JSON and a deterministic PNG. Portfolio verify checks their exact bytes against trusted digests and the JSON-to-PNG binding. Verify checks derivation given a seed and expected UUID and scope. The application checks sender identity. Registry and graph pins use canonical SHA-256. A public conformance specimen shows the derived 128-bit value rendered on its proquint, z-base-32, and emoji16-v1 surfaces; the public checksum detects transcription damage but is not a MAC.</desc>
 <rect x="0" y="0" width="1120" height="870" fill="#f8f4ea" stroke="none"/>
 <rect x="0" y="0" width="1120" height="238" fill="#172639" stroke="none"/>
 <text x="43" y="90" fill="#ffffff" font-family="DejaVu Serif, serif" font-size="78" font-weight="750">CallSigner</text>
@@ -44,13 +44,14 @@
 <text x="588" y="660" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">The application checks sender identity.</text>
 <rect x="46" y="684" width="1028" height="161" fill="#ffffff" stroke="#a6b8b5"/>
 <rect x="46" y="684" width="5" height="161" fill="#155c56" stroke="none"/>
-<text x="64" y="714" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">FICTIONAL HARBOR SURVEY</text>
-<text id="cover-landing-definition" x="471" y="714" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="500">A boat landing is where people board and leave boats.</text>
-<text id="cover-example-envelope" x="64" y="754" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="25" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
-<text x="64" y="797" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Task</text>
-<text id="cover-example-title" x="64" y="828" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="750">Inspect the landing</text>
-<text x="480" y="797" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Checklist</text>
-<text id="cover-uses" x="480" y="828" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field checklist</text>
-<text x="785" y="797" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="750">Assigned team</text>
-<text id="cover-assigned-to" x="785" y="828" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="750">Field team</text>
+<text id="cover-specimen-eyebrow" x="64" y="712" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">PUBLIC CONFORMANCE SPECIMEN · NAMESPACE cogsec · EPOCH 1</text>
+<text x="64" y="745" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">DERIVED 128-BIT VALUE · HEX</text>
+<text id="cover-surface-value" x="300" y="746" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">c3d5394f2d6df19fe8e893a880855f6d</text>
+<text id="cover-surface-proquint" x="64" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">v · proquint · 47-character payload</text>
+<text id="cover-surface-zbase32" x="400" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">b · z-base-32 · 26-character payload</text>
+<text id="cover-surface-emoji16" x="736" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">e · emoji16-v1 · 32-code-point payload</text>
+<text x="64" y="801" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">cons bdfghjklmnprstvz · vow aiou</text>
+<text x="400" y="801" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">ybndrfg8ejkmcpqxot1uwisza345h769</text>
+<text x="736" y="801" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">a fixed 16-symbol Unicode table</text>
+<text id="cover-surfaces-footnote" x="64" y="831" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">One 128-bit value, three reversible surfaces. The public checksum detects transcription damage; it is not a MAC.</text>
 </svg>
