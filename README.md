@@ -66,7 +66,10 @@ lookup, and when the result should be revisited. [Lookup decision and evidence](
 ## Manuscript and citation
 
 The CallSigner paper describes the protocol, its assurance boundaries, the Harbor
-case, and the evidence behind the reference implementation. The paper and
+case, and the evidence behind the reference implementation. The 1.0.0 edition
+is published on Zenodo as [10.5281/zenodo.24908940](https://doi.org/10.5281/zenodo.24908940),
+with the rendered PDF also attached to the
+[v1.0.0 release](https://github.com/docxology/CallSigner/releases/tag/v1.0.0). The paper and
 software use separate citation entries. [Manuscript guide](docs/manuscript/README.md) ·
 [Citation metadata](CITATION.cff) · [Publication checklist](docs/publication/README.md)
 
