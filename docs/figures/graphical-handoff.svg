@@ -1,43 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1040" viewBox="0 0 1120 1040" role="img" aria-labelledby="title description">
 <title id="title">What to send for offline lookup</title>
-<desc id="description">From examples/project, run callsigner project resolve with cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg, --registry registry.json, --sha256 7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b, --graph graph.json, --graph-sha256 3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756, and --at 2026-11-17T12:00:00Z. Use the full expected canonical hashes from a trusted source. Keep the issuer seed private and check the sender separately. The lookup returns Inspect the landing with UUID 01a1e6cd-a800-7000-8000-000000000002 and links to Field checklist and Field team.</desc>
+<desc id="description">A generic offline-lookup recipe. Send the recipient the complete envelope, the registry snapshot and project graph files, both expected canonical SHA-256 digests obtained through a trusted channel independent of the files, and one UTC instant that reproduces the registry freshness check. The registry maps the decoded 128-bit value to a UUID and callsign within its namespace and epoch; the graph binds exactly one registry digest and maps records to kinds, titles, and typed relations. The issuer keeps the secret seed, and the application checks senders separately. Results depend only on the selected files; misses and wrong scopes are ordinary outcomes.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
 <text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="49" font-weight="750">What to send for offline lookup</text>
-<text x="42" y="128" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Harbor Full files · commands to run from</text>
-<text x="606" y="128" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">examples/project</text>
+<text x="42" y="128" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Share the complete code, both files, both expected digests, and one UTC instant.</text>
 <path d="M42 153H1078" stroke="#155c56" stroke-width="3"/>
-<text x="42" y="190" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Share the whole code, both files, and the UTC time. The issuer keeps the seed.</text>
-<rect x="42" y="213" width="1036" height="345" fill="#e6f3ef" stroke="none"/>
-<text x="64" y="249" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">RECIPIENT COMMAND</text>
-<text x="64" y="292" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="750">callsigner project resolve \</text>
-<text id="handoff-envelope" x="64" y="330" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">cs1:harbor:7:b:pq1jm3wmic4irtjmc6588hiifc:n7dxgg</text>
-<text x="76" y="368" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">--registry</text>
-<text id="handoff-registry-file" x="280" y="368" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">registry.json</text>
-<text x="76" y="406" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">--sha256</text>
-<text id="handoff-registry-sha256" x="280" y="406" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="19.5" font-weight="500">7c9652fef694837b202245fd4af084580d243ed708bd104ecc0ed437f764578b</text>
-<text x="76" y="444" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">--graph</text>
-<text id="handoff-graph-file" x="280" y="444" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">graph.json</text>
-<text x="76" y="482" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">--graph-sha256</text>
-<text id="handoff-graph-sha256" x="280" y="482" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="19.5" font-weight="500">3e9577aa550a7f2bd3651f183c59b5baf30d8c1d78e1acc8b2722341c49a2756</text>
-<text x="76" y="520" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">--at</text>
-<text id="handoff-as-of" x="280" y="520" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">2026-11-17T12:00:00Z</text>
-<text x="42" y="613" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">EXPECTED HASHES AND TIME</text>
-<text x="42" y="650" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="500">Get both full canonical SHA-256 digests from a trusted source.</text>
-<text x="42" y="684" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Raw JSON file hashes can differ. The graph must name the selected registry digest.</text>
-<text x="42" y="718" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Use the stated UTC instant to reproduce the lookup and its registry freshness check.</text>
-<path d="M42 744H1078" stroke="#a6b8b5" stroke-width="1"/>
-<text x="42" y="782" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">RESULT WITH THESE FILES</text>
-<text id="handoff-task-title" x="42" y="835" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="750">Inspect the landing</text>
-<text id="handoff-task-uuid" x="42" y="872" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">01a1e6cd-a800-7000-8000-000000000002</text>
-<text x="42" y="922" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Checklist</text>
-<text id="handoff-checklist" x="171" y="922" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Field checklist</text>
-<text x="562" y="922" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Assigned team</text>
-<text id="handoff-team" x="760" y="922" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="750">Field team</text>
-<path d="M42 949H1078" stroke="#a6b8b5" stroke-width="1"/>
-<text x="42" y="990" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Lookup matches local records. Check the sender separately.</text>
-<text x="820" y="330" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">\</text>
-<text x="481" y="368" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">\</text>
-<text x="1054" y="406" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">\</text>
-<text x="448" y="444" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">\</text>
-<text x="1054" y="482" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">\</text>
+<rect x="42" y="176" width="1036" height="250" fill="#e6f3ef" stroke="none"/>
+<text x="64" y="210" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">RECIPIENT COMMAND</text>
+<text id="handoff-command-resolve" x="64" y="250" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">callsigner project resolve \</text>
+<text id="handoff-command-envelope" x="80" y="284" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">&lt;complete envelope&gt; \</text>
+<text id="handoff-command-registry" x="80" y="318" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">--registry &lt;registry.json&gt; --sha256 &lt;expected canonical digest&gt; \</text>
+<text id="handoff-command-graph" x="80" y="352" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">--graph &lt;graph.json&gt; --graph-sha256 &lt;expected canonical digest&gt; \</text>
+<text id="handoff-command-at" x="80" y="386" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="750">--at &lt;YYYY-MM-DDTHH:MM:SSZ&gt;</text>
+<rect x="42" y="446" width="508" height="200" fill="#ffffff" stroke="#a6b8b5"/>
+<rect x="570" y="446" width="508" height="200" fill="#ffffff" stroke="#a6b8b5"/>
+<text id="handoff-registry-title" x="64" y="480" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">REGISTRY SNAPSHOT</text>
+<text id="handoff-graph-title" x="592" y="480" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">PROJECT GRAPH</text>
+<text id="handoff-registry-scope" x="64" y="514" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Scope: namespace + epoch.</text>
+<text x="64" y="542" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Version · generated · expires.</text>
+<text x="64" y="570" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Each entry maps the 128-bit value</text>
+<text x="64" y="598" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">to UUID + callsign + optional tags.</text>
+<text x="64" y="626" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Canonical SHA-256 identifies the bytes.</text>
+<text id="handoff-graph-binding" x="592" y="514" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Binds exactly one registry digest.</text>
+<text x="592" y="542" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">Records map each UUID to kind +</text>
+<text x="592" y="570" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="500">title + typed relations.</text>
+<text x="42" y="690" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">TRUST RULES</text>
+<text id="handoff-trust-channel" x="42" y="726" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">1. Obtain both expected digests through a trusted channel independent of the files.</text>
+<text id="handoff-trust-hashes" x="42" y="756" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">2. Raw-file hashes can differ from canonical pins.</text>
+<text id="handoff-trust-time" x="42" y="786" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">3. The stated UTC instant reproduces freshness.</text>
+<text id="handoff-trust-seed" x="42" y="816" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">4. The secret seed stays with the issuer.</text>
+<text id="handoff-trust-sender" x="42" y="846" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">5. The application checks senders separately.</text>
+<text id="handoff-result-title" x="42" y="900" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">RESULT SHAPES</text>
+<text id="handoff-result-hit" x="42" y="934" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Registry hit → UUID + callsign. Typed hit → kind, title, relations</text>
+<text id="handoff-result-miss" x="42" y="964" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">(plus direct members for a project). Misses and wrong scopes are ordinary outcomes.</text>
 </svg>

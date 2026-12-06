@@ -2,7 +2,7 @@
 
 Read the [abstract](../../manuscript/00_abstract.md) and [scope](../../manuscript/01_scope.md) for the paper’s claims and boundaries. The [Harbor case](../../manuscript/04_project_case.md) traces the method through a worked project. The [evaluation](../../manuscript/06_evaluation.md) and [discussion](../../manuscript/07_discussion.md) explain the evidence and limitations.
 
-The opening plates follow the same Harbor example. Trace [the lookup](../../manuscript/00_graphical_abstract.md), see [the files and command to send](../../manuscript/00_graphical_handoff.md), and compare [the results across copies](../../manuscript/00_graphical_verification.md). The [portfolio chapter](../../manuscript/04_portfolios.md) shows how to assemble the Field copy.
+The opening plates present generic capacities rather than one project. Trace [the lookup pipeline](../../manuscript/00_graphical_abstract.md), see [the files and command to send](../../manuscript/00_graphical_handoff.md), and review [the illustrative result grid](../../manuscript/00_graphical_verification.md). Worked examples live in the [case chapter](../../manuscript/04_project_case.md) and in the standalone supplement projects. The [portfolio chapter](../../manuscript/04_portfolios.md) shows how to assemble the Field copy.
 
 The native manuscript stays in the root `manuscript/` directory. Its [edition configuration](../../manuscript/config.yaml), [bibliography](../../manuscript/references.bib), and [heading index replay](../../examples/heading-index/README.md) identify the inputs used by the [renderer](../../scripts/render_manuscript.py). Changes to manuscript sections belong alongside the abstract.
 

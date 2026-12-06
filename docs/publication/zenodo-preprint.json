@@ -10,7 +10,7 @@
         "orcid": "0000-0001-6232-9096"
       }
     ],
-    "description": "<p>CallSigner is a Python package and command-line tool for issuing checksummed record references and looking them up offline. In the fictional Harbor survey, the Field team inspects a boat landing, where people board and leave boats. A CallSigner code identifies the inspection task in the project files, along with its links to the checklist and assigned team. The paper shows what the same code returns with different sets of files and checks a quotation against the exact revision of its source.</p><p>The paper specifies the code and the files used to look it up. It gives collision and guessing bounds, measures what code length and lookup results disclose, and reports the costs of decoding, loading files, and looking up records.</p>",
+    "description": "<p>CallSigner is a Python package and command-line tool for issuing checksummed record references and looking them up offline. A code carries a scoped record value and a public transcription checksum; pinned registries and graphs resolve it to identities, typed records, and links, and portfolios compare those results across selected file pairs at one instant. Standalone example projects and their replays ship with the package.</p><p>The paper specifies the code and the files used to look it up. It gives collision and guessing bounds, measures what code length and lookup results disclose, and reports the costs of decoding, loading files, and looking up records.</p>",
     "keywords": [
       "identity codes",
       "HMAC",

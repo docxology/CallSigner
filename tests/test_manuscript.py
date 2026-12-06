@@ -14,7 +14,6 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 import pytest
-from callsigner import decode
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,18 +92,33 @@ def artwork_labels(name: str) -> dict[str, str | None]:
     return {node.attrib["id"]: node.text for node in figure.iter(SVG_NS + "text") if "id" in node.attrib}
 
 
-def test_handoff_plate_identifies_the_exact_harbor_files_and_time() -> None:
-    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
+def baseline_vector() -> dict:
+    vectors = json.loads((ROOT / "vectors/codec-v1.json").read_bytes())
+    return next(case for case in vectors["cases"] if case["name"] == "baseline")
+
+
+def test_handoff_plate_shows_the_generic_lookup_recipe() -> None:
     labels = artwork_labels("graphical-handoff")
-    assert labels["handoff-envelope"] == fixture["codes"]["INSPECT"]["surfaces"]["b"]
-    assert labels["handoff-as-of"] == fixture["at"]
+    assert labels["handoff-command-resolve"] == "callsigner project resolve \\"
+    assert labels["handoff-command-envelope"] == "<complete envelope> \\"
+    assert labels["handoff-command-registry"] == "--registry <registry.json> --sha256 <expected canonical digest> \\"
+    assert labels["handoff-command-graph"] == "--graph <graph.json> --graph-sha256 <expected canonical digest> \\"
+    assert labels["handoff-command-at"] == "--at <YYYY-MM-DDTHH:MM:SSZ>"
+    assert labels["handoff-registry-title"] == "REGISTRY SNAPSHOT"
+    assert labels["handoff-registry-scope"] == "Scope: namespace + epoch."
+    assert labels["handoff-graph-title"] == "PROJECT GRAPH"
+    assert labels["handoff-graph-binding"] == "Binds exactly one registry digest."
+    assert labels["handoff-trust-channel"] == "1. Obtain both expected digests through a trusted channel independent of the files."
+    assert labels["handoff-trust-hashes"] == "2. Raw-file hashes can differ from canonical pins."
+    assert labels["handoff-trust-time"] == "3. The stated UTC instant reproduces freshness."
+    assert labels["handoff-trust-seed"] == "4. The secret seed stays with the issuer."
+    assert labels["handoff-trust-sender"] == "5. The application checks senders separately."
+    assert labels["handoff-result-title"] == "RESULT SHAPES"
+    assert labels["handoff-result-hit"] == "Registry hit → UUID + callsign. Typed hit → kind, title, relations"
+    assert labels["handoff-result-miss"] == "(plus direct members for a project). Misses and wrong scopes are ordinary outcomes."
     figure = ET.parse(ROOT / "docs/figures/graphical-handoff.svg")
     description = figure.findtext(SVG_NS + "desc") or ""
-    for kind in ("registry", "graph"):
-        digest = fixture[f"{kind}_sha256"]
-        assert labels[f"handoff-{kind}-file"] == f"{kind}.json"
-        assert labels[f"handoff-{kind}-sha256"] == digest
-        assert digest in description
+    assert "harbor" not in description.lower()
 
 
 def test_field_copy_plate_agrees_with_checked_harbor_rosters() -> None:
@@ -132,33 +146,22 @@ def test_field_copy_plate_agrees_with_checked_harbor_rosters() -> None:
     assert edges == {tuple(edge) for edge in replay["field"]["edges"] if edge[1] != "contains"}
 
 
-def test_comparison_and_citation_plates_show_checked_harbor_results() -> None:
+def test_schematic_verification_grid_and_checked_harbor_citation_plate() -> None:
     fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
-    graph = json.loads((ROOT / "examples/project/graph.json").read_bytes())
-    publish = fixture["codes"]["PUBLISH"]
-    task_title = next(record["title"] for record in graph["records"] if record["canonical_id"] == publish["canonical_id"])
-    replay = json.loads((ROOT / "examples/portfolios/results.json").read_bytes())
-    expected_text = {"typed": task_title, "registry-only": "UUID and callsign", "absent": "No match in these files"}
     comparison = artwork_labels("graphical-verification")
-    assert comparison["portfolio-envelope"] == publish["surfaces"]["b"]
-    assert comparison["portfolio-evaluation-time"] == replay["as_of"]
-    assert comparison["portfolio-graph-only-callsign"] == "PUBLISH"
-    assert comparison["portfolio-graph-only-uuid"] == publish["canonical_id"]
-    for view, bundle in (("full", "full"), ("field", "graph-only"), ("field", "paired")):
-        outcome = replay["portfolios"][view]["bundles"][bundle]["outcomes"]["PUBLISH"]
-        assert comparison[f"portfolio-{bundle}-result"] == expected_text[outcome]
-    matrix_views = (
-        ("full", "full", "full"),
-        ("field", "graph-only", "field-graph-only"), ("field", "paired", "field-paired"),
-        ("review", "graph-only", "review-graph-only"), ("review", "paired", "review-paired"),
-    )
-    for view, bundle, column in matrix_views:
-        selected = replay["portfolios"][view]
-        files = selected["bundles"][bundle]
-        assert comparison[f"portfolio-count-{column}"] == f'{files["registry_entries"]} / {len(selected["visible_records"])}'
-        for callsign in ("INSPECT", "CHECKLIST", "PUBLISH", "GUIDE"):
-            states = {"typed": replay["kinds"][callsign].capitalize(), "registry-only": "ID only", "absent": "Miss"}
-            assert comparison[f"portfolio-{callsign.lower()}-{column}"] == states[files["outcomes"][callsign]]
+    assert comparison["matrix-schematic-marker"] == "ILLUSTRATIVE GRID — NOT MEASURED DATA"
+    assert comparison["matrix-constant-note"] == "Same envelopes and one UTC instant across every column."
+    assert comparison["matrix-export-note"] == "Export metadata records counts, pins, and the exact PNG digest."
+    assert comparison["matrix-legend-out-of-scope"] == "out-of-scope: namespace/epoch differs"
+    assert comparison["matrix-legend-absent"] == "absent: no binding in this registry"
+    assert comparison["matrix-legend-registry-only"] == "registry-only: graph lacks the record"
+    assert comparison["matrix-legend-typed"] == "typed: registry and graph resolve"
+    assert [comparison[f"matrix-column-{column}"] for column in range(1, 6)] == [f"PAIR {column}" for column in range(1, 6)]
+    assert [comparison[f"matrix-row-{row}"] for row in range(1, 5)] == ["CODE ONE", "CODE TWO", "CODE THREE", "CODE FOUR"]
+    statuses = {comparison[f"matrix-cell-{row}-{column}"] for row in range(1, 5) for column in range(1, 6)}
+    assert statuses == {"typed", "registry-only", "absent", "out-of-scope"}
+    assert comparison["matrix-cell-1-1"] == "typed"
+    assert comparison["matrix-cell-4-1"] == "out-of-scope"
 
     citation = json.loads((ROOT / "examples/project/citation-evidence.json").read_bytes())["citation"]
     harbor = artwork_labels("graphical-case")
@@ -183,14 +186,11 @@ def test_cover_overview_and_opening_links_identify_worked_examples() -> None:
     assert "Harbor Access Survey" in links and "Try a heading lookup" in links
 
 
-def test_cover_and_opening_figure_follow_the_inspection_code() -> None:
-    fixture = json.loads((ROOT / "examples/project/codes.json").read_bytes())
-    graph = json.loads((ROOT / "examples/project/graph.json").read_bytes())
-    records = {record["canonical_id"]: record for record in graph["records"]}
-    inspect = fixture["codes"]["INSPECT"]
-    task = records[inspect["canonical_id"]]
-    envelope = inspect["surfaces"]["b"]
-    links = {edge["relation"]: records[edge["target"]]["title"] for edge in task["relations"]}
+def test_cover_and_abstract_present_the_public_conformance_specimen() -> None:
+    baseline = baseline_vector()
+    namespace, epoch = baseline["namespace"], baseline["epoch"]
+    payloads = baseline["payloads"]
+    envelope = baseline["codes"]["b"]
     cover = artwork_labels("cover")
     expected_cover = {
         "cover-package-purpose": "Python library and CLI for offline record lookup",
@@ -199,19 +199,32 @@ def test_cover_and_opening_figure_follow_the_inspection_code() -> None:
         "cover-envelope-format": "cs1:<namespace>:<epoch>:<surface>:<payload>:<checksum>",
         "cover-decode": "decode", "cover-expand": "expand", "cover-project-resolve": "project resolve",
         "cover-portfolio-export": "portfolio export", "cover-portfolio-verify": "portfolio verify", "cover-verify": "verify",
-        "cover-landing-definition": "A boat landing is where people board and leave boats.",
-        "cover-example-envelope": envelope, "cover-example-title": task["title"],
-        "cover-uses": links["uses"], "cover-assigned-to": links["assigned-to"],
+        "cover-specimen-eyebrow": f"PUBLIC CONFORMANCE SPECIMEN · NAMESPACE {namespace} · EPOCH {epoch}",
+        "cover-surface-value": baseline["value_hex"],
+        "cover-surface-proquint": f"v · proquint · {len(payloads['v'])}-character payload",
+        "cover-surface-zbase32": f"b · z-base-32 · {len(payloads['b'])}-character payload",
+        "cover-surface-emoji16": f"e · emoji16-v1 · {len(payloads['e'])}-code-point payload",
+        "cover-surfaces-footnote": "One 128-bit value, three reversible surfaces. The public checksum detects transcription damage; it is not a MAC.",
     }
     assert {label: cover[label] for label in expected_cover} == expected_cover
     abstract = artwork_labels("graphical-abstract")
     assert abstract == {
-        "abstract-envelope": envelope, "abstract-code-scope": f'{fixture["namespace"]} / epoch {fixture["epoch"]}',
-        "abstract-code-hex": decode(envelope).value.hex(), "abstract-code-surface": "b · z-base-32",
-        "abstract-code-checksum": envelope.rsplit(":", 1)[1], "abstract-graph-kind": task["kind"],
-        "abstract-code-value": envelope.split(":")[4], "abstract-registry-callsign": "INSPECT",
-        "abstract-registry-uuid": inspect["canonical_id"], "abstract-task-title": task["title"],
-        "abstract-uses": links["uses"], "abstract-assigned-to": links["assigned-to"],
+        "abstract-envelope": envelope,
+        "abstract-issue-inputs": f"32-byte seed · UUIDv7 {baseline['canonical_id']} · namespace {namespace} · epoch {epoch}",
+        "abstract-issue-method": "HMAC-SHA-256 · first 128 bits · reserved values rejected",
+        "abstract-code-scope": f"{namespace} / epoch {epoch}",
+        "abstract-code-surface": "b · z-base-32",
+        "abstract-code-checksum": envelope.rsplit(":", 1)[1],
+        "abstract-code-value": payloads["b"],
+        "abstract-code-hex": baseline["value_hex"],
+        "abstract-expand-inputs": "Inputs: code + registry file + expected canonical SHA-256 + UTC instant",
+        "abstract-expand-output": "Output shape: UUID + callsign + tags",
+        "abstract-expand-miss": "A miss stops at the code.",
+        "abstract-resolve-inputs": "Inputs: add the graph + its expected digest",
+        "abstract-resolve-output": "Output shape: record kind + title + typed relations (project members for projects)",
+        "abstract-resolve-miss": "A graph miss still leaves the registry binding.",
+        "abstract-assurance-one": "Decode proves syntax and checksum. Membership proves local snapshot facts.",
+        "abstract-assurance-two": "Neither proves publisher identity or authenticates a speaker.",
     }
 
 

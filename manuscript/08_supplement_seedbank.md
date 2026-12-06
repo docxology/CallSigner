@@ -1,6 +1,6 @@
 # Seed Library Exchange and one lookup, four ways `(SEEDBANK/ib7j)` {#supplement-seedbank}
 
-A fictional seed library tests each lot for germination before listing it in a shared catalog. The grower circle owns the germination protocol, which has two revisions. The catalog stewards own the listing rules, which quote the current revision. This example asks two questions. Which records travel with each task? And does a lookup give the same answer when it runs through an optional index as when it runs through the registry's own dictionary?
+A fictional seed library tests each lot for germination before listing it in a shared catalog. The grower circle owns the germination protocol, which has two revisions. The catalog stewards own the listing rules, which quote the current revision. This example asks two questions. Which records travel with each task? And does a lookup give the same answer when it runs through an optional index as when it runs through the registry's own dictionary? The example is a standalone sample project with its own scope, fixtures, citation receipt, and replay commands.
 
 The project has scope `seedbank/2`. Its eight records are in [@tbl:seedbank-records]. This fixture assigns separate UUIDs and callsigns to the two protocol revisions. Within the selected Seed Library views, the revision 1 envelope resolves to its own record in FULL and misses in both task views. The listing's citation names revision 2 and binds its exact file bytes.
 
@@ -40,7 +40,7 @@ python examples/case_portfolios/replay.py seedbank --emit build/seedbank
 python examples/case_portfolios/replay.py seedbank --verify build/seedbank
 ~~~
 
-The exact catalog-task envelope is shown below. Its row is typed in FULL and CATALOG and absent in GERMINATION. The other seven envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. Use the canonical PNG in `manuscript/figures/supplement-seedbank.png` to check the image digest. [@fig:supplement-seedbank] presents the checked JSON outcomes for reading.
+The exact catalog-task envelope is shown below. Its row is typed in FULL and CATALOG and absent in GERMINATION. The other seven envelopes, including the voice and emoji surfaces, are in `portfolio.input.json`. The receipt supplies all file digests and the full citation check for each column. Use the canonical PNG in `manuscript/figures/supplement-seedbank.png` to check the image digest. [@fig:supplement-seedbank] presents the checked JSON outcomes for reading.
 
 ~~~text
 cs1:seedbank:2:b:nhxk7ph5szx5dnj53zkkqg8jjw:2hjae5
