@@ -16,19 +16,20 @@ reading-demo script.
 
 ## Repository-authored assets
 
-The source audit matched all 32 files in `manuscript/figures/` to the
+The source audit matched all 34 files in `manuscript/figures/` to the
 following local sources. Each name in the table has a `.png` extension.
 
 | Origin | Manuscript figures |
 | --- | --- |
-| `scripts/generate_cover.py`, using tracked heading, portfolio, and Harbor fixtures | `cover`, `graphical-abstract`, `graphical-case`, `graphical-verification` |
+| `scripts/generate_cover.py`, using tracked heading, portfolio, and Harbor fixtures | `cover`, `graphical-abstract`, `graphical-handoff`, `graphical-case`, `graphical-verification` |
 | `scripts/generate_portfolio_figures.py`, using tracked replay results and citation evidence | `citation-audit`, `portfolio-information`, `portfolio-views`, `prior-disclosure`, `supplement-audit` |
 | `scripts/generate_lookup_evidence.py`, using tracked lookup evidence and the lookup design | `lookup-authority`, `lookup-phases`, `lookup-residuals`, `lookup-tradeoff` |
 | Editable diagrams authored in `docs/figures/` | `assurance-paths`, `ideal-collision-bound`, `information-budget`, `message-bytes`, `project-workflow`, `registry-transitions`, `surface-bits` |
 | `scripts/generate_supplement_presentations.py`, using checked portfolio exports | `supplement-archive-presentation`, `supplement-closure-presentation`, `supplement-composition-presentation`, `supplement-packaging-presentation`, `supplement-seedbank-presentation`, `supplement-workshop-presentation` |
+| `scripts/generate_field_copy_figure.py`, using tracked Harbor and portfolio replay fixtures | `graphical-field-copy` |
 | Exact exports from `examples/supplement/replay.py` and `examples/case_portfolios/replay.py` | `supplement-archive`, `supplement-closure`, `supplement-composition`, `supplement-packaging`, `supplement-seedbank`, `supplement-workshop` |
 
-The first 26 PNGs in this inventory have same-named editable SVG sources
+The first 28 PNGs in this inventory have same-named editable SVG sources
 in `docs/figures/`. Those SVGs use drawing primitives, text, and internal
 references. The six exact supplement PNGs and
 `examples/heading-index/reading-portfolio.png` use the repository's

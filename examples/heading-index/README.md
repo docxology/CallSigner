@@ -3,8 +3,8 @@
 The public fixture enrolls 18 main sections and 50 subsections as document
 records in the MANUSCRIPT project. The HTML headings combine a callsign word,
 a catalog number, and two emoji payload symbols. Subsections also show the
-first four symbols of the z-base-32 payload. LEAK/whyt 07.04 🎈🌻 points to the
-fourth subsection of INFO, item 07 in the authored catalog. The
+first four symbols of the z-base-32 payload. LEAK/whyt 08.04 🎈🌻 points to the
+fourth subsection of INFO, item 08 in the authored catalog. The
 [heading forms](heading-forms.json) bind those fields and all three complete
 envelopes to the digest of the [heading index](heading-index.json). The index
 supplies the UUID, source path, and stable HTML fragment for each label. It also
