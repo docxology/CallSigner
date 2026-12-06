@@ -459,6 +459,7 @@ def test_source_validation_parses_the_bytes_it_hashes(tmp_path: Path, monkeypatc
     assert preflight["source_hashes"]["manuscript/01_scope.md"] == hashlib.sha256(data).hexdigest()
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="git builds the fixture checkout")
 def test_clean_commit_requires_the_selected_checkout_root(tmp_path: Path) -> None:
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     nested = tmp_path / "template"

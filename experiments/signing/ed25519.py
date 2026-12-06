@@ -109,6 +109,12 @@ def verify(public: bytes, message: bytes, signature: bytes) -> bool:
     h = _hash(signature[:32], public, message)
     left = _multiply(s, BASE)
     right = _add(r, _multiply(h, a))
-    # Compare projective points without inverting.
+    # Compare projective points without inverting. ``_add`` emits a
+    # degenerate zero-Z state for exact inverses; it is not a curve point,
+    # and cross-multiplication alone would compare it equal to anything.
+    # Legitimate verification never reaches it: every scalar is below the
+    # group order, and R + h·A collapses only at a hash fixed point.
+    if left[2] % P == 0 or right[2] % P == 0:
+        return False
     return ((left[0] * right[2] - right[0] * left[2]) % P == 0
             and (left[1] * right[2] - right[1] * left[2]) % P == 0)

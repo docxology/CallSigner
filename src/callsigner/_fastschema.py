@@ -126,6 +126,8 @@ def compile_acceptor(schema: dict, formats: Mapping[str, FormatCheck | None] | N
 
         if kind == "string":
             low, high = node.get("minLength", 0), node.get("maxLength")
+            if any(bound is not None and type(bound) is not int for bound in (low, high)):
+                raise UnsupportedSchema("string length bounds must be integers")
             search = re.compile(node["pattern"]).search if "pattern" in node else None
             checker = None
             if "format" in node:
@@ -152,6 +154,8 @@ def compile_acceptor(schema: dict, formats: Mapping[str, FormatCheck | None] | N
         elif kind == "array":
             item = build(node["items"]) if "items" in node else None
             low, high = node.get("minItems", 0), node.get("maxItems")
+            if any(bound is not None and type(bound) is not int for bound in (low, high)):
+                raise UnsupportedSchema("array item bounds must be integers")
             unique = node.get("uniqueItems", False)
             if type(unique) is not bool:
                 raise UnsupportedSchema("uniqueItems must be a boolean")
