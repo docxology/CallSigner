@@ -13,6 +13,14 @@ and [third-party notices](THIRD_PARTY_NOTICES.md).
 The [paper edition](docs/manuscript-build.md) is 1.0.0. Review builds show the
 UTC render date, and publication records a fixed edition date.
 
+The 1.0.0 paper edition, dated 2026-12-06, is published on Zenodo under the
+version DOI [10.5281/zenodo.24908940](https://doi.org/10.5281/zenodo.24908940).
+The concept DOI [10.5281/zenodo.24908939](https://doi.org/10.5281/zenodo.24908939)
+always resolves to the latest version. The record holds the PDF rendered from
+the `v1.0.0` tag and its `SHA256SUMS` manifest. The
+[GitHub release](https://github.com/docxology/CallSigner/releases/tag/v1.0.0)
+carries the same two files.
+
 ### Migrating from 0.1.0
 
 1. Install the 1.0.0 distribution in a Python 3.12 or newer environment and

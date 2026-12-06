@@ -4,6 +4,10 @@ The software and manuscript are version 1.0.0. Review editions show the
 UTC render date. Set a fixed edition date for the approved publication.
 Keep the exact software commit, manuscript edition, and
 rendering provenance together so readers can identify the artifact cited.
+The 1.0.0 edition is published as Zenodo record
+[24908940](https://zenodo.org/records/24908940) with the version DOI
+`10.5281/zenodo.24908940` and the concept DOI `10.5281/zenodo.24908939`.
+Its PDF was rendered from the `v1.0.0` tag.
 [Release notes](../../CHANGELOG.md) · [Manuscript source](../../manuscript/config.yaml)
 
 ## Prepare the review
