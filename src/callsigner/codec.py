@@ -15,7 +15,7 @@ from typing import Iterable
 from uuid import RFC_4122, UUID
 
 from .errors import CallSignerError, ChecksumError, CodeFormatError
-from .limits import SEED_BYTES
+from .limits import MAX_CODE_CHARACTERS, MAX_CODE_UTF8_BYTES, MAX_EPOCH, SEED_BYTES
 
 # Fixed domain separation for the version 1 derivation.
 DERIVATION_DOMAIN = b"CallSigner\x00\x4d\x30\x00derive\x00"
@@ -28,9 +28,6 @@ EMOJI16_ALPHABET = (
 )
 BECH32_ALPHABET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 BECH32M_CONSTANT = 0x2BC830A3
-MAX_EPOCH = (1 << 32) - 1
-MAX_CODE_CHARACTERS = 256
-MAX_CODE_UTF8_BYTES = 512
 
 _NAMESPACE = re.compile(r"[a-z][a-z0-9-]{0,31}", re.ASCII)
 _EPOCH_TEXT = re.compile(r"[1-9][0-9]{0,9}", re.ASCII)

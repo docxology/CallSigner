@@ -258,6 +258,10 @@ def test_bundled_schemas_use_only_keywords_the_fast_path_handles():
     {"$ref": "#/$defs/missing"},
     {"$ref": "https://example.invalid/schema"},
     {"$ref": "#/$defs/loop", "$defs": {"loop": {"$ref": "#/$defs/loop"}}},
+    {"$defs": 5, "type": "string"},
+    {"type": "object", "additionalProperties": False, "properties": {"x": True}},
+    {"type": "string", "minLength": "3"},
+    {"type": "array", "items": {"type": "string"}, "maxItems": 1.5},
 ])
 def test_unsupported_schemas_refuse_to_compile(schema):
     with pytest.raises(UnsupportedSchema):

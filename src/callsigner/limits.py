@@ -7,6 +7,15 @@ make raw input larger than its canonical form, and neither bound implies the
 other for arbitrary caller-built mappings.
 """
 
+MAX_EPOCH = (1 << 32) - 1
+"""Envelope epoch ceiling; the protocol's unsigned 32-bit field bound."""
+
+MAX_CODE_CHARACTERS = 256
+"""Code-point ceiling for one envelope text."""
+
+MAX_CODE_UTF8_BYTES = 512
+"""UTF-8 byte ceiling for one envelope text."""
+
 MAX_REGISTRY_BYTES = 5 * 1024 * 1024
 """Raw and canonical byte ceiling for one registry snapshot."""
 
@@ -30,6 +39,15 @@ MAX_PORTFOLIO_PNG_BYTES = 2 * 1024 * 1024
 
 MAX_PORTFOLIO_COLUMNS = 8
 MAX_PORTFOLIO_ROWS = 24
+
+MAX_TITLE_LENGTH = 42
+"""Display ceiling for one portfolio title."""
+
+MAX_ROW_LABEL_LENGTH = 20
+"""Display ceiling for one portfolio row label."""
+
+MAX_COLUMN_LABEL_LENGTH = 16
+"""Display ceiling for one portfolio column label."""
 
 SEED_BYTES = 32
 """Exact length of a namespace seed file."""

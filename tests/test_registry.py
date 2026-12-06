@@ -458,3 +458,39 @@ def test_diff_orders_each_group_by_uuid_with_unsorted_sources(document):
     assert [item["callsign"] for item in diff["removed"]] == ["BEFORE-1", "BEFORE-2"]
     assert [item["callsign"] for item in diff["added"]] == ["BEFORE-5", "BEFORE-6"]
     assert [item["after"]["callsign"] for item in diff["changed"]] == ["AFTER-3", "AFTER-4"]
+
+
+@pytest.mark.parametrize("payload", [42, 3.5, object(), bytearray(b"{}"), memoryview(b"{}")])
+def test_from_json_requires_utf8_bytes_or_text(payload):
+    with pytest.raises(RegistryError, match="UTF-8 bytes or text"):
+        Registry.from_json(payload)
+
+
+def test_from_dict_rejects_unencodable_and_undeclared_object_keys(document):
+    document["ключ"] = "not-a-declared-field"
+    with pytest.raises(RegistryError, match="does not conform"):
+        Registry.from_dict(document)
+    document.clear()
+    document["\ud800"] = "lone surrogate key"
+    with pytest.raises(RegistryError, match="invalid canonical data"):
+        Registry.from_dict(document)
+
+
+def test_from_dict_enforces_the_json_nesting_limit():
+    nested = {}
+    chain = nested
+    for _ in range(20):
+        chain["x"] = {}
+        chain = chain["x"]
+    with pytest.raises(RegistryError, match="nesting limit"):
+        Registry.from_dict(nested)
+
+
+def test_canonical_limit_rejects_a_completed_copy_whose_escaping_inflates_it(monkeypatch):
+    import callsigner.registry as module
+    monkeypatch.setattr(module, "MAX_REGISTRY_BYTES", 500)
+    # The copy pass charges each string its raw length plus quotes; JSON
+    # escaping can double those bytes, so a completed copy may still exceed
+    # the limit. The exact byte check after the copy decides this case.
+    with pytest.raises(RegistryError, match="canonical-data limit"):
+        Registry.from_dict({"note": "\"" * 400})

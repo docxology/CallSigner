@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
@@ -11,6 +12,7 @@ import sys
 
 import pytest
 
+from callsigner import cli
 from callsigner.codec import derive, derive_value
 from callsigner.registry import Registry
 
@@ -190,8 +192,13 @@ def test_portfolio_verify_checks_the_exact_export_pair(tmp_path):
         "rows": [{"label": "HARBOR", "code": fixture["codes"]["HARBOR"]["surfaces"]["b"]}],
     }), encoding="utf-8")
     directory = tmp_path / "export"
-    exported = command("portfolio", "export", spec, "--output-dir", directory)
+    previous_umask = os.umask(0o022)
+    try:
+        exported = command("portfolio", "export", spec, "--output-dir", directory)
+    finally:
+        os.umask(previous_umask)
     assert exported.returncode == 0, exported.stderr
+    assert directory.stat().st_mode & 0o777 == 0o700
     receipt = json.loads(exported.stdout)
     args = ("portfolio", "verify", directory, "--metadata-sha256", receipt["metadata_sha256"],
             "--png-sha256", receipt["png_sha256"])
@@ -254,3 +261,40 @@ def test_special_input_files_are_rejected_without_waiting(tmp_path):
     assert seed.returncode == 2 and "regular file" in seed.stderr
     registry = command("registry", "validate", fifo)
     assert registry.returncode == 2 and "regular file" in registry.stderr
+
+
+def test_expand_uses_current_utc_when_at_is_omitted(registry_file, monkeypatch, capsys):
+    path, snapshot = registry_file
+    code = derive(SEED, ID, namespace="test", epoch=1, surface="v")
+
+    class FixedDatetime(datetime):
+        instant = datetime(2026, 6, 1, tzinfo=timezone.utc)
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.instant
+
+    monkeypatch.setattr(cli, "datetime", FixedDatetime)
+    assert cli.main(["expand", code, "--registry", str(path),
+                     "--sha256", snapshot.sha256]) == 0
+    assert json.loads(capsys.readouterr().out)["identity"]["canonical_id"] == ID
+
+    FixedDatetime.instant = datetime(2027, 6, 1, tzinfo=timezone.utc)
+    assert cli.main(["expand", code, "--registry", str(path),
+                     "--sha256", snapshot.sha256]) == 2
+    assert "expired" in json.loads(capsys.readouterr().err)["message"]
+
+
+def test_registry_diff_enforces_update_rules_only_with_check_update(registry_file, tmp_path):
+    path, snapshot = registry_file
+    weaker_path = tmp_path / "weaker.json"
+    weaker_path.write_bytes(snapshot.to_json().replace(b'"version":"1.0.0"', b'"version":"0.9.0"'))
+    unchecked = command("registry", "diff", path, weaker_path)
+    assert unchecked.returncode == 0, unchecked.stderr
+    difference = json.loads(unchecked.stdout)
+    assert difference["from"]["version"] == "1.0.0"
+    assert difference["to"]["version"] == "0.9.0"
+    assert difference["epoch_changed"] is False
+    enforced = command("registry", "diff", path, weaker_path, "--check-update")
+    assert enforced.returncode == 2 and not enforced.stdout
+    assert "increase the stable semantic version" in json.loads(enforced.stderr)["message"]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -33,7 +34,7 @@ def test_corpus_is_deterministic_distinct_and_matches_the_package_derivation():
         first, second = corpus.keys(population, 400), corpus.keys(population, 400)
         assert first == second and len(set(first)) == 400
         assert not set(first) & set(corpus.RESERVED)
-        assert corpus.keys(population, 100) == first[:100] or population == "assigned-clustered"
+        assert corpus.keys(population, 100) == first[:100]
     assert corpus.derived_value(9).to_bytes(16, "big") == derive_value(
         corpus.PUBLIC_SEED, corpus.identity(9), namespace="bench", epoch=1)
     assert corpus.manifest("derived", 200, probes=80, corpus_class="registry") == corpus.manifest(
@@ -295,6 +296,7 @@ def test_runner_writes_an_asserted_smoke_report(tmp_path, capsys, monkeypatch):
     assert not list(tmp_path.glob("tmp*"))
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="git builds the fixture tree")
 def test_source_dist_under_another_git_tree_is_unbound(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",

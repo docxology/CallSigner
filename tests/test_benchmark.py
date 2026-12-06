@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+import shutil
 import subprocess
 
 import pytest
@@ -20,6 +21,7 @@ def test_small_workload_exercises_every_surface_and_preserves_entropy():
     assert set(report["surfaces"]) == {"v", "b", "e"}
     assert [report["surfaces"][s]["payload_codepoints"] for s in ("v", "b", "e")] == [47, 26, 32]
     assert all(report["surfaces"][s]["lookup"]["samples"] == 8 for s in report["surfaces"])
+    # A nonnegative-latency floor only; this file never asserts machine-dependent timing.
     assert all(report["surfaces"][s]["lookup"]["p99"] >= 0 for s in report["surfaces"])
 
 
@@ -34,6 +36,7 @@ def test_fixture_capacity_is_lower_than_the_registry_entry_limit():
         MODULE.benchmark(MODULE.MAX_REGISTRY_ENTRIES, samples=1)
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="git builds the fixture repository")
 def test_dirty_source_cannot_be_reported_as_commit_bound(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], stdin=subprocess.DEVNULL, check=True)
     subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",

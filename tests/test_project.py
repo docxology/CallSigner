@@ -384,3 +384,35 @@ def test_project_cli_refuses_wrong_pin_expired_registry_and_missing_pin(bundle, 
         assert result.returncode == 2
         assert not result.stdout
         assert "Traceback" not in result.stderr
+
+
+@pytest.mark.parametrize("payload", [[], "text", 42])
+def test_graph_from_dict_requires_an_object_root(bundle, payload):
+    _, registry, _ = bundle
+    with pytest.raises(ProjectGraphError, match="root must be an object"):
+        ProjectGraph.from_dict(payload, registry=registry)
+
+
+@pytest.mark.parametrize("count,accepted", [(10_000, True), (10_001, False)])
+def test_graph_record_cap_is_enforced_at_ten_thousand(count, accepted):
+    entries = []
+    records = []
+    for index in range(1, count + 1):
+        canonical_id = f"01a1e6cd-a800-7000-8000-{index:012x}"
+        entries.append({"canonical_id": canonical_id, "callsign": f"REC{index:06d}",
+                        "code_value": f"{index:032x}"})
+        records.append({"canonical_id": canonical_id, "kind": "project",
+                        "title": f"R{index}", "relations": []})
+    registry = Registry.from_dict({
+        "format": "callsigner-registry", "schema_version": "1.0.0", "namespace": "caps",
+        "version": "1.0.0", "epoch": 1, "generated": "2026-01-01T00:00:00Z",
+        "expires": "2027-01-01T00:00:00Z", "entries": entries,
+    })
+    document = {"format": "callsigner-project-graph", "schema_version": "1.0.0",
+                "registry_sha256": registry.sha256, "records": records}
+    if accepted:
+        graph = ProjectGraph.from_json(json.dumps(document), registry=registry)
+        assert len(graph.records) == count
+    else:
+        with pytest.raises(ProjectGraphError, match="does not conform to its schema"):
+            ProjectGraph.from_json(json.dumps(document), registry=registry)

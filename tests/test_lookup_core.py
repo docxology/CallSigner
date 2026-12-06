@@ -10,7 +10,7 @@ import sys
 
 import pytest
 
-from callsigner import cli, limits, portfolio, project, registry
+from callsigner import cli, codec, limits, portfolio, project, registry
 from callsigner._loading import SnapshotLoader, load_graph, load_registry
 from callsigner.codec import Code, decode, encode
 from callsigner.errors import CallSignerError, ProjectGraphError, RegistryError
@@ -96,6 +96,17 @@ def test_a_code_cannot_carry_an_inadmissible_value():
             Code("alpha", 1, "b", value)  # type: ignore[arg-type]
 
 
+def test_a_code_rejects_noncanonical_surface_spellings():
+    class SurfaceText(str):
+        pass
+
+    for surface in (SurfaceText("x"), SurfaceText("vb"), SurfaceText(""), SurfaceText("vv")):
+        with pytest.raises(CallSignerError):
+            Code("alpha", 1, surface, b"\x05" * 16)  # type: ignore[arg-type]
+    admitted = Code("alpha", 1, SurfaceText("v"), b"\x05" * 16)  # type: ignore[arg-type]
+    assert admitted.surface == "v" and type(admitted.surface) is str
+
+
 def test_lookup_reads_no_clock():
     snapshot = small("alpha", 1)
     code = encode((5).to_bytes(16, "big"), namespace="alpha", epoch=1, surface="e")
@@ -112,15 +123,20 @@ def test_each_cap_has_one_definition():
     assert project.MAX_PROJECT_GRAPH_BYTES is limits.MAX_PROJECT_GRAPH_BYTES
     assert (portfolio.MAX_COLUMNS, portfolio.MAX_ROWS) == (
         limits.MAX_PORTFOLIO_COLUMNS, limits.MAX_PORTFOLIO_ROWS)
-    # Any module other than the limits table that spells out a byte or entry
-    # ceiling as arithmetic or a large literal is a second definition.
-    ceiling = re.compile(r"=\s*(?:\d+\s*\*\s*1024\b|\d{1,3}(?:_\d{3})+\b|\d{5,}\b)")
+    assert codec.MAX_EPOCH is limits.MAX_EPOCH
+    assert (codec.MAX_CODE_CHARACTERS, codec.MAX_CODE_UTF8_BYTES) == (
+        limits.MAX_CODE_CHARACTERS, limits.MAX_CODE_UTF8_BYTES)
+    assert (portfolio.MAX_TITLE_LENGTH, portfolio.MAX_ROW_LABEL_LENGTH,
+            portfolio.MAX_COLUMN_LABEL_LENGTH) == (
+        limits.MAX_TITLE_LENGTH, limits.MAX_ROW_LABEL_LENGTH, limits.MAX_COLUMN_LABEL_LENGTH)
+    # Any module other than the limits table that assigns a MAX or LIMIT name
+    # with a numeric literal or arithmetic is a second definition.
     package = ROOT / "src/callsigner"
     offenders = [
         f"{path.name}:{number}"
         for path in sorted(package.glob("*.py")) if path.name != "limits.py"
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
-        if re.match(r"\s*(?:MAX|LIMIT)\w*\s*=", line) and ceiling.search(line)
+        if re.match(r"\s*(?:MAX|LIMIT)\w*\s*=", line) and re.search(r"\d", line)
     ]
     assert offenders == []
 

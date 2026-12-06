@@ -13,6 +13,7 @@ import re
 from ._portfolio_png import FONT, PROFILE, dimensions, matches_png_layout, render_png
 from .codec import Code, decode
 from .errors import CallSignerError, ProjectGraphError, RegistryError
+from .limits import MAX_COLUMN_LABEL_LENGTH, MAX_ROW_LABEL_LENGTH, MAX_TITLE_LENGTH
 from .limits import MAX_PORTFOLIO_COLUMNS as MAX_COLUMNS
 from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
 from .limits import MAX_PORTFOLIO_ROWS as MAX_ROWS
@@ -21,9 +22,6 @@ from .registry import Registry, _canonical_bytes
 
 INPUT_FORMAT = "callsigner-portfolio-export-input-v1"
 EXPORT_FORMAT = "callsigner-portfolio-export-v1"
-MAX_TITLE_LENGTH = 42
-MAX_ROW_LABEL_LENGTH = 20
-MAX_COLUMN_LABEL_LENGTH = 16
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
