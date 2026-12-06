@@ -8,6 +8,7 @@
 - [Harbor selections](../examples/portfolios/README.md),
   [worked exports](../examples/supplement/README.md), and
   [standalone citation portfolios](../examples/case_portfolios/README.md)
+- [Manuscript heading callsigns](../examples/heading-index/README.md)
 
 ## Implement or review the contract
 
