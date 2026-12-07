@@ -74,7 +74,7 @@ When separate projects reuse a task label, group the probes by their actual name
 
 **Request.** Compare the Field and Review handoffs in `<<supplement.harbor_scope>>` with a separate Equipment Yard project in namespace `yard` at epoch `<<supplement.yard_epoch>>`. Its `YARD` project contains an `INSPECT` task and the `CREW` entity assigned to it. Yard's inspection task has its own UUID and envelope. The same display callsign appears in the two project inventories.
 
-**Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the <<supplement.harbor_probes|word>> Harbor probes, a typed result in either Harbor column covers all three callsigns. A typed result in both covers only CHECKLIST. All <<supplement.harbor_probes|word>> Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes <<supplement.composition.absent|word>> in-scope misses from <<supplement.composition.out_of_scope|word>> scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
+**Export.** Select Field paired, Review paired and Yard Full. Probe Harbor's `INSPECT`, `PUBLISH` and `CHECKLIST` emoji envelopes and the Yard task's Base32 envelope. Give the duplicate task names scope-specific row labels. Within the <<supplement.harbor_probes|word>> Harbor probes, a typed result in either Harbor column covers all <<supplement.harbor_probes|word>> callsigns. A typed result in both covers only CHECKLIST. All <<supplement.harbor_probes|word>> Harbor probes report out of scope in Yard, and the Yard probe reports out of scope in both Harbor columns. [@fig:supplement-composition] thereby distinguishes <<supplement.composition.absent|word>> in-scope misses from <<supplement.composition.out_of_scope|word>> scope exclusions. Each lookup follows the namespace, epoch and decoded value carried by its envelope. The display names distinguish the probes.
 
 ![Joint portfolio handoff across Field paired, Review paired and Yard Full. Harbor INSPECT is typed only in Field, Harbor PUBLISH only in Review, and Harbor CHECKLIST in both. Yard INSPECT is typed in Yard, and all <<supplement.composition.out_of_scope|word>> cross-scope cells report out of scope. Harbor's <<supplement.composition.absent|word>> in-scope misses are shown as absent. The figure presents the checked JSON outcomes.](../output/figures/supplement-composition-presentation.png){#fig:supplement-composition width=96%}
 
@@ -82,7 +82,7 @@ When separate projects reuse a task label, group the probes by their actual name
 \FloatBarrier
 ```
 
-## Reproduce all three exports `(REPLAY/nhqf)` {#replay-and-verify-the-three-exports}
+## Reproduce all <<supplement.exports|word>> exports `(REPLAY/nhqf)` {#replay-and-verify-the-three-exports}
 
 From a checkout with the package installed, replay the generated artifacts using the public examples. The first command checks their source pins, all <<supplement.cells>> outcomes, image dimensions and byte digests.
 

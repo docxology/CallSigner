@@ -62,6 +62,9 @@ def values(src: Sources) -> dict[str, object]:
     fold_pair = src.const(f"{codec}:_POLYMOD_FOLD_PAIR")
     block = src.const("hmac:HMAC.blocksize")
 
+    surfaces = src.const(f"{codec}:_SURFACES")
+    alphabets = {"v": consonants + vowels, "b": zbase, "e": "".join(emoji)}
+
     epoch_start = len(domain) + length_byte + len(baseline["namespace"])
     return {
         "spec.seed_bytes": seed_bytes,
@@ -80,7 +83,10 @@ def values(src: Sources) -> dict[str, object]:
         "spec.fields": len(fields),
         "spec.version_tag": fields[0],
         "spec.version": int(fields[0].lstrip("abcdefghijklmnopqrstuvwxyz")),
-        "spec.surfaces": len(src.const(f"{codec}:_SURFACES")),
+        "spec.surfaces": len(surfaces),
+        "spec.ascii_surfaces": sum(alphabet.isascii() for surface, alphabet in alphabets.items()
+                                   if surface in surfaces),
+        "spec.vector_codes": len(baseline["codes"]),
         "spec.domain_octets": len(domain),
         "spec.domain_hex": domain.hex(" "),
         "spec.epoch_bytes": epoch_bytes,

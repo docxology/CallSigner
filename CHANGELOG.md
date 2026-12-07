@@ -8,9 +8,16 @@ versions, and portfolio profiles are unchanged from 1.0.0, so no migration is
 needed. This edition revises the paper, its figures, and its release metadata.
 
 - Every number in the manuscript prose comes from its source: fixtures,
-  receipts, package constants, schemas, or declared example inputs.
-  `scripts/generate_manuscript.py --check` refuses a number typed into a
+  receipts, package constants, schemas, the audited claim ledger, or declared
+  example inputs. Counts the prose spells out as words follow their sources
+  too. `scripts/generate_manuscript.py --check` refuses a number typed into a
   template or a value module.
+- The lookup supplement gives the exact size of the fast-admission
+  counterexample search and the largest registry the capacity measurement
+  admitted, where it previously gave approximate magnitudes.
+- The portfolio PNG renderer names its minimum width and column width as
+  module constants, so the manuscript reads its layout rule from the package.
+  The rendered images are unchanged.
 - The lookup supplement states that every key population is synthetic, names
   the generator, and explains how to regenerate the keys and compare them with
   the digests the measurement receipt records.

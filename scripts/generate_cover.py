@@ -20,6 +20,13 @@ TEAL_TINT = "#cce4db"
 GRID = "#a6b8b5"
 GRAY_PAPER = "#d7dbd9"
 ABSENCE = "#8c2231"
+MATRIX_GRID = (
+    ("typed", "absent", "registry-only", "typed", "typed"),
+    ("typed", "typed", "absent", "registry-only", "typed"),
+    ("typed", "typed", "typed", "absent", "typed"),
+    ("out-of-scope", "typed", "typed", "typed", "registry-only"),
+)
+"""Illustrative statuses of the verification plate: one row per code, one column per file pair."""
 
 
 def text(x, y, value, *, size=24, color=INK, weight=500, face="sans", label=None):
@@ -320,12 +327,6 @@ def verification_svg():
         "absent": (ABSENCE, WHITE),
         "out-of-scope": (GRAY_PAPER, INK),
     }
-    grid = (
-        ("typed", "absent", "registry-only", "typed", "typed"),
-        ("typed", "typed", "absent", "registry-only", "typed"),
-        ("typed", "typed", "typed", "absent", "typed"),
-        ("out-of-scope", "typed", "typed", "typed", "registry-only"),
-    )
     content = [
         text(40, 82, title, size=46, weight=750),
         text(42, 122, "ILLUSTRATIVE GRID — NOT MEASURED DATA", size=20, color=TEAL, weight=750,
@@ -333,10 +334,10 @@ def verification_svg():
         text(42, 154, "Same envelopes and one UTC instant across every column.",
              size=23, label="matrix-constant-note"),
     ]
-    for column in range(1, 6):
+    for column in range(1, len(MATRIX_GRID[0]) + 1):
         content.append(text(190 + (column - 1) * 180, 206, f"PAIR {column}",
                             size=22, color=TEAL, weight=750, label=f"matrix-column-{column}"))
-    for row, statuses in enumerate(grid, start=1):
+    for row, statuses in enumerate(MATRIX_GRID, start=1):
         top = 232 + (row - 1) * 92
         content.append(text(42, top + 46, f"CODE {'ONE TWO THREE FOUR'.split()[row - 1]}",
                             size=21, weight=750, face="mono", label=f"matrix-row-{row}"))

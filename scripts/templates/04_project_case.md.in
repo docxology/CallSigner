@@ -20,7 +20,7 @@ In the fictional Harbor Access Survey, the Field team inspects a place on the sh
 
 : Complete roster and outgoing links for the pinned Harbor registry and graph in namespace harbor and epoch <<project.epoch>>. The suffixes abbreviate the full UUIDs for print. Records join on the canonical UUID, and the callsigns and titles provide display context. {#tbl:project-catalog}
 
-![The Harbor project contains six named members. Directed links show task inputs, assignees, and the recorded document authors. The lower strip uses the decoded INSPECT value to find its UUID in the registry. The graph join uses that UUID to return the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
+![The Harbor project contains <<project.members|word>> named members. Directed links show task inputs, assignees, and the recorded document authors. The lower strip uses the decoded INSPECT value to find its UUID in the registry. The graph join uses that UUID to return the typed task and its links.](../output/figures/project-workflow.png){#fig:project-workflow width=95%}
 
 ## Follow the links between tasks, documents, and teams `(EDGES/rd97)` {#type-the-edges-and-close-the-roster}
 

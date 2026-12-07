@@ -235,7 +235,7 @@ If the report instead reveals a UUID on success and a common marker on failure, 
 | Report source | Class sizes | Mutual information (bits) | Best success in one guess |
 |---|---|---:|---:|
 | Full | <<portfolios.singletons.full|Word>> singletons | <<portfolios.identity.bits.full|dec3>> | $<<portfolios.identity.guess.full>>/<<portfolios.catalogue>>$ |
-| Field | <<portfolios.singletons.field|Word>> singletons and one triple | <<portfolios.identity.bits.field|dec3>> | $<<portfolios.identity.guess.field>>/<<portfolios.catalogue>>$ |
+| Field | <<portfolios.singletons.field|Word>> singletons and one class of <<portfolios.misses.field|word>> | <<portfolios.identity.bits.field|dec3>> | $<<portfolios.identity.guess.field>>/<<portfolios.catalogue>>$ |
 | Review | <<portfolios.singletons.review|Word>> singletons | <<portfolios.identity.bits.review|dec3>> | $<<portfolios.identity.guess.review>>/<<portfolios.catalogue>>$ |
 
 : Identity-on-success reports and one common failure marker under the uniform <<portfolios.catalogue|word>>-UUID experiment. Best success averages over reports. The Review miss is a singleton because INSPECT is the only candidate outside that view. {#tbl:portfolio-identity-information}
