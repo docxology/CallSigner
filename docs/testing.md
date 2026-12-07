@@ -3,9 +3,11 @@
 Use a Python 3.12 or later virtual environment. From the source root, install the package and test tools, then run the source gates.
 
 ```sh
-python -m pip install '.[dev]'
+python -m pip install -c constraints.txt '.[dev]'
 python scripts/check_source.py
 ```
+
+[`constraints.txt`](../constraints.txt) pins the exact versions that qualified the release gates on CPython 3.12 through 3.15, each inside the ranges `pyproject.toml` declares. Omit `-c constraints.txt` to test the newest versions those ranges allow.
 
 The runner prints each command, uses the current checkout's `src/` and the selected interpreter, and stops at the first failed check with that command's exit status. It checks the generated fixtures and research evidence, runs the manuscript source preflight, checks the publication metadata, and runs Ruff and the test suite. Each run gets its own `build/checks/py<major>.<minor>-*/` directory containing `coverage.json` and `junit.xml`. The [runner](../scripts/check_source.py) lists the individual commands.
 

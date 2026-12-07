@@ -7,7 +7,9 @@ rendering provenance together so readers can identify the artifact cited.
 The 1.0.0 edition is published as Zenodo record
 [24908940](https://zenodo.org/records/24908940) with the version DOI
 `10.5281/zenodo.24908940` and the concept DOI `10.5281/zenodo.24908939`.
-Its PDF was rendered from the `v1.0.0` tag.
+Its PDF, `CallSigner-1.0.0.pdf` with SHA-256
+`1c2abeeedeca00e8f3236d1d751f820c9c9bc95cbba4b5306d2249dc18ace75d`, was rendered
+from the `v1.0.0` tag with Template commit `1e53f1c9d4da89cbb0ca41ab75e28e1500de471c`.
 [Release notes](../../CHANGELOG.md) · [Manuscript source](../../manuscript/config.yaml)
 
 ## Prepare the review
@@ -22,11 +24,12 @@ Its PDF was rendered from the `v1.0.0` tag.
 2. Qualify one clean source commit. Run the source gates across the supported
    Python versions. Build the wheel and sdist from two independent clean
    checkouts under umasks `022` and `077`. Use the release commit's
-   `SOURCE_DATE_EPOCH` and the same recorded toolchain. Compare both SHA-256
-   digests across builds. Run strict Twine and the offline installed and
-   unpacked-source replays. [Software validation](../testing.md)
+   `SOURCE_DATE_EPOCH` and the same toolchain, installed from
+   `constraints.txt`. Compare both SHA-256 digests across builds. Run strict
+   Twine and the offline installed and unpacked-source replays. [Software validation](../testing.md)
 3. Render the exact committed edition with the reviewed Template pin and its
-   offline inputs. Check every PDF page, the combined HTML, section links, and
+   offline inputs. Record the Template commit and the deposited PDF's SHA-256
+   with the edition above. Check every PDF page, the combined HTML, section links, and
    offline assets. Retain the producer receipt and the separate visual
    review. [Rendering guide](../manuscript-build.md) ·
    [Portfolio publication qualification](https://github.com/docxology/CallSigner/issues/66)
