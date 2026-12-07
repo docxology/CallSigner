@@ -23,12 +23,19 @@ from callsigner.limits import MAX_REGISTRY_BYTES, MAX_REGISTRY_ENTRIES  # noqa: 
 from callsigner.registry import Registry  # noqa: E402
 
 
+DEFAULT_ENTRIES = 10000
+DEFAULT_SAMPLES = 1000
+WARMUP_LOOKUPS = 200
+QUANTILES = (.95, .99)
+NANOSECONDS_PER_MICROSECOND = 1000
+
+
 def distribution(values):
     ordered = sorted(values)
-    return {"samples": len(values), "unit": "microseconds", "median": statistics.median(values) / 1000,
-            "p95": ordered[math.ceil(len(ordered) * .95) - 1] / 1000,
-            "p99": ordered[math.ceil(len(ordered) * .99) - 1] / 1000,
-            "maximum": ordered[-1] / 1000}
+    return {"samples": len(values), "unit": "microseconds", "median": statistics.median(values) / NANOSECONDS_PER_MICROSECOND,
+            "p95": ordered[math.ceil(len(ordered) * QUANTILES[0]) - 1] / NANOSECONDS_PER_MICROSECOND,
+            "p99": ordered[math.ceil(len(ordered) * QUANTILES[1]) - 1] / NANOSECONDS_PER_MICROSECOND,
+            "maximum": ordered[-1] / NANOSECONDS_PER_MICROSECOND}
 
 
 def measure(operation, count):
@@ -40,7 +47,7 @@ def measure(operation, count):
     return distribution(samples)
 
 
-def benchmark(entries=10000, samples=1000):
+def benchmark(entries=DEFAULT_ENTRIES, samples=DEFAULT_SAMPLES):
     if type(samples) is not int or not 1 <= samples <= 10000:
         raise ValueError("samples must be an integer from 1 to 10000")
     seed = bytes(range(32))
@@ -75,7 +82,7 @@ def benchmark(entries=10000, samples=1000):
         def lookup(i, codes=codes):
             index = (i * 7919) % entries
             assert registry.expand(codes[index]).canonical_id == identities[index]
-        for i in range(200):
+        for i in range(WARMUP_LOOKUPS):
             lookup(i)
         per_surface[surface] = {
             "lookup": measure(lookup, samples),
@@ -86,7 +93,7 @@ def benchmark(entries=10000, samples=1000):
             "payload_codepoints": len(codes[0].split(":")[4]),
             "envelope_utf8_bytes": len(codes[0].encode("utf-8")),
         }
-    return {"schema_version": 1, "entries": entries, "samples": samples, "warmup_lookups": 200,
+    return {"schema_version": 1, "entries": entries, "samples": samples, "warmup_lookups": WARMUP_LOOKUPS,
             "quantiles": "nearest-rank; timings are unprofiled perf_counter_ns observations",
             "public_fixture_seed": True, "registry_bytes": len(registry.to_json()),
             "registry_sha256": registry.sha256, "validation_milliseconds": validation_ns / 1_000_000,
@@ -114,8 +121,8 @@ def source_binding():
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--entries", type=int, default=10000)
-    p.add_argument("--samples", type=int, default=1000)
+    p.add_argument("--entries", type=int, default=DEFAULT_ENTRIES)
+    p.add_argument("--samples", type=int, default=DEFAULT_SAMPLES)
     p.add_argument("--output", type=Path, default=ROOT / "build/benchmark")
     args = p.parse_args(argv)
     output = args.output.resolve()

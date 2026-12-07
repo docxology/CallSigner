@@ -101,6 +101,10 @@ class PrefixScoreFilter:
         return self.model_bytes + sum(b.nbytes for b in self.backups if b is not None)
 
 
+NO_SIGNAL_AUC = 0.5
+"""Area under the ROC curve of a score that cannot tell a member from a non-member."""
+
+
 def prefix_signal(keys, negatives, prefix_bits: int = 12) -> float:
     """Area under the ROC curve of the bucket-density score, members vs negatives.
 
@@ -116,7 +120,7 @@ def prefix_signal(keys, negatives, prefix_bits: int = 12) -> float:
     positive = sorted(counts[key >> shift] - 1 for key in keys)
     negative = sorted(counts.get(value >> shift, 0) for value in negatives)
     if not positive or not negative:
-        return 0.5
+        return NO_SIGNAL_AUC
     wins = 0.0
     for score in positive:
         below = bisect_right(negative, score - 1)

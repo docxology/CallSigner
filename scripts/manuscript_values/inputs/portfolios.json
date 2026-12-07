@@ -1,0 +1,14 @@
+{
+  "description": "Example choices the portfolio section makes up. The prior is a hypothetical inspection-heavy distribution over the Harbor identities: each listed record has the stated integer weight, every other record has the default weight, and a probability is a weight over the total. The witness stipulates the export the paper builds to show that one image can summarize two different structured reports: its title, column label, probed row, and the revised title given to the checklist record in the second graph.",
+  "prior": {
+    "weights": {"INSPECT": 13, "CHECKLIST": 2},
+    "default_weight": 1
+  },
+  "witness": {
+    "title": "FIELD CHECKLIST EVIDENCE",
+    "column": "FULL",
+    "record": "CHECKLIST",
+    "revised_title": "Field checklist (revision two)",
+    "rows": [{"label": "CHECKLIST", "record": "CHECKLIST", "surface": "b"}]
+  }
+}

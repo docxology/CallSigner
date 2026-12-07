@@ -71,9 +71,17 @@ The disposable project is local runtime state inside the ignored scratch templat
 
 This producer is an ordinary standalone rendering client. If any `TEMPLATE_PUBLIC_REFERENCE_ROOT`, `TEMPLATE_PUBLIC_REFERENCE_COMMIT`, or `TEMPLATE_PUBLIC_REFERENCE_FINGERPRINT` variable nominates a separate native-public acceptance workflow, it refuses rather than pretending to supply that workflow's live custody owner. Its manuscript receipt is not a template native-public acceptance receipt.
 
+## Generated manuscript sections
+
+Every section that states a number is generated from a template. The prose of `manuscript/<section>.md` is `scripts/templates/<section>.md.in`, and `python scripts/generate_manuscript.py` fills it. A template names a value as `<<key>>` or `<<key|filter>>`. The modules in `scripts/manuscript_values/` compute each key from the tracked fixtures, receipts, package constants, schemas, and the audited claim ledger. The filters only format: words, thousands separators, digest prefixes, timestamps, and fixed decimals. A section's stipulated example choices, such as a hypothetical prior or the witness export it builds, are declared in `scripts/manuscript_values/inputs/<module>.json` with a description of what they stipulate. They are never measurements. Edit the template or the source, never the generated file.
+
+`--check` regenerates every section in memory and compares it with the tracked file. It also scans the editable sources. Any digit left in a template, outside a value token and the named exceptions, fails the check. So does any number typed into a value module. The named exceptions are algorithm and standard names, record callsigns, citations, anchors, ordered-list markers, field, flag, and format names whose digits follow letters, percentile names, and a lone 0, 1, or 2 inside mathematics. `tests/test_manuscript_values.py` changes every leaf of every source a module reads, one at a time, and requires every value to move under at least one change. A value that no source can move was typed rather than derived. While drafting, `--only SECTION` writes one section and skips value modules that fail.
+
+Number words are bound where a fixture change would falsify them, such as a count of records or columns. Structural and rhetorical words such as "two questions", "both columns", or "three orders of magnitude" remain prose.
+
 ## Generated lookup supplement
 
-`manuscript/08_supplement_lookup.md` is generated. Its prose is `scripts/templates/08_supplement_lookup.md.in` and every measured number and table is filled from `experiments/lookup/evidence/measurements.json` by `python scripts/generate_lookup_evidence.py`. Edit the template, never the generated file. The generator stops if a comparison the prose states no longer holds in the receipt, and its `--check` mode fails when the section, the four lookup SVGs, or the research tables differ from the receipt. Captions say whether a figure is measured, analytic, or a proposed design.
+`manuscript/08_supplement_lookup.md` is generated. Its prose is `scripts/templates/08_supplement_lookup.md.in` and every measured number and table is filled from `experiments/lookup/evidence/measurements.json` by `python scripts/generate_lookup_evidence.py`. Its `{{name}}` tokens come from the receipt. Its `<<key>>` tokens come from the `spec` and `literature` value modules, as in the other sections. Edit the template, never the generated file. The generator stops if a comparison the prose states no longer holds in the receipt, and its `--check` mode fails when the section, the four lookup SVGs, or the research tables differ from the receipt. Captions say whether a figure is measured, analytic, or a proposed design.
 
 ## Binding test and benchmark evidence
 

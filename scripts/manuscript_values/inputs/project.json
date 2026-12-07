@@ -1,0 +1,4 @@
+{
+  "description": "Presentation choice of the Harbor roster table: the number of trailing UUID characters printed as the abbreviated suffix.",
+  "suffix_characters": 6
+}

@@ -1,0 +1,5 @@
+{
+  "description": "Example derivation counts the information section chooses to illustrate its collision bounds: a population of frames split evenly across scopes, also evaluated as one scope. They are not measurements.",
+  "scopes": 100,
+  "per_scope": 1000
+}
