@@ -2,7 +2,7 @@
   "at": "2026-11-20T12:00:00Z",
   "epoch": 1,
   "format": "callsigner-manuscript-heading-index",
-  "graph_sha256": "c351a55b19d59cace73269933786f41dea73f2e5341fe22fcb0f4fb7deb901c7",
+  "graph_sha256": "0d56186913bd9b3a682f4dd015863115c90b727f026f4278cf3616fd016e6365",
   "headings": {
     "ABSTRACT": {
       "anchor": "abstract",
@@ -102,6 +102,15 @@
       "parent": "DEPLOY",
       "source": "manuscript/07_discussion.md",
       "title": "Choose an encoding for voice, text, or display"
+    },
+    "CITATION": {
+      "anchor": "citation-evidence-method",
+      "canonical_id": "01a1f640-bc00-7a9c-a478-7350a5cc02dd",
+      "envelope": "cs1:manuscript:1:b:g9qbrczyxqtibrkwe69qjbxj9e:cfr40u",
+      "level": 2,
+      "parent": "REGISTRY",
+      "source": "manuscript/04_registry.md",
+      "title": "Bind a citation to an exact document revision"
     },
     "CITING": {
       "anchor": "resolve-a-cited-source-in-an-editorial-workflow",
@@ -517,6 +526,15 @@
       "source": "manuscript/08_supplement.md",
       "title": "Reproduce all three exports"
     },
+    "RESOLVE": {
+      "anchor": "typed-graph-resolution",
+      "canonical_id": "01a1f640-bc00-7c0d-a6b5-82e170587cdb",
+      "envelope": "cs1:manuscript:1:b:q5mth8e3xsbnihujgnc94bhkth:llwfpq",
+      "level": 2,
+      "parent": "REGISTRY",
+      "source": "manuscript/04_registry.md",
+      "title": "Resolve the UUID to a record and its links"
+    },
     "REVISION": {
       "anchor": "persistent-identity-and-document-evidence",
       "canonical_id": "01a1f640-bc00-7cc4-9d35-cdbb4dcf4403",
@@ -625,5 +643,5 @@
     "title": "CallSigner manuscript"
   },
   "public_seed_hex": "19a7ab7290c9a4c9bdb8ebf045c34e198fea1c4506ea73b44f316c5f255b24e4",
-  "registry_sha256": "eef77ebf69ce1764ea7b87c757e2869da0d8049dbe7fac557093248fbc18cdaa"
+  "registry_sha256": "cdd88e2b5db911e3adb91825f290087f4154f551ae84c09cb2b253ac447572dd"
 }

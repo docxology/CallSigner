@@ -53,7 +53,7 @@ Let $I_S(V)$ index the unique record having code value $V$ in the validated snap
 
 The tag $s_c$ affects decoding and its checksum. The index consumes only the recovered value in the admitted scope. [@prop:surface-round-trip] implies that all three canonical surfaces for the same valid scope and value select one record. The lookup consumes an immutable snapshot and can be reproduced using the same inputs. [@tbl:design-choices] states the distinct inputs needed for keyed comparison and application decisions.
 
-### Resolve the UUID to a record and its links {#typed-graph-resolution}
+## Resolve the UUID to a record and its links `(RESOLVE/q5mt)` {#typed-graph-resolution}
 
 A registry supplies the UUID bound to a scoped value. A separate project graph gives an enrolled UUID a record kind, display title, and outgoing relations. The four kinds are Project, Task, Document, and Entity. Entity records can represent people, teams, or other named actors. A graph can cover a subset of the registry and stores the canonical digest of the registry it uses.
 
@@ -119,7 +119,7 @@ For fixed admitted $S$, $G$, and $t$, two valid envelopes with the same namespac
 
 **Argument.** By [@prop:surface-round-trip], both decoders recover the same raw value. The scoped registry key is the same, so the lookups have the same outcome. If both lookups succeed, the unique graph record and its containment edges determine the result.
 
-### Bind a citation to an exact document revision {#citation-evidence-method}
+## Bind a citation to an exact document revision `(CITATION/g9qb)` {#citation-evidence-method}
 
 A Document UUID can identify a work or an edition according to the application's enrollment policy. The application associates bibliographic metadata, such as a DOI or edition, with that UUID and records individual citation occurrences. CiTO distinguishes a reference made in a citing work from the cited bibliographic resource and gives a vocabulary for citation purposes [@shotton2010cito].
 
