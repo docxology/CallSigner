@@ -38,6 +38,14 @@ needed. This edition revises the paper, its figures, and its release metadata.
   entry of `CITATION.cff` carry the version DOI
   [10.5281/zenodo.24955337](https://doi.org/10.5281/zenodo.24955337).
 
+The 1.0.1 paper edition is published on Zenodo under the version DOI
+[10.5281/zenodo.24955337](https://doi.org/10.5281/zenodo.24955337).
+The concept DOI [10.5281/zenodo.24908939](https://doi.org/10.5281/zenodo.24908939)
+always resolves to the latest version. The record holds the PDF rendered from
+the `v1.0.1` tag and its `SHA256SUMS` manifest. The
+[GitHub release](https://github.com/docxology/CallSigner/releases/tag/v1.0.1)
+carries the same two files.
+
 ## 1.0.0
 
 The distribution, `callsigner.__version__`, and `callsigner --version` report

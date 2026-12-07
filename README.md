@@ -1,6 +1,6 @@
 # CallSigner
 
-**Publication:** CallSigner — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24908940](https://doi.org/10.5281/zenodo.24908940) · [Cite this work](CITATION.cff)
+**Publication:** CallSigner — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24908939](https://doi.org/10.5281/zenodo.24908939) · [Cite this work](CITATION.cff)
 
 Put a CallSigner code in a note or report so someone else can look up the task or document record in their local files. In the fictional Harbor survey, the code finds the task *Inspect the landing* and its links to the Field checklist and assigned team. A boat landing is where people board and leave boats. A separate check traces a quotation in the Access guide to the exact checklist revision. [Try the Harbor example](examples/project/README.md)
 
@@ -68,10 +68,12 @@ lookup, and when the result should be revisited. [Lookup decision and evidence](
 ## Manuscript and citation
 
 The CallSigner paper describes the protocol, its assurance boundaries, the Harbor
-case, and the evidence behind the reference implementation. The 1.0.0 edition
-is published on Zenodo as [10.5281/zenodo.24908940](https://doi.org/10.5281/zenodo.24908940),
+case, and the evidence behind the reference implementation. The 1.0.1 edition
+is published on Zenodo as [10.5281/zenodo.24955337](https://doi.org/10.5281/zenodo.24955337),
 with the rendered PDF also attached to the
-[v1.0.0 release](https://github.com/docxology/CallSigner/releases/tag/v1.0.0). The paper and
+[v1.0.1 release](https://github.com/docxology/CallSigner/releases/tag/v1.0.1). The concept DOI
+[10.5281/zenodo.24908939](https://doi.org/10.5281/zenodo.24908939) always resolves to the latest
+edition. The paper and
 software use separate citation entries. [Manuscript guide](docs/manuscript/README.md) ·
 [Citation metadata](CITATION.cff) · [Publication checklist](docs/publication/README.md)
 

@@ -21,5 +21,18 @@
     "language": "eng",
     "access_right": "open",
     "license": "mit"
+  },
+  "record": {
+    "id": 24955337,
+    "url": "https://zenodo.org/records/24955337",
+    "doi": "10.5281/zenodo.24955337",
+    "concept_doi": "10.5281/zenodo.24908939",
+    "publication_date": "2026-12-07",
+    "files": [
+      "CallSigner-1.0.1.pdf",
+      "SHA256SUMS"
+    ],
+    "software_release": "https://github.com/docxology/CallSigner/releases/tag/v1.0.1",
+    "source_commit": "ffc76a4b4955363c9ab169dfdfa6fc74f87d928d"
   }
 }
