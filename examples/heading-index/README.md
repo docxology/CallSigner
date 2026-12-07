@@ -9,7 +9,7 @@ fourth subsection of INFO, item 08 in the authored catalog. The
 envelopes to the digest of the [heading index](heading-index.json). The index
 supplies the UUID, source path, and stable HTML fragment for each label. It also
 names the parent main section of each subsection. The selected
-[registry](registry.json) and [graph](graph.json) contain 69 records, including
+[registry](registry.json) and [graph](graph.json) contain 71 records, including
 the project. Workshop, Archive, and Seed Library carry their own project
 callsign prefixes and scopes in their [standalone supplements](../case_portfolios/README.md).
 

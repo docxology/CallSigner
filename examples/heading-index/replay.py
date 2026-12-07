@@ -22,7 +22,7 @@ from callsigner.registry import Registry  # noqa: E402
 ROOT = HERE.parents[1]
 NAMESPACE = "manuscript"
 EPOCH = 1
-REGISTRY_VERSION = "1.1.0"
+REGISTRY_VERSION = "1.2.0"
 GENERATED = "2026-11-20T00:00:00Z"
 AT = "2026-11-20T12:00:00Z"
 EXPIRES = "2027-11-20T00:00:00Z"

@@ -1,6 +1,6 @@
 {
   "format": "callsigner-heading-forms-v1",
-  "heading_index_sha256": "5d7431ff9457f3ef19ac07d6e7575ba4d1616694b2742a2c219dc0ec77343b55",
+  "heading_index_sha256": "9d1317b49b251918fc03fd60b22fa3f1e5d6d9fc9db3c6502a18b465e3185ea9",
   "headings": {
     "ABSTRACT": {
       "emoji_prefix": "⚓🔑",
@@ -100,6 +100,15 @@
         "v": "cs1:manuscript:1:v:zugot-kivog-vuzuf-natif-fufus-hirot-nijiz-kumaf:02t98n"
       },
       "number": "13.04"
+    },
+    "CITATION": {
+      "emoji_prefix": "🦊🌻",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:g9qbrczyxqtibrkwe69qjbxj9e:cfr40u",
+        "e": "cs1:manuscript:1:e:🦊🌻⚓🚀🐢🐬🦊🐬🔑🐝🌻🎲🎈🦊🦉🐝🍋🐢🦉🐙🐙🌻🎲🔑🔑🐙🍎🦉🔑🍋💡🎈:jjmm5n",
+        "v": "cs1:manuscript:1:v:gizis-damuf-vadur-patib-najih-hivuv-vifaj-volup:2lj5e8"
+      },
+      "number": "09.04"
     },
     "CITING": {
       "emoji_prefix": "⚓🔑",
@@ -270,7 +279,7 @@
         "e": "cs1:manuscript:1:e:🦊🌻🔑🔑🎈🐢💡🌻🐢🦉🍋🔑🐬🍋🌻🚀🎈🦊💡🌵🐙🦊🍎🎲🔑🐬⚓🐝🍎🌻🌻🎲:8sg8fm",
         "v": "cs1:manuscript:1:v:gizov-palul-dikiv-fojus-pazuk-havar-varib-mitur:lapgy0"
       },
-      "number": "09.03"
+      "number": "09.05"
     },
     "GEOMETRY": {
       "emoji_prefix": "🌵💡",
@@ -514,6 +523,15 @@
         "v": "cs1:manuscript:1:v:disis-jival-gurum-hirah-bibih-jusak-tanud-dizaf:wu5f97"
       },
       "number": "16.05"
+    },
+    "RESOLVE": {
+      "emoji_prefix": "🌻🌵",
+      "envelopes": {
+        "b": "cs1:manuscript:1:b:q5mth8e3xsbnihujgnc94bhkth:llwfpq",
+        "e": "cs1:manuscript:1:e:🌻🌵⚓🌻🐢🔑🐢⚓🐢🍋🌻⚓🍎🐬🐬🎈💡🐬🌵🍋🦊🐝🍋🍋💡⚓🐝🌻🍎🎈🍎💡:4yk860",
+        "v": "cs1:manuscript:1:v:liril-dumit-dojut-mamop-zanon-gafin-zuhal-mopaz:dflghm"
+      },
+      "number": "09.03"
     },
     "REVISION": {
       "emoji_prefix": "🐬🦉",
