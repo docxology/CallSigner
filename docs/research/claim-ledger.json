@@ -778,7 +778,7 @@
      "scope": "Their datasets, machine and B+-tree configuration"
     },
     {
-     "claim": "Paper states Theorem 2 for dynamic updates (amortised I/O bound) and three variants: distribution-aware, compressed, multicriteria auto-tuned.",
+     "claim": "Paper states Theorem 2 for dynamic updates (amortized I/O bound) and three variants: distribution-aware, compressed, multicriteria auto-tuned.",
      "pointer": "Sec 4-6; Theorem 2",
      "scope": "Dynamic setting; details not fully read"
     }
@@ -829,7 +829,7 @@
    "id": "fuad2026postlearn",
    "key_type": "Integer primary key id ranging uniformly 1 to 100 million (synthetic relation); exact SQL integer width not stated in the text I read",
    "link_verdict": "match",
-   "mismatch_note": "The URL is under 'talks2026' but the PDF is a 6-page ACM-format workshop paper with a DOI and ISBN 979-8-4007-2604-0/26/04, labelled preliminary work. Treat it as a workshop paper, not a full conference/journal paper. DOI landing page not fetched.",
+   "mismatch_note": "The URL is under 'talks2026' but the PDF is a 6-page ACM-format workshop paper with a DOI and ISBN 979-8-4007-2604-0/26/04, labeled preliminary work. Treat it as a workshop paper, not a full conference/journal paper. DOI landing page not fetched.",
    "pages": "6 pages (page range in ACM proceedings not seen)",
    "resolved": true,
    "setting": null,

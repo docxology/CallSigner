@@ -65,9 +65,9 @@ The application chooses the requested UUIDs and assembles the selected mappings.
 
 ## What lookup status flags reveal `(FLAGS/mih7)` {#information-in-the-reported-outcome}
 
-A retained-record count describes the file. A disclosure estimate also needs the candidate catalogue, the prior, and the fields a recipient actually sees. Here a public catalogue has $m$ UUIDs and $U$ is drawn uniformly. The experiment holds the selected pairs and instant fixed and tests the canonical envelope for $U$. The observer knows the catalogue, views, and report rule. The observed data consists of the outcome $O$ alone.
+A retained-record count describes the file. A disclosure estimate also needs the candidate catalog, the prior, and the fields a recipient actually sees. Here a public catalog has $m$ UUIDs and $U$ is drawn uniformly. The experiment holds the selected pairs and instant fixed and tests the canonical envelope for $U$. The observer knows the catalog, views, and report rule. The observed data consists of the outcome $O$ alone.
 
-::: {.proposition #prop:portfolio-observation title="Information of a deterministic report on a uniform catalogue"}
+::: {.proposition #prop:portfolio-observation title="Information of a deterministic report on a uniform catalog"}
 Partition the $m$ candidates into nonempty classes whose members give the same report $O$. If $n_o$ is the size of the class for report $o$, then
 
 $$
@@ -94,13 +94,13 @@ $$ {#eq:portfolio-joint-observation}
 
 The mutual-information chain rule gives [@eq:portfolio-joint-observation]. Report order changes the marginal contribution and leaves the joint information unchanged.
 
-A report that includes the UUID on typed success produces a singleton per hit. With one common marker for all failures, the misses form one class. When the observer knows the complete catalogue and exactly one UUID can miss, even that marker identifies the UUID. A registry-only result that includes a UUID is a different observation and belongs in the report rule if the observer sees it.
+A report that includes the UUID on typed success produces a singleton per hit. With one common marker for all failures, the misses form one class. When the observer knows the complete catalog and exactly one UUID can miss, even that marker identifies the UUID. A registry-only result that includes a UUID is a different observation and belongs in the report rule if the observer sees it.
 
 The calculation describes the chosen observation. A recipient who also holds a full registry can resolve the bindings retained there. Comparing portfolios can link shared UUIDs and code values in their common scope. Application policy governs delivery and any further access [@saltzer1975; @saltzer1984].
 
 ## Export the same lookups across several views `(EXPORT/56b5)` {#export-the-selected-columns}
 
-One export evaluates ordered, labelled envelopes across ordered registry and graph pairs at the same UTC instant. The title and labels describe the operator's selection. The envelope and selected pair determine each lookup. Scope is checked before registry membership, and a registry hit supplies the UUID for graph lookup. The cell reports a typed result, a registry-only result, a registry miss, or a scope mismatch [@tbl:portfolio-export-status]. Inspect typed cells for relations and join them by UUID.
+One export evaluates ordered, labeled envelopes across ordered registry and graph pairs at the same UTC instant. The title and labels describe the operator's selection. The envelope and selected pair determine each lookup. Scope is checked before registry membership, and a registry hit supplies the UUID for graph lookup. The cell reports a typed result, a registry-only result, a registry miss, or a scope mismatch [@tbl:portfolio-export-status]. Inspect typed cells for relations and join them by UUID.
 
 Write `selection.json` with `format` set to `callsigner-portfolio-export-input-v1`, a display `title`, and an `at` value in whole-second UTC. Put the ordered queries in `rows` with `label` and `code`. Give each ordered entry in `columns` a `label`, the `registry` and `graph` file paths, and their expected canonical `registry_sha256` and `graph_sha256` pins. The export admits each pair against its pins and registry binding, checks freshness at `at`, and validates the query envelopes before writing the JSON and PNG. Use a new output directory.
 
@@ -109,7 +109,7 @@ callsigner portfolio export selection.json \
   --output-dir comparison > comparison-receipt.json
 ~~~
 
-The Python entry point is `callsigner.portfolio.build_export`. Pass the admitted snapshots as `ExportColumn` objects, the labelled envelopes as `ExportRow` objects, and the title and explicit UTC time. The builder returns the JSON and PNG bytes and their digests. See `docs/portfolio-export.md` in the source repository for the complete input syntax and display limits.
+The Python entry point is `callsigner.portfolio.build_export`. Pass the admitted snapshots as `ExportColumn` objects, the labeled envelopes as `ExportRow` objects, and the title and explicit UTC time. The builder returns the JSON and PNG bytes and their digests. See `docs/portfolio-export.md` in the source repository for the complete input syntax and display limits.
 
 ::: {.definition #def:portfolio-export title="Structured portfolio export"}
 Let $x=(Q,C,t,a,\rho)$ comprise the ordered queries $Q$, the ordered admitted pairs $C$, the evaluation instant $t$, the presentation annotations $a$, and the renderer profile $\rho$. The export evaluates the ordered cell matrix $M_t(Q,C)$ and emits canonical JSON bytes $J$ and portable image bytes $P$. The JSON carries the full envelopes and cells, the selected registry and graph digests, the evaluation instant, and the image profile, dimensions, and digest.
@@ -224,13 +224,13 @@ Replay the example from the source checkout with CallSigner installed. The froze
 python examples/portfolios/replay.py --check
 ~~~
 
-**Disclosure in the reported outcomes.** Apply [@eq:portfolio-observation] to a uniform draw over the seven Harbor UUIDs at the fixture instant. The observer sees a typed hit or a common miss and knows the complete seven-UUID catalogue. Full gives constant success. Field splits the catalogue into four hits and three misses, and Review splits it into six hits and one miss. Observing both flags for the same identity gives three classes of sizes three, one, and three, corresponding to success in both views, Field only, and Review only. The joint report yields 1.449 bits under this model.
+**Disclosure in the reported outcomes.** Apply [@eq:portfolio-observation] to a uniform draw over the seven Harbor UUIDs at the fixture instant. The observer sees a typed hit or a common miss and knows the complete seven-UUID catalog. Full gives constant success. Field splits the catalog into four hits and three misses, and Review splits it into six hits and one miss. Observing both flags for the same identity gives three classes of sizes three, one, and three, corresponding to success in both views, Field only, and Review only. The joint report yields 1.449 bits under this model.
 
 ![Blocks group equally likely Harbor identities that give the same report. Full gives one class of seven and 0 bits. Field gives classes of four and three and 0.985 bits. Review gives classes of six and one and 0.592 bits. The two flags for the same UUID give classes of three, one, and three and 1.449 bits. Each failure stage maps to the same miss. The one-guess column gives the mean success probability.](../output/figures/portfolio-information.png){#fig:portfolio-information width=98%}
 
 By [@eq:portfolio-joint-observation], Review adds 0.464 bits after Field, and Field adds 0.857 bits after Review. The sum of the separate reports' information exceeds the joint result by 0.128 bits.
 
-If the report instead reveals a UUID on success and a common marker on failure, each hit forms its own singleton. The misses remain one class. [@tbl:portfolio-identity-information] shows the result. With the assumed complete catalogue, a single possible miss identifies its UUID. Review therefore gives as much identity information as Full for this richer report, even though its file has one fewer record.
+If the report instead reveals a UUID on success and a common marker on failure, each hit forms its own singleton. The misses remain one class. [@tbl:portfolio-identity-information] shows the result. With the assumed complete catalog, a single possible miss identifies its UUID. Review therefore gives as much identity information as Full for this richer report, even though its file has one fewer record.
 
 | Report source | Class sizes | Mutual information (bits) | Best success in one guess |
 |---|---|---:|---:|
@@ -242,7 +242,7 @@ If the report instead reveals a UUID on success and a common marker on failure, 
 
 A recipient who has the full registry can resolve all seven original bindings, including the three outside Field.
 
-**Equal images with different structured results.** Consider a one-row export at the Harbor fixture instant with title `FIELD CHECKLIST EVIDENCE`, column label `FULL`, and the Base32 CHECKLIST envelope in a row labelled `CHECKLIST`. Select the full Harbor registry and graph. Change just the graph record title from `Field checklist` to `Field checklist (revision two)`, validate the graph, and select its new digest. The displayed callsign, kind, status, scope, and annotations are identical. The title and graph pin differ in the canonical JSON. The equal $\pi(J)$ values render identical PNG bytes. [@tbl:portfolio-visual-witness] records digest prefixes from these two exports.
+**Equal images with different structured results.** Consider a one-row export at the Harbor fixture instant with title `FIELD CHECKLIST EVIDENCE`, column label `FULL`, and the Base32 CHECKLIST envelope in a row labeled `CHECKLIST`. Select the full Harbor registry and graph. Change just the graph record title from `Field checklist` to `Field checklist (revision two)`, validate the graph, and select its new digest. The displayed callsign, kind, status, scope, and annotations are identical. The title and graph pin differ in the canonical JSON. The equal $\pi(J)$ values render identical PNG bytes. [@tbl:portfolio-visual-witness] records digest prefixes from these two exports.
 
 | Selected graph title | Graph digest prefix | Export JSON digest prefix | PNG digest prefix |
 | --- | --- | --- | --- |

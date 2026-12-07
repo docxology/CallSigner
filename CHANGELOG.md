@@ -32,6 +32,7 @@ needed. This edition revises the paper, its figures, and its release metadata.
   and PDF digest of the 1.0.0 edition.
 - The Zenodo description is the manuscript abstract, and
   `scripts/check_publication.py` refuses any difference.
+- The paper and documentation use American spelling throughout.
 
 ## 1.0.0
 

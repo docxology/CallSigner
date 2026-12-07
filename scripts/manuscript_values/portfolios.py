@@ -35,7 +35,7 @@ def flag_key(flags) -> str:
 
 
 def report_values(model: dict, weights: dict, default: int, prefix: str) -> dict[str, object]:
-    """Information and one-guess figures of every report row under one prior over the catalogue."""
+    """Information and one-guess figures of every report row under one prior over the catalog."""
     universe = [record for group in model["full"]["groups"] for record in group["records"]]
     weight = {record: weights.get(record, default) for record in universe}
     total = sum(weight.values())
@@ -135,7 +135,7 @@ def values(src: Sources) -> dict[str, object]:
                            for source, relation, _ in edges["full"]),
         "entries.full": full["registry_entries"],
         "entries.field_paired": bundles["field_paired"]["registry_entries"],
-        "catalogue": sum(len(group["records"]) for group in model["full"]["groups"]),
+        "catalog": sum(len(group["records"]) for group in model["full"]["groups"]),
         "typed.full": full["envelopes"]["typed"],
         "typed.field": bundles["field_graph_only"]["envelopes"]["typed"],
         "typed.review": bundles["review_graph_only"]["envelopes"]["typed"],

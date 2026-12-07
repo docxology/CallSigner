@@ -18,7 +18,7 @@ Each track below was scoped against a workload or threat model that would justif
 
 ## Keyed resilient membership filters
 
-Almashaqbeh, Bishop, and Tirmazi (ASIACRYPT 2025) define adaptive adversaries for learned Bloom filters: the adversary chooses the set and the queries within a query budget, sees the filter's internal state except for secret keys, and tries to produce a false positive it has not seen. They give two constructions. PRP-LBF passes elements through keyed pseudorandom permutations before the backup filters and is analysed in the fully and partially adaptive games. Cuckoo-LBF uses a keyed Cuckoo filter and is analysed in the bet-or-pass game. Both assume one-way functions and keep key material that the adversary must not see. Naor and Yogev (CRYPTO 2015) is the corresponding treatment for classical Bloom filters.
+Almashaqbeh, Bishop, and Tirmazi (ASIACRYPT 2025) define adaptive adversaries for learned Bloom filters: the adversary chooses the set and the queries within a query budget, sees the filter's internal state except for secret keys, and tries to produce a false positive it has not seen. They give two constructions. PRP-LBF passes elements through keyed pseudorandom permutations before the backup filters and is analyzed in the fully and partially adaptive games. Cuckoo-LBF uses a keyed Cuckoo filter and is analyzed in the bet-or-pass game. Both assume one-way functions and keep key material that the adversary must not see. Naor and Yogev (CRYPTO 2015) is the corresponding treatment for classical Bloom filters.
 
 | Requirement of the guarantee | Present in CallSigner today |
 | --- | --- |

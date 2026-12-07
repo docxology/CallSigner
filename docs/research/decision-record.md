@@ -114,4 +114,4 @@ still support the comparisons stated in the prose. [Evidence generator](../../sc
 | Rejection order, single lookup, limits, snapshot reuse, one decode per row | `tests/test_lookup_core.py` |
 | Projection and citation rules of the examples | `tests/test_example_projection.py`, `tests/test_example_citations.py`, and each replay's `--check` |
 | Statements about published systems | [The claim ledger](claim-ledger.md), with publication status and scope per claim |
-| Cross-version behaviour and installed-package checks | [Validation and packaging](../testing.md) |
+| Cross-version behavior and installed-package checks | [Validation and packaging](../testing.md) |
