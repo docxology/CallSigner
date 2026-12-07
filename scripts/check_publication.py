@@ -1,15 +1,31 @@
 """Check that the citation and deposit drafts agree with the manuscript edition."""
 
+from html import escape
 import json
 from pathlib import Path
+import re
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ABSTRACT = "manuscript/00_abstract.md"
+INLINE_MARKUP = re.compile(r"[`*_\[\]]")
+"""Markdown the plain HTML paragraphs of a deposit description cannot carry."""
 
 
 def read_metadata(relative_path):
     return json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
+
+
+def abstract_description():
+    """Return the manuscript abstract as deposit HTML: one paragraph element per paragraph."""
+    heading, _, body = (ROOT / ABSTRACT).read_text(encoding="utf-8").partition("\n")
+    if not heading.startswith("# Abstract "):
+        raise ValueError(f"{ABSTRACT} must open with its Abstract heading")
+    paragraphs = [" ".join(block.split()) for block in re.split(r"\n\s*\n", body) if block.strip()]
+    if not paragraphs or any(INLINE_MARKUP.search(paragraph) for paragraph in paragraphs):
+        raise ValueError("The abstract must be plain paragraphs for the deposit description")
+    return "".join(f"<p>{escape(paragraph, quote=False)}</p>" for paragraph in paragraphs)
 
 
 def check_metadata():
@@ -49,6 +65,8 @@ def check_metadata():
     ]
     if creators != deposit["creators"] or manuscript["keywords"] != deposit["keywords"]:
         raise ValueError("The deposit draft has different creators or keywords")
+    if deposit["description"] != abstract_description():
+        raise ValueError("The deposit description differs from the manuscript abstract")
 
 
 def main():
@@ -57,7 +75,7 @@ def main():
     except (OSError, TypeError, KeyError, ValueError) as error:
         print(f"Publication metadata check failed. {error}", file=sys.stderr)
         return 1
-    print("Manuscript, citation, and Zenodo draft metadata agree.")
+    print("Manuscript, citation, and Zenodo draft metadata agree, including the abstract.")
     return 0
 
 

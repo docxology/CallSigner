@@ -53,7 +53,8 @@ release verification to the actual release commit.
 
 1. Review the [draft Zenodo preprint metadata](zenodo-preprint.json). Confirm
    the creator, title, version, access, and rights on the exact deposited
-   files. The draft specifies MIT for CallSigner first-party material.
+   files. The description is the manuscript abstract, one HTML paragraph per
+   paragraph, and `scripts/check_publication.py` refuses any difference. The draft specifies MIT for CallSigner first-party material.
    Preserve attribution and terms for any redistributed third-party
    material. If the deposit contains separately licensed components, record
    their licenses in Zenodo alongside the first-party license. Set the actual
