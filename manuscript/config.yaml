@@ -2,8 +2,8 @@
   "paper": {
     "title": "Portable Record References with CallSigner",
     "subtitle": "Offline lookup and comparison across pinned project snapshots",
-    "version": "1.0.0",
-    "date": "2026-12-06",
+    "version": "1.0.1",
+    "date": "auto",
     "cover": {
       "image": "figures/cover.png",
       "alt": "CallSigner derives checksummed codes from a UUIDv7, scope, and secret seed and resolves them offline against pinned snapshots. The cover shows the capability strip, the conformance specimen in three surfaces, and assurance footnotes."
@@ -21,9 +21,8 @@
     }
   ],
   "publication": {
-    "release_status": "published",
-    "doi": "10.5281/zenodo.24908940",
-    "doi_status": "Version DOI registered",
+    "release_status": "unreleased",
+    "doi_status": "Not assigned",
     "repository_url": "https://github.com/docxology/CallSigner",
     "repository_label": "docxology/CallSigner",
     "year": "2026",

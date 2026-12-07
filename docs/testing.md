@@ -53,11 +53,11 @@ The first command needs a clean committed tree. It writes `measurements.json`, b
 
 For an offline build, provision the build frontend and the backend requirements from `[build-system]` in [`pyproject.toml`](../pyproject.toml), then use `python -m build --no-isolation`.
 
-Use an interpreter with `venv` and bundled `ensurepip` available. Select one exact wheel and its matching source archive. If you still need compatible runtime dependency wheels, run the download while provisioning for the Python version and platform that will run the smoke check. The filenames below select the version 1.0.0 artifacts.
+Use an interpreter with `venv` and bundled `ensurepip` available. Select one exact wheel and its matching source archive. If you still need compatible runtime dependency wheels, run the download while provisioning for the Python version and platform that will run the smoke check. The filenames below select the version 1.0.1 artifacts.
 
 ```sh
-wheel=dist/callsigner-1.0.0-py3-none-any.whl
-sdist=dist/callsigner-1.0.0.tar.gz
+wheel=dist/callsigner-1.0.1-py3-none-any.whl
+sdist=dist/callsigner-1.0.1.tar.gz
 python -m pip download --only-binary=:all: --dest build/wheelhouse "$wheel"
 python scripts/check_distribution.py "$wheel" "$sdist" --wheelhouse build/wheelhouse
 ```

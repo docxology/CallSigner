@@ -1,6 +1,6 @@
 # CallSigner publication
 
-The software and manuscript are version 1.0.0. Review editions show the
+The software and manuscript are version 1.0.1. Review editions show the
 UTC render date. Set a fixed edition date for the approved publication.
 Keep the exact software commit, manuscript edition, and
 rendering provenance together so readers can identify the artifact cited.

@@ -1,5 +1,31 @@
 # CallSigner release notes
 
+## 1.0.1
+
+The distribution, `callsigner.__version__`, and `callsigner --version` report
+`1.0.1`. The Python API, CLI, `cs1` derivation and envelope, snapshot schema
+versions, and portfolio profiles are unchanged from 1.0.0, so no migration is
+needed. This edition revises the paper, its figures, and its release metadata.
+
+- Every number in the manuscript prose comes from its source: fixtures,
+  receipts, package constants, schemas, or declared example inputs.
+  `scripts/generate_manuscript.py --check` refuses a number typed into a
+  template or a value module.
+- The lookup supplement states that every key population is synthetic, names
+  the generator, and explains how to regenerate the keys and compare them with
+  the digests the measurement receipt records.
+- The cover and the abstract, handoff, verification, and case plates are laid
+  out for the DejaVu fonts their SVGs request and rasterized with them. The
+  [figure guide](docs/figures/README.md) records the toolchain.
+- The registry chapter's graph-resolution and citation-evidence subsections
+  carry the callsigns RESOLVE and CITATION, and the heading index pins them.
+- [`constraints.txt`](constraints.txt) pins the package versions that qualified
+  the source gates on CPython 3.12 through 3.15. The
+  [publication guide](docs/publication/README.md) records the Template commit
+  and PDF digest of the 1.0.0 edition.
+- The Zenodo description is the manuscript abstract, and
+  `scripts/check_publication.py` refuses any difference.
+
 ## 1.0.0
 
 The distribution, `callsigner.__version__`, and `callsigner --version` report
