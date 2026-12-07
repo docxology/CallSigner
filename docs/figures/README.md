@@ -32,6 +32,7 @@ The six supplement presentation figures show the checked JSON outcomes with dire
 Regenerate the five evidence SVGs with `python scripts/generate_portfolio_figures.py`. Their inputs are the [portfolio replay](../../examples/portfolios/results.json), the [supplement receipt](../../examples/supplement/receipt.json) and exported JSON, and the [Harbor citation sidecar](../../examples/project/citation-evidence.json). Run `python scripts/generate_cover.py` to regenerate the cover: the cover and abstract plates are built from the tracked conformance vectors in `vectors/codec-v1.json`, the handoff and verification plates are static generic content, and the case plate is rebuilt from the Harbor fixtures only. Run `python scripts/generate_field_copy_figure.py` to regenerate the Field copy from the Harbor codes, graph, and portfolio replay. Use `--check` to compare with the checked-in SVGs. The manuscript opens with the cover, lookup, handoff, and file comparison on PDF pages 1–4. The Field copy appears with the file selection method, and the citation plate appears with the Harbor worked case. Regenerate diagram PNGs with librsvg from the repository root.
 
 ```sh
+export PANGOCAIRO_BACKEND=fc  # resolve the DejaVu fonts through fontconfig
 for figure in docs/figures/*.svg; do
     filename=${figure##*/}
     case "$filename" in *-presentation.svg) continue ;; esac
@@ -39,6 +40,6 @@ for figure in docs/figures/*.svg; do
 done
 ```
 
-The manuscript figure PNGs use `rsvg-convert` 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu 2.37, including the four lookup figures. Font availability and rasterizer versions can affect regenerated glyphs and bytes. Review each derivative and its caption at its printed size. The manuscript build consumes the checked-in PNGs. The regenerated cover and the three redesigned front plates were rasterized with the installed rsvg-convert 2.63.4; earlier batches used 2.60.0.
+The SVGs request DejaVu Sans, DejaVu Sans Mono, and DejaVu Serif, and their layouts fit those fonts' metrics. Rasterize them with the DejaVu fonts installed. Homebrew's `rsvg-convert` on macOS needs `PANGOCAIRO_BACKEND=fc`; without it, Pango selects fonts through Core Text and substitutes a system font. The cover and the abstract, handoff, verification, and case plates use `rsvg-convert` 2.63.4, Cairo 1.18.6, Pango 1.59.0, and DejaVu 2.35, and regenerate byte for byte with that toolchain. The other manuscript figure PNGs, including the four lookup figures, use `rsvg-convert` 2.60.0, Cairo 1.18.4, Pango 1.56.3, and DejaVu 2.37; the newer toolchain reproduces them to anti-aliasing. Font and rasterizer versions affect glyphs and bytes, so review each derivative and its caption at its printed size. The manuscript build consumes the checked-in PNGs.
 
 Regenerate the four lookup SVGs with `python scripts/generate_lookup_evidence.py`. Their input is `experiments/lookup/evidence/measurements.json`, and `--check` compares them with the receipt.

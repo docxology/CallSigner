@@ -51,7 +51,7 @@ unattributed third-party non-font visual, web, or example asset.
 ## Fonts and rendered editions
 
 The figure SVGs refer to system fonts, primarily
-[DejaVu Sans and DejaVu Sans Mono](https://dejavu-fonts.github.io/License.html),
+[DejaVu Sans, DejaVu Sans Mono, and DejaVu Serif](https://dejavu-fonts.github.io/License.html),
 with system fallbacks. Rasterized figure lettering uses the rasterizer's
 installed fonts. The Python distributions contain no font files. Rendered
 PDF and HTML editions use the separately pinned `docxology/template`

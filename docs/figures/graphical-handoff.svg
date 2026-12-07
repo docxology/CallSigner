@@ -2,7 +2,7 @@
 <title id="title">What to send for offline lookup</title>
 <desc id="description">A generic offline-lookup recipe. Send the recipient the complete envelope, the registry snapshot and project graph files, both expected canonical SHA-256 digests obtained through a trusted channel independent of the files, and one UTC instant that reproduces the registry freshness check. The registry maps the decoded 128-bit value to a UUID and callsign within its namespace and epoch; the graph binds exactly one registry digest and maps records to kinds, titles, and typed relations. The issuer keeps the secret seed, and the application checks senders separately. Results depend only on the selected files; misses and wrong scopes are ordinary outcomes.</desc>
 <rect x="0" y="0" width="1120" height="1040" fill="#ffffff" stroke="none"/>
-<text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="49" font-weight="750">What to send for offline lookup</text>
+<text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="750">What to send for offline lookup</text>
 <text x="42" y="128" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Share the complete code, both files, both expected digests, and one UTC instant.</text>
 <path d="M42 153H1078" stroke="#155c56" stroke-width="3"/>
 <rect x="42" y="176" width="1036" height="250" fill="#e6f3ef" stroke="none"/>
