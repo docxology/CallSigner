@@ -136,7 +136,7 @@ Read each cell independently. The resolver tests scope, local binding, and typed
 | `registry-only` | The registry contains the binding and the selected graph omits that UUID. | `callsign` and `canonical_id`. |
 | `typed` | Registry and graph both resolve. | `callsign`, `canonical_id`, `kind`, `title`, and `relations`. |
 
-Absent, out-of-scope and registry-only cells are valid export results. A malformed envelope, invalid file, stale snapshot, wrong pin, or invalid specification fails the command. Export status describes the selected columns at one evaluation instant. Another selected registry, graph, or catalogue may return different data.
+Absent, out-of-scope and registry-only cells are valid export results. A malformed envelope, invalid file, stale snapshot, wrong pin, or invalid specification fails the command. Export status describes the selected columns at one evaluation instant. Another selected registry, graph, or catalog may return different data.
 
 ## Output pair
 

@@ -73,7 +73,7 @@ Audited 2026-11-24. Each supplied link was fetched and compared with its label. 
 - `dai2020bourbon`: Both URLs match. USENIX page lists the PDF at https://files.usenix.org/s3fs-public/cdn/osdi20-dai_0.pdf. The author-site PDF text begins with the same title (an author-hosted copy, not the publisher). USENIX does not issue a DOI (none seen on the page).
 - `ding2020alex`: Metadata from the Crossref record only (issued 2020-05-31); the Crossref record had no abstract and the ACM page was not fetched.
 - `ferragina2020pgm`: Match. Code: github.com/gvinciguerra/PGM-index (from paper).
-- `fuad2026postlearn`: The URL is under 'talks2026' but the PDF is a 6-page ACM-format workshop paper with a DOI and ISBN 979-8-4007-2604-0/26/04, labelled preliminary work. Treat it as a workshop paper, not a full conference/journal paper. DOI landing page not fetched.
+- `fuad2026postlearn`: The URL is under 'talks2026' but the PDF is a 6-page ACM-format workshop paper with a DOI and ISBN 979-8-4007-2604-0/26/04, labeled preliminary work. Treat it as a workshop paper, not a full conference/journal paper. DOI landing page not fetched.
 - `heidari2025doblix`: Match. A search result also listed an arXiv version (arxiv.org/html/2502.05369v1) that I did not fetch.
 - `jue2026alexpoison`: arXiv ID exists and is on-topic (adversarial attacks on ALEX). It is a single-author preprint submitted 27 Apr 2026, not the ALEX paper (Ding et al., SIGMOD 2020, listed separately). Match is by topic only since the label has no title.
 - `kipf2020radixspline`: arXiv ID is correct. Publication form: workshop paper (aiDM 2020) per arXiv comments; no proceedings DOI or page range was fetched, so cite as arXiv preprint / aiDM workshop paper. Submitted 30 Apr 2020, revised 22 May 2020.
@@ -281,7 +281,7 @@ Setting: Encrypted database in a TEE. Implementation on Intel SGX (SGX 2.25 per 
 | Optimal PLA: Lemma 1 gives a streaming linear-time, linear-space algorithm computing the minimum number of epsilon-approximate segments (cites [28]). | Sec 2, Lemma 1 | Optimal segment count for given epsilon |
 | Theorem 1: the index uses Theta(m) space and answers rank/membership/predecessor in O(log m + log epsilon) time and O((log_c m) log(epsilon/B)) I/Os, m = minimum number of epsilon-approximate segments, fan-out c >= 2 epsilon; range queries add O(K) time and O(K/B) I/Os. | Sec 2/3, Theorem 1 and Lemma 2 | Worst case, static |
 | Abstract: matches a cache-optimised static B+-tree within 83x less space; in dynamic setting improves B+-tree query/update time by up to 71% with 1140x less space. | Abstract | Their datasets, machine and B+-tree configuration |
-| Paper states Theorem 2 for dynamic updates (amortised I/O bound) and three variants: distribution-aware, compressed, multicriteria auto-tuned. | Sec 4-6; Theorem 2 | Dynamic setting; details not fully read |
+| Paper states Theorem 2 for dynamic updates (amortized I/O bound) and three variants: distribution-aware, compressed, multicriteria auto-tuned. | Sec 4-6; Theorem 2 | Dynamic setting; details not fully read |
 
 ### `fuad2026postlearn`
 

@@ -66,7 +66,7 @@ def outcome(action):
 
 
 def probes(registry: Registry) -> list[Code]:
-    """Members on every surface, both ends of the range, neighbours, and foreign scopes."""
+    """Members on every surface, both ends of the range, neighbors, and foreign scopes."""
     scope = {"namespace": registry.namespace, "epoch": registry.epoch}
     values = sorted(int(entry.code_value, 16) for entry in registry.entries)
     wanted = set(values)

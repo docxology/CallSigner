@@ -2,7 +2,7 @@
 
 Two identifiers describe a snapshot file and they are never interchangeable.
 The *raw digest* is SHA-256 over the bytes read from disk; it changes with
-whitespace and key order and is used only to recognise that the same bytes were
+whitespace and key order and is used only to recognize that the same bytes were
 supplied twice within one command. The *canonical digest* is SHA-256 over the
 normalized snapshot and is the value a caller pins.
 """

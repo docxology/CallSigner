@@ -196,7 +196,7 @@ def lookup_comparison(columns, rows):
             "sorted-table": sidecar.build(registry, algorithm=sidecar.ALGORITHM_SORTED),
             "piecewise-linear": sidecar.build(registry, algorithm=sidecar.ALGORITHM_PIECEWISE),
             # Built for a different pinned snapshot, or cut short when the
-            # neighbouring column pins the same registry bytes.
+            # neighboring column pins the same registry bytes.
             "unavailable": sidecar.build(other) if other.sha256 != registry.sha256
             else sidecar.build(registry)[:-9],
         }

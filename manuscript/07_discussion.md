@@ -10,7 +10,7 @@ The contribution lies in how the pieces compose. Established primitives give a d
 | Proquints, z-base-32, and Bech32m [@proquint; @zbase32; @bech32m] | How can exact bytes be carried and checked in public? | Use canonical payloads and the defined polymod input. Evaluate human transcription under a separate channel model. |
 | JSON canonicalization and hash naming [@rfc8785; @rfc6920] | How do independent readers refer to the same data? | Normalize a closed schema and compare independent digest pins. |
 | Web Linking, PROV-DM, and CiTO [@rfc8288; @prov2013; @shotton2010cito] | How does a reader distinguish relation type, attribution, and reason for a citation? | Join typed local records on UUIDs. The citation occurrence supplies its own anchors and purpose. |
-| Finite closure and quantitative information flow [@tarski1955; @shannon1948; @smith2009; @alvim2012] | Which dependencies must remain and what can a reported result reveal? | Compute a least roster and analyze the report under an explicit catalogue, prior, and observation model. |
+| Finite closure and quantitative information flow [@tarski1955; @shannon1948; @smith2009; @alvim2012] | Which dependencies must remain and what can a reported result reveal? | Compute a least roster and analyze the report under an explicit catalog, prior, and observation model. |
 | End-to-end design and trusted updates [@saltzer1984; @tuf] | Which application holds the authority, key, or previous state needed for a stronger claim? | Carry selected evidence to the caller's publisher, rollback, and authorization policy. |
 
 : Literature organized by the question each source helps answer. The implementation and the stated assumptions determine which claims the example can support. {#tbl:scholarly-boundaries}
@@ -41,7 +41,7 @@ A handoff receipt can record the envelope, both pins, and the evaluation instant
 
 ## Choose files to share with a reference `(TAKEAWAY/85kg)` {#conclusion}
 
-The same text reference can remain useful as a catalogue, document system, or task tracker exchanges different snapshots. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare views. Carry the relevant pins and evaluation instant with each handoff. Give revision, access, and counterparty decisions their own evidence and authority.
+The same text reference can remain useful as a catalog, document system, or task tracker exchanges different snapshots. Add a registry when the recipient needs an identity, a bound graph when they need typed records and links, and a portfolio when they need to compare views. Carry the relevant pins and evaluation instant with each handoff. Give revision, access, and counterparty decisions their own evidence and authority.
 
 ```{=latex}
 \clearpage
