@@ -235,7 +235,7 @@ If the report instead reveals a UUID on success and a common marker on failure, 
 | Report source | Class sizes | Mutual information (bits) | Best success in one guess |
 |---|---|---:|---:|
 | Full | Seven singletons | 2.807 | $7/7$ |
-| Field | Four singletons and one triple | 2.128 | $5/7$ |
+| Field | Four singletons and one class of three | 2.128 | $5/7$ |
 | Review | Seven singletons | 2.807 | $7/7$ |
 
 : Identity-on-success reports and one common failure marker under the uniform seven-UUID experiment. Best success averages over reports. The Review miss is a singleton because INSPECT is the only candidate outside that view. {#tbl:portfolio-identity-information}

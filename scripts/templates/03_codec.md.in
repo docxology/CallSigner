@@ -36,7 +36,7 @@ V_K(N,E,U)=\operatorname{HMAC}_{\mathrm{SHA256}}\bigl(K,M(N,E,U)\bigr)[0:<<spec.
 $$ {#eq:derived-value}
 :::
 
-The reference delegates HMAC to Python's standard library. Published known-answer vectors exercise the primitive, and the independent CallSigner fixture additionally exercises framing and truncation. The public fixture uses `<<spec.vector_namespace>>` at epoch <<spec.vector_epoch>>. Its namespace-length byte is `<<spec.vector_length_byte>>` and its epoch bytes are `<<spec.vector_epoch_bytes>>`. The <<spec.vector_message_bytes>>-byte message produces the allowed value `<<spec.vector_value>>`. The public seed, UUID, full digest, and all three envelopes are in `vectors/codec-v1.json`. [@rfc4231]
+The reference delegates HMAC to Python's standard library. Published known-answer vectors exercise the primitive, and the independent CallSigner fixture additionally exercises framing and truncation. The public fixture uses `<<spec.vector_namespace>>` at epoch <<spec.vector_epoch>>. Its namespace-length byte is `<<spec.vector_length_byte>>` and its epoch bytes are `<<spec.vector_epoch_bytes>>`. The <<spec.vector_message_bytes>>-byte message produces the allowed value `<<spec.vector_value>>`. The public seed, UUID, full digest, and all <<spec.vector_codes|word>> envelopes are in `vectors/codec-v1.json`. [@rfc4231]
 
 The scoped comparison in [@def:assurance-verdict] recomputes the value specified in [@def:derived-value] before examining the envelope. Both the seed and that exact frame determine the prefix. The public suffix in [@def:context-checksum] is a separate calculation and contributes no secret verification bits.
 
@@ -78,7 +78,7 @@ This procedure returns one interpretation or an error. Fuzzy suggestions, if pro
 
 : Canonical payload widths. Proquint length includes its <<spec.proquint_hyphens|word>> ASCII hyphens. {#tbl:codec-surfaces}
 
-![Three reversible layouts aligned on the same <<spec.value_bits>> data bits. The outlined proquint word groups the first <<spec.word_bits>> bits. Hyphens separate the words. Z-base-32 appends <<spec.pad_bits|word>> mandatory low zero bits. Emoji16-v1 maps the high nibble of each byte first.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
+![<<spec.surfaces|Word>> reversible layouts aligned on the same <<spec.value_bits>> data bits. The outlined proquint word groups the first <<spec.word_bits>> bits. Hyphens separate the words. Z-base-32 appends <<spec.pad_bits|word>> mandatory low zero bits. Emoji16-v1 maps the high nibble of each byte first.](../output/figures/surface-bits.png){#fig:surface-bits width=95%}
 
 For proquints, the alphabets $C$ and $A$ are `<<spec.consonants>>` and `<<spec.vowels>>`, respectively. For one big-endian <<spec.word_bits>>-bit word, the five fields $(c_0,a_0,c_1,a_1,c_2)$ occupy <<spec.consonant_bits>>, <<spec.vowel_bits>>, <<spec.consonant_bits>>, <<spec.vowel_bits>>, and <<spec.consonant_bits>> bits. They address alphabet positions in the output $C[c_0]A[a_0]C[c_1]A[a_1]C[c_2]$. The input word is reconstructed by
 

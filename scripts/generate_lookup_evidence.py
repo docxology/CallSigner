@@ -10,6 +10,7 @@ receipt records the commit, interpreter, and machine that produced them.
 from __future__ import annotations
 
 import argparse
+import ast
 import inspect
 import json
 import math
@@ -27,6 +28,7 @@ TEMPLATE = ROOT / "scripts/templates/08_supplement_lookup.md.in"
 LEDGER = ROOT / "docs/research/claim-ledger.json"
 REPLICATES = ROOT / "experiments/lookup/evidence/replicates.json"
 EXTENSIONS = ROOT / "experiments/lookup/evidence/extensions.json"
+ADMISSION_TEST = ROOT / "tests/test_fast_admission.py"
 INK, MUTED, GRID = "#172639", "#485260", "#a6b8b5"
 TEAL, PALE, PAPER, BOUND = "#155c56", "#e6f3ef", "#f8f4ea", "#8c2231"
 MODEL_EPSILON = 8
@@ -51,6 +53,21 @@ def lookup_corpus() -> dict:
 def prefix_score_bits() -> int:
     """Prefix width the experiment's prefix-score filter uses by default."""
     return inspect.signature(lookup_filters()["PrefixScoreFilter"]).parameters["prefix_bits"].default
+
+
+def admission_search() -> dict[str, int]:
+    """Sizes of the fast-admission counterexample search, read from its test module without running it."""
+    found = {}
+    for node in ast.parse(ADMISSION_TEST.read_text(encoding="utf-8")).body:
+        if not (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)):
+            continue
+        if node.targets[0].id == "HOSTILE" and isinstance(node.value, ast.List):
+            found["hostile_values"] = len(node.value.elts)
+        elif node.targets[0].id == "COMPOUND_MUTATIONS" and isinstance(node.value, ast.Constant):
+            found["compound_mutations"] = node.value.value
+    if set(found) != {"hostile_values", "compound_mutations"}:
+        raise ValueError(f"{ADMISSION_TEST.name} no longer defines HOSTILE and COMPOUND_MUTATIONS")
+    return found
 
 
 def first_release() -> str:
@@ -257,6 +274,7 @@ class Evidence:
             "geometry_populations": FILTERS["word"](len({g["population"] for g in d["geometry"]})),
             "clustered_issuers": FILTERS["word"](lookup_corpus()["CLUSTERED_ISSUERS"]),
             "model_epsilon": FILTERS["word"](MODEL_EPSILON),
+            **{name: number(count) for name, count in admission_search().items()},
             "filter_bits_per_key": FILTERS["word"](FILTER_BITS_PER_KEY),
             "prefix_score_bits": str(prefix_score_bits()),
             "no_signal_auc": f"{lookup_filters()['NO_SIGNAL_AUC']:.1f}",
@@ -922,8 +940,11 @@ def manuscript_section(e: Evidence) -> str:
     result = re.sub(r"\{\{([a-z0-9_]+)\}\}", fill, text)
     if "{{" in result or "}}" in result:
         raise ValueError("unresolved token in the lookup section template")
+    section_values = collect(Sources(), SECTION_VALUES)
+    if section_values["literature.bourbon_error_bound"] != MODEL_EPSILON:
+        raise ValueError("the section calls the declared error Bourbon's setting; the claim ledger no longer agrees")
     from generate_manuscript import render
-    return render(result, collect(Sources(), SECTION_VALUES), set(), TEMPLATE.name)
+    return render(result, section_values, set(), TEMPLATE.name)
 
 
 def claim_ledger() -> str:

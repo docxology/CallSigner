@@ -25,6 +25,7 @@ def values(src: Sources) -> dict[str, object]:
     (key_bytes,) = _found(r"(\d+)-byte integer keys", bourbon["key_type"])
     (spline_bits,) = _found(r"(\d+)-bit keys", sources["kipf2020radixspline"]["key_type"])
     benchmark = sources["liu2026evaluating"]
+    (letindex_pages,) = _found(r"\((\d+) pages\)", sources["cao2025letindex"]["venue"])
     return {
         "literature.bourbon_speedup_low": fastest,
         "literature.bourbon_speedup_high": slowest,
@@ -32,4 +33,5 @@ def values(src: Sources) -> dict[str, object]:
         "literature.bourbon_key_bytes": int(key_bytes),
         "literature.radixspline_key_bits": int(spline_bits),
         "literature.lsm_benchmark_venue": benchmark["venue"].split(" (")[0],
+        "literature.letindex_pages": int(letindex_pages),
     }

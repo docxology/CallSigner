@@ -81,7 +81,7 @@ Number words are bound where a fixture change would falsify them, such as a coun
 
 ## Generated lookup supplement
 
-`manuscript/08_supplement_lookup.md` is generated. Its prose is `scripts/templates/08_supplement_lookup.md.in` and every measured number and table is filled from `experiments/lookup/evidence/measurements.json` by `python scripts/generate_lookup_evidence.py`. Its `{{name}}` tokens come from the receipt. Its `<<key>>` tokens come from the `spec` and `literature` value modules, as in the other sections. Edit the template, never the generated file. The generator stops if a comparison the prose states no longer holds in the receipt, and its `--check` mode fails when the section, the four lookup SVGs, or the research tables differ from the receipt. Captions say whether a figure is measured, analytic, or a proposed design.
+`manuscript/08_supplement_lookup.md` is generated. Its prose is `scripts/templates/08_supplement_lookup.md.in` and every measured number and table is filled from `experiments/lookup/evidence/measurements.json` by `python scripts/generate_lookup_evidence.py`. Its `{{name}}` tokens come from the receipt, the experiment's settings, and the search sizes that `tests/test_fast_admission.py` defines. Its `<<key>>` tokens come from the `spec` and `literature` value modules, as in the other sections. Edit the template, never the generated file. The generator stops if a comparison the prose states no longer holds in the receipt, and its `--check` mode fails when the section, the four lookup SVGs, or the research tables differ from the receipt. Captions say whether a figure is measured, analytic, or a proposed design.
 
 ## Binding test and benchmark evidence
 

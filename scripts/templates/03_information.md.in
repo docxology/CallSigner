@@ -28,7 +28,7 @@ In [@fig:information-budget], the illustrated case has $n=<<info.shown_n>>$ and 
 
 The namespace permits <<spec.namespace_min>> to <<spec.namespace_max>> ASCII characters, and the epoch permits <<info.epoch_digits_min>> to <<spec.max_epoch_digits>> decimal digits. The fixed portion therefore ranges from <<info.fixed_min>> to <<info.fixed_max>> bytes. Complete envelope lengths are <<info.complete_min.proquint>> to <<info.complete_max.proquint>> bytes for proquint, <<info.complete_min.zbase>> to <<info.complete_max.zbase>> for z-base-32, and <<info.complete_min.emoji>> to <<info.complete_max.emoji>> for Emoji16. The maximum complete length in code points is <<info.max_code_points>>, attained by proquint. Emoji16 has <<spec.emoji_symbols>> payload code points throughout its byte range.
 
-Consider an observer who knows a fixed context $c$ and receives only the complete UTF-8 byte count $L=B(Y)$. For the two ASCII surfaces, $L$ is constant at fixed $c$. For Emoji16, let $A$ count the anchor symbols in an envelope. Then $B_e(V)=<<spec.emoji_max_bytes>>-A$. For a uniform draw over admitted values, the number $N_a$ of values with exactly $a$ anchors and its corresponding probability are
+Consider an observer who knows a fixed context $c$ and receives only the complete UTF-8 byte count $L=B(Y)$. For the <<spec.ascii_surfaces|word>> ASCII surfaces, $L$ is constant at fixed $c$. For Emoji16, let $A$ count the anchor symbols in an envelope. Then $B_e(V)=<<spec.emoji_max_bytes>>-A$. For a uniform draw over admitted values, the number $N_a$ of values with exactly $a$ anchors and its corresponding probability are
 
 $$
 N_a=\binom{<<spec.emoji_symbols>>}{a}<<spec.other_emoji>>^{<<spec.emoji_symbols>>-a}-<<spec.reserved_values>>\mathbf{1}_{a=0},

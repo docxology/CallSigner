@@ -40,6 +40,8 @@ HOSTILE = [
     [], [None], ["x"], ["tag", "tag"], ["tag", "Tag"], ["a", 1], [1, True], [[]], {}, {"x": 1},
     {"canonical_id": 1}, [{"relation": "uses"}],
 ]
+COMPOUND_MUTATIONS = 4000
+"""Random compound mutants drawn for each document; the lookup supplement reports this count."""
 
 
 def registry_document() -> dict:
@@ -144,7 +146,7 @@ def test_fast_acceptance_implies_full_validity(name, document, acceptor, validat
     base = document()
     assert accept(base) and full.is_valid(base)
     counts = {"accepted": 0, "deferred_valid": 0, "invalid": 0}
-    candidates = list(mutants(base)) + list(random_mutants(base, 4000, name))
+    candidates = list(mutants(base)) + list(random_mutants(base, COMPOUND_MUTATIONS, name))
     for candidate in candidates:
         fast, valid = accept(candidate), full.is_valid(candidate)
         # The one property that matters: no false accept.
