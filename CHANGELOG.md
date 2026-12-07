@@ -13,8 +13,9 @@ needed. This edition revises the paper, its figures, and its release metadata.
   too. `scripts/generate_manuscript.py --check` refuses a number typed into a
   template or a value module.
 - The lookup supplement gives the exact size of the fast-admission
-  counterexample search and the largest registry the capacity measurement
-  admitted, where it previously gave approximate magnitudes.
+  counterexample search, the largest registry the capacity measurement
+  admitted, and the dataset sizes of the cited learned-index evaluations,
+  where it previously gave approximate magnitudes.
 - The portfolio PNG renderer names its minimum width and column width as
   module constants, so the manuscript reads its layout rule from the package.
   The rendered images are unchanged.
