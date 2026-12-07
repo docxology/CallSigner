@@ -46,10 +46,10 @@
 <rect x="46" y="684" width="5" height="161" fill="#155c56" stroke="none"/>
 <text id="cover-specimen-eyebrow" x="64" y="712" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="750">PUBLIC CONFORMANCE SPECIMEN · NAMESPACE cogsec · EPOCH 1</text>
 <text x="64" y="745" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">DERIVED 128-BIT VALUE · HEX</text>
-<text id="cover-surface-value" x="300" y="746" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">c3d5394f2d6df19fe8e893a880855f6d</text>
-<text id="cover-surface-proquint" x="64" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">v · proquint · 47-character payload</text>
-<text id="cover-surface-zbase32" x="400" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">b · z-base-32 · 26-character payload</text>
-<text id="cover-surface-emoji16" x="736" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="750">e · emoji16-v1 · 32-code-point payload</text>
+<text id="cover-surface-value" x="322" y="746" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="500">c3d5394f2d6df19fe8e893a880855f6d</text>
+<text id="cover-surface-proquint" x="64" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="750">v · proquint · 47-character payload</text>
+<text id="cover-surface-zbase32" x="400" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="750">b · z-base-32 · 26-character payload</text>
+<text id="cover-surface-emoji16" x="736" y="777" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="750">e · emoji16-v1 · 32-code-point payload</text>
 <text x="64" y="801" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">cons bdfghjklmnprstvz · vow aiou</text>
 <text x="400" y="801" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">ybndrfg8ejkmcpqxot1uwisza345h769</text>
 <text x="736" y="801" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500">a fixed 16-symbol Unicode table</text>

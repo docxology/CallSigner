@@ -2,7 +2,7 @@
 <title id="title">From a seeded UUID to a typed record</title>
 <desc id="description">The public conformance specimen runs through the pipeline. Issue derives a 128-bit value from a 32-byte seed, UUIDv7 01890f3e-2a10-7cc0-98c4-dc0c0c07398f, namespace cogsec, and epoch 1 with the first 128 bits of HMAC-SHA-256, then encodes it with a public checksum into the envelope cs1:cogsec:1:b:axku1u3ppza3948e1qwebbk9pw:5q7km6. Decode establishes syntax, canonical spelling, and checksum. Expand matches the value in a digest-pinned registry to obtain a UUID, callsign, and tags; a miss stops at the code. Resolve joins that UUID in a pinned graph to obtain a typed record; a graph miss still leaves the registry binding. Decoding and lookup prove local facts only; neither proves publisher identity nor authenticates a speaker.</desc>
 <rect x="0" y="0" width="1120" height="1034" fill="#ffffff" stroke="none"/>
-<text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="49" font-weight="750">From a seeded UUID to a typed record</text>
+<text x="40" y="82" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="750">From a seeded UUID to a typed record</text>
 <text x="42" y="128" fill="#155c56" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">issue → decode → expand → resolve</text>
 <rect x="40" y="154" width="1040" height="136" fill="#155c56" stroke="none"/>
 <text x="62" y="188" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="750">STAGE 0 · ISSUE</text>
@@ -10,7 +10,7 @@
 <text id="abstract-issue-method" x="62" y="248" fill="#ffffff" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500">HMAC-SHA-256 · first 128 bits · reserved values rejected</text>
 <text id="abstract-envelope" x="62" y="278" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="500">cs1:cogsec:1:b:axku1u3ppza3948e1qwebbk9pw:5q7km6</text>
 <text x="42" y="336" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">STAGE 1 · DECODE</text>
-<text x="310" y="336" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Establishes: syntax, canonical spelling, checksum</text>
+<text x="340" y="336" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Establishes: syntax, canonical spelling, checksum</text>
 <path d="M42 351H1080" stroke="#a6b8b5" stroke-width="1"/>
 <text x="42" y="384" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">NAMESPACE / EPOCH</text>
 <text x="455" y="384" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="750">SURFACE</text>
@@ -23,17 +23,17 @@
 <text id="abstract-code-value" x="42" y="487" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">axku1u3ppza3948e1qwebbk9pw</text>
 <text id="abstract-code-hex" x="527" y="487" fill="#172639" font-family="DejaVu Sans Mono, monospace" font-size="23" font-weight="500">c3d5394f2d6df19fe8e893a880855f6d</text>
 <text x="42" y="535" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">STAGE 2 · EXPAND</text>
-<text x="330" y="535" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">(pinned registry)</text>
+<text x="340" y="535" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">(pinned registry)</text>
 <path d="M42 550H1080" stroke="#a6b8b5" stroke-width="1"/>
-<text id="abstract-expand-inputs" x="42" y="588" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: code + registry file + expected canonical SHA-256 + UTC instant</text>
-<text id="abstract-expand-output" x="42" y="624" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Output shape: UUID + callsign + tags</text>
-<text id="abstract-expand-miss" x="42" y="660" fill="#8c2231" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">A miss stops at the code.</text>
+<text id="abstract-expand-inputs" x="42" y="588" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Inputs: code + registry file + expected canonical SHA-256 + UTC instant</text>
+<text id="abstract-expand-output" x="42" y="624" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Output shape: UUID + callsign + tags</text>
+<text id="abstract-expand-miss" x="42" y="660" fill="#8c2231" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">A miss stops at the code.</text>
 <text x="42" y="708" fill="#155c56" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="750">STAGE 3 · RESOLVE</text>
-<text x="330" y="708" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">(pinned graph)</text>
+<text x="340" y="708" fill="#485260" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">(pinned graph)</text>
 <path d="M42 723H1080" stroke="#a6b8b5" stroke-width="1"/>
-<text id="abstract-resolve-inputs" x="42" y="761" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="500">Inputs: add the graph + its expected digest</text>
-<text id="abstract-resolve-output" x="42" y="797" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">Output shape: record kind + title + typed relations (project members for projects)</text>
-<text id="abstract-resolve-miss" x="42" y="833" fill="#8c2231" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="750">A graph miss still leaves the registry binding.</text>
+<text id="abstract-resolve-inputs" x="42" y="761" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Inputs: add the graph + its expected digest</text>
+<text id="abstract-resolve-output" x="42" y="797" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">Output shape: record kind + title + typed relations (project members for projects)</text>
+<text id="abstract-resolve-miss" x="42" y="833" fill="#8c2231" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="750">A graph miss still leaves the registry binding.</text>
 <rect x="40" y="872" width="1040" height="108" fill="#e6f3ef" stroke="none"/>
 <text id="abstract-assurance-one" x="62" y="912" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Decode proves syntax and checksum. Membership proves local snapshot facts.</text>
 <text id="abstract-assurance-two" x="62" y="946" fill="#172639" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="500">Neither proves publisher identity or authenticates a speaker.</text>
