@@ -34,6 +34,9 @@ needed. This edition revises the paper, its figures, and its release metadata.
 - The Zenodo description is the manuscript abstract, and
   `scripts/check_publication.py` refuses any difference.
 - The paper and documentation use American spelling throughout.
+- The 1.0.1 paper edition is dated 2026-12-07. Its cover and the manuscript
+  entry of `CITATION.cff` carry the version DOI
+  [10.5281/zenodo.24955337](https://doi.org/10.5281/zenodo.24955337).
 
 ## 1.0.0
 
