@@ -117,7 +117,7 @@ The entry ceiling is therefore not the working limit. With realistic labels and 
 
 ## How derived and structured keys differ `(GEOMETRY/p9h4)` {#lookup-geometry}
 
-A learned index is a model of key geometry, which [@tbl:lookup-geometry] measures for four populations: HMAC-derived values, a dense counter, sixteen clustered issuers, and timestamp-shaped values. The first is what CallSigner issues. The others are assigned values a registry would also accept.
+A learned index is a model of key geometry, which [@tbl:lookup-geometry] measures for four populations: HMAC-derived values, a dense counter, sixteen clustered issuers, and timestamp-shaped values. The first is what CallSigner issues. The others are assigned values a registry would also accept. Every population is synthetic. The workload generator `experiments/lookup/corpus.py` builds each one deterministically: the derived values with the CallSigner derivation under a published fixture seed, the clustered and timestamp-shaped values from SHA-256 in counter mode under the same seed, and the dense counter from a fixed start. The seed protects nothing, so anyone can regenerate the keys and compare them with the key digests that the measurement receipt records.
 
 | Population | Keys | Residual max | Expected max | Empty prefixes | Expected empty |
 | -------------------- | ---------: | ------------: | ------------: | --------------: | --------------: |

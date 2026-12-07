@@ -44,6 +44,10 @@ def lookup_filters() -> dict:
     return runpy.run_path(str(ROOT / "experiments/lookup/filters.py"))
 
 
+def lookup_corpus() -> dict:
+    return runpy.run_path(str(ROOT / "experiments/lookup/corpus.py"))
+
+
 def prefix_score_bits() -> int:
     """Prefix width the experiment's prefix-score filter uses by default."""
     return inspect.signature(lookup_filters()["PrefixScoreFilter"]).parameters["prefix_bits"].default
@@ -250,6 +254,8 @@ class Evidence:
             "sidecar_exact": duration(sidecars["piecewise-linear"]["exact_nanoseconds"]["p50"]),
             "residual_constant": f"{RESIDUAL_CONSTANT:.2f}",
             "residual_panels": FILTERS["Word"](len(RESIDUAL_POPULATIONS)),
+            "geometry_populations": FILTERS["word"](len({g["population"] for g in d["geometry"]})),
+            "clustered_issuers": FILTERS["word"](lookup_corpus()["CLUSTERED_ISSUERS"]),
             "model_epsilon": FILTERS["word"](MODEL_EPSILON),
             "filter_bits_per_key": FILTERS["word"](FILTER_BITS_PER_KEY),
             "prefix_score_bits": str(prefix_score_bits()),
