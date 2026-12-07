@@ -389,7 +389,7 @@ def test_missing_section_is_a_hard_error(tmp_path: Path) -> None:
         RENDER.check_sources(project)
 
 
-@pytest.mark.parametrize("token", ["{{UNRESOLVED}}", "[[FIG:missing]]", "TODO"])
+@pytest.mark.parametrize("token", ["{{UNRESOLVED}}", "<<case.value|word>>", "[[FIG:missing]]", "TODO"])
 def test_unresolved_content_is_a_hard_error(tmp_path: Path, token: str) -> None:
     project = manuscript_copy(tmp_path)
     path = project / "manuscript" / RENDER.SECTIONS[0]

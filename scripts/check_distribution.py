@@ -113,6 +113,7 @@ def check_distribution(wheel: Path, sdist: Path, wheelhouse: Path, work: Path) -
 
     run(python, "-I", source / "scripts/check_publication.py")
     run(python, "-I", source / "scripts/generate_supplement_presentations.py", "--check")
+    run(python, "-I", source / "scripts/generate_manuscript.py", "--check")
 
     for script, arguments in (
         ("project/citation_evidence.py", ("--check",)),

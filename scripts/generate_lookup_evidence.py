@@ -10,12 +10,18 @@ receipt records the commit, interpreter, and machine that produced them.
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import math
 from pathlib import Path
 import re
+import runpy
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from manuscript_values import FILTERS, Sources, collect  # noqa: E402
 RECEIPT = ROOT / "experiments/lookup/evidence/measurements.json"
 TEMPLATE = ROOT / "scripts/templates/08_supplement_lookup.md.in"
 LEDGER = ROOT / "docs/research/claim-ledger.json"
@@ -24,6 +30,29 @@ EXTENSIONS = ROOT / "experiments/lookup/evidence/extensions.json"
 INK, MUTED, GRID = "#172639", "#485260", "#a6b8b5"
 TEAL, PALE, PAPER, BOUND = "#155c56", "#e6f3ef", "#f8f4ea", "#8c2231"
 MODEL_EPSILON = 8
+FILTER_BITS_PER_KEY = 10
+"""Filter budget the manuscript tables and prose report."""
+RESIDUAL_POPULATIONS = (("derived", "Derived"), ("assigned-clustered", "Assigned clustered"),
+                        ("assigned-dense", "Assigned dense"), ("assigned-timestamped", "Assigned timestamped"))
+RESIDUAL_CONSTANT = math.sqrt(math.pi / 2) * math.log(2)
+"""Expected largest rank error of the uniform predictor, in units of the square root of n."""
+SECTION_VALUES = ("spec", "literature")
+"""Value modules whose ``<<key>>`` tokens the lookup section uses."""
+
+
+def lookup_filters() -> dict:
+    return runpy.run_path(str(ROOT / "experiments/lookup/filters.py"))
+
+
+def prefix_score_bits() -> int:
+    """Prefix width the experiment's prefix-score filter uses by default."""
+    return inspect.signature(lookup_filters()["PrefixScoreFilter"]).parameters["prefix_bits"].default
+
+
+def first_release() -> str:
+    """Oldest release named in the release notes; the receipt predates it."""
+    releases = re.findall(r"^## (\d+\.\d+\.\d+)$", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    return releases[-1]
 
 
 def read_receipt(path: Path, schema: str) -> dict:
@@ -108,9 +137,9 @@ class Evidence:
         sidecars = {row["algorithm"]: row for row in d["sidecar"]["algorithms"]}
         filters = [row for row in d["filters"]["rows"]
                    if row["population"] == "derived" and row["negatives"] == "uniform"
-                   and row["bits_per_key"] == 10][0]
+                   and row["bits_per_key"] == FILTER_BITS_PER_KEY][0]
         learned = [row for row in d["filters"]["rows"]
-                   if row["population"] == "assigned-clustered" and row["bits_per_key"] == 10]
+                   if row["population"] == "assigned-clustered" and row["bits_per_key"] == FILTER_BITS_PER_KEY]
         by_negatives = {row["negatives"]: row for row in learned}
         export = p["export"]
         grid = max(export, key=lambda key: export[key]["png_bytes"])
@@ -185,7 +214,7 @@ class Evidence:
             "sorted_p50": duration(ordered["nanoseconds"]["uniform"]["p50"]),
             "linear_p50": duration(linear["nanoseconds"]["uniform"]["p50"]),
             "dict_hex_bytes": size(dictionary["resident_bytes"]),
-            "replicates": {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(replicates), str(len(replicates))),
+            "replicates": FILTERS["word"](len(replicates)),
             "replicate_commits": ", ".join(f"`{run['source_commit'][:8]}`" for run in replicates),
             "research_order": research_order,
             "dict_key_saving": duration(key_saving),
@@ -219,6 +248,13 @@ class Evidence:
             "sidecar_admit": duration(sidecars["piecewise-linear"]["admit_milliseconds"] * 1e6),
             "sidecar_lookup": duration(sidecars["piecewise-linear"]["accelerated_nanoseconds"]["p50"]),
             "sidecar_exact": duration(sidecars["piecewise-linear"]["exact_nanoseconds"]["p50"]),
+            "residual_constant": f"{RESIDUAL_CONSTANT:.2f}",
+            "residual_panels": FILTERS["Word"](len(RESIDUAL_POPULATIONS)),
+            "model_epsilon": FILTERS["word"](MODEL_EPSILON),
+            "filter_bits_per_key": FILTERS["word"](FILTER_BITS_PER_KEY),
+            "prefix_score_bits": str(prefix_score_bits()),
+            "no_signal_auc": f"{lookup_filters()['NO_SIGNAL_AUC']:.1f}",
+            "first_release": first_release(),
             "sidecar_break_even": "never" if all(
                 row["break_even_lookups"] is None for row in d["sidecar"]["algorithms"]) else "finite",
         }
@@ -393,7 +429,7 @@ class Evidence:
                  f"{100 * row['prefix_score_filter']['observed_false_positive_rate']:.2f}%",
                  duration(row["bloom"]["probe_nanoseconds"]["p50"]),
                  duration(row["miss_nanoseconds"]["in_memory_dictionary"]["p50"])]
-                for row in self.d["filters"]["rows"] if row["bits_per_key"] == 10]
+                for row in self.d["filters"]["rows"] if row["bits_per_key"] == FILTER_BITS_PER_KEY]
         return table(
             [
                 "Population",
@@ -586,11 +622,10 @@ def residuals_figure(e: Evidence) -> str:
     sizes = sorted({n for series in points.values() for n, _ in series})
     lo_x, hi_x = math.log10(sizes[0]), math.log10(sizes[-1])
     lo_y, hi_y = 1, math.ceil(hi_x)
-    k = math.sqrt(math.pi / 2) * math.log(2)
+    k = RESIDUAL_CONSTANT
     title = "Uniform prediction is closest on derived keys"
     body = _figure_heading(title, "Largest absolute rank error (positions) · shared logarithmic scales")
-    populations = (("derived", "Derived"), ("assigned-clustered", "Assigned clustered"),
-                   ("assigned-dense", "Assigned dense"), ("assigned-timestamped", "Assigned timestamped"))
+    populations = RESIDUAL_POPULATIONS
 
     for index, (population, label) in enumerate(populations):
         left = 110 + (index % 2) * 551
@@ -632,13 +667,13 @@ def residuals_figure(e: Evidence) -> str:
     body += _text(560, 553, "Keys in the population (n)", 19, MUTED, "middle")
     body += _dot(47, 580, TEAL) + _text(61, 586, "Measured maximum", 18, MUTED)
     body += _line(300, 580, 329, 580, MUTED, 2, "7 5")
-    body += _text(339, 586, "0.87 √n: uniform-model expectation", 18, MUTED)
+    body += _text(339, 586, f"{RESIDUAL_CONSTANT:.2f} √n: uniform-model expectation", 18, MUTED)
     body += _line(779, 580, 808, 580, BOUND, 2)
     body += _text(818, 586, "n: full rank scale", 18, MUTED)
     listing = "; ".join(f"{population} " + ", ".join(f"n {number(n)} error {number(value)}"
                                                     for n, value in series)
                         for population, series in sorted(points.items()))
-    return _svg(1120, 606, title, "Four log-log panels use identical scales. The dashed curve is the "
+    return _svg(1120, 606, title, f"{FILTERS['Word'](len(populations))} log-log panels use identical scales. The dashed curve is the "
                 "theoretical expectation for independent uniform values. " + listing + ".", body)
 
 
@@ -881,7 +916,8 @@ def manuscript_section(e: Evidence) -> str:
     result = re.sub(r"\{\{([a-z0-9_]+)\}\}", fill, text)
     if "{{" in result or "}}" in result:
         raise ValueError("unresolved token in the lookup section template")
-    return result
+    from generate_manuscript import render
+    return render(result, collect(Sources(), SECTION_VALUES), set(), TEMPLATE.name)
 
 
 def claim_ledger() -> str:

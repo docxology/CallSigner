@@ -74,6 +74,8 @@ _LABEL_WIDTH = 260
 _TABLE_TOP = 183
 _ROW_PITCH = 57
 _FOOTER_HEIGHT = 94
+_MIN_WIDTH = 832
+_COLUMN_WIDTH = 208
 
 
 class _Canvas:
@@ -113,7 +115,7 @@ def _header(width: int, height: int) -> bytes:
 
 
 def dimensions(columns: int, rows: int) -> tuple[int, int]:
-    width = max(832, 2 * _MARGIN + _LABEL_WIDTH + 208 * columns)
+    width = max(_MIN_WIDTH, 2 * _MARGIN + _LABEL_WIDTH + _COLUMN_WIDTH * columns)
     height = _TABLE_TOP + _ROW_PITCH * rows + _FOOTER_HEIGHT
     return width, height
 

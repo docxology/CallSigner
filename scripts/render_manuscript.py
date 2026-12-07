@@ -460,7 +460,7 @@ def check_sources(project: Path) -> dict[str, Any]:
         text = inputs[name].decode("utf-8")
         if not text.strip() or not text.startswith("# "):
             raise BuildError(f"manuscript section needs a leading heading: {name}")
-        if re.search(r"\{\{[^}]+\}\}|\[\[(?:FIG|TABLE|EQ|SEC):|\b(?:TODO|TBD)\b", text):
+        if re.search(r"\{\{[^}]+\}\}|<<[a-z][^<>]*>>|\[\[(?:FIG|TABLE|EQ|SEC):|\b(?:TODO|TBD)\b", text):
             raise BuildError(f"unresolved manuscript token: {name}")
         if re.search(r"!\[[^\]]*\]\(\s*(?:https?:)?//", text, flags=re.IGNORECASE):
             raise BuildError(f"remote manuscript image is forbidden: {name}")

@@ -44,9 +44,9 @@ def test_template_holds_no_measured_numerals():
     """Any quantity with a unit in the template must arrive through a token."""
     template = GENERATOR["TEMPLATE"].read_text(encoding="utf-8")
     measured = re.compile(r"\b\d[\d,.]*\s?(?:ns|µs|ms|s|KiB|MiB|B)\b")
-    allowed = {"5 MiB"}  # the documented registry limit, a contract constant
-    assert [m.group(0) for m in measured.finditer(template) if m.group(0) not in allowed] == []
-    assert "{{" not in (ROOT / "manuscript/08_supplement_lookup.md").read_text(encoding="utf-8")
+    assert [m.group(0) for m in measured.finditer(template)] == []
+    section = (ROOT / "manuscript/08_supplement_lookup.md").read_text(encoding="utf-8")
+    assert "{{" not in section and "<<" not in section
 
 
 def test_ledger_separates_preprints_and_records_the_repaired_link():

@@ -27,6 +27,7 @@ SOURCE_CHECKS = (
     ("examples/case_portfolios/replay.py", "seedbank", "--check"),
     ("examples/heading-index/replay.py", "check"),
     ("examples/heading-index/reading_demo.py", "check"),
+    ("scripts/generate_manuscript.py", "--check"),
     ("scripts/generate_lookup_evidence.py", "--check"),
     ("-m", "experiments.signing.vectors", "--check"),
     ("scripts/render_manuscript.py", "--check"),
