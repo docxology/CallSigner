@@ -24,6 +24,9 @@ RESERVED = (0, KEY_SPACE - 1)
 DOMAIN = b"CallSigner\x00\x4d\x30\x00derive\x00"
 UUID_BASE = UUID("01890f3e-7c00-7000-8000-000000000000").int
 POPULATIONS = ("derived", "assigned-dense", "assigned-clustered", "assigned-timestamped")
+CLUSTERED_ISSUER_BITS = 4
+CLUSTERED_ISSUERS = 1 << CLUSTERED_ISSUER_BITS
+"""Issuers in the clustered population; each owns one prefix and a narrow suffix range."""
 SPLITS = ("train", "tune", "test")
 
 
@@ -74,12 +77,13 @@ def keys(population: str, count: int) -> list[int]:
         for offset in range(count):
             admit(start + offset)
     elif population == "assigned-clustered":
-        # Sixteen issuers, each with its own 32-bit prefix and a narrow suffix range.
+        # Each issuer has its own 32-bit prefix and a narrow suffix range.
         source = stream("clustered")
-        prefixes = [next(source) >> 32 for _ in range(16)]
+        prefixes = [next(source) >> 32 for _ in range(CLUSTERED_ISSUERS)]
         while len(result) < count:
             draw = next(source)
-            admit((prefixes[draw & 15] << 96) | ((draw >> 4) & 0xFFFFFF))
+            admit((prefixes[draw & (CLUSTERED_ISSUERS - 1)] << 96)
+                  | ((draw >> CLUSTERED_ISSUER_BITS) & 0xFFFFFF))
     else:
         # Values shaped like UUIDv7: a millisecond clock, then 80 unpredictable bits.
         source = stream("timestamped")
