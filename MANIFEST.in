@@ -1,4 +1,4 @@
-include LICENSE README.md CHANGELOG.md THIRD_PARTY_NOTICES.md AGENTS.md CITATION.cff
+include LICENSE README.md CHANGELOG.md THIRD_PARTY_NOTICES.md AGENTS.md CITATION.cff constraints.txt
 recursive-include src *.py *.json
 recursive-include tests *.py
 recursive-include vectors *.json
