@@ -3,7 +3,7 @@
     "title": "Portable Record References with CallSigner",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "creators": [
       {
         "name": "Friedman, Daniel Ari",
@@ -21,18 +21,5 @@
     "language": "eng",
     "access_right": "open",
     "license": "mit"
-  },
-  "record": {
-    "id": 24908940,
-    "url": "https://zenodo.org/records/24908940",
-    "doi": "10.5281/zenodo.24908940",
-    "concept_doi": "10.5281/zenodo.24908939",
-    "publication_date": "2026-12-06",
-    "files": [
-      "CallSigner-1.0.0.pdf",
-      "SHA256SUMS"
-    ],
-    "software_release": "https://github.com/docxology/CallSigner/releases/tag/v1.0.0",
-    "source_commit": "46c734b4245269b47150fe11127916e4ac5d7114"
   }
 }

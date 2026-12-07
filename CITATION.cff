@@ -3,7 +3,7 @@
   "message": "Cite this record for the CallSigner software. Use the preferred citation for the manuscript.",
   "title": "CallSigner",
   "type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "family-names": "Friedman",
@@ -23,8 +23,7 @@
         "orcid": "https://orcid.org/0000-0001-6232-9096"
       }
     ],
-    "version": "1.0.0",
-    "doi": "10.5281/zenodo.24908940",
+    "version": "1.0.1",
     "year": 2026
   }
 }
