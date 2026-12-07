@@ -21,9 +21,9 @@
     }
   ],
   "publication": {
-    "release_status": "unreleased",
+    "release_status": "published",
     "doi": "10.5281/zenodo.24955337",
-    "doi_status": "Version DOI reserved",
+    "doi_status": "Version DOI registered",
     "repository_url": "https://github.com/docxology/CallSigner",
     "repository_label": "docxology/CallSigner",
     "year": "2026",

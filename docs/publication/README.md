@@ -4,12 +4,16 @@ The software and manuscript are version 1.0.1. Review editions show the
 UTC render date. Set a fixed edition date for the approved publication.
 Keep the exact software commit, manuscript edition, and
 rendering provenance together so readers can identify the artifact cited.
-The 1.0.0 edition is published as Zenodo record
-[24908940](https://zenodo.org/records/24908940) with the version DOI
-`10.5281/zenodo.24908940` and the concept DOI `10.5281/zenodo.24908939`.
-Its PDF, `CallSigner-1.0.0.pdf` with SHA-256
+The 1.0.1 edition is published as Zenodo record
+[24955337](https://zenodo.org/records/24955337) with the version DOI
+`10.5281/zenodo.24955337`; the concept DOI `10.5281/zenodo.24908939` always resolves to the latest
+edition. Its PDF, `CallSigner-1.0.1.pdf` with SHA-256
+`5dace149a297399e89e19bd1591746be3bd3db20c7cd757e39c9d2eef5451c6e`, was rendered
+from the `v1.0.1` tag with Template commit `1e53f1c9d4da89cbb0ca41ab75e28e1500de471c`.
+The 1.0.0 edition is Zenodo record [24908940](https://zenodo.org/records/24908940)
+with the version DOI `10.5281/zenodo.24908940`. Its PDF, `CallSigner-1.0.0.pdf` with SHA-256
 `1c2abeeedeca00e8f3236d1d751f820c9c9bc95cbba4b5306d2249dc18ace75d`, was rendered
-from the `v1.0.0` tag with Template commit `1e53f1c9d4da89cbb0ca41ab75e28e1500de471c`.
+from the `v1.0.0` tag with the same Template commit.
 [Release notes](../../CHANGELOG.md) · [Manuscript source](../../manuscript/config.yaml)
 
 ## Prepare the review
