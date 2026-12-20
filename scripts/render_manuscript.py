@@ -2,7 +2,7 @@
 """Build a source-bound methods paper using a separately pinned template.
 
 The --check path uses only the standard library and never imports template code.
-Native rendering is intended to run inside GitVault's bounded offline test runner.
+Native rendering is intended to run as a bounded offline process.
 """
 
 from __future__ import annotations

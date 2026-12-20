@@ -48,7 +48,7 @@ from the `v1.0.0` tag with the same Template commit.
 
 The repository can accept a reviewed source change while public release work
 continues. Record the reviewed commit and gate evidence in the pull request.
-Follow the governing GitVault lease procedure for integration when applicable.
+Verify writer ownership and both branch tips before integration.
 After merge, use the integrated commit as the source reference. If its
 identity differs from the reviewed commit, bind any published artifacts and
 release verification to the actual release commit.
