@@ -92,7 +92,7 @@ The registry and graph share an exact snapshot binding. Reuse a decoded envelope
 
 Use `ExportColumn`, `ExportRow`, and `build_export` from `callsigner.portfolio` to obtain the same structured JSON and PNG bytes that the command writes. The API takes validated snapshots and a caller-supplied UTC time, with row and column labels constrained by the display profile. It returns both serializations without selecting files or writing them. [Export arguments, statuses and output bytes](portfolio-export.md)
 
-`verify_export(metadata, png, *, expected_metadata_sha256, expected_png_sha256)` takes the exact `bytes` from both files and two lowercase SHA-256 digest strings obtained through a trusted channel. It compares both pins, checks canonical metadata and the JSON-to-PNG binding, and returns a frozen `PortfolioReceipt` with `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. It checks the received file pair without reading the input specification or source snapshots. [Handoff verification](portfolio-export.md#verify-a-handoff)
+`verify_export(metadata, png, *, expected_metadata_sha256, expected_png_sha256)` takes the exact `bytes` from both files and two lowercase SHA-256 digest strings obtained through a trusted channel. It compares both pins, checks canonical metadata, the versioned output shape, and the JSON-to-PNG binding, and returns a frozen `PortfolioReceipt` with `metadata_sha256`, `png_sha256`, `width`, `height`, `rows`, and `columns`. It checks the received file pair without reading the input specification or source snapshots. [Handoff verification](portfolio-export.md#verify-a-handoff)
 
 ## Errors and trust
 

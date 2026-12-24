@@ -49,7 +49,7 @@ The checksum provides a public transcription check. A seed holder can use `calls
 | Development | Tests, independent oracles, packaging, and rendering | [Validation and packaging](docs/testing.md) · [Manuscript build](docs/manuscript-build.md) |
 | Research | `experiments/lookup/`, outside the installed package | [Decision record](docs/research/decision-record.md) · [Measurements](docs/research/lookup-evidence.md) · [Follow-up measurements](docs/research/lookup-extensions.md) · [Claim ledger](docs/research/claim-ledger.md) · [Trust and disclosure](docs/research/trust-and-disclosure.md) · [Conditional tracks](docs/research/conditional-tracks.md) |
 
-The standard-library codec renders each scoped 128-bit value as proquints, z-base-32, or a fixed experimental emoji alphabet. The registry and graph use bundled JSON Schemas with `jsonschema`. A check compiled from those schemas confirms clearly valid input first. The full validator decides all other cases. [Documentation index](docs/README.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The standard-library codec renders each scoped 128-bit value as proquints, z-base-32, or a fixed experimental emoji alphabet. The registry and graph use bundled JSON Schemas with `jsonschema`. A check compiled from those schemas confirms clearly valid input first. The full validator decides all other cases. [Documentation index](docs/README.md) · [Security policy](SECURITY.md) · [Graphical abstract](manuscript/figures/graphical-abstract.png) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Worked examples
 

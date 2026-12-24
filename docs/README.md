@@ -16,6 +16,7 @@
   [project graph](project-graph.md)
 - [Lookup invariants](lookup-invariants.md), [design decisions](design-decisions.md), and
   [trust and disclosure](research/trust-and-disclosure.md)
+- [Security policy](../SECURITY.md)
 
 ## Read the research and evidence
 
