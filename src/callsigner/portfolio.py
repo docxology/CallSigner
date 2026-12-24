@@ -17,7 +17,7 @@ from .limits import MAX_COLUMN_LABEL_LENGTH, MAX_EPOCH, MAX_ROW_LABEL_LENGTH, MA
 from .limits import MAX_PORTFOLIO_COLUMNS as MAX_COLUMNS
 from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
 from .limits import MAX_PORTFOLIO_ROWS as MAX_ROWS
-from .project import ProjectGraph
+from .project import ProjectGraph, _EDGE_KINDS
 from .registry import Registry, _canonical_bytes
 
 INPUT_FORMAT = "callsigner-portfolio-export-input-v1"
@@ -38,6 +38,10 @@ _CELL_FIELDS = {
 _RELATION_FIELDS = frozenset({"relation", "target"})
 _KINDS = frozenset({"project", "task", "document", "entity"})
 _RELATIONS = frozenset({"contains", "uses", "assigned-to", "authored-by"})
+_RELATION_ORIGINS = {
+    relation: frozenset(origin for origin, _ in pairs)
+    for relation, pairs in _EDGE_KINDS.items()
+}
 _SHAPE_ERROR = "Portfolio metadata does not match its versioned output shape"
 
 
@@ -163,6 +167,8 @@ def _valid_cell(cell: object) -> bool:
         return False
     if not all(_valid_relation(edge) for edge in relations):
         return False
+    if any(cell["kind"] not in _RELATION_ORIGINS[edge["relation"]] for edge in relations):
+        return False
     seen = {(edge["relation"], edge["target"]) for edge in relations}
     return len(seen) == len(relations)
 
@@ -189,7 +195,7 @@ def _valid_column(column: object) -> bool:
     )
 
 
-def _valid_row(row: object, columns: int) -> bool:
+def _valid_row(row: object, columns: list[dict[str, object]]) -> bool:
     if not isinstance(row, dict) or set(row) != _ROW_FIELDS:
         return False
     if not _valid_label(row["label"], MAX_ROW_LABEL_LENGTH):
@@ -206,10 +212,17 @@ def _valid_row(row: object, columns: int) -> bool:
     ):
         return False
     cells = row["cells"]
-    return (
-        isinstance(cells, list) and len(cells) == columns
-        and all(_valid_cell(cell) for cell in cells)
-    )
+    if not isinstance(cells, list) or len(cells) != len(columns):
+        return False
+    for cell, column in zip(cells, columns, strict=True):
+        if not _valid_cell(cell):
+            return False
+        out_of_scope = (row["namespace"], row["epoch"]) != (
+            column["namespace"], column["epoch"],
+        )
+        if (cell["status"] == "out-of-scope") != out_of_scope:
+            return False
+    return True
 
 
 def verify_export(
@@ -271,7 +284,7 @@ def verify_export(
     if (
         not all(_valid_column(column) for column in columns)
         or len({column["label"] for column in columns}) != len(columns)
-        or not all(_valid_row(row, len(columns)) for row in rows)
+        or not all(_valid_row(row, columns) for row in rows)
         or len({row["label"] for row in rows}) != len(rows)
     ):
         raise CallSignerError(_SHAPE_ERROR)
