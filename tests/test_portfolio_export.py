@@ -175,6 +175,74 @@ def test_verify_export_rejects_noncanonical_metadata(metadata):
         check_received_bytes(metadata, b"")
 
 
+@pytest.mark.parametrize("change", [
+    lambda d: d.update(at="not-a-timestamp"),
+    lambda d: d.update(at="2026-11-17T12:00:00+00:00"),
+    lambda d: d.update(at="2026-11-17 12:00:00Z"),
+    lambda d: d.update(at="2026-1-7T12:00:00Z"),
+    lambda d: d.update(title="lowercase"),
+    lambda d: d.update(title=""),
+    lambda d: d["columns"][0].pop("namespace"),
+    lambda d: d["columns"][0].update(extra=1),
+    lambda d: d["columns"][0].update(registry_sha256="0" * 63),
+    lambda d: d["columns"][0].update(graph_sha256="A" * 64),
+    lambda d: d["columns"][0].update(epoch="3"),
+    lambda d: d["columns"][0].update(epoch=0),
+    lambda d: d["columns"][0].update(registry_version="1.0"),
+    lambda d: d["columns"][0].update(namespace="TEST"),
+    lambda d: d["columns"][0].update(label="lowercase"),
+    lambda d: d["columns"][1].update(label=d["columns"][0]["label"]),
+    lambda d: d["rows"][0].pop("surface"),
+    lambda d: d["rows"][0].update(extra=1),
+    lambda d: d["rows"][0].update(label=" lowercase"),
+    lambda d: d["rows"][1].update(label=d["rows"][0]["label"]),
+    lambda d: d["rows"][0].update(code="cs1:test:3:b:bad:bad"),
+    lambda d: d["rows"][0].update(code=1),
+    lambda d: d["rows"][0].update(surface="v"),
+    lambda d: d["rows"][0]["cells"].__setitem__(0, 1),
+    lambda d: d["rows"][0]["cells"][0].update(status="unknown"),
+    lambda d: d["rows"][0]["cells"][0].pop("kind"),
+    lambda d: d["rows"][0]["cells"][0].update(extra=1),
+    lambda d: d["rows"][0]["cells"][0].update(kind="other"),
+    lambda d: d["rows"][0]["cells"][0].update(title=""),
+    lambda d: d["rows"][0]["cells"][0].update(relations=[{"relation": "uses"}]),
+    lambda d: d["rows"][0]["cells"][0].update(relations="uses"),
+    lambda d: d["rows"][0]["cells"][0].update(
+        relations=[{"relation": "uses", "target": A}, {"relation": "uses", "target": A}],
+    ),
+    lambda d: d["rows"][0]["cells"][0].update(
+        relations=[{"relation": "uses", "target": "not-a-uuid"}],
+    ),
+    lambda d: d["rows"][0]["cells"][1].update(canonical_id="not-a-uuid"),
+    lambda d: d["rows"][0]["cells"][1].update(callsign="lowercase"),
+    lambda d: d["rows"][3]["cells"][0].update(extra=1),
+])
+def test_verify_export_rejects_metadata_outside_the_versioned_shape(case, change):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    change(document)
+    with pytest.raises(CallSignerError, match="versioned output shape"):
+        check_received_bytes(compact_json(document), artifact.png)
+
+
+def test_verify_export_rejects_empty_column_and_row_objects(case):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    document["columns"] = [{}]
+    document["rows"] = [{"cells": [{}]}]
+    with pytest.raises(CallSignerError, match="versioned output shape"):
+        check_received_bytes(compact_json(document), artifact.png)
+
+
+def test_export_and_verify_accept_typed_relations(case):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    document["rows"][0]["cells"][0]["relations"] = [
+        {"relation": "uses", "target": B},
+    ]
+    check_received_bytes(compact_json(document), artifact.png)
+
+
 @pytest.mark.parametrize("change, reason", [
     (lambda d: d.update(format="other"), "versioned output shape"),
     (lambda d: d["rows"][0].update(cells=[]), "invalid row or column layout"),

@@ -11,9 +11,9 @@ import json
 import re
 
 from ._portfolio_png import FONT, PROFILE, dimensions, matches_png_layout, render_png
-from .codec import Code, decode
+from .codec import Code, decode, validate_identity, validate_namespace
 from .errors import CallSignerError, ProjectGraphError, RegistryError
-from .limits import MAX_COLUMN_LABEL_LENGTH, MAX_ROW_LABEL_LENGTH, MAX_TITLE_LENGTH
+from .limits import MAX_COLUMN_LABEL_LENGTH, MAX_EPOCH, MAX_ROW_LABEL_LENGTH, MAX_TITLE_LENGTH
 from .limits import MAX_PORTFOLIO_COLUMNS as MAX_COLUMNS
 from .limits import MAX_PORTFOLIO_METADATA_BYTES, MAX_PORTFOLIO_PNG_BYTES
 from .limits import MAX_PORTFOLIO_ROWS as MAX_ROWS
@@ -23,6 +23,22 @@ from .registry import Registry, _canonical_bytes
 INPUT_FORMAT = "callsigner-portfolio-export-input-v1"
 EXPORT_FORMAT = "callsigner-portfolio-export-v1"
 _DIGEST = re.compile(r"[0-9a-f]{64}")
+_VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
+_CALLSIGN = re.compile(r"[A-Z0-9][A-Z0-9-]{0,63}")
+_COLUMN_FIELDS = frozenset({
+    "label", "namespace", "epoch", "registry_version", "registry_sha256", "graph_sha256",
+})
+_ROW_FIELDS = frozenset({"label", "code", "namespace", "epoch", "surface", "cells"})
+_CELL_FIELDS = {
+    "out-of-scope": frozenset({"status"}),
+    "absent": frozenset({"status"}),
+    "registry-only": frozenset({"status", "canonical_id", "callsign"}),
+    "typed": frozenset({"status", "callsign", "canonical_id", "kind", "title", "relations"}),
+}
+_RELATION_FIELDS = frozenset({"relation", "target"})
+_KINDS = frozenset({"project", "task", "document", "entity"})
+_RELATIONS = frozenset({"contains", "uses", "assigned-to", "authored-by"})
+_SHAPE_ERROR = "Portfolio metadata does not match its versioned output shape"
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,6 +101,117 @@ def _check_artifact(payload: bytes, expected: str, maximum: int, name: str) -> s
     return actual
 
 
+def _valid_label(value: object, maximum: int) -> bool:
+    return (
+        type(value) is str and 1 <= len(value) <= maximum
+        and value == value.strip() and all(character in FONT for character in value)
+    )
+
+
+def _valid_namespace(value: object) -> bool:
+    try:
+        validate_namespace(value)
+    except CallSignerError:
+        return False
+    return True
+
+
+def _valid_identity(value: object) -> bool:
+    try:
+        validate_identity(value)
+    except CallSignerError:
+        return False
+    return True
+
+
+def _valid_title(value: object) -> bool:
+    return (
+        type(value) is str and 1 <= len(value) <= 160
+        and value.isprintable() and value.strip() == value
+    )
+
+
+def _valid_relation(edge: object) -> bool:
+    return (
+        isinstance(edge, dict) and set(edge) == _RELATION_FIELDS
+        and type(edge["relation"]) is str and edge["relation"] in _RELATIONS
+        and _valid_identity(edge["target"])
+    )
+
+
+def _valid_cell(cell: object) -> bool:
+    if not isinstance(cell, dict) or not isinstance(cell.get("status"), str):
+        return False
+    status = cell["status"]
+    if status not in _CELL_FIELDS or set(cell) != _CELL_FIELDS[status]:
+        return False
+    if status in {"out-of-scope", "absent"}:
+        return True
+    if not _valid_identity(cell["canonical_id"]):
+        return False
+    callsign = cell["callsign"]
+    if type(callsign) is not str or _CALLSIGN.fullmatch(callsign) is None:
+        return False
+    if status == "registry-only":
+        return True
+    if type(cell["kind"]) is not str or cell["kind"] not in _KINDS:
+        return False
+    if not _valid_title(cell["title"]):
+        return False
+    relations = cell["relations"]
+    if not isinstance(relations, list) or len(relations) > 256:
+        return False
+    if not all(_valid_relation(edge) for edge in relations):
+        return False
+    seen = {(edge["relation"], edge["target"]) for edge in relations}
+    return len(seen) == len(relations)
+
+
+def _valid_column(column: object) -> bool:
+    if not isinstance(column, dict) or set(column) != _COLUMN_FIELDS:
+        return False
+    if not _valid_label(column["label"], MAX_COLUMN_LABEL_LENGTH):
+        return False
+    if not _valid_namespace(column["namespace"]):
+        return False
+    epoch = column["epoch"]
+    if type(epoch) is not int or not 1 <= epoch <= MAX_EPOCH:
+        return False
+    version = column["registry_version"]
+    if (
+        type(version) is not str or not 5 <= len(version) <= 32
+        or _VERSION.fullmatch(version) is None
+    ):
+        return False
+    return all(
+        type(column[field]) is str and _DIGEST.fullmatch(column[field]) is not None
+        for field in ("registry_sha256", "graph_sha256")
+    )
+
+
+def _valid_row(row: object, columns: int) -> bool:
+    if not isinstance(row, dict) or set(row) != _ROW_FIELDS:
+        return False
+    if not _valid_label(row["label"], MAX_ROW_LABEL_LENGTH):
+        return False
+    code = row["code"]
+    if type(code) is not str:
+        return False
+    try:
+        parsed = decode(code)
+    except CallSignerError:
+        return False
+    if (parsed.namespace, parsed.epoch, parsed.surface) != (
+        row["namespace"], row["epoch"], row["surface"],
+    ):
+        return False
+    cells = row["cells"]
+    return (
+        isinstance(cells, list) and len(cells) == columns
+        and all(_valid_cell(cell) for cell in cells)
+    )
+
+
 def verify_export(
     metadata: bytes,
     png: bytes,
@@ -95,7 +222,8 @@ def verify_export(
     """Check exact export bytes against trusted digests and check their binding.
 
     The receipt reports the recorded layout. Verification uses the supplied pins
-    and operates on the exported files without loading the selected snapshots.
+    and checks the canonical version 1 metadata shape without loading the
+    selected snapshots.
     """
     metadata_sha256 = _check_artifact(
         metadata, expected_metadata_sha256, MAX_PORTFOLIO_METADATA_BYTES, "metadata",
@@ -116,7 +244,17 @@ def verify_export(
         or not isinstance(document["title"], str)
         or not isinstance(document["at"], str)
     ):
-        raise CallSignerError("Portfolio metadata does not match its versioned output shape")
+        raise CallSignerError(_SHAPE_ERROR)
+
+    title, at = document["title"], document["at"]
+    if not _valid_label(title, MAX_TITLE_LENGTH):
+        raise CallSignerError(_SHAPE_ERROR)
+    try:
+        parsed_at = datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError:
+        raise CallSignerError(_SHAPE_ERROR) from None
+    if parsed_at.isoformat(timespec="seconds").replace("+00:00", "Z") != at:
+        raise CallSignerError(_SHAPE_ERROR)
 
     columns, rows = document["columns"], document["rows"]
     if (
@@ -130,6 +268,13 @@ def verify_export(
         )
     ):
         raise CallSignerError("Portfolio metadata has invalid row or column layout")
+    if (
+        not all(_valid_column(column) for column in columns)
+        or len({column["label"] for column in columns}) != len(columns)
+        or not all(_valid_row(row, len(columns)) for row in rows)
+        or len({row["label"] for row in rows}) != len(rows)
+    ):
+        raise CallSignerError(_SHAPE_ERROR)
 
     width, height = dimensions(len(columns), len(rows))
     image = document["png"]
