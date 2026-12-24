@@ -238,9 +238,38 @@ def test_export_and_verify_accept_typed_relations(case):
     artifact = build_export(**case)
     document = json.loads(artifact.metadata)
     document["rows"][0]["cells"][0]["relations"] = [
-        {"relation": "uses", "target": B},
+        {"relation": "contains", "target": B},
     ]
     check_received_bytes(compact_json(document), artifact.png)
+
+
+@pytest.mark.parametrize("change", [
+    lambda d: d["rows"][0]["cells"][0].update(relations=[
+        {"relation": "contains", "target": B},
+        {"relation": "uses", "target": B},
+    ]),
+    lambda d: d["rows"][0]["cells"][0].update(kind="task", relations=[
+        {"relation": "contains", "target": B},
+    ]),
+    lambda d: d["rows"][0]["cells"][0].update(kind="document", relations=[
+        {"relation": "uses", "target": B},
+    ]),
+    lambda d: d["rows"][0]["cells"][0].update(kind="entity", relations=[
+        {"relation": "authored-by", "target": B},
+    ]),
+    lambda d: d["rows"][0]["cells"].__setitem__(0, {"status": "out-of-scope"}),
+    lambda d: d["rows"][3]["cells"].__setitem__(0, {"status": "absent"}),
+    lambda d: d["rows"][3]["cells"].__setitem__(0, {
+        "status": "registry-only", "canonical_id": A, "callsign": "A" * 64,
+    }),
+    lambda d: d["rows"][3]["cells"].__setitem__(0, dict(d["rows"][0]["cells"][0])),
+])
+def test_verify_export_rejects_cell_status_outside_scope_and_relation_kind(case, change):
+    artifact = build_export(**case)
+    document = json.loads(artifact.metadata)
+    change(document)
+    with pytest.raises(CallSignerError, match="versioned output shape"):
+        check_received_bytes(compact_json(document), artifact.png)
 
 
 @pytest.mark.parametrize("change, reason", [
