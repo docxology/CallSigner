@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "callsigner"
-dynamic = ["version"]
+version = "1.0.1"
 description = "Offline CallSigner codec, typed project graphs, and reproducible portfolio exports"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["jsonschema>=4.25.1,<5"]
+dependencies = ["jsonschema>=4.25.1,<5", "pyyaml>=6.0,<7"]
 authors = [{name = "Daniel Ari Friedman"}]
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
@@ -27,8 +27,6 @@ callsigner = "callsigner.cli:main"
 sdist = "_callsigner_sdist.ReproducibleSdist"
 bdist_wheel = "_callsigner_wheel.ReproducibleWheel"
 
-[tool.setuptools.dynamic]
-version = {attr = "callsigner.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

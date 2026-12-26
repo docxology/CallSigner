@@ -9,3 +9,7 @@ The native manuscript stays in the root `manuscript/` directory. Its [edition co
 From the repository root, run `python scripts/render_manuscript.py --check` for the standard-library source preflight. For the rendered PDF and HTML, follow the pinned Template build and review the generated edition alongside its receipt. [Native validation](../testing.md) · [Pinned build](../manuscript-build.md) · [Output review](../manuscript-build.md#outputs-and-review)
 
 The release and deposit checklist covers the source commit, package archives, reviewed edition, and deposit metadata. [Publication checklist](../publication/README.md) · [Documentation index](../README.md)
+
+The repository-standard manuscript view under `docs/manuscript/`
+(`config.yaml`, `references.bib`, `standard_overview.md`) summarizes the
+native manuscript facts without duplicating its sections.

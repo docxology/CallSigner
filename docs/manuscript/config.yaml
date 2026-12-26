@@ -1,0 +1,20 @@
+paper:
+  title: "Portable Record References with CallSigner"
+  subtitle: "Offline lookup and comparison across pinned project snapshots"
+  version: "1.0.1"
+authors:
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+publication:
+  doi: "10.5281/zenodo.24955337"
+  repository_url: "https://github.com/docxology/CallSigner"
+  year: "2026"
+  release_status: "published"
+keywords:
+  - identity codes
+  - HMAC
+  - registry integrity
+  - canonical encoding
+  - reference implementation
+files:
+  - standard_overview.md
