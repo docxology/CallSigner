@@ -28,5 +28,9 @@ jobs:
         run: python -m pip install -c constraints.txt '.[dev]'
       - name: Run the source gate
         run: python scripts/check_source.py
+      - name: Manuscript and publication metadata validation
+        run: |
+          python scripts/render_manuscript.py --check
+          python scripts/check_publication.py
       - name: Run pytest suite
         run: python -m pytest tests/ -q

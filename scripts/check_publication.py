@@ -1,10 +1,11 @@
 """Check that the citation and deposit drafts agree with the manuscript edition."""
 
 from html import escape
-import json
 from pathlib import Path
 import re
 import sys
+
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ INLINE_MARKUP = re.compile(r"[`*_\[\]]")
 
 
 def read_metadata(relative_path):
-    return json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
+    return yaml.safe_load((ROOT / relative_path).read_text(encoding="utf-8"))
 
 
 def abstract_description():
