@@ -38,3 +38,10 @@
   and [figure sources](figures/README.md)
 - [Release and migration notes](../CHANGELOG.md), [MIT License](../LICENSE),
   and [third-party notices](../THIRD_PARTY_NOTICES.md)
+
+## Repository standard
+
+- [Documentation index](documentation-index.md)
+- [Public-repository standard](repository-standard.md)
+- [Verification commands](verification.md)
+- [API index](api/index.md)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "callsigner"
-dynamic = ["version"]
+version = "1.0.1"
 description = "Offline CallSigner codec, typed project graphs, and reproducible portfolio exports"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,8 +27,6 @@ callsigner = "callsigner.cli:main"
 sdist = "_callsigner_sdist.ReproducibleSdist"
 bdist_wheel = "_callsigner_wheel.ReproducibleWheel"
 
-[tool.setuptools.dynamic]
-version = {attr = "callsigner.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

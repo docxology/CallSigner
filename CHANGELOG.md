@@ -1,5 +1,7 @@
 # CallSigner release notes
 
+## Unreleased
+
 ## 1.0.1
 
 The distribution, `callsigner.__version__`, and `callsigner --version` report
