@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import datetime, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -220,6 +221,27 @@ def test_ed25519_matches_rfc_8032_vectors():
         assert not ed25519.verify(bytes.fromhex(public), message, bytes(tampered))
     assert not ed25519.verify(b"\x00" * 31, b"", b"\x00" * 64)
     assert not ed25519.verify(bytes.fromhex(cases[0][1]), b"", b"\xff" * 64)
+
+
+@pytest.mark.parametrize("field", ["namespace", "key_id"])
+@pytest.mark.parametrize("value", [{}, [], None, False, 1])
+def test_signed_statement_rejects_non_string_identifiers(field, value):
+    recipient = statement.Recipient({"sample": {}})
+    digests = {"registry_sha256": "a" * 64, "graph_sha256": "b" * 64,
+               "evidence_manifest_sha256": "c" * 64}
+    document = {
+        "format": statement.FORMAT, "namespace": "sample", "key_id": "unknown",
+        "sequence": 1, "issued": "2026-01-01T00:00:00Z", "expires": "2027-01-01T00:00:00Z",
+        **digests,
+    }
+    now = datetime(2026, 6, 1, tzinfo=timezone.utc)
+    with pytest.raises(statement.Rejected) as refusal:
+        recipient.accept({**document, field: value}, "", now=now, **digests)
+    assert refusal.value.code == "malformed"
+    assert recipient.highest == {}
+    assert recipient.anchors == {"sample": {}}
+    with pytest.raises(statement.Rejected, match="^key-not-authorized-for-namespace$"):
+        recipient.accept(document, "", now=now, **digests)
 
 
 def test_signed_statement_vectors_replay_and_stay_in_step_with_the_generator(capsys):

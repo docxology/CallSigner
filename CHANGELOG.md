@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Reject non-string namespace and key identifiers in experimental signed
+  statements as `malformed` before any trust-anchor lookup.
+- Align CodeMeta with the package version, MIT license and description, and
+  distinguish the local verification commands from the separate fleet audit.
+
 ## 1.0.1
 
 The distribution, `callsigner.__version__`, and `callsigner --version` report
