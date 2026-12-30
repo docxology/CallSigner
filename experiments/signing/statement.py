@@ -64,6 +64,8 @@ class Recipient:
         """Verify one statement against the digests the recipient recomputed itself."""
         if (not isinstance(statement, dict) or not set(statement) <= FIELDS
                 or not FIELDS - {"next_key"} <= set(statement) or statement["format"] != FORMAT
+                or not isinstance(statement["namespace"], str)
+                or not isinstance(statement["key_id"], str)
                 or type(statement["sequence"]) is not int or statement["sequence"] < 1
                 or any(_HEX_32_BYTES.fullmatch(str(statement[k])) is None
                        for k in ("registry_sha256", "graph_sha256", "evidence_manifest_sha256"))):
