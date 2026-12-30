@@ -1,9 +1,10 @@
-"""Check that the citation and deposit drafts agree with the manuscript edition."""
+"""Check software metadata and the published paper against their respective sources."""
 
 from html import escape
 from pathlib import Path
 import re
 import sys
+import tomllib
 
 import yaml
 
@@ -29,18 +30,38 @@ def abstract_description():
     return "".join(f"<p>{escape(paragraph, quote=False)}</p>" for paragraph in paragraphs)
 
 
+def check_software(citation):
+    """The CFF root identifies the package. Only its preferred citation identifies the paper."""
+    with (ROOT / "pyproject.toml").open("rb") as source:
+        version = tomllib.load(source)["project"]["version"]
+    overview = read_metadata("docs/manuscript/config.yaml")
+    if {citation["version"], overview["paper"]["version"]} != {version}:
+        raise ValueError("Software citation or development overview differs from the package version")
+    if overview["publication"]["release_status"] == "unreleased":
+        if any(k in citation for k in ("date-released", "doi")) or overview["publication"].get("doi"):
+            raise ValueError("Unreleased software must not claim a publication date or DOI")
+
+
 def check_metadata():
     manuscript = read_metadata("manuscript/config.yaml")
     citation = read_metadata("CITATION.cff")
-    deposit = read_metadata("docs/publication/zenodo-preprint.json")["metadata"]
+    check_software(citation)
+    archive = read_metadata("docs/publication/zenodo-preprint.json")
+    deposit = archive["metadata"]
     paper = manuscript["paper"]
     publication = manuscript["publication"]
     preferred = citation["preferred-citation"]
 
     if {preferred["title"], deposit["title"]} != {paper["title"]}:
         raise ValueError("The manuscript title differs across citation or deposit metadata")
-    if {citation["version"], preferred["version"], deposit["version"]} != {paper["version"]}:
+    if {preferred["version"], deposit["version"]} != {paper["version"]}:
         raise ValueError("The publication metadata has inconsistent edition versions")
+    if publication.get("release_status") == "published":
+        record = archive["record"]
+        if not record["doi"] or record["doi"] != publication["doi"]:
+            raise ValueError("The archived DOI differs from the published manuscript")
+        if record["publication_date"] != paper["date"]:
+            raise ValueError("The archived publication date differs from the manuscript date")
     if str(preferred["year"]) != publication["year"]:
         raise ValueError("The manuscript citation has a different year")
     if citation["repository-code"] != publication["repository_url"]:
@@ -76,7 +97,7 @@ def main():
     except (OSError, TypeError, KeyError, ValueError) as error:
         print(f"Publication metadata check failed. {error}", file=sys.stderr)
         return 1
-    print("Manuscript, citation, and Zenodo draft metadata agree, including the abstract.")
+    print("Software metadata and published manuscript metadata each match their sources.")
     return 0
 
 

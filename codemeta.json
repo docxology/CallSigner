@@ -3,7 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "CallSigner",
   "description": "Offline CallSigner codec, typed project graphs, and reproducible portfolio exports",
-  "version": "1.0.1",
+  "version": "2026.12.30",
+  "dateModified": "2026-12-30",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/docxology/CallSigner",
   "author": [

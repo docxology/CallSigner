@@ -14,7 +14,7 @@ from .errors import (
     RegistryError,
 )
 
-__version__ = "1.0.1"
+__version__ = "2026.12.30"
 __all__ = [
     "Code", "decode", "derive", "derive_value", "encode", "verify", "CallSignerError",
     "ChecksumError", "CodeFormatError", "CollisionError", "RegistryError", "ProjectGraphError",

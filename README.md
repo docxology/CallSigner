@@ -1,6 +1,8 @@
 # CallSigner
 
-**Publication:** CallSigner — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24908939](https://doi.org/10.5281/zenodo.24908939) · [Cite this work](CITATION.cff)
+For a development build, cite the version from `callsigner --version` and its Git commit.
+For the published paper, use the [1.0.1 edition DOI](https://doi.org/10.5281/zenodo.24955337).
+[Citation metadata](CITATION.cff) · [Version history](docs/guides/versioning-and-releases.md)
 
 Put a CallSigner code in a note or report so someone else can look up the task or document record in their local files. In the fictional Harbor survey, the code finds the task *Inspect the landing* and its links to the Field checklist and assigned team. A boat landing is where people board and leave boats. A separate check traces a quotation in the Access guide to the exact checklist revision. [Try the Harbor example](examples/project/README.md)
 

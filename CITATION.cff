@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Cite this record for the CallSigner software. Use the preferred citation for the manuscript."
+message: "For the development software, cite this version and the exact Git commit. Use the preferred citation for the published paper."
 title: "CallSigner"
 type: software
-version: "1.0.1"
+version: "2026.12.30"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
