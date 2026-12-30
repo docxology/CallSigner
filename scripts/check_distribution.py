@@ -9,9 +9,20 @@ import os
 from pathlib import Path
 import subprocess
 import tarfile
+import tomllib
 from tempfile import TemporaryDirectory
 import venv
 from zipfile import BadZipFile, ZipFile
+
+
+def check_versions(declared: str, cli: str, installed: str, archive: str) -> None:
+    """Preserve the source spelling in the CLI and normalize numeric fields in package metadata."""
+    parts = declared.split(".")
+    if not all(part.isascii() and part.isdecimal() for part in parts):
+        raise ValueError("expected a numeric software version")
+    normalized = ".".join(str(int(part)) for part in parts)
+    if cli != declared or installed != normalized or archive != normalized:
+        raise ValueError("console, wheel, and source archive versions differ")
 
 
 def check_wheel(wheel: Path, source: Path) -> None:
@@ -85,8 +96,9 @@ def check_distribution(wheel: Path, sdist: Path, wheelhouse: Path, work: Path) -
         capture=True,
     ).strip()
     cli_version = run(cli, "--version", capture=True).strip()
-    if cli_version != installed_version or cli_version != source_metadata["Version"]:
-        raise ValueError("console, wheel, and source archive versions differ")
+    with (source / "pyproject.toml").open("rb") as stream:
+        declared = tomllib.load(stream)["project"]["version"]
+    check_versions(declared, cli_version, installed_version, source_metadata["Version"])
 
     for arguments, format_name in (
         (("schema",), "callsigner-registry"),

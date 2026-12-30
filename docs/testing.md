@@ -53,11 +53,18 @@ The first command needs a clean committed tree. It writes `measurements.json`, b
 
 For an offline build, provision the build frontend and the backend requirements from `[build-system]` in [`pyproject.toml`](../pyproject.toml), then use `python -m build --no-isolation`.
 
-Use an interpreter with `venv` and bundled `ensurepip` available. Select one exact wheel and its matching source archive. If you still need compatible runtime dependency wheels, run the download while provisioning for the Python version and platform that will run the smoke check. The filenames below select the version 1.0.1 artifacts.
+Use an interpreter with `venv` and bundled `ensurepip` available. Select one exact wheel and its matching source archive. If you still need compatible runtime dependency wheels, run the download while provisioning for the Python version and platform that will run the smoke check. The filenames use the normalized Python package version. For example, source and CLI version `2027.01.05` produces `2027.1.5` in filenames and distribution metadata.
 
 ```sh
-wheel=dist/callsigner-1.0.1-py3-none-any.whl
-sdist=dist/callsigner-1.0.1.tar.gz
+version=$(python -c '
+from pathlib import Path
+import tomllib
+from packaging.version import Version
+
+print(Version(tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]))
+')
+wheel="dist/callsigner-$version-py3-none-any.whl"
+sdist="dist/callsigner-$version.tar.gz"
 python -m pip download --only-binary=:all: --dest build/wheelhouse "$wheel"
 python scripts/check_distribution.py "$wheel" "$sdist" --wheelhouse build/wheelhouse
 ```

@@ -1,15 +1,24 @@
 # CallSigner publication
 
-The software and manuscript are version 1.0.1. Review editions show the
-UTC render date. Set a fixed edition date for the approved publication.
+The software follows [calendar versioning](../guides/versioning-and-releases.md).
+The preferred citation and Zenodo record describe the published 1.0.1 paper.
+The development overview in `docs/manuscript/` has its own software version.
+
+Review editions show the UTC render date. Set a fixed edition date for the approved publication.
 Keep the exact software commit, manuscript edition, and
 rendering provenance together so readers can identify the artifact cited.
 The 1.0.1 edition is published as Zenodo record
 [24955337](https://zenodo.org/records/24955337) with the version DOI
 `10.5281/zenodo.24955337`; the concept DOI `10.5281/zenodo.24908939` always resolves to the latest
 edition. Its PDF, `CallSigner-1.0.1.pdf` with SHA-256
-`5dace149a297399e89e19bd1591746be3bd3db20c7cd757e39c9d2eef5451c6e`, was rendered
-from the `v1.0.1` tag with Template commit `1e53f1c9d4da89cbb0ca41ab75e28e1500de471c`.
+`5dace149a297399e89e19bd1591746be3bd3db20c7cd757e39c9d2eef5451c6e`, is associated
+with Template commit `1e53f1c9d4da89cbb0ca41ab75e28e1500de471c`.
+The [release record](zenodo-preprint.json) names source commit
+`ffc76a4b4955363c9ab169dfdfa6fc74f87d928d`. The `v1.0.1` tag points to
+`405d0bef3497167c276e64ed5a145f96a760eb87`. Those commits have different
+histories and the same tracked tree, `74e4b9a14fcf1853c00ee40d98946a0d6eb43321`.
+Use the published checksum to verify the PDF itself.
+
 The 1.0.0 edition is Zenodo record [24908940](https://zenodo.org/records/24908940)
 with the version DOI `10.5281/zenodo.24908940`. Its PDF, `CallSigner-1.0.0.pdf` with SHA-256
 `1c2abeeedeca00e8f3236d1d751f820c9c9bc95cbba4b5306d2249dc18ace75d`, was rendered

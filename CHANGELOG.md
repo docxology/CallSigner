@@ -1,6 +1,12 @@
 # CallSigner release notes
 
-## Unreleased
+## [Unreleased]
+
+## [2026.12.30] (planned)
+
+- Adopt calendar versions for development builds. The published 1.0.1
+  paper retains its own version and DOI. Registry formats and protocol
+  versions are unchanged.
 
 - Reject non-string namespace and key identifiers in experimental signed
   statements as `malformed` before any trust-anchor lookup.

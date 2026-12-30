@@ -15,9 +15,9 @@ python -m pytest tests/ -q
 | Source gate | `python scripts/check_source.py` (CI matrix 3.12–3.15) |
 | Tests | `python -m pytest tests/ -q` (CI step added alongside the source gate) |
 | Native manuscript | `python scripts/render_manuscript.py --check` over root `manuscript/` |
-| Publication metadata | `python scripts/check_publication.py` compares the manuscript, citation and deposit draft |
+| Publication metadata | `python scripts/check_publication.py` checks software metadata separately from the published report, preferred citation and deposit |
 | Standard manuscript view | `docs/manuscript/config.yaml` lists `standard_overview.md`; `references.bib` is the native bibliography |
-| Versioning | `1.0.1` across `pyproject.toml`, `callsigner.__version__`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | Planned software CalVer across `pyproject.toml`, `callsigner.__version__`, `CITATION.cff`, and `CHANGELOG.md` |
 
 ## Expected results
 

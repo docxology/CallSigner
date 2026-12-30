@@ -1,13 +1,27 @@
 # Manuscript rendering
 
-Manuscript sources live in `docs/manuscript/`:
+The [development overview](../manuscript/standard_overview.md) follows the
+software version. Its [configuration](../manuscript/config.yaml) declares
+one section and a [bibliography](../manuscript/references.bib).
 
-- `config.yaml` — paper metadata (`paper.title`, `paper.version`, `authors`, `files`)
-- `references.bib` — bibliography
-- sections listed in `files`
-- `figures/` — figure assets or registry
+For the standalone view, stage the contents of `docs/manuscript/` in the
+working project's `output/manuscript/` directory inside an isolated
+`docxology/template` checkout. Preserve `docs/manuscript/` itself for
+source checks. Run the two stages from the template root with PDF and
+HTML enabled, using a physical project directory named `CallSigner`.
 
-Validate that every listed section exists, is non-empty, and has no unresolved
-placeholders (`{{token}}` or `<<TOKEN>>`). Render the manuscript offline to
-Markdown/HTML (and PDF when Pandoc and XeLaTeX are available), describing the
-rendered outputs with SHA-256 digests in a deterministic manifest.
+```sh
+python scripts/pipeline/stage_03_render.py --project working/CallSigner --skip-manuscript-hydration
+python scripts/pipeline/stage_04_validate.py --project working/CallSigner
+```
+
+Inspect `output/pdf/CallSigner_combined.pdf` and `output/web/index.html`.
+Retain the artifact manifest and validation and provenance reports with
+the source tree and renderer revision. The overview has no generated
+variables. Its staged text must match its tracked source byte for byte.
+
+The [full paper](../../manuscript/config.yaml) has a separate publication
+history. From the CallSigner repository, run
+`python scripts/render_manuscript.py --check` and
+`python scripts/check_publication.py`. Follow the [native rendering
+guide](../manuscript-build.md) to rebuild that edition.

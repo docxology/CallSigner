@@ -51,7 +51,7 @@ versioning:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - src/callsigner/__init__.py
 
 api_docs:
   directory: docs/api

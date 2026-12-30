@@ -12,7 +12,7 @@ import sys
 
 import pytest
 
-from callsigner import cli
+from callsigner import __version__, cli
 from callsigner.codec import derive, derive_value
 from callsigner.registry import Registry
 
@@ -242,7 +242,7 @@ def test_missing_file_bad_time_and_argument_errors(tmp_path, seed_file, registry
         assert result.returncode == 2 and not result.stdout
     assert command("derive", ID, "--seed-file", seed_file, "--namespace", "test", "--epoch", "1", "--surface", "unknown").returncode == 2
     assert command("expand", code, "--registry", path).returncode == 2
-    assert command("--version").stdout.strip() == "1.0.1"
+    assert command("--version").stdout.strip() == __version__
 
 
 def test_missing_and_oversized_registry_rejected(tmp_path):

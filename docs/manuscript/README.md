@@ -12,4 +12,6 @@ The release and deposit checklist covers the source commit, package archives, re
 
 The repository-standard manuscript view under `docs/manuscript/`
 (`config.yaml`, `references.bib`, `standard_overview.md`) summarizes the
-native manuscript facts without duplicating its sections.
+interfaces of the current development software. This overview follows the
+software version. The [published paper](../../manuscript/config.yaml) keeps
+its edition, publication date and DOI.
