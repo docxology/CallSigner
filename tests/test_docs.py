@@ -24,6 +24,13 @@ def test_verification_commands_reference_shipped_scripts():
         assert (ROOT / script).is_file(), script
 
 
+def test_security_policy_offers_the_private_fallback_contact():
+    policy = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    assert "Daniel@ActiveInference.Institute" in policy
+    assert "https://github.com/docxology/.github/blob/main/SECURITY.md" in policy
+    assert "open a public issue that says a private" not in policy
+
+
 def test_relative_documentation_links_resolve_to_repository_files():
     sources = [ROOT / "README.md", *(ROOT / "docs").rglob("*.md"), *(ROOT / "examples").rglob("*.md")]
     for path in sources:
