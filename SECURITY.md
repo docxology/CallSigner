@@ -33,9 +33,11 @@ Include the affected version or commit, the component, a minimal reproduction,
 the observed impact, and any suggested mitigation. Do not include real seeds or
 private registry content.
 
-If the advisory form is unavailable, open a public issue that says a private
-security report is needed without describing the vulnerability, and we will
-arrange a private channel.
+If the advisory form is unavailable, email Daniel@ActiveInference.Institute —
+the monitored private fallback contact in the [organization-wide security
+policy](https://github.com/docxology/.github/blob/main/SECURITY.md) — instead.
+Do not open a public issue or include vulnerability details in a public channel;
+we will arrange a private channel from there.
 
 ## What to expect
 
